@@ -1,0 +1,454 @@
+{
+  "status": "optimal",
+  "method": "ef",
+  "objective": 159344970.91514853,
+  "first_cost": 185592.37967849654,
+  "recourse": 159159378.53547025,
+  "bound": 159344970.91514853,
+  "gap": 0.0,
+  "seconds": 61.38237905502319,
+  "cuts": {},
+  "size": {
+    "vars": 153630,
+    "binaries": 1712,
+    "constraints": 281097,
+    "worlds": 100
+  },
+  "makers": [
+    {
+      "choice": "ACT-ROT.CUBEMARS.NANCHANG|T",
+      "part": "ACT-ROT",
+      "site": "ACT-ROT.CUBEMARS.NANCHANG",
+      "path": "T",
+      "q": 60.0,
+      "tier": 0
+    },
+    {
+      "choice": "COB-ARM.OWN.BAY-AREA|C",
+      "part": "COB-ARM",
+      "site": "COB-ARM.OWN.BAY-AREA",
+      "path": "C",
+      "q": 10.0,
+      "tier": 0
+    },
+    {
+      "choice": "COB-CTRL.OWN.BAY-AREA|C",
+      "part": "COB-CTRL",
+      "site": "COB-CTRL.OWN.BAY-AREA",
+      "path": "C",
+      "q": 10.0,
+      "tier": 0
+    },
+    {
+      "choice": "COB-PENDANT.OWN.BAY-AREA|C",
+      "part": "COB-PENDANT",
+      "site": "COB-PENDANT.OWN.BAY-AREA",
+      "path": "C",
+      "q": 10.0,
+      "tier": 0
+    },
+    {
+      "choice": "COB-WRIST.OWN.BAY-AREA|C",
+      "part": "COB-WRIST",
+      "site": "COB-WRIST.OWN.BAY-AREA",
+      "path": "C",
+      "q": 10.0,
+      "tier": 0
+    },
+    {
+      "choice": "COMPUTE.SEEED.SHENZHEN|C",
+      "part": "COMPUTE",
+      "site": "COMPUTE.SEEED.SHENZHEN",
+      "path": "C",
+      "q": 10.0,
+      "tier": 1
+    },
+    {
+      "choice": "FRAME.OWN.BAY-AREA|C",
+      "part": "FRAME",
+      "site": "FRAME.OWN.BAY-AREA",
+      "path": "C",
+      "q": 70.0,
+      "tier": 0
+    },
+    {
+      "choice": "FT-SENS.KUNWEI.CHANGZHOU|T",
+      "part": "FT-SENS",
+      "site": "FT-SENS.KUNWEI.CHANGZHOU",
+      "path": "T",
+      "q": 10.000000000002025,
+      "tier": 1
+    },
+    {
+      "choice": "HARNESS.CLOOM.ROSARIO|T",
+      "part": "HARNESS",
+      "site": "HARNESS.CLOOM.ROSARIO",
+      "path": "T",
+      "q": 20.000000000000124,
+      "tier": 2
+    },
+    {
+      "choice": "PCBA.JLCPCB.ZHUHAI|T",
+      "part": "PCBA",
+      "site": "PCBA.JLCPCB.ZHUHAI",
+      "path": "T",
+      "q": 49.99999999986503,
+      "tier": 0
+    },
+    {
+      "choice": "ROBOT-COB.OWN.BAY-AREA|C",
+      "part": "ROBOT-COB",
+      "site": "ROBOT-COB.OWN.BAY-AREA",
+      "path": "C",
+      "q": 10.0,
+      "tier": 0
+    },
+    {
+      "choice": "SOC.NVIDIA-ORIN.SANTA-CLARA|T",
+      "part": "SOC",
+      "site": "SOC.NVIDIA-ORIN.SANTA-CLARA",
+      "path": "T",
+      "q": 10.0,
+      "tier": 0
+    },
+    {
+      "choice": "STRUCT.FICTIV.SAN-FRANCISCO|T",
+      "part": "STRUCT",
+      "site": "STRUCT.FICTIV.SAN-FRANCISCO",
+      "path": "T",
+      "q": 115.99999999999919,
+      "tier": 2
+    }
+  ],
+  "lanes": [
+    {
+      "option": "ACT-ROT.CUBEMARS.NANCHANG|T>COB-ARM.OWN.BAY-AREA|C:air",
+      "src": "ACT-ROT.CUBEMARS.NANCHANG|T",
+      "dst": "COB-ARM.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 60.0,
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:air"
+    },
+    {
+      "option": "COB-ARM.OWN.BAY-AREA|C>ROBOT-COB.OWN.BAY-AREA|C:internal",
+      "src": "COB-ARM.OWN.BAY-AREA|C",
+      "dst": "ROBOT-COB.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 10.0,
+      "entry": null
+    },
+    {
+      "option": "COB-CTRL.OWN.BAY-AREA|C>ROBOT-COB.OWN.BAY-AREA|C:internal",
+      "src": "COB-CTRL.OWN.BAY-AREA|C",
+      "dst": "ROBOT-COB.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 10.0,
+      "entry": null
+    },
+    {
+      "option": "COB-PENDANT.OWN.BAY-AREA|C>ROBOT-COB.OWN.BAY-AREA|C:internal",
+      "src": "COB-PENDANT.OWN.BAY-AREA|C",
+      "dst": "ROBOT-COB.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 10.0,
+      "entry": null
+    },
+    {
+      "option": "COB-WRIST.OWN.BAY-AREA|C>ROBOT-COB.OWN.BAY-AREA|C:internal",
+      "src": "COB-WRIST.OWN.BAY-AREA|C",
+      "dst": "ROBOT-COB.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 10.0,
+      "entry": null
+    },
+    {
+      "option": "COMPUTE.SEEED.SHENZHEN|C>COB-CTRL.OWN.BAY-AREA|C:air",
+      "src": "COMPUTE.SEEED.SHENZHEN|C",
+      "dst": "COB-CTRL.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 10.0,
+      "entry": "COMPUTE.SEEED.SHENZHEN>OWN:air"
+    },
+    {
+      "option": "FRAME.OWN.BAY-AREA|C>COB-ARM.OWN.BAY-AREA|C:internal",
+      "src": "FRAME.OWN.BAY-AREA|C",
+      "dst": "COB-ARM.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 70.0,
+      "entry": null
+    },
+    {
+      "option": "FT-SENS.KUNWEI.CHANGZHOU|T>COB-WRIST.OWN.BAY-AREA|C:air",
+      "src": "FT-SENS.KUNWEI.CHANGZHOU|T",
+      "dst": "COB-WRIST.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 10.0,
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air"
+    },
+    {
+      "option": "HARNESS.CLOOM.ROSARIO|T>COB-ARM.OWN.BAY-AREA|C:air",
+      "src": "HARNESS.CLOOM.ROSARIO|T",
+      "dst": "COB-ARM.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 20.000000000000124,
+      "entry": "HARNESS.CLOOM.ROSARIO>OWN:air"
+    },
+    {
+      "option": "PCBA.JLCPCB.ZHUHAI|T>COB-CTRL.OWN.BAY-AREA|C:air",
+      "src": "PCBA.JLCPCB.ZHUHAI|T",
+      "dst": "COB-CTRL.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 19.999999999997325,
+      "entry": "PCBA.JLCPCB.ZHUHAI>OWN:air"
+    },
+    {
+      "option": "PCBA.JLCPCB.ZHUHAI|T>COB-PENDANT.OWN.BAY-AREA|C:air",
+      "src": "PCBA.JLCPCB.ZHUHAI|T",
+      "dst": "COB-PENDANT.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 9.999999999949594,
+      "entry": "PCBA.JLCPCB.ZHUHAI>OWN:air"
+    },
+    {
+      "option": "PCBA.JLCPCB.ZHUHAI|T>COB-WRIST.OWN.BAY-AREA|C:air",
+      "src": "PCBA.JLCPCB.ZHUHAI|T",
+      "dst": "COB-WRIST.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 9.999999999919012,
+      "entry": "PCBA.JLCPCB.ZHUHAI>OWN:air"
+    },
+    {
+      "option": "PCBA.JLCPCB.ZHUHAI|T>COMPUTE.SEEED.SHENZHEN|C:truck",
+      "src": "PCBA.JLCPCB.ZHUHAI|T",
+      "dst": "COMPUTE.SEEED.SHENZHEN|C",
+      "mode": "truck",
+      "x": 9.999999999999105,
+      "entry": null
+    },
+    {
+      "option": "SOC.NVIDIA-ORIN.SANTA-CLARA|T>COMPUTE.SEEED.SHENZHEN|C:air",
+      "src": "SOC.NVIDIA-ORIN.SANTA-CLARA|T",
+      "dst": "COMPUTE.SEEED.SHENZHEN|C",
+      "mode": "air",
+      "x": 10.0,
+      "entry": null
+    },
+    {
+      "option": "STRUCT.FICTIV.SAN-FRANCISCO|T>COB-CTRL.OWN.BAY-AREA|C:truck",
+      "src": "STRUCT.FICTIV.SAN-FRANCISCO|T",
+      "dst": "COB-CTRL.OWN.BAY-AREA|C",
+      "mode": "truck",
+      "x": 40.0,
+      "entry": null
+    },
+    {
+      "option": "STRUCT.FICTIV.SAN-FRANCISCO|T>COB-PENDANT.OWN.BAY-AREA|C:truck",
+      "src": "STRUCT.FICTIV.SAN-FRANCISCO|T",
+      "dst": "COB-PENDANT.OWN.BAY-AREA|C",
+      "mode": "truck",
+      "x": 5.0,
+      "entry": null
+    },
+    {
+      "option": "STRUCT.FICTIV.SAN-FRANCISCO|T>COB-WRIST.OWN.BAY-AREA|C:truck",
+      "src": "STRUCT.FICTIV.SAN-FRANCISCO|T",
+      "dst": "COB-WRIST.OWN.BAY-AREA|C",
+      "mode": "truck",
+      "x": 0.9999999999996021,
+      "entry": null
+    },
+    {
+      "option": "STRUCT.FICTIV.SAN-FRANCISCO|T>FRAME.OWN.BAY-AREA|C:truck",
+      "src": "STRUCT.FICTIV.SAN-FRANCISCO|T",
+      "dst": "FRAME.OWN.BAY-AREA|C",
+      "mode": "truck",
+      "x": 69.99999999999959,
+      "entry": null
+    }
+  ],
+  "promises": [
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "duty": "EC-CN-FL",
+      "start_by_state": {
+        "W2": 112.0,
+        "W3": 112.0,
+        "W4": 112.0,
+        "W5": 112.0
+      }
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "duty": "R232-CN",
+      "start_by_state": {
+        "W3": 210.0,
+        "W5": 180.0
+      }
+    }
+  ],
+  "bond": [
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:air",
+      "state": "W0",
+      "usd": 452.07421875
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:air",
+      "state": "W1",
+      "usd": 452.07421875
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:air",
+      "state": "W2",
+      "usd": 476.7328125
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:air",
+      "state": "W3",
+      "usd": 558.928125
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:air",
+      "state": "W4",
+      "usd": 542.4890625
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:air",
+      "state": "W5",
+      "usd": 706.8796875
+    },
+    {
+      "entry": "COMPUTE.SEEED.SHENZHEN>OWN:air",
+      "state": "W0",
+      "usd": 122.55562499999999
+    },
+    {
+      "entry": "COMPUTE.SEEED.SHENZHEN>OWN:air",
+      "state": "W1",
+      "usd": 122.55562499999999
+    },
+    {
+      "entry": "COMPUTE.SEEED.SHENZHEN>OWN:air",
+      "state": "W2",
+      "usd": 132.3600749999998
+    },
+    {
+      "entry": "COMPUTE.SEEED.SHENZHEN>OWN:air",
+      "state": "W3",
+      "usd": 132.3600749999998
+    },
+    {
+      "entry": "COMPUTE.SEEED.SHENZHEN>OWN:air",
+      "state": "W4",
+      "usd": 161.77342499999975
+    },
+    {
+      "entry": "COMPUTE.SEEED.SHENZHEN>OWN:air",
+      "state": "W5",
+      "usd": 161.77342499999975
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W0",
+      "usd": 123.33749999997599
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W1",
+      "usd": 123.33749999997599
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W2",
+      "usd": 123.33749999997599
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W3",
+      "usd": 123.33749999997599
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W4",
+      "usd": 123.33749999997599
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W5",
+      "usd": 123.33749999997598
+    },
+    {
+      "entry": "HARNESS.CLOOM.ROSARIO>OWN:air",
+      "state": "W0",
+      "usd": 57.928404435565135
+    },
+    {
+      "entry": "HARNESS.CLOOM.ROSARIO>OWN:air",
+      "state": "W1",
+      "usd": 57.928404435565135
+    },
+    {
+      "entry": "HARNESS.CLOOM.ROSARIO>OWN:air",
+      "state": "W2",
+      "usd": 57.928404435565135
+    },
+    {
+      "entry": "HARNESS.CLOOM.ROSARIO>OWN:air",
+      "state": "W3",
+      "usd": 57.928404435565135
+    },
+    {
+      "entry": "HARNESS.CLOOM.ROSARIO>OWN:air",
+      "state": "W4",
+      "usd": 57.928404435565135
+    },
+    {
+      "entry": "HARNESS.CLOOM.ROSARIO>OWN:air",
+      "state": "W5",
+      "usd": 57.928404435565135
+    },
+    {
+      "entry": "PCBA.JLCPCB.ZHUHAI>OWN:air",
+      "state": "W0",
+      "usd": 50.0
+    },
+    {
+      "entry": "PCBA.JLCPCB.ZHUHAI>OWN:air",
+      "state": "W1",
+      "usd": 50.0
+    },
+    {
+      "entry": "PCBA.JLCPCB.ZHUHAI>OWN:air",
+      "state": "W2",
+      "usd": 50.0
+    },
+    {
+      "entry": "PCBA.JLCPCB.ZHUHAI>OWN:air",
+      "state": "W3",
+      "usd": 50.0
+    },
+    {
+      "entry": "PCBA.JLCPCB.ZHUHAI>OWN:air",
+      "state": "W4",
+      "usd": 50.0
+    },
+    {
+      "entry": "PCBA.JLCPCB.ZHUHAI>OWN:air",
+      "state": "W5",
+      "usd": 50.0
+    }
+  ],
+  "Z_by_state": {
+    "W0": 176700.4482346224,
+    "W1": 176700.4482346224,
+    "W2": 181548.74377837163,
+    "W3": 192590.31409087163,
+    "W4": 194916.5533783697,
+    "W5": 216999.6940033697
+  },
+  "labels": {
+    "new_duty": "simulated",
+    "expedite": "simulated",
+    "lateness": "simulated"
+  }
+}

@@ -1,0 +1,17 @@
+url,part_id,node_id,product,wanted,priority,note
+https://alibaba.com/product-detail/High-precision-Harmonic-Gear-Reducer-Harmonic_1600089591005.html,RED-HARM,,"Tinsmith High Precision Harmonic Gear Reducer, ratio 50","size, tier table (1-49/50-99/100-499/500+), MOQ, lead time",1,Not fetched: Alibaba product pages render empty to the fetcher (see the LS-LH row); tiers from a search snippet
+https://www.alibaba.com/product-introduction/TQG-Robot-Elbow-Joint-Harmonic-Drive_62217113142.html,RED-HARM,,TQG CSG17 elbow-joint harmonic reducer,"confirm tiers 2-9 $435 ... 50+ $304; customization MOQ 1,000; lead time",1,Not fetched (Alibaba renders empty); snippet only
+https://alibaba.com/product-detail/Factory-supply-25mm-No-Backlash-Harmonic_1600177518149.html,RED-HARM,,"25 mm harmonic reducer, ratio 80",confirm tiers; size class,2,Snippet only
+https://www.alibaba.com/product-detail/LS-LH-Series-50-80-100_1600890617649.html,RED-HARM,,LS/LH series harmonic reducer (ratios 50/80/100),"price tiers, MOQ",2,Fetched: empty page
+https://china.org.ru/product/62022131184,RED-HARM,RED-HARM.LAIFUAL.SHAOXING,Laifual LSG series harmonic reducer,Laifual-brand small-lot price and MOQ,1,HTTP 403
+https://china.org.ru/product/60819223523,RED-HARM,,CSF-17 compatible harmonic reducer ($215-236),"price tiers, maker",2,HTTP 403
+https://www.globalsources.com/Speed-reducer/harmonic-reducer-1223940237p.htm,RED-HARM,,"KRE harmonic reducer, US$300/1 piece","tiers, size, lead time",3,HTTP 429
+https://www.omc-stepperonline.com/tg-series-90mm-3-1-planetary-gearbox-backlash-10arc-min-for-servo-motors-tg90-g3,RED-PLAN,,OMC TG90-G3 planetary gearbox,"full quantity break table (10/50 tiers), weight",2,HTTP 403
+https://www.made-in-china.com/products-search/hot-china-products/Planetary_Roller_Screw_Price.html,SCREW-PR,,Planetary roller screw listings (incl. Shenzhen Nous Robot US$100 MOQ 100),"prices, MOQs, tiers for inverted/humanoid PRS",2,HTTP 403
+https://pbclinear.com/products/bsr0601axru-0150-csn-nnn-nnn-n,SCREW-BALL,,PBC Linear BSR0601 6 x 1 x 150 mm ball screw (US),"price, quantity breaks, lead time",2,HTTP 429
+https://uk.rs-online.com/web/p/ball-screw-assemblies/0621101,SCREW-BALL,SCREW-BALL.NSK.JP,NSK W0601MA-3PY-C3Z1,"RS price breaks (1+/5+/10+), stock",2,RS pages HTTP 403 (also 0935712 this round)
+https://www.motion.com/,BEARING,BEARING.KAYDON.SUMTER,Kaydon KAA10XL0; IKO CRBS508; IKO CRBH208AUUC1 (search motion.com by MPN),"confirm prices $424.20/$361.28/$521.21, quantity pricing, lead time",2,Not fetched (budget); snippet only
+https://www.alibaba.com/product-introduction/Small-Size-Thin-Section-Cross-Roller_62552294767.html,BEARING,,XRBC3010 thin-section crossed roller,"middle tier (5-9), MOQ",3,Snippet only
+https://www.alibaba.com/trade/search?SearchText=200mm+polyurethane+AGV+drive+wheel,WHEEL,,Customized 180/200 mm PU AGV drive wheel ($18/$17/$15 tiers),"seller name/city, hub type, confirm tiers",1,Listing URL not captured in snippet
+https://casterhq.com/products/colson-casters-stainless-4-x-2-hi-tech-polyurethane-precision-ball-bearing-caster-with-4-x-4-5-plate-sku-d4-04109-925-ss-heavy-duty-industrial-medical-caster-for-enhanced-mobility,CASTER,CASTER.COLSON.JONESBORO,Colson D4-04109-925-SS 4 x 2 caster,"automatic quantity-discount table, lead time",2,HTTP 429
+https://uk.rs-online.com/web/p/castor-wheels/0935712,CASTER,CASTER.BLICKLE.ROSENFELD,Blickle LH-ALTH 200K-FI,RS price breaks,3,HTTP 403

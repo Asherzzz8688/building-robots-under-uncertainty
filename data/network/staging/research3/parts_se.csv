@@ -1,0 +1,10 @@
+part_id,field,old_value,new_value,data_kind,confidence,source_ref,note
+SENSOR-HEAD,kg_per_unit,2,2,simulated,synthetic,,"Kept. A humanoid head of 6 cameras (~0.1 kg each), board and housing, or an AMR mast head of 2 scanners and 2 cameras, is ~1.5-2.5 kg. No datasheet read."
+ENCODER,kg_per_unit,0.05,0.025,sourced,low,SE-17,US Digital E5 optical kit encoder: typical weight 0.82-0.91 oz = 0.023-0.026 kg (midpoint). Off-axis ring encoders (AksIM-2) are of the same order; the 0.05 estimate was about 2x high.
+TORQUE-SENS,kg_per_unit,0.15,0.15,simulated,synthetic,,Kept. A flange-type joint torque sensor for a 50-150 Nm joint is ~0.1-0.3 kg. No datasheet read.
+FT-SENS,kg_per_unit,0.3,0.36,derived,estimate,SE-20,"Mean of ATI Mini45 (0.092 kg, wrist size) and Mini85 (0.635 kg, ankle size), both incl. interface plates. Humanoids use both sizes (2 wrists, 2 ankles)."
+CAMERA,kg_per_unit,0.1,0.1,simulated,synthetic,,"Kept. RealSense/Orbbec-class depth cameras weigh ~70-100 g (from memory of datasheets, not re-read)."
+LIDAR,kg_per_unit,1,1,simulated,synthetic,,Kept. Safety scanners of the nanoScan3 class and 3D robot lidars weigh ~0.3-1.3 kg (not re-read). Kept at 1 kg for the AMR's safety scanner.
+IMU,kg_per_unit,0.02,0.02,simulated,synthetic,,Kept. A chip-class IMU on a small board is a few grams; module-class IMUs (ADIS16470) ~15 g. 0.02 is conservative.
+TACTILE,kg_per_unit,0.01,0.03,sourced,low,SE-18,"PaXini PX6AX-GEN3 fingertip sensor: 0.03 kg net, 20x15x10 mm (store page)."
+IMG-SENSOR,kg_per_unit,0.005,0.005,simulated,synthetic,,Kept. A packaged CMOS sensor weighs ~1-5 g.

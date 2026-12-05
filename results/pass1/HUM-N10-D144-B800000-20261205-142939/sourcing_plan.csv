@@ -1,0 +1,15 @@
+part,need,bought,spares,choice,company,country,path,spec_class,class_role,tier_start,unit_price,price_rule,price_label,time_rule,time_label
+HAND,20,20,0,HAND.HITBOT.SHENZHEN|T,Hitbot (Huiling Technology),CN,T,6dof-linkage,reference,1,420,site,sourced,site,simulated
+HUM-ARM,20,20,0,HUM-ARM.OWN.BAY-AREA|C,Own plant (Bay Area),US,C,,,0,296.99,own plant: cost per unit,derived,own plant: batch days x batches per line,simulated
+HUM-HEAD,10,10,0,HUM-HEAD.OWN.BAY-AREA|C,Own plant (Bay Area),US,C,,,0,63.64,own plant: cost per unit,derived,own plant: batch days x batches per line,simulated
+HUM-LEG,20,20,0,HUM-LEG.OWN.BAY-AREA|C,Own plant (Bay Area),US,C,,,0,254.56,own plant: cost per unit,derived,own plant: batch days x batches per line,simulated
+HUM-TORSO,10,10,0,HUM-TORSO.OWN.BAY-AREA|C,Own plant (Bay Area),US,C,,,0,190.92,own plant: cost per unit,derived,own plant: batch days x batches per line,simulated
+ACT-LIN,140,140,0,ACT-LIN.SCHAEFFLER.HERZOGENAURACH|T,Schaeffler (incl. Ewellix),DE,T,,,140,1570.39,site,derived,site,simulated
+ACT-ROT,140,140,0,ACT-ROT.LEADSHINE.SHENZHEN|T,Leadshine,CN,T,,,10,720,site,sourced,site,simulated
+BATT-PACK,23,23,0,BATT-PACK.EVE.HUIZHOU|T,EVE Energy,CN,T,,,23,369.333,site,simulated,site,simulated
+COMPUTE,10,10,0,COMPUTE.ADVANTECH.TW|T,Advantech,TW,T,thor-system,reference,10,9778.62,site,simulated,site,sourced
+FRAME,210,210,0,FRAME.OWN.BAY-AREA|C,Own plant (Bay Area),US,C,machined-al,reference,0,8.06,own plant: cost per unit,derived,own plant: batch days x batches per line,simulated
+HARNESS,30,30,0,HARNESS.CLOOM.MEDLEY|T,Cloom Tech,US,T,,,30,306.73,site,simulated,site,sourced
+SENSOR-HEAD,10,10,0,SENSOR-HEAD.ORBBEC.BAC-NINH|T,Orbbec,VN,T,,,10,1777.53,site,simulated,site,derived
+FT-SENS,40,40,0,FT-SENS.KELI.NINGBO|T,Keli Sensing,CN,T,cn-humanoid-ft,reference,40,1057.58,site,sourced,site,simulated
+STRUCT,210,216,6,STRUCT.FICTIV.SAN-FRANCISCO|T,Fictiv (MISUMI),US,T,,,216,371.921,factory gate: delivered price less truck freight $0.78,simulated,site,sourced

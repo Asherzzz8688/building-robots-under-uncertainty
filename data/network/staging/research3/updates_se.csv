@@ -1,0 +1,412 @@
+node_id,field,old_value,new_value,data_kind,confidence,source_ref,note
+CAMERA.REALSENSE.TH,price_qty,,25,sourced,high,PE-36,"The $371.64 is DigiKey's 25-unit break for the D435i (999AXG): $422.42 at 1, $385.34 at 10. Arrow shows 1000+ at $363.69 (SE-5)."
+CAMERA.REALSENSE.TH,price_basis,,distributor,sourced,high,PE-36,"DigiKey (Mexico site, USD), read 2 Dec 2026."
+CAMERA.REALSENSE.TH,price_terms,,duty-paid,derived,estimate,PE-36,US distributor stock of an imported camera (made in Thailand or China): any US duty is already in DigiKey's price. Inference from the seller type; freight to the buyer is extra.
+CAMERA.REALSENSE.TH,moq,,1,sourced,high,PE-36,DigiKey sells from 1 unit.
+CAMERA.REALSENSE.TH,capacity,,150000,simulated,synthetic,EL-17,"Units/yr for this site. Company-wide guess 300,000 depth cameras/yr (a 2025 spin-out with a $50M Series A selling ~$400 cameras; no figure found), split evenly over the two candidate origins (Thailand, China)."
+CAMERA.REALSENSE.TH,offers,,turnkey,simulated,synthetic,,Sells finished cameras through its store and distributors; no assembly-only service found. Consigned make values are in part_values_se.csv (CAMERA).
+CAMERA.REALSENSE.CN,price_qty,,25,sourced,high,PE-36,"The $371.64 is DigiKey's 25-unit break for the D435i (999AXG): $422.42 at 1, $385.34 at 10. Arrow shows 1000+ at $363.69 (SE-5). China domestic retail for the same D435i is about RMB 1,869 (BO-S15)."
+CAMERA.REALSENSE.CN,price_basis,,distributor,sourced,high,PE-36,"DigiKey (Mexico site, USD), read 2 Dec 2026."
+CAMERA.REALSENSE.CN,price_terms,,duty-paid,derived,estimate,PE-36,US distributor stock of an imported camera (made in Thailand or China): any US duty is already in DigiKey's price. Inference from the seller type; freight to the buyer is extra.
+CAMERA.REALSENSE.CN,moq,,1,sourced,high,PE-36,DigiKey sells from 1 unit.
+CAMERA.REALSENSE.CN,capacity,,150000,simulated,synthetic,EL-17,"Units/yr for this site. Company-wide guess 300,000 depth cameras/yr (a 2025 spin-out with a $50M Series A selling ~$400 cameras; no figure found), split evenly over the two candidate origins (Thailand, China)."
+CAMERA.REALSENSE.CN,offers,,turnkey,simulated,synthetic,,Sells finished cameras through its store and distributors; no assembly-only service found. Consigned make values are in part_values_se.csv (CAMERA).
+CAMERA.ORBBEC.SHUNDE,price_qty,,1,sourced,medium,EL-22,"$284 is the midpoint of single-unit retail: Orbbec store $264, DigiKey $280.50, RobotShop $304 incl. tariff. DigiKey's bulk-pack Gemini 335 is $210.43 (SE-7), 0.80x the store price."
+CAMERA.ORBBEC.SHUNDE,price_basis,,list,sourced,medium,EL-22,Maker store list ($264) with two resellers; midpoint kept.
+CAMERA.ORBBEC.SHUNDE,price_terms,,unknown,sourced,medium,EL-22,"Mixed: RobotShop includes US tariff, the Orbbec store does not say."
+CAMERA.ORBBEC.SHUNDE,moq,,1,sourced,medium,EL-22,Store sells single units; volume by quote.
+CAMERA.ORBBEC.BAC-NINH,price_qty,,1,sourced,medium,EL-22,"$284 is the midpoint of single-unit retail: Orbbec store $264, DigiKey $280.50, RobotShop $304 incl. tariff. DigiKey's bulk-pack Gemini 335 is $210.43 (SE-7), 0.80x the store price."
+CAMERA.ORBBEC.BAC-NINH,price_basis,,list,sourced,medium,EL-22,Maker store list ($264) with two resellers; midpoint kept.
+CAMERA.ORBBEC.BAC-NINH,price_terms,,unknown,sourced,medium,EL-22,"Mixed: RobotShop includes US tariff, the Orbbec store does not say."
+CAMERA.ORBBEC.BAC-NINH,moq,,1,sourced,medium,EL-22,Store sells single units; volume by quote.
+CAMERA.ORBBEC.SHUNDE,lead_time_weeks,,16,sourced,low,SE-7,DigiKey shows a 16-week manufacturer standard lead time for the Gemini 335LE bulk pack (search snippet). Same maker and family; used for the Shunde plant.
+CAMERA.ORBBEC.SHUNDE,capacity,,1000000,simulated,synthetic,EL-21;SE-8,Cameras/yr at Shunde. The plant is sized for >1M robots/yr (not cameras). 2025 revenue RMB 941M (SE-8) at a few hundred dollars per sensor implies several hundred thousand sensors sold; 1M/yr is a round guess with headroom.
+CAMERA.ORBBEC.SHUNDE,offers,,turnkey,sourced,medium,SE-8,"Annual report: 3D vision sensors are produced mainly in-house (laser projector, RGB and IR module assembly, final assembly and test). Contract manufacturing is at robot/head level (see SENSOR-HEAD rows), not for cameras."
+CAMERA.ORBBEC.BAC-NINH,lead_time_weeks,,16,derived,estimate,SE-7,"Taken from the Shunde value (DigiKey 16 weeks, Gemini 335LE). The plant starts operating in 2027."
+CAMERA.ORBBEC.BAC-NINH,capacity,,2000000,simulated,synthetic,EL-21,"Cameras/yr at Bac Ninh from 2027. Target is >5M robots/yr (robots, not cameras, not split); 2M cameras is a guess at twice Shunde."
+CAMERA.ORBBEC.BAC-NINH,offers,,turnkey,simulated,synthetic,SE-8;EL-21,Planned plant; assumed to run Orbbec's in-house production model (SE-8).
+CAMERA.STEREOLABS.FR,unit_price_usd,460,431.80,sourced,low,EL-28;PE-58,"ZED X Nano EUR 399 x 1.0822 USD/EUR = $431.80. The old $460 used a different, unstated rate. VAT treatment of the EUR price not shown. ZED X $599 and ZED X Mini $549 list (SE-9)."
+CAMERA.STEREOLABS.FR,price_qty,,1,sourced,low,EL-28,"Store single-unit price; volume by quote. A ZED X OEM (no enclosure) variant is listed at EUR 599-659 (SE-9), not a quantity break."
+CAMERA.STEREOLABS.FR,price_basis,,list,sourced,low,EL-28,Stereolabs store.
+CAMERA.STEREOLABS.FR,price_terms,,unknown,sourced,low,EL-28,EUR store price; VAT and delivery treatment not shown.
+CAMERA.STEREOLABS.FR,moq,,1,sourced,low,EL-28,Store sells single units.
+CAMERA.STEREOLABS.FR,capacity,,50000,simulated,synthetic,EL-26,"Cameras/yr, company-wide. 2025 revenue about $16M at roughly $500 per camera is about 32,000 cameras; 50,000 allows headroom."
+CAMERA.STEREOLABS.FR,offers,,turnkey,simulated,synthetic,,Sells finished cameras; owned by Ouster since Feb 2026. No assembly-only service found.
+CAMERA.LEOPARD-IMAGING.FREMONT,price_qty,,1,sourced,high,PE-37,Store price for LI-AR0234CS-STEREO-GMSL2-30 at qty 1; high volume by quote.
+CAMERA.LEOPARD-IMAGING.FREMONT,price_basis,,list,sourced,high,PE-37,Leopard Imaging store.
+CAMERA.LEOPARD-IMAGING.FREMONT,price_terms,,unknown,sourced,high,PE-37,US store; origin of manufacture and duty not stated.
+CAMERA.LEOPARD-IMAGING.FREMONT,moq,,1,sourced,high,PE-37,Store sells single units (52 in stock).
+CAMERA.LEOPARD-IMAGING.FREMONT,lead_time_weeks,,10,simulated,synthetic,PE-37,"52 units were in stock, so small orders ship at once. A production run of camera modules is guessed at 8-12 weeks (midpoint), shorter than RealSense's 19-week manufacturer figure because Leopard builds to order."
+CAMERA.LEOPARD-IMAGING.FREMONT,capacity,,100000,simulated,synthetic,,"Cameras/yr, company-wide. Mid-size camera-module ODM (Fremont HQ); no figure found."
+CAMERA.LEOPARD-IMAGING.FREMONT,offers,,turnkey,simulated,synthetic,,Camera ODM: designs and builds custom modules (turnkey). Whether it assembles from buyer-supplied parts is not known.
+LIDAR.HESAI.SHANGHAI,price_qty,,1,sourced,low,PE-48,"JT128 at $1,260 is a single-unit reseller price (AIFit Lab, backordered). At volume: Hesai's Q3 2026 lidar revenue RMB 977.8M on 729,673 units is RMB 1,340 = $201.51 per unit (EL-33, derived), but that is mostly ADAS lidar; management says robotics lidar carries higher ASPs, lawn-mower lidar lower (SE-2)."
+LIDAR.HESAI.SHANGHAI,price_basis,,marketplace,sourced,low,PE-48,Reseller listing (search snippet).
+LIDAR.HESAI.SHANGHAI,price_terms,,unknown,sourced,low,PE-48,Reseller terms not shown.
+LIDAR.HESAI.SHANGHAI,lead_time_weeks,,8,simulated,synthetic,EL-33;SE-27,"No lead time found. In-house factories, capacity 2M rising to 4M units/yr, and a 10M-unit lawn-mower order (SE-27) suggest stock product; JT128 was backordered at the reseller. 8 weeks is a guess for a robot-lidar production order."
+LIDAR.HESAI.SHANGHAI,spec_class,,3d-robot,sourced,low,PE-48,JT128 is a compact hyper-hemispherical 3D lidar for robots (the priced product).
+LIDAR.HESAI.SHANGHAI,offers,,turnkey,simulated,synthetic,,Builds its own lidars in in-house factories (EL-33). No assembly-only service found.
+LIDAR.HESAI.BANGKOK,price_qty,,1,sourced,low,PE-48,"JT128 at $1,260 is a single-unit reseller price (AIFit Lab, backordered). At volume: Hesai's Q3 2026 lidar revenue RMB 977.8M on 729,673 units is RMB 1,340 = $201.51 per unit (EL-33, derived), but that is mostly ADAS lidar; management says robotics lidar carries higher ASPs, lawn-mower lidar lower (SE-2)."
+LIDAR.HESAI.BANGKOK,price_basis,,marketplace,sourced,low,PE-48,Reseller listing (search snippet).
+LIDAR.HESAI.BANGKOK,price_terms,,unknown,sourced,low,PE-48,Reseller terms not shown.
+LIDAR.HESAI.BANGKOK,lead_time_weeks,,8,simulated,synthetic,EL-33;SE-27,"No lead time found. In-house factories, capacity 2M rising to 4M units/yr, and a 10M-unit lawn-mower order (SE-27) suggest stock product; JT128 was backordered at the reseller. 8 weeks is a guess for a robot-lidar production order."
+LIDAR.HESAI.BANGKOK,spec_class,,3d-robot,sourced,low,PE-48,JT128 is a compact hyper-hemispherical 3D lidar for robots (the priced product).
+LIDAR.HESAI.BANGKOK,offers,,turnkey,simulated,synthetic,,Builds its own lidars in in-house factories (EL-33). No assembly-only service found.
+LIDAR.HESAI.BANGKOK,capacity,,1000000,simulated,synthetic,EL-33;EL-35,"Units/yr at Bangkok. This is part of the company-wide 4M on the Shanghai row, not extra: do not add the two. Plant announced for early 2027; Nov 2026 release lists in-house factories in China and Thailand."
+LIDAR.ROBOSENSE.SHENZHEN,price_qty,,1,sourced,low,EL-41,"Airy retail $1,010-1,299 (midpoint $1,154.50). At volume RoboSense reports its robotics lidar ASP: RMB 2,300 = $345.86 over ~303,000 units in 2025, and RMB 1,567 = $235.70 in Q4 2025 (SE-1, filing)."
+LIDAR.ROBOSENSE.SHENZHEN,price_basis,,marketplace,sourced,low,EL-41,Reseller listings (Generation Robots and others).
+LIDAR.ROBOSENSE.SHENZHEN,price_terms,,unknown,sourced,low,EL-41,EU reseller; VAT treatment not shown.
+LIDAR.ROBOSENSE.SHENZHEN,lead_time_weeks,,6,simulated,synthetic,SE-1,No lead time found. 4M units/yr capacity was in place for 2026 (SE-1) and Airy is often backordered at resellers; 6 weeks is a guess for a production order.
+LIDAR.ROBOSENSE.SHENZHEN,spec_class,,3d-robot,sourced,low,EL-41,Airy is a 96-beam hemispherical robot lidar (the priced product).
+LIDAR.ROBOSENSE.SHENZHEN,offers,,turnkey,simulated,synthetic,,Own-brand lidar maker with own production (SE-1). No assembly-only service found.
+LIDAR.LIVOX.SHENZHEN,price_qty,,1,sourced,low,EL-43,"Mid-360 single-unit US listing. Livox's launch price was $749 for a 'trial sample', with 'competitive quotations' for bulk (EL-44); Alibaba sample price $710-770 (SE-3); China retail RMB 3,840 = $577 (BO-S15)."
+LIDAR.LIVOX.SHENZHEN,price_basis,,list,sourced,low,EL-43,DJI store listing.
+LIDAR.LIVOX.SHENZHEN,price_terms,,duty-paid,sourced,low,EL-43,The 2026 US listing price includes tariffs (existing note).
+LIDAR.LIVOX.SHENZHEN,moq,,1,sourced,low,SE-3,Alibaba listing: minimum order 1 piece; 200 pieces only for customized packaging.
+LIDAR.LIVOX.SHENZHEN,lead_time_weeks,,6,simulated,synthetic,EL-44,No lead time found; Livox promised 'rapid delivery of large-volume orders' at launch. 6 weeks is a guess for a production order.
+LIDAR.LIVOX.SHENZHEN,capacity,,300000,simulated,synthetic,,"Units/yr, company-wide. DJI-backed, widely used on quadrupeds and AMRs; no figure found. Guess sits below RoboSense/Hesai robotics volumes (~400-600k/yr)."
+LIDAR.LIVOX.SHENZHEN,spec_class,,3d-robot,sourced,low,EL-43,Mid-360 hybrid solid-state 360-degree robot lidar.
+LIDAR.LIVOX.SHENZHEN,offers,,turnkey,simulated,synthetic,,Sells finished lidars. No assembly-only service found.
+LIDAR.UNITREE.HANGZHOU,price_qty,,1,sourced,medium,EL-45,"Unitree store, single unit. Resellers: $395 (Robotics Center), $477.80 incl. US tariffs (RobotShop) (SE-26)."
+LIDAR.UNITREE.HANGZHOU,price_basis,,list,sourced,medium,EL-45,Maker store.
+LIDAR.UNITREE.HANGZHOU,price_terms,,delivered,sourced,low,SE-26,"Store: free shipping, duty not included."
+LIDAR.UNITREE.HANGZHOU,moq,,1,sourced,medium,EL-45,Store sells single units.
+LIDAR.UNITREE.HANGZHOU,lead_time_weeks,,3,simulated,synthetic,EL-45,In stock at the store; 3 weeks guessed for a small production lot.
+LIDAR.UNITREE.HANGZHOU,capacity,,200000,simulated,synthetic,,"Units/yr, company-wide. Mainly for Unitree's own robots plus retail; no figure found."
+LIDAR.UNITREE.HANGZHOU,spec_class,,3d-robot,sourced,medium,EL-45,L2 is a low-cost 4D (3D + IMU) robot lidar; not safety-rated.
+LIDAR.UNITREE.HANGZHOU,offers,,turnkey,simulated,synthetic,,Sells finished lidars. No assembly-only service found.
+LIDAR.OUSTER.TH,price_qty,,1,sourced,low,PE-49,"OS1-32 Gen 2 at EUR 6,292 is a single-unit reseller price. Company average: Q3 2026 revenue ~$59M on >27,000 sensors is at most $2,185 per sensor (EL-46, derived), 0.32x the reseller price."
+LIDAR.OUSTER.TH,price_basis,,marketplace,sourced,low,PE-49,Reseller (RobotShop EU) and eBay listings.
+LIDAR.OUSTER.TH,price_terms,,unknown,sourced,low,PE-49,VAT treatment of the EUR price not shown.
+LIDAR.OUSTER.TH,lead_time_weeks,,12,simulated,synthetic,EL-46;EL-48,No lead time found. Rev8 output going from hundreds to thousands a quarter with a backlog of 'many thousands' (EL-46): 12 weeks is a guess.
+LIDAR.OUSTER.TH,spec_class,,3d-long-range,sourced,low,PE-49,OS-series 32-128 channel digital spinning lidar; not a safety scanner.
+LIDAR.OUSTER.TH,offers,,turnkey,simulated,synthetic,,Ouster designs; Benchmark Electronics builds (EL-48). A buyer gets a finished sensor.
+LIDAR.SICK.WALDKIRCH,price_qty,,1,sourced,low,EL-51,nanoScan3 single-unit distributor price. element14 NZ tiers fall about 2/4/6/8% at 5/10/25/50 units (SE-15).
+LIDAR.SICK.WALDKIRCH,price_basis,,distributor,sourced,low,EL-51,element14 Singapore.
+LIDAR.SICK.WALDKIRCH,price_terms,,unknown,sourced,low,EL-51,Converted from SGD; GST treatment not shown.
+LIDAR.SICK.WALDKIRCH,moq,,1,sourced,low,EL-51,Distributor sells single units.
+LIDAR.SICK.WALDKIRCH,lead_time_weeks,,5,sourced,medium,CH-8,"element14 NZ shows a 5-week manufacturer standard lead time for NANS3-CAAZ30AA1 (read in the user's Chrome, 2 Dec 2026); an element14 Singapore snippet gave 11 weeks for another variant (SE-15)."
+LIDAR.SICK.WALDKIRCH,capacity,,150000,simulated,synthetic,EL-50,"Safety laser scanners/yr, company-wide. SICK group sales EUR 1.85B (2025); scanners are one product line among many. Order-of-magnitude guess."
+LIDAR.SICK.WALDKIRCH,spec_class,,safety-2d,sourced,medium,EL-51;BO-S32,nanoScan3 is a Type 3 / SIL2 safety laser scanner; MiR250 uses two.
+LIDAR.SICK.WALDKIRCH,offers,,turnkey,simulated,synthetic,,Sells finished safety scanners. No assembly-only service found (safety certification ties the build to SICK).
+LIDAR.HOKUYO.OSAKA,price_qty,,1,sourced,medium,PE-51,"UST-10LX at $1,200, single unit, in stock. The safety-rated UAM-05LP is $2,750 single unit (PE-52), already the row's price_high."
+LIDAR.HOKUYO.OSAKA,price_basis,,distributor,sourced,medium,PE-51,Acroname (US distributor).
+LIDAR.HOKUYO.OSAKA,price_terms,,duty-paid,derived,estimate,PE-51,US distributor stock of a Japanese import: duty already in the price (inference from the seller type).
+LIDAR.HOKUYO.OSAKA,moq,,1,sourced,medium,PE-51,Distributor sells single units.
+LIDAR.HOKUYO.OSAKA,capacity,,150000,simulated,synthetic,,"Scanners/yr, company-wide. Hokuyo is a mid-size Osaka maker; no figure found."
+LIDAR.HOKUYO.OSAKA,spec_class,,2d-scan,sourced,medium,PE-51,"Tag matches the priced product: UST-10LX is a non-safety 2D scanner. Hokuyo also sells UAM safety scanners (safety-2d, $2,750, PE-52); the AMR needs that class. See reality checks in se.md."
+LIDAR.HOKUYO.OSAKA,offers,,turnkey,simulated,synthetic,,Sells finished scanners. No assembly-only service found.
+IMU.BOSCH-SENSORTEC.REUTLINGEN,price_qty,,10,sourced,high,PE-30,"$5.10 is DigiKey's 10-unit break ($5.92 at 1, $4.07 at 1,000). LCSC: $6.25/5.55/5.09/4.28 at 1/10/30/100 (SE-10)."
+IMU.BOSCH-SENSORTEC.REUTLINGEN,price_basis,,distributor,sourced,high,PE-30,"DigiKey (Mexico site, USD), read 2 Dec 2026."
+IMU.BOSCH-SENSORTEC.REUTLINGEN,price_terms,,duty-paid,derived,estimate,PE-30,US distributor stock: any duty already in the price (inference from the seller type).
+IMU.BOSCH-SENSORTEC.REUTLINGEN,moq,,1,sourced,high,PE-30,DigiKey sells from 1 unit (cut tape).
+IMU.BOSCH-SENSORTEC.REUTLINGEN,capacity,,100000000,simulated,synthetic,,"IMU chips/yr, company-wide. Top MEMS makers ship hundreds of millions of motion sensors a year; 100M IMUs is an order-of-magnitude guess."
+IMU.BOSCH-SENSORTEC.REUTLINGEN,spec_class,,consumer-mems,sourced,high,PE-30,BMI088: 6-axis MEMS chip in the $3-8 class.
+IMU.BOSCH-SENSORTEC.REUTLINGEN,offers,,turnkey,simulated,synthetic,,Chip/module maker; sells finished parts only.
+IMU.STMICRO.GENEVA,price_qty,,10,sourced,high,PE-31,"$7.67 is DigiKey's 10-unit break ($8.85 at 1, $6.12 at 1,000)."
+IMU.STMICRO.GENEVA,price_basis,,distributor,sourced,high,PE-31,"DigiKey (Mexico site, USD), read 2 Dec 2026."
+IMU.STMICRO.GENEVA,price_terms,,duty-paid,derived,estimate,PE-31,US distributor stock: any duty already in the price (inference from the seller type).
+IMU.STMICRO.GENEVA,moq,,1,sourced,high,PE-31,DigiKey sells from 1 unit (cut tape).
+IMU.STMICRO.GENEVA,capacity,,100000000,simulated,synthetic,,"IMU chips/yr, company-wide. Order-of-magnitude guess for an industrial MEMS line."
+IMU.STMICRO.GENEVA,spec_class,,industrial-mems,sourced,high,PE-31,"ISM330DHCX: industrial-grade MEMS chip/component ($6-50 class), tighter bias stability and temperature range than consumer chips."
+IMU.STMICRO.GENEVA,offers,,turnkey,simulated,synthetic,,Chip/module maker; sells finished parts only.
+IMU.TDK-INVENSENSE.SAN-JOSE,price_qty,,10,sourced,high,PE-32,"$4.53 is DigiKey's 10-unit break ($5.26 at 1, $3.56 at 1,000). LCSC lists the older ICM-42688-P at $26.99 (SE-11), a shortage price."
+IMU.TDK-INVENSENSE.SAN-JOSE,price_basis,,distributor,sourced,high,PE-32,"DigiKey (Mexico site, USD), read 2 Dec 2026."
+IMU.TDK-INVENSENSE.SAN-JOSE,price_terms,,duty-paid,derived,estimate,PE-32,US distributor stock: any duty already in the price (inference from the seller type).
+IMU.TDK-INVENSENSE.SAN-JOSE,moq,,1,sourced,high,PE-32,DigiKey sells from 1 unit (cut tape).
+IMU.TDK-INVENSENSE.SAN-JOSE,capacity,,100000000,simulated,synthetic,,"IMU chips/yr, company-wide. Top MEMS makers ship hundreds of millions of motion sensors a year; 100M IMUs is an order-of-magnitude guess."
+IMU.TDK-INVENSENSE.SAN-JOSE,spec_class,,consumer-mems,sourced,high,PE-32,ICM-45686: 6-axis MEMS chip in the $3-8 class.
+IMU.TDK-INVENSENSE.SAN-JOSE,offers,,turnkey,simulated,synthetic,,Chip/module maker; sells finished parts only.
+IMU.ADI.US,price_qty,,10,sourced,high,PE-29,"$505.26 is DigiKey's 10-unit break ($547.56 at 1, $516.76 at 5); no larger break listed."
+IMU.ADI.US,price_basis,,distributor,sourced,high,PE-29,"DigiKey (Mexico site, USD), read 2 Dec 2026."
+IMU.ADI.US,price_terms,,duty-paid,derived,estimate,PE-29,US distributor stock: any duty already in the price (inference from the seller type).
+IMU.ADI.US,moq,,1,sourced,high,PE-29,DigiKey sells from 1 unit (cut tape).
+IMU.ADI.US,capacity,,50000,simulated,synthetic,,"Packaged IMU modules/yr, company-wide. Low-volume calibrated modules; order-of-magnitude guess."
+IMU.ADI.US,spec_class,,industrial-module,sourced,high,PE-29,"ADIS16470: calibrated, packaged industrial IMU module ($400-1,500 class)."
+IMU.ADI.US,offers,,turnkey,simulated,synthetic,,Chip/module maker; sells finished parts only.
+IMU.MURATA.JP,price_qty,,10,sourced,high,PE-28,"$41.94 is DigiKey's 10-unit break ($47.04 at 1, $34.55 at 1,000)."
+IMU.MURATA.JP,price_basis,,distributor,sourced,high,PE-28,"DigiKey (Mexico site, USD), read 2 Dec 2026."
+IMU.MURATA.JP,price_terms,,duty-paid,derived,estimate,PE-28,US distributor stock: any duty already in the price (inference from the seller type).
+IMU.MURATA.JP,moq,,1,sourced,high,PE-28,DigiKey sells from 1 unit (cut tape).
+IMU.MURATA.JP,capacity,,2000000,simulated,synthetic,,"IMU components/yr, company-wide. SCH16T is a newer robot/drone part (mass production from H1 2026); guess."
+IMU.MURATA.JP,spec_class,,industrial-mems,sourced,high,PE-28,"SCH16T-K10: industrial-grade MEMS chip/component ($6-50 class), tighter bias stability and temperature range than consumer chips."
+IMU.MURATA.JP,offers,,turnkey,simulated,synthetic,,Chip/module maker; sells finished parts only.
+IMU.EPSON.JP,price_qty,,1,simulated,synthetic,EL-66,"The $400 is a regional lower bound for industrial IMU modules, not an Epson quote (Epson is quote-only). Taken as a single-unit figure, like the ADI module price it was drawn from."
+IMU.EPSON.JP,price_basis,,estimate,sourced,low,EL-66,Regional placeholder from the earlier notes.
+IMU.EPSON.JP,price_terms,,unknown,simulated,synthetic,,No seller behind the figure.
+IMU.EPSON.JP,lead_time_weeks,,16,simulated,synthetic,PE-28;PE-29,"No Epson lead time found. Set between Murata SCH16T (17 weeks) and ADI ADIS16470 (21 weeks) at the low end, as Epson builds its own modules in Japan."
+IMU.EPSON.JP,capacity,,100000,simulated,synthetic,,"IMU modules/yr, company-wide. Order-of-magnitude guess for packaged industrial IMUs."
+IMU.EPSON.JP,spec_class,,industrial-module,sourced,low,EL-66,M-G370 is a packaged high-stability industrial IMU module.
+IMU.EPSON.JP,offers,,turnkey,simulated,synthetic,,Module maker; sells finished parts only.
+TACTILE.PAXINI.SHENZHEN,unit_price_usd,27,29.92,sourced,low,EL-67;EL-69;EL-73,RMB 199 / 6.65 = $29.92. The old $27 converted the same RMB 199 claim at about 7.37 CNY/USD. Company claim at mass production; a reseller lists a PaXini GEN3 sensor at $70.25 single unit (SE-19).
+TACTILE.PAXINI.SHENZHEN,price_qty,,1000,simulated,synthetic,EL-67;SE-23,"The RMB 199 claim gives no quantity. 36Kr says the unit price fell to 'several hundred yuan' as volumes grew (SE-23); taken as a 1,000-unit price."
+TACTILE.PAXINI.SHENZHEN,price_basis,,list,sourced,low,EL-67;EL-73,Company claim (PaXini) applied to the other Chinese e-skin makers as a regional figure.
+TACTILE.PAXINI.SHENZHEN,price_terms,,unknown,simulated,synthetic,,China domestic claim; VAT and delivery not stated.
+TACTILE.PAXINI.SHENZHEN,lead_time_weeks,,6,simulated,synthetic,,No lead time found. Chinese electronics sensor maker in mass production: 6-8 weeks guessed (PaXini shorter: in-house line and stock).
+TACTILE.PAXINI.SHENZHEN,capacity,,2000000,simulated,synthetic,EL-67,"Sensors/yr, company-wide. Claims 80% of humanoids use its sensors (unverified) and a Tianjin production site; a humanoid uses ~10. Guess."
+TACTILE.PAXINI.SHENZHEN,spec_class,,multi-axis-tactile,sourced,low,EL-69,PX-6AX: multi-dimensional fingertip tactile module (normal + shear force per taxel).
+TACTILE.HANWEI.SUZHOU,unit_price_usd,27,29.92,sourced,low,EL-67;EL-69;EL-73,RMB 199 / 6.65 = $29.92. The old $27 converted the same RMB 199 claim at about 7.37 CNY/USD. Company claim at mass production; a reseller lists a PaXini GEN3 sensor at $70.25 single unit (SE-19).
+TACTILE.HANWEI.SUZHOU,price_qty,,1000,simulated,synthetic,EL-67;SE-23,"The RMB 199 claim gives no quantity. 36Kr says the unit price fell to 'several hundred yuan' as volumes grew (SE-23); taken as a 1,000-unit price."
+TACTILE.HANWEI.SUZHOU,price_basis,,market,sourced,low,EL-67;EL-73,Company claim (PaXini) applied to the other Chinese e-skin makers as a regional figure.
+TACTILE.HANWEI.SUZHOU,price_terms,,unknown,simulated,synthetic,,China domestic claim; VAT and delivery not stated.
+TACTILE.HANWEI.SUZHOU,lead_time_weeks,,8,simulated,synthetic,,No lead time found. Chinese electronics sensor maker in mass production: 6-8 weeks guessed (PaXini shorter: in-house line and stock).
+TACTILE.HANWEI.SUZHOU,capacity,,1000000,simulated,synthetic,EL-67,Sensors/yr at the Suzhou Nengsida line. One of the few Chinese e-skin makers in mass production; guess.
+TACTILE.HANWEI.SUZHOU,spec_class,,e-skin,sourced,low,EL-73,Flexible piezoresistive/capacitive electronic skin arrays.
+TACTILE.HUAWEIKE.CN,unit_price_usd,27,29.92,sourced,low,EL-67;EL-69;EL-73,RMB 199 / 6.65 = $29.92. The old $27 converted the same RMB 199 claim at about 7.37 CNY/USD. Company claim at mass production; a reseller lists a PaXini GEN3 sensor at $70.25 single unit (SE-19).
+TACTILE.HUAWEIKE.CN,price_qty,,1000,simulated,synthetic,EL-67;SE-23,"The RMB 199 claim gives no quantity. 36Kr says the unit price fell to 'several hundred yuan' as volumes grew (SE-23); taken as a 1,000-unit price."
+TACTILE.HUAWEIKE.CN,price_basis,,market,sourced,low,EL-67;EL-73,Company claim (PaXini) applied to the other Chinese e-skin makers as a regional figure.
+TACTILE.HUAWEIKE.CN,price_terms,,unknown,simulated,synthetic,,China domestic claim; VAT and delivery not stated.
+TACTILE.HUAWEIKE.CN,lead_time_weeks,,8,simulated,synthetic,,No lead time found. Chinese electronics sensor maker in mass production: 6-8 weeks guessed (PaXini shorter: in-house line and stock).
+TACTILE.HUAWEIKE.CN,capacity,,500000,simulated,synthetic,EL-67,"Sensors/yr, company-wide. Claims e-skin in >10,000 dexterous hands (about 50,000-100,000 sensors installed so far); guess with headroom."
+TACTILE.HUAWEIKE.CN,spec_class,,e-skin,sourced,low,EL-73,Flexible piezoresistive/capacitive electronic skin arrays.
+TACTILE.XELA.TOKYO,price_qty,,1,sourced,low,PM-26,"uSkin fingertip $800, single unit (store guide)."
+TACTILE.XELA.TOKYO,price_basis,,distributor,sourced,low,PM-26,Robotics Center store guide.
+TACTILE.XELA.TOKYO,price_terms,,unknown,sourced,low,PM-26,Not shown.
+TACTILE.XELA.TOKYO,lead_time_weeks,,8,simulated,synthetic,EL-75,Commercial orders only from late Q1 2026; small maker. 8 weeks guessed.
+TACTILE.XELA.TOKYO,capacity,,20000,simulated,synthetic,EL-74,"Sensors/yr, company-wide. University spin-out with one named hand integration (Tesollo); guess."
+TACTILE.XELA.TOKYO,spec_class,,multi-axis-tactile,sourced,medium,EL-74,uSkin: magnetic 3-axis taxel arrays.
+TACTILE.GELSIGHT.WALTHAM,price_qty,,1,sourced,low,EL-78,"Digit 360 $1,200-2,500, single unit (third-party page). GelSight Mini lists at $500 single unit (PM-26)."
+TACTILE.GELSIGHT.WALTHAM,price_basis,,marketplace,sourced,low,EL-78,Third-party specification page.
+TACTILE.GELSIGHT.WALTHAM,price_terms,,unknown,sourced,low,EL-78,Not shown.
+TACTILE.GELSIGHT.WALTHAM,lead_time_weeks,,10,simulated,synthetic,EL-77,Availability of Digit 360 not confirmed. 10 weeks guessed for a low-volume research sensor.
+TACTILE.GELSIGHT.WALTHAM,capacity,,10000,simulated,synthetic,EL-77,"Sensors/yr, company-wide. Research market; guess."
+TACTILE.GELSIGHT.WALTHAM,spec_class,,visuotactile,sourced,medium,EL-77,Camera-based gel sensor (Digit 360).
+TACTILE.MELEXIS.BE,unit_price_usd,,12,simulated,synthetic,EL-79,"No price found. Tactaxis is a magnetic 3-axis sensing IC under an elastomer with a magnet. A Melexis-class magnetic IC costs a few dollars; adding magnet, elastomer and test gives ~$12 at 1,000 units. Set below the Chinese module claim ($29.92) because Melexis sells the sensing element, not a finished fingertip."
+TACTILE.MELEXIS.BE,price_low_usd,,6,simulated,synthetic,EL-79,IC plus magnet only.
+TACTILE.MELEXIS.BE,price_high_usd,,25,simulated,synthetic,EL-79,"Packaged fingertip module, near the Chinese claim."
+TACTILE.MELEXIS.BE,price_year,,2026,simulated,synthetic,,Guess dated to the research date.
+TACTILE.MELEXIS.BE,price_qty,,1000,simulated,synthetic,,"Guess is for 1,000 units."
+TACTILE.MELEXIS.BE,price_basis,,estimate,simulated,synthetic,,Claude's guess.
+TACTILE.MELEXIS.BE,price_terms,,unknown,simulated,synthetic,,No seller.
+TACTILE.MELEXIS.BE,lead_time_weeks,,20,simulated,synthetic,PE-28;PE-31,"Automotive-grade sensor-IC maker; IC lead times run 16-24 weeks (Murata 17, ST 24 at DigiKey). 20 weeks guessed."
+TACTILE.MELEXIS.BE,capacity,,1000000,simulated,synthetic,,"Units/yr, company-wide. Melexis ships hundreds of millions of ICs; the tactile line is new (industrializing in 2026). Guess."
+TACTILE.MELEXIS.BE,spec_class,,multi-axis-tactile,sourced,low,EL-79,Magnetic 3-axis tactile sensing element.
+SENSOR-HEAD.ROBOSENSE.SHENZHEN,price_qty,,1,sourced,medium,EL-125,"AC1 $1,999 single unit (RoboSense store)."
+SENSOR-HEAD.ROBOSENSE.SHENZHEN,price_basis,,list,sourced,medium,EL-125,Maker store.
+SENSOR-HEAD.ROBOSENSE.SHENZHEN,price_terms,,unknown,sourced,medium,EL-125,Not shown.
+SENSOR-HEAD.ROBOSENSE.SHENZHEN,moq,,1,sourced,medium,EL-125,Store sells single units.
+SENSOR-HEAD.ROBOSENSE.SHENZHEN,lead_time_weeks,,6,simulated,synthetic,SE-1,No lead time found. Same factory and 4M-unit lidar capacity as the lidar row; 6 weeks guessed.
+SENSOR-HEAD.ROBOSENSE.SHENZHEN,capacity,,50000,simulated,synthetic,EL-126,Heads/yr. AC2 was in closed beta after IROS 2025; a new product line. Guess.
+SENSOR-HEAD.ROBOSENSE.SHENZHEN,offers,,turnkey,simulated,synthetic,,Sells a finished lidar + camera + IMU unit. No assembly-only service found.
+SENSOR-HEAD.LEOPARD-IMAGING.FREMONT,unit_price_usd,,3402.47,derived,estimate,PE-37;PE-38;PE-31,"Humanoid-type head (bom.csv: 6 cameras + IMU + interface board), from Leopard's own prices: 6 x $399 stereo GMSL2 camera (PE-37) + $557 8-channel GMSL2 deserializer board (PE-38) + $7.67 ST ISM330DHCX IMU (PE-31, ST is Leopard's module partner) = $2,958.67, plus 15% for assembly, calibration and margin = $3,402.47."
+SENSOR-HEAD.LEOPARD-IMAGING.FREMONT,price_low_usd,,2958.67,derived,estimate,PE-37;PE-38;PE-31,Bill of parts with no markup.
+SENSOR-HEAD.LEOPARD-IMAGING.FREMONT,price_high_usd,,3847.80,derived,estimate,PE-37;PE-38;PE-31,"Highest part prices found, plus 30% for integration and margin."
+SENSOR-HEAD.LEOPARD-IMAGING.FREMONT,price_year,,2026,derived,estimate,PE-37;PE-38;PE-31,Inputs are 2026 prices.
+SENSOR-HEAD.LEOPARD-IMAGING.FREMONT,price_qty,,1,derived,estimate,PE-37;PE-38;PE-31,Inputs are single-unit (or 25-unit) prices.
+SENSOR-HEAD.LEOPARD-IMAGING.FREMONT,price_basis,,estimate,derived,estimate,PE-37;PE-38;PE-31,Built from the maker's own part prices.
+SENSOR-HEAD.LEOPARD-IMAGING.FREMONT,price_terms,,unknown,derived,estimate,PE-37;PE-38;PE-31,Mixed inputs.
+SENSOR-HEAD.LEOPARD-IMAGING.FREMONT,lead_time_weeks,,10,simulated,synthetic,PE-37;PE-38;PE-31,In-stock cameras; head assembly and calibration add ~2 weeks to the camera's guessed 8-week production lead. Guess.
+SENSOR-HEAD.LEOPARD-IMAGING.FREMONT,capacity,,10000,simulated,synthetic,,Heads/yr. New multimodal module line (Mar 2026); guess.
+SENSOR-HEAD.LEOPARD-IMAGING.FREMONT,offers,,turnkey,simulated,synthetic,EL-30,Designs and builds custom modules for customers (ODM). Consigned build not known.
+SENSOR-HEAD.ORBBEC.SHUNDE,unit_price_usd,,1911.32,derived,estimate,EL-22;PE-30;PE-7,"Humanoid-type head (bom.csv: 6 cameras + IMU + PCBA), from sourced prices: 6 x $264 Gemini 335 (EL-22) + $5.10 BMI088 (PE-30) + $72.92 China turnkey PCBA (part_values, PE) = $1,662.02, plus 15% for assembly, calibration and margin = $1,911.32."
+SENSOR-HEAD.ORBBEC.SHUNDE,price_low_usd,,1662.02,derived,estimate,EL-22;PE-30;PE-7,Bill of parts with no markup.
+SENSOR-HEAD.ORBBEC.SHUNDE,price_high_usd,,2505.92,derived,estimate,EL-22;PE-30;PE-7,"Highest part prices found, plus 30% for integration and margin."
+SENSOR-HEAD.ORBBEC.SHUNDE,price_year,,2026,derived,estimate,EL-22;PE-30;PE-7,Inputs are 2026 prices.
+SENSOR-HEAD.ORBBEC.SHUNDE,price_qty,,1,derived,estimate,EL-22;PE-30;PE-7,Inputs are single-unit (or 25-unit) prices.
+SENSOR-HEAD.ORBBEC.SHUNDE,price_basis,,estimate,derived,estimate,EL-22;PE-30;PE-7,Built from the maker's own part prices.
+SENSOR-HEAD.ORBBEC.SHUNDE,price_terms,,unknown,derived,estimate,EL-22;PE-30;PE-7,Mixed inputs.
+SENSOR-HEAD.ORBBEC.SHUNDE,lead_time_weeks,,18,derived,estimate,EL-22;PE-30;PE-7,Camera lead time 16 weeks (SE-7) + 2 weeks head assembly and calibration (assumed).
+SENSOR-HEAD.ORBBEC.SHUNDE,capacity,,100000,simulated,synthetic,,Heads/yr at Shunde. The plant is sized for >1M robots/yr; heads are one of several contract products. Guess.
+SENSOR-HEAD.ORBBEC.SHUNDE,offers,,both,sourced,low,EL-21;EL-25,"Makes its own cameras and also contract-manufactures robot heads and whole robots for customers (existing notes), so it takes customer designs."
+SENSOR-HEAD.ORBBEC.BAC-NINH,unit_price_usd,,1911.32,derived,estimate,EL-22;PE-30;PE-7,"Same build-up as the Shunde row: 6 x $264 Gemini 335 + $5.10 IMU + $72.92 PCBA = $1,662.02, plus 15% = $1,911.32. Plant operating from 2027."
+SENSOR-HEAD.ORBBEC.BAC-NINH,price_low_usd,,1662.02,derived,estimate,EL-22;PE-30;PE-7,Bill of parts with no markup.
+SENSOR-HEAD.ORBBEC.BAC-NINH,price_high_usd,,2505.92,derived,estimate,EL-22;PE-30;PE-7,"Highest part prices found, plus 30% for integration and margin."
+SENSOR-HEAD.ORBBEC.BAC-NINH,price_year,,2026,derived,estimate,EL-22;PE-30;PE-7,Inputs are 2026 prices.
+SENSOR-HEAD.ORBBEC.BAC-NINH,price_qty,,1,derived,estimate,EL-22;PE-30;PE-7,Inputs are single-unit (or 25-unit) prices.
+SENSOR-HEAD.ORBBEC.BAC-NINH,price_basis,,estimate,derived,estimate,EL-22;PE-30;PE-7,Built from the maker's own part prices.
+SENSOR-HEAD.ORBBEC.BAC-NINH,price_terms,,unknown,derived,estimate,EL-22;PE-30;PE-7,Mixed inputs.
+SENSOR-HEAD.ORBBEC.BAC-NINH,lead_time_weeks,,18,derived,estimate,EL-22;PE-30;PE-7,As Shunde: 16 + 2 weeks. Plant operating from 2027.
+SENSOR-HEAD.ORBBEC.BAC-NINH,capacity,,200000,simulated,synthetic,,Heads/yr from 2027. Target >5M robots/yr at the site (not split by product). Guess.
+SENSOR-HEAD.ORBBEC.BAC-NINH,offers,,both,sourced,low,EL-21;EL-25,Planned plant for Orbbec's camera and contract-manufacturing business (existing notes).
+SENSOR-HEAD.OUSTER.TH,unit_price_usd,,6497.75,derived,estimate,EL-46;EL-27;PE-31;PE-7,"AMR-type head (bom.csv: 2 lidars + 2 cameras + IMU + PCBA): 2 x $2,185.19 Ouster average sensor revenue (EL-46, derived) + 2 x $599 ZED X (EL-27) + $7.67 IMU (PE-31) + $74.17 SEA turnkey PCBA (PE) = $5,650.22, plus 15% = $6,497.75. The Ouster lidars are 3d-long-range, not safety scanners."
+SENSOR-HEAD.OUSTER.TH,price_low_usd,,5650.22,derived,estimate,EL-46;EL-27;PE-31;PE-7,Bill of parts with no markup.
+SENSOR-HEAD.OUSTER.TH,price_high_usd,,19398.05,derived,estimate,EL-46;EL-27;PE-31;PE-7,"Highest part prices found, plus 30% for integration and margin."
+SENSOR-HEAD.OUSTER.TH,price_year,,2026,derived,estimate,EL-46;EL-27;PE-31;PE-7,Inputs are 2026 prices.
+SENSOR-HEAD.OUSTER.TH,price_qty,,1,derived,estimate,EL-46;EL-27;PE-31;PE-7,Inputs are single-unit (or 25-unit) prices.
+SENSOR-HEAD.OUSTER.TH,price_basis,,estimate,derived,estimate,EL-46;EL-27;PE-31;PE-7,Built from the maker's own part prices.
+SENSOR-HEAD.OUSTER.TH,price_terms,,unknown,derived,estimate,EL-46;EL-27;PE-31;PE-7,Mixed inputs.
+SENSOR-HEAD.OUSTER.TH,lead_time_weeks,,14,simulated,synthetic,EL-46;EL-27;PE-31;PE-7,Lidar production lead (guessed 12 weeks) + 2 weeks integration. Guess.
+SENSOR-HEAD.OUSTER.TH,capacity,,10000,simulated,synthetic,,"Heads/yr. Bundled lidar + stereo + software offer, new in 2026; guess."
+SENSOR-HEAD.OUSTER.TH,offers,,turnkey,simulated,synthetic,EL-26;EL-48,Sells a finished sensing bundle; hardware built by Benchmark under contract.
+SENSOR-HEAD.STEREOLABS.FR,unit_price_usd,,3110.76,derived,estimate,EL-28;PE-31;PE-7,"Humanoid-type head (bom.csv: 6 cameras + IMU + PCBA): 6 x $431.80 ZED X Nano (EL-28, EUR 399) + $7.67 IMU (PE-31) + $106.54 US turnkey PCBA (no EU value; PE) = $2,705.01, plus 15% = $3,110.76."
+SENSOR-HEAD.STEREOLABS.FR,price_low_usd,,2705.01,derived,estimate,EL-28;PE-31;PE-7,Bill of parts with no markup.
+SENSOR-HEAD.STEREOLABS.FR,price_high_usd,,4879.77,derived,estimate,EL-28;PE-31;PE-7,"Highest part prices found, plus 30% for integration and margin."
+SENSOR-HEAD.STEREOLABS.FR,price_year,,2026,derived,estimate,EL-28;PE-31;PE-7,Inputs are 2026 prices.
+SENSOR-HEAD.STEREOLABS.FR,price_qty,,1,derived,estimate,EL-28;PE-31;PE-7,Inputs are single-unit (or 25-unit) prices.
+SENSOR-HEAD.STEREOLABS.FR,price_basis,,estimate,derived,estimate,EL-28;PE-31;PE-7,Built from the maker's own part prices.
+SENSOR-HEAD.STEREOLABS.FR,price_terms,,unknown,derived,estimate,EL-28;PE-31;PE-7,Mixed inputs.
+SENSOR-HEAD.STEREOLABS.FR,lead_time_weeks,,16,derived,estimate,EL-28;PE-31;PE-7,"ZED X factory lead time 14 weeks (EL-29, existing camera row) + 2 weeks head assembly (assumed)."
+SENSOR-HEAD.STEREOLABS.FR,capacity,,10000,simulated,synthetic,,Heads/yr; guess for a ~$16M-revenue camera maker.
+SENSOR-HEAD.STEREOLABS.FR,offers,,turnkey,simulated,synthetic,EL-26,Sells finished cameras and bundles; no assembly-only service found.
+IMG-SENSOR.SONY.NAGASAKI,price_qty,,90,sourced,low,PE-35,"$7.69 is LCSC's 90+ break for the IMX290LQR-C (older snippet). LCSC read 2 Dec 2026 now shows only $10.88 at 1 and $10.54 at 10, 0 stock (SE-13)."
+IMG-SENSOR.SONY.NAGASAKI,price_basis,,distributor,sourced,low,PE-35,LCSC.
+IMG-SENSOR.SONY.NAGASAKI,price_terms,,exw,derived,estimate,SE-13,LCSC prices are ex its China warehouse; shipping and import duty extra (inference from the seller).
+IMG-SENSOR.SONY.NAGASAKI,price_high_usd,10.40,10.88,sourced,high,SE-13,Single-unit LCSC price read 2 Dec 2026 ($10.8838) replaces the older snippet's $10.40.
+IMG-SENSOR.SONY.NAGASAKI,moq,,1,sourced,high,SE-13,LCSC sells from 1 piece; full tray is 90.
+IMG-SENSOR.SONY.KUMAMOTO,price_qty,,90,sourced,low,PE-35,"$7.69 is LCSC's 90+ break for the IMX290LQR-C (older snippet). LCSC read 2 Dec 2026 now shows only $10.88 at 1 and $10.54 at 10, 0 stock (SE-13)."
+IMG-SENSOR.SONY.KUMAMOTO,price_basis,,distributor,sourced,low,PE-35,LCSC.
+IMG-SENSOR.SONY.KUMAMOTO,price_terms,,exw,derived,estimate,SE-13,LCSC prices are ex its China warehouse; shipping and import duty extra (inference from the seller).
+IMG-SENSOR.SONY.KUMAMOTO,price_high_usd,10.40,10.88,sourced,high,SE-13,Single-unit LCSC price read 2 Dec 2026 ($10.8838) replaces the older snippet's $10.40.
+IMG-SENSOR.SONY.KUMAMOTO,moq,,1,sourced,high,SE-13,LCSC sells from 1 piece; full tray is 90.
+IMG-SENSOR.SONY.NAGASAKI,capacity,,800000000,simulated,synthetic,MA-64;MA-65,Image sensors/yr at this site. Global CIS shipments are about 6-7 billion units/yr and Sony holds ~50% of revenue but a smaller unit share; ~1.6B units split over Nagasaki and Kumamoto. Order of magnitude only.
+IMG-SENSOR.SONY.KUMAMOTO,capacity,,800000000,simulated,synthetic,MA-65,As Nagasaki: half of a ~1.6B-unit company guess.
+IMG-SENSOR.SAMSUNG.HWASEONG,price_qty,,1000,simulated,synthetic,,"The $5-20 estimate has no stated quantity; it is read as a volume (1,000-unit) price for an automotive or global-shutter sensor. Distributor tables show 1,000-unit prices at ~0.7-0.85x single-unit (AR0234 0.84x at 50, IMX290 0.71x at 90)."
+IMG-SENSOR.SAMSUNG.HWASEONG,price_basis,,estimate,simulated,synthetic,,"The existing $5-20 figure is the earlier notes' estimate (materials.md), not a producer price, so its basis is 'estimate'."
+IMG-SENSOR.SAMSUNG.HWASEONG,price_terms,,unknown,simulated,synthetic,,No seller behind the figure.
+IMG-SENSOR.SAMSUNG.HWASEONG,capacity,,1000000000,simulated,synthetic,,"Image sensors/yr, company-wide (No. 2 CIS maker). Order-of-magnitude guess."
+IMG-SENSOR.OMNIVISION.HSINCHU,price_qty,,1000,simulated,synthetic,,"The $5-20 estimate has no stated quantity; it is read as a volume (1,000-unit) price for an automotive or global-shutter sensor. Distributor tables show 1,000-unit prices at ~0.7-0.85x single-unit (AR0234 0.84x at 50, IMX290 0.71x at 90)."
+IMG-SENSOR.OMNIVISION.HSINCHU,price_basis,,estimate,simulated,synthetic,,"The existing $5-20 figure is the earlier notes' estimate (materials.md), not a producer price, so its basis is 'estimate'."
+IMG-SENSOR.OMNIVISION.HSINCHU,price_terms,,unknown,simulated,synthetic,,No seller behind the figure.
+IMG-SENSOR.OMNIVISION.HSINCHU,capacity,,1200000000,simulated,synthetic,,"Image sensors/yr, company-wide (fabless; wafers from TSMC). Order-of-magnitude guess."
+IMG-SENSOR.GALAXYCORE.SHANGHAI,price_qty,,1000,simulated,synthetic,,"The $5-20 estimate has no stated quantity; it is read as a volume (1,000-unit) price for an automotive or global-shutter sensor. Distributor tables show 1,000-unit prices at ~0.7-0.85x single-unit (AR0234 0.84x at 50, IMX290 0.71x at 90)."
+IMG-SENSOR.GALAXYCORE.SHANGHAI,price_basis,,estimate,simulated,synthetic,,"The existing $5-20 figure is the earlier notes' estimate (materials.md), not a producer price, so its basis is 'estimate'."
+IMG-SENSOR.GALAXYCORE.SHANGHAI,price_terms,,unknown,simulated,synthetic,,No seller behind the figure.
+IMG-SENSOR.GALAXYCORE.SHANGHAI,capacity,,1500000000,simulated,synthetic,,"Image sensors/yr, company-wide. Low-cost, high-unit-volume maker of low-resolution sensors. Order-of-magnitude guess."
+IMG-SENSOR.ST.CROLLES,price_qty,,1000,simulated,synthetic,,"The $5-20 estimate has no stated quantity; it is read as a volume (1,000-unit) price for an automotive or global-shutter sensor. Distributor tables show 1,000-unit prices at ~0.7-0.85x single-unit (AR0234 0.84x at 50, IMX290 0.71x at 90)."
+IMG-SENSOR.ST.CROLLES,price_basis,,estimate,simulated,synthetic,,"The existing $5-20 figure is the earlier notes' estimate (materials.md), not a producer price, so its basis is 'estimate'."
+IMG-SENSOR.ST.CROLLES,price_terms,,unknown,simulated,synthetic,,No seller behind the figure.
+IMG-SENSOR.ST.CROLLES,capacity,,150000000,simulated,synthetic,,Imaging and time-of-flight sensors/yr. Specialty niche; order-of-magnitude guess.
+ENCODER.RLS.KOMENDA,unit_price_usd,,239.46,sourced,low,SE-16;PE-58,AksIM-2 off-axis absolute encoder EUR 221.27 at MAB Robotics x 1.0822 = $239.46 (search snippet; variant and VAT not shown). The RLS configurator shows prices only after configuration.
+ENCODER.RLS.KOMENDA,price_low_usd,,60.15,sourced,low,MO-2,China joint-encoder benchmark RMB 400 (CMBI) as the floor of the encoder market.
+ENCODER.RLS.KOMENDA,price_year,,2026,sourced,low,SE-16,Snippet read Dec 2026; page undated.
+ENCODER.RLS.KOMENDA,price_qty,,1,sourced,low,SE-16,"Single unit, reseller."
+ENCODER.RLS.KOMENDA,price_basis,,distributor,sourced,low,SE-16,MAB Robotics (Polish actuator maker reselling it).
+ENCODER.RLS.KOMENDA,price_terms,,unknown,sourced,low,SE-16,Not shown.
+ENCODER.RLS.KOMENDA,capacity,,1000000,simulated,synthetic,MO-48,"Encoders/yr, company-wide (readheads and kits). Renishaw-owned; guess."
+ENCODER.RLS.KOMENDA,offers,,turnkey,simulated,synthetic,,Catalog and custom encoders (custom AksIM for TQ-RoboDrive motors); builds to its own designs.
+ENCODER.HEIDENHAIN.TRAUNREUT,unit_price_usd,,450,simulated,synthetic,SE-16;MO-2,"No price found. Premium inductive/optical motor and joint encoders (ECI/EBI-class) sold to robot OEMs. Set ~1.9x the RLS AksIM-2 ($239) for brand tier and class, at 100 units."
+ENCODER.HEIDENHAIN.TRAUNREUT,price_low_usd,,250,simulated,synthetic,SE-16;MO-2,Low end of the guess.
+ENCODER.HEIDENHAIN.TRAUNREUT,price_high_usd,,900,simulated,synthetic,SE-16;MO-2,High end of the guess.
+ENCODER.HEIDENHAIN.TRAUNREUT,price_year,,2026,simulated,synthetic,,Guess dated to the research date.
+ENCODER.HEIDENHAIN.TRAUNREUT,price_qty,,100,simulated,synthetic,,Guess is for 100 unit(s).
+ENCODER.HEIDENHAIN.TRAUNREUT,price_basis,,estimate,simulated,synthetic,,Claude's guess.
+ENCODER.HEIDENHAIN.TRAUNREUT,price_terms,,unknown,simulated,synthetic,,No seller.
+ENCODER.HEIDENHAIN.TRAUNREUT,capacity,,2000000,simulated,synthetic,,"Encoders/yr, company-wide (all lines). Large German maker; guess."
+ENCODER.HEIDENHAIN.TRAUNREUT,offers,,turnkey,simulated,synthetic,,Encoder maker selling its own designs; no assembly-only service found.
+ENCODER.CELERA-MOTION.US,unit_price_usd,,350,simulated,synthetic,SE-16;MO-2,No price found. IncOder inductive angle encoders for legged robots; set above RLS AksIM-2 ($239) for US maker and lower volume.
+ENCODER.CELERA-MOTION.US,price_low_usd,,200,simulated,synthetic,SE-16;MO-2,Low end of the guess.
+ENCODER.CELERA-MOTION.US,price_high_usd,,700,simulated,synthetic,SE-16;MO-2,High end of the guess.
+ENCODER.CELERA-MOTION.US,price_year,,2026,simulated,synthetic,,Guess dated to the research date.
+ENCODER.CELERA-MOTION.US,price_qty,,1,simulated,synthetic,,Guess is for 1 unit(s).
+ENCODER.CELERA-MOTION.US,price_basis,,estimate,simulated,synthetic,,Claude's guess.
+ENCODER.CELERA-MOTION.US,price_terms,,unknown,simulated,synthetic,,No seller.
+ENCODER.CELERA-MOTION.US,lead_time_weeks,,8,simulated,synthetic,,No lead time found; US catalog encoders guessed at 6-10 weeks.
+ENCODER.CELERA-MOTION.US,capacity,,200000,simulated,synthetic,,"Encoders/yr, company-wide; guess."
+ENCODER.CELERA-MOTION.US,offers,,turnkey,simulated,synthetic,,Encoder maker selling its own designs; no assembly-only service found.
+ENCODER.NETZER.IL,unit_price_usd,,380,simulated,synthetic,SE-16;MO-2,No price found. Capacitive absolute hollow-shaft encoders (DS series); set near Celera for a small specialist maker.
+ENCODER.NETZER.IL,price_low_usd,,250,simulated,synthetic,SE-16;MO-2,Low end of the guess.
+ENCODER.NETZER.IL,price_high_usd,,600,simulated,synthetic,SE-16;MO-2,High end of the guess.
+ENCODER.NETZER.IL,price_year,,2026,simulated,synthetic,,Guess dated to the research date.
+ENCODER.NETZER.IL,price_qty,,1,simulated,synthetic,,Guess is for 1 unit(s).
+ENCODER.NETZER.IL,price_basis,,estimate,simulated,synthetic,,Claude's guess.
+ENCODER.NETZER.IL,price_terms,,unknown,simulated,synthetic,,No seller.
+ENCODER.NETZER.IL,lead_time_weeks,,6,simulated,synthetic,,"No lead time found; small maker with catalog parts, guessed 4-8 weeks."
+ENCODER.NETZER.IL,capacity,,100000,simulated,synthetic,,"Encoders/yr, company-wide; guess for a small Israeli maker."
+ENCODER.NETZER.IL,offers,,turnkey,simulated,synthetic,,Encoder maker selling its own designs; no assembly-only service found.
+ENCODER.TAMAGAWA.JP,unit_price_usd,,150,simulated,synthetic,SE-16;MO-2,"No price found. Large Japanese servo-encoder maker selling high volumes to motor OEMs; set between the China benchmark ($60) and RLS ($239), at 100 units."
+ENCODER.TAMAGAWA.JP,price_low_usd,,80,simulated,synthetic,SE-16;MO-2,Low end of the guess.
+ENCODER.TAMAGAWA.JP,price_high_usd,,300,simulated,synthetic,SE-16;MO-2,High end of the guess.
+ENCODER.TAMAGAWA.JP,price_year,,2026,simulated,synthetic,,Guess dated to the research date.
+ENCODER.TAMAGAWA.JP,price_qty,,100,simulated,synthetic,,Guess is for 100 unit(s).
+ENCODER.TAMAGAWA.JP,price_basis,,estimate,simulated,synthetic,,Claude's guess.
+ENCODER.TAMAGAWA.JP,price_terms,,unknown,simulated,synthetic,,No seller.
+ENCODER.TAMAGAWA.JP,capacity,,3000000,simulated,synthetic,,"Encoders/yr, company-wide; large servo encoder maker; guess."
+ENCODER.TAMAGAWA.JP,offers,,turnkey,simulated,synthetic,,Encoder maker selling its own designs; no assembly-only service found.
+ENCODER.CHANGCHUN-YUHENG.CHANGCHUN,price_qty,,100,simulated,synthetic,MO-2,"CMBI's RMB 400 'now' price is read from China B2B sites (Aicaigou, Taobao); taken as a 100-unit price. CMBI's mid-to-long-term target is RMB 100 ($15)."
+ENCODER.CHANGCHUN-YUHENG.CHANGCHUN,price_basis,,market,sourced,low,MO-2,CMBI China market benchmark.
+ENCODER.CHANGCHUN-YUHENG.CHANGCHUN,price_terms,,unknown,sourced,low,MO-2,China domestic B2B; VAT treatment not stated.
+ENCODER.CHANGCHUN-YUHENG.CHANGCHUN,capacity,,500000,simulated,synthetic,,"Encoders/yr, company-wide; guess (Moons' makes them in-house for its own motors too)."
+ENCODER.CHANGCHUN-YUHENG.CHANGCHUN,offers,,turnkey,simulated,synthetic,,Encoder maker selling its own designs; no assembly-only service found.
+ENCODER.MOONS.SHANGHAI,price_qty,,100,simulated,synthetic,MO-2,"CMBI's RMB 400 'now' price is read from China B2B sites (Aicaigou, Taobao); taken as a 100-unit price. CMBI's mid-to-long-term target is RMB 100 ($15)."
+ENCODER.MOONS.SHANGHAI,price_basis,,market,sourced,low,MO-2,CMBI China market benchmark.
+ENCODER.MOONS.SHANGHAI,price_terms,,unknown,sourced,low,MO-2,China domestic B2B; VAT treatment not stated.
+ENCODER.MOONS.SHANGHAI,capacity,,1000000,simulated,synthetic,,"Encoders/yr, company-wide; guess (Moons' makes them in-house for its own motors too)."
+ENCODER.MOONS.SHANGHAI,offers,,turnkey,simulated,synthetic,,Encoder maker selling its own designs; no assembly-only service found.
+TORQUE-SENS.BOTA.ZURICH,unit_price_usd,,1500,simulated,synthetic,SE-24;MO-2,"No price found. Western strain-gauge joint/reaction torque sensors sell at roughly $600-2,500 single unit (Claude's anchor from catalog experience, not re-checked); the 2024 humanoid market average was $292 (SE-24, volume-weighted, mostly Chinese) and the China benchmark RMB 1,000 = $150 (MO-2)."
+TORQUE-SENS.BOTA.ZURICH,price_low_usd,,800,simulated,synthetic,SE-24,Low end of the guess.
+TORQUE-SENS.BOTA.ZURICH,price_high_usd,,3000,simulated,synthetic,SE-24,High end of the guess.
+TORQUE-SENS.BOTA.ZURICH,price_year,,2026,simulated,synthetic,,Guess dated to the research date.
+TORQUE-SENS.BOTA.ZURICH,price_qty,,1,simulated,synthetic,,Guess is a single-unit price.
+TORQUE-SENS.BOTA.ZURICH,price_basis,,estimate,simulated,synthetic,,Claude's guess.
+TORQUE-SENS.BOTA.ZURICH,price_terms,,unknown,simulated,synthetic,,No seller.
+TORQUE-SENS.BOTA.ZURICH,lead_time_weeks,,6,simulated,synthetic,MO-51,Quote only; 'prototypes in weeks' for custom sensors. 6 weeks guessed for a production order.
+TORQUE-SENS.BOTA.ZURICH,capacity,,10000,simulated,synthetic,,"Sensors/yr, company-wide; small Swiss maker; guess."
+TORQUE-SENS.BOTA.ZURICH,offers,,turnkey,simulated,synthetic,,Builds its own (and custom) sensor designs; no assembly-only service found.
+TORQUE-SENS.FUTEK.IRVINE,unit_price_usd,,1200,simulated,synthetic,SE-24;MO-2,"No price found. Western strain-gauge joint/reaction torque sensors sell at roughly $600-2,500 single unit (Claude's anchor from catalog experience, not re-checked); the 2024 humanoid market average was $292 (SE-24, volume-weighted, mostly Chinese) and the China benchmark RMB 1,000 = $150 (MO-2)."
+TORQUE-SENS.FUTEK.IRVINE,price_low_usd,,600,simulated,synthetic,SE-24,Low end of the guess.
+TORQUE-SENS.FUTEK.IRVINE,price_high_usd,,2500,simulated,synthetic,SE-24,High end of the guess.
+TORQUE-SENS.FUTEK.IRVINE,price_year,,2026,simulated,synthetic,,Guess dated to the research date.
+TORQUE-SENS.FUTEK.IRVINE,price_qty,,1,simulated,synthetic,,Guess is a single-unit price.
+TORQUE-SENS.FUTEK.IRVINE,price_basis,,estimate,simulated,synthetic,,Claude's guess.
+TORQUE-SENS.FUTEK.IRVINE,price_terms,,unknown,simulated,synthetic,,No seller.
+TORQUE-SENS.FUTEK.IRVINE,lead_time_weeks,,4,simulated,synthetic,,"No lead time shown. Catalog reaction-torque sensors, made in the US; 4 weeks guessed."
+TORQUE-SENS.FUTEK.IRVINE,capacity,,50000,simulated,synthetic,,"Sensors/yr, company-wide; large US load-cell maker; guess."
+TORQUE-SENS.FUTEK.IRVINE,offers,,turnkey,simulated,synthetic,,Builds its own (and custom) sensor designs; no assembly-only service found.
+TORQUE-SENS.KELI.NINGBO,price_qty,,100,simulated,synthetic,MO-2,"CMBI's RMB 1,000 'now' price is read from China B2B sites; taken as a 100-unit price. CMBI target RMB 200 ($30)."
+TORQUE-SENS.KELI.NINGBO,price_basis,,market,sourced,low,MO-2,CMBI China market benchmark.
+TORQUE-SENS.KELI.NINGBO,price_terms,,unknown,sourced,low,MO-2,China domestic B2B; VAT treatment not stated.
+TORQUE-SENS.KELI.NINGBO,lead_time_weeks,,6,simulated,synthetic,TM-25,No maker lead time found. Chinese sensor makers turn custom requests in 3-4 weeks (TM-25); production orders guessed at 6-8 weeks.
+TORQUE-SENS.KELI.NINGBO,capacity,,300000,simulated,synthetic,SE-23,"Sensors/yr, company-wide. For scale: Lanedge alone shipped ~70,000 joint torque sensor sets in H1 2025 (SE-23). Guess."
+TORQUE-SENS.KELI.NINGBO,offers,,turnkey,simulated,synthetic,,Sensor maker selling its own designs; no assembly-only service found.
+TORQUE-SENS.JOYSON.NINGBO,price_qty,,100,simulated,synthetic,MO-2,"CMBI's RMB 1,000 'now' price is read from China B2B sites; taken as a 100-unit price. CMBI target RMB 200 ($30)."
+TORQUE-SENS.JOYSON.NINGBO,price_basis,,market,sourced,low,MO-2,CMBI China market benchmark.
+TORQUE-SENS.JOYSON.NINGBO,price_terms,,unknown,sourced,low,MO-2,China domestic B2B; VAT treatment not stated.
+TORQUE-SENS.JOYSON.NINGBO,lead_time_weeks,,8,simulated,synthetic,TM-25,No maker lead time found. Chinese sensor makers turn custom requests in 3-4 weeks (TM-25); production orders guessed at 6-8 weeks.
+TORQUE-SENS.JOYSON.NINGBO,capacity,,200000,simulated,synthetic,SE-23,"Sensors/yr, company-wide. For scale: Lanedge alone shipped ~70,000 joint torque sensor sets in H1 2025 (SE-23). Guess."
+TORQUE-SENS.JOYSON.NINGBO,offers,,turnkey,simulated,synthetic,,Sensor maker selling its own designs; no assembly-only service found.
+FT-SENS.ATI.APEX,price_qty,,1,sourced,low,PM-26,"Single-unit store price (Robotics Center guide, Apr 2026)."
+FT-SENS.ATI.APEX,price_basis,,distributor,sourced,low,PM-26,Reseller store guide.
+FT-SENS.ATI.APEX,price_terms,,unknown,sourced,low,PM-26,Not shown.
+FT-SENS.ATI.APEX,lead_time_weeks,,6,simulated,synthetic,,"No lead time found; catalog sensors from a large US maker, 4-8 weeks guessed."
+FT-SENS.ATI.APEX,capacity,,20000,simulated,synthetic,,"F/T sensors/yr, company-wide; guess."
+FT-SENS.ATI.APEX,spec_class,,industrial-ft,sourced,low,PM-26,Gamma SI-32-2.5: industrial strain-gauge 6-axis F/T.
+FT-SENS.ATI.APEX,offers,,turnkey,simulated,synthetic,,Sells finished catalog and custom sensors; no assembly-only service found.
+FT-SENS.BOTA.ZURICH,price_qty,,1,sourced,low,PM-26,"Single-unit store price (Robotics Center guide, Apr 2026)."
+FT-SENS.BOTA.ZURICH,price_basis,,distributor,sourced,low,PM-26,Reseller store guide.
+FT-SENS.BOTA.ZURICH,price_terms,,unknown,sourced,low,PM-26,Not shown.
+FT-SENS.BOTA.ZURICH,lead_time_weeks,,6,simulated,synthetic,MO-51,No lead time found; 'custom sensors in weeks' (MO-51). 6 weeks guessed.
+FT-SENS.BOTA.ZURICH,capacity,,3000,simulated,synthetic,,"F/T sensors/yr, company-wide; small maker; guess."
+FT-SENS.BOTA.ZURICH,spec_class,,industrial-ft,sourced,low,PM-26,SensONE: compact strain-gauge 6-axis F/T for cobots and research.
+FT-SENS.BOTA.ZURICH,offers,,turnkey,simulated,synthetic,,Sells finished catalog and custom sensors; no assembly-only service found.
+FT-SENS.ROBOTIQ.LEVIS,price_qty,,1,sourced,low,PM-26,"Single-unit store price (Robotics Center guide, Apr 2026)."
+FT-SENS.ROBOTIQ.LEVIS,price_basis,,distributor,sourced,low,PM-26,Reseller store guide.
+FT-SENS.ROBOTIQ.LEVIS,price_terms,,unknown,sourced,low,PM-26,Not shown.
+FT-SENS.ROBOTIQ.LEVIS,lead_time_weeks,,4,simulated,synthetic,,"No lead time found; ships catalog cobot accessories, 4 weeks guessed."
+FT-SENS.ROBOTIQ.LEVIS,capacity,,5000,simulated,synthetic,,"F/T sensors/yr, company-wide; guess."
+FT-SENS.ROBOTIQ.LEVIS,spec_class,,industrial-ft,sourced,low,PM-26,FT 300-S: flange-mount cobot F/T sensor.
+FT-SENS.ROBOTIQ.LEVIS,offers,,turnkey,simulated,synthetic,,Sells finished catalog and custom sensors; no assembly-only service found.
+FT-SENS.SCHUNK.LAUFFEN,unit_price_usd,,7000,simulated,synthetic,PM-26,"No price found. Schunk's FT range sits in the same industrial strain-gauge class as ATI ($6,500) and Bota ($5,430); a distributor-brand premium of ~8% over ATI gives $7,000."
+FT-SENS.SCHUNK.LAUFFEN,price_low_usd,,5000,simulated,synthetic,PM-26,Near Bota.
+FT-SENS.SCHUNK.LAUFFEN,price_high_usd,,10000,simulated,synthetic,PM-26,"Near Robotiq's flagged $10,643."
+FT-SENS.SCHUNK.LAUFFEN,price_year,,2026,simulated,synthetic,,Guess dated to the research date.
+FT-SENS.SCHUNK.LAUFFEN,price_qty,,1,simulated,synthetic,,Single-unit guess.
+FT-SENS.SCHUNK.LAUFFEN,price_basis,,estimate,simulated,synthetic,,Claude's guess.
+FT-SENS.SCHUNK.LAUFFEN,price_terms,,unknown,simulated,synthetic,,No seller.
+FT-SENS.SCHUNK.LAUFFEN,lead_time_weeks,,8,simulated,synthetic,,"No lead time found; EU catalog part, 8 weeks guessed."
+FT-SENS.SCHUNK.LAUFFEN,capacity,,3000,simulated,synthetic,,"F/T sensors/yr, company-wide; a side line for a gripper maker; guess."
+FT-SENS.SCHUNK.LAUFFEN,spec_class,,industrial-ft,simulated,synthetic,,Assumed industrial strain-gauge class (as ATI).
+FT-SENS.SCHUNK.LAUFFEN,offers,,turnkey,simulated,synthetic,,Sells finished sensors; no assembly-only service found.
+FT-SENS.KELI.NINGBO,price_qty,,100,simulated,synthetic,MO-3;MO-2,"TMTPost's RMB 5,000-8,000 (2026) and CMBI's RMB 5,000 are market prices for humanoid makers buying tens to hundreds; taken as 100 units."
+FT-SENS.KELI.NINGBO,price_basis,,market,sourced,low,MO-3,"Chinese leaders' market prices (TMTPost), not this maker's quote."
+FT-SENS.KELI.NINGBO,price_terms,,unknown,sourced,low,MO-3,China domestic; VAT treatment not stated.
+FT-SENS.KELI.NINGBO,lead_time_weeks,,4,simulated,synthetic,TM-25,"China market value is 3.5 weeks for customized sensors (TM-25, part_values); 4 weeks used for a production order."
+FT-SENS.KELI.NINGBO,capacity,,50000,simulated,synthetic,SE-20,"F/T sensors/yr, company-wide. Called 'the only Chinese producer at scale' (Yicai); guess."
+FT-SENS.KELI.NINGBO,spec_class,,cn-humanoid-ft,sourced,low,MO-3;SE-20,Compact Chinese 6-axis strain-gauge F/T for humanoid wrists and ankles.
+FT-SENS.KELI.NINGBO,offers,,turnkey,simulated,synthetic,,Sensor maker selling its own designs; no assembly-only service found.
+FT-SENS.KUNWEI.CHANGZHOU,price_qty,,100,simulated,synthetic,MO-3;MO-2,"TMTPost's RMB 5,000-8,000 (2026) and CMBI's RMB 5,000 are market prices for humanoid makers buying tens to hundreds; taken as 100 units."
+FT-SENS.KUNWEI.CHANGZHOU,price_basis,,market,sourced,low,MO-3,"Chinese leaders' market prices (TMTPost), not this maker's quote."
+FT-SENS.KUNWEI.CHANGZHOU,price_terms,,unknown,sourced,low,MO-3,China domestic; VAT treatment not stated.
+FT-SENS.KUNWEI.CHANGZHOU,lead_time_weeks,,4,simulated,synthetic,TM-25,"China market value is 3.5 weeks for customized sensors (TM-25, part_values); 4 weeks used for a production order."
+FT-SENS.KUNWEI.CHANGZHOU,capacity,,20000,simulated,synthetic,SE-20,"F/T sensors/yr, company-wide. Held 9.2% of China's 2025 humanoid six-axis market (~1,200 of ~13,200 units, SE-20/SE-21) plus industrial sales; guess with headroom."
+FT-SENS.KUNWEI.CHANGZHOU,spec_class,,cn-humanoid-ft,sourced,low,MO-3;SE-20,Compact Chinese 6-axis strain-gauge F/T for humanoid wrists and ankles.
+FT-SENS.KUNWEI.CHANGZHOU,offers,,turnkey,simulated,synthetic,,Sensor maker selling its own designs; no assembly-only service found.
+FT-SENS.ROBOTOUS.KR,unit_price_usd,,2500,simulated,synthetic,SE-25;PM-26,"No price found. Robotous sells low-cost capacitive 6-axis sensors; set near the Chinese brands' US retail ($2,944-3,999, SE-25) and below the Western strain-gauge class ($5,430-10,643)."
+FT-SENS.ROBOTOUS.KR,price_low_usd,,1500,simulated,synthetic,SE-25,Low end of the guess.
+FT-SENS.ROBOTOUS.KR,price_high_usd,,4000,simulated,synthetic,SE-25,High end of the guess.
+FT-SENS.ROBOTOUS.KR,price_year,,2026,simulated,synthetic,,Guess dated to the research date.
+FT-SENS.ROBOTOUS.KR,price_qty,,1,simulated,synthetic,,Single-unit guess.
+FT-SENS.ROBOTOUS.KR,price_basis,,estimate,simulated,synthetic,,Claude's guess.
+FT-SENS.ROBOTOUS.KR,price_terms,,unknown,simulated,synthetic,,No seller.
+FT-SENS.ROBOTOUS.KR,lead_time_weeks,,6,simulated,synthetic,,No lead time found; 6 weeks guessed.
+FT-SENS.ROBOTOUS.KR,capacity,,5000,simulated,synthetic,,"F/T sensors/yr, company-wide; guess."
+FT-SENS.ROBOTOUS.KR,spec_class,,capacitive-ft,simulated,synthetic,MO-49,"Assumed capacitive low-cost 6-axis (Robotous RFT line), from background knowledge."
+FT-SENS.ROBOTOUS.KR,offers,,turnkey,simulated,synthetic,,Sells finished sensors; no assembly-only service found.

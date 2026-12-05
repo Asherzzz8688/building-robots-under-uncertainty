@@ -1,0 +1,17 @@
+part,need,bought,spares,choice,company,country,path,spec_class,class_role,tier_start,unit_price,price_rule,price_label,time_rule,time_label
+AMR-BASE,10,10,0,AMR-BASE.OWN.BAY-AREA|C,Own plant (Bay Area),US,C,,,0,254.56,own plant: cost per unit,derived,own plant: batch days x batches per line,simulated
+AMR-CTRL,10,10,0,AMR-CTRL.OWN.BAY-AREA|C,Own plant (Bay Area),US,C,,,0,84.85,own plant: cost per unit,derived,own plant: batch days x batches per line,simulated
+AMR-MAST,10,10,0,AMR-MAST.OWN.BAY-AREA|C,Own plant (Bay Area),US,C,,,0,84.85,own plant: cost per unit,derived,own plant: batch days x batches per line,simulated
+AMR-POWER,10,10,0,AMR-POWER.OWN.BAY-AREA|C,Own plant (Bay Area),US,C,,,0,63.64,own plant: cost per unit,derived,own plant: batch days x batches per line,simulated
+BATT-PACK,10.8,23,12.2,BATT-PACK.EVE.HUIZHOU|T,EVE Energy,CN,T,,,23,369.333,site,simulated,site,simulated
+COMPUTE,10,10,0,COMPUTE.AAEON.TW|C,AAEON,TW,C,orin-system,reference,10,37.3094,make price: part_values:TW,simulated,part_values:*,simulated
+DRIVE-UNIT,20,20,0,DRIVE-UNIT.ZLTECH.SHENZHEN|T,ZLTECH (Shenzhen Zhongling),CN,T,,,1,260,site,sourced,site,sourced
+FRAME,1955,1955,0,FRAME.YIJIN.SHENZHEN|T,Yijin Solution,CN,T,welded-steel,reference,1955,4.5,site,simulated,part_values:CN,simulated
+HARNESS,40,40,0,HARNESS.CLOOM.MEDLEY|T,Cloom Tech,US,T,,,40,281.664,site,simulated,site,sourced
+SENSOR-HEAD,10,10,0,SENSOR-HEAD.ORBBEC.BAC-NINH|T,Orbbec,VN,T,,,10,1777.53,site,simulated,site,derived
+CASTER,40,40,0,CASTER.CARSUN.DONGGUAN|T,Dongguan Carsun Caster,CN,T,,,4,21.2,site,sourced,site,sourced
+PCBA,30,20,0,PCBA.PCBCART.SAMUT-PRAKAN|C,"PCBCart (Sota Electronics Co., Ltd.)",TH,C,,,5,13.59,make price: part_values:SEA,derived,site,sourced
+PCBA,30,10,0,PCBA.PCBWAY.SHENZHEN|C,PCBWay,CN,C,,,5,3.45,make price: site,derived,site,sourced
+SOC,10,10,0,SOC.NVIDIA-ORIN.SANTA-CLARA|T,NVIDIA (Jetson Orin modules),US,T,orin-class,reference,1,999,site,sourced,site,sourced
+CHIP,90,90,0,CHIP.GIGADEVICE.BEIJING|T,GigaDevice Semiconductor,CN,T,,,30,1.0158,site,sourced,site,simulated
+POWER-SEMI,60,60,0,POWER-SEMI.NCE-POWER.WUXI|T,Wuxi NCE Power Semiconductor,CN,T,si-mosfet-lv,reference,30,0.4048,site,sourced,site,simulated

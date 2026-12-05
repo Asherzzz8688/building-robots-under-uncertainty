@@ -1,0 +1,38 @@
+{
+  "HUM-10": {
+    "run": "HUM-N10-D144-B800000-psi279.45-20261205-025529",
+    "expected_cost": 877267.9313425887,
+    "half95": 1647.586720958865,
+    "p_late": 0.8590000000000165,
+    "mean_days_late": 34.01942071636116,
+    "expedite_mean": 211.22027609803393,
+    "new_duty_mean": 22715.904614183128,
+    "first_cost": 817469.1220341966,
+    "saved_expected_cost": 877267.9313425887,
+    "matches_saved_run": true
+  },
+  "COB-10": {
+    "run": "COB-N10-D78-B250000-psi96.95-20261205-033358",
+    "expected_cost": 181124.9632683987,
+    "half95": 343.16972816639696,
+    "p_late": 0.47360000000005165,
+    "mean_days_late": 8.775795946052035,
+    "expedite_mean": 28.112613029781507,
+    "new_duty_mean": 1.3380268000001034,
+    "first_cost": 181842.08581649102,
+    "saved_expected_cost": 181124.9632683987,
+    "matches_saved_run": true
+  },
+  "AMR-10": {
+    "run": "AMR-N10-D100-B250000-psi65.75-20261205-025650",
+    "expected_cost": 169308.3835422337,
+    "half95": 449.46924297038083,
+    "p_late": 0.5568000000000498,
+    "mean_days_late": 18.054063104354608,
+    "expedite_mean": 76.95819735768204,
+    "new_duty_mean": 43.95520883598344,
+    "first_cost": 162476.40283529792,
+    "saved_expected_cost": 169308.3835422337,
+    "matches_saved_run": true
+  }
+}

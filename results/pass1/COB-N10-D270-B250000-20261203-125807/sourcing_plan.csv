@@ -1,0 +1,16 @@
+part,need,bought,spares,choice,company,country,path,spec_class,class_role,tier_start,unit_price,price_rule,price_label,time_rule,time_label
+COB-ARM,10,10,0,COB-ARM.OWN.BAY-AREA|C,Own plant (Bay Area),US,C,,,0,212.13,own plant: cost per unit,derived,own plant: batch days x batches per line,simulated
+COB-CTRL,10,10,0,COB-CTRL.OWN.BAY-AREA|C,Own plant (Bay Area),US,C,,,0,127.28,own plant: cost per unit,derived,own plant: batch days x batches per line,simulated
+COB-PENDANT,10,10,0,COB-PENDANT.OWN.BAY-AREA|C,Own plant (Bay Area),US,C,,,0,42.43,own plant: cost per unit,derived,own plant: batch days x batches per line,simulated
+COB-WRIST,10,10,0,COB-WRIST.OWN.BAY-AREA|C,Own plant (Bay Area),US,C,,,0,42.43,own plant: cost per unit,derived,own plant: batch days x batches per line,simulated
+ACT-ROT,60,60,0,ACT-ROT.LEADERDRIVE.SUZHOU|T,Leaderdrive (Suzhou Green Harmonic),CN,T,,,10,720,site,sourced,site,simulated
+COMPUTE,10,10,0,COMPUTE.AAEON.TW|C,AAEON,TW,C,orin-system,reference,10,37.3094,make price: part_values:TW,simulated,part_values:*,simulated
+FRAME,70,70,0,FRAME.OWN.BAY-AREA|C,Own plant (Bay Area),US,C,machined-al,reference,0,8.06,own plant: cost per unit,derived,own plant: batch days x batches per line,simulated
+HARNESS,20,20,0,HARNESS.CLOOM.MEDLEY|T,Cloom Tech,US,T,,,20,345.893,site,simulated,site,sourced
+FT-SENS,10,10,0,FT-SENS.KELI.NINGBO|T,Keli Sensing,CN,T,cn-humanoid-ft,alternative,10,1196,site,sourced,site,simulated
+PCBA,50,40,0,PCBA.PCBCART.SAMUT-PRAKAN|C,"PCBCart (Sota Electronics Co., Ltd.)",TH,C,,,5,13.59,make price: part_values:SEA,derived,site,sourced
+PCBA,50,10,0,PCBA.PCBWAY.SHENZHEN|C,PCBWay,CN,C,,,5,3.45,make price: site,derived,site,sourced
+SOC,10,10,0,SOC.NVIDIA-ORIN.SANTA-CLARA|T,NVIDIA (Jetson Orin modules),US,T,orin-class,reference,1,999,site,sourced,site,sourced
+STRUCT,116,116,0,STRUCT.FICTIV.SAN-FRANCISCO|T,Fictiv (MISUMI),US,T,,,116,371.921,factory gate: delivered price less truck freight $0.78,simulated,site,sourced
+CHIP,150,160,10,CHIP.GIGADEVICE.BEIJING|T,GigaDevice Semiconductor,CN,T,,,160,0.887,site,sourced,site,simulated
+POWER-SEMI,100,100,0,POWER-SEMI.NCE-POWER.WUXI|T,Wuxi NCE Power Semiconductor,CN,T,si-mosfet-lv,reference,100,0.3303,site,sourced,site,simulated

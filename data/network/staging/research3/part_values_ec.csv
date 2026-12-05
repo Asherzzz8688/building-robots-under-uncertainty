@@ -1,0 +1,36 @@
+part_id,region,field,value,low,high,unit,year,qty,volume,data_kind,confidence,source_ref,note
+PCBA,MX,make_price_usd,22.64,12.34,41.53,USD per board,2026,25,25 boards per design,simulated,synthetic,PE-10;PE-11,"No Mexican price found. Mexican labour is about 20% below China (PE-10), but setup fees and overhead are North American. Geometric mean of the CN ($12.34) and US ($41.53) values. Fills the round-1 blank."
+PCBA,MX,price_usd,88.14,72.92,106.54,USD per board,2026,25,25 boards per design,simulated,synthetic,PE-10;PE-11,Turnkey reference board. Geometric mean of the CN ($72.92) and US ($106.54) values. Fills the round-1 blank.
+PCBA,MX,make_weeks,1.5,0.1,4.0,weeks,2026,25,10-50 boards,simulated,synthetic,PE-11,"Between CN (1.0) and US (2.1); Pentalogix assembles from 24 h, quick-turn 3-4 weeks incl. materials (PE-11)."
+PCBA,CN,make_price_usd,5.95,,,USD per board,2026,1000,"1,000 boards",derived,estimate,PE-7,"Assembly only at 1,000 boards: $0.048 per placement (China, incl. QC and NRE) x 124 placements."
+PCBA,SEA,make_price_usd,6.99,,,USD per board,2026,1000,"1,000 boards",derived,estimate,PE-7;PE-12,China rate x 1.175 (SE Asia +15-20%).
+PCBA,US,make_price_usd,22.94,,,USD per board,2026,1000,"1,000 boards",derived,estimate,PE-7,$0.185 per placement (US) x 124.
+PCBA,MX,make_price_usd,11.68,,,USD per board,2026,1000,"1,000 boards",simulated,synthetic,PE-7;PE-10,"Geometric mean of CN and US at 1,000."
+PCBA,CN,price_usd,52.93,,,USD per board,2026,1000,"1,000 boards",sourced,medium,PE-7,"Altium China turnkey subtotal per board at 1,000 units (components incl. 15% EMS markup, PCB, assembly), before duty and freight."
+PCBA,US,price_usd,77.34,,,USD per board,2026,1000,"1,000 boards",sourced,medium,PE-7,"Altium US full-turnkey subtotal per board at 1,000 units."
+PCBA,SEA,price_usd,53.97,,,USD per board,2026,1000,"1,000 boards",derived,estimate,PE-7;PE-12,China turnkey with the SEA assembly rate swapped in (+$1.04).
+PCBA,MX,price_usd,63.98,,,USD per board,2026,1000,"1,000 boards",simulated,synthetic,PE-7,"Geometric mean of CN and US at 1,000."
+PCBA,CN,setup_usd,130,30,230,USD per order,2026,25,per board design,derived,estimate,PE-9;PE-1,Stencil $30-80 + NRE $0-150 (midpoints). JLCPCB reference board $104.83 per order (PE-1).
+PCBA,SEA,setup_usd,130,30,230,USD per order,2026,25,per board design,derived,estimate,PE-9,"PCBCart (Thailand) fees: stencil $30-80 + NRE $0-150, midpoints."
+PCBA,US,setup_usd,350,200,500,USD per order,2026,25,per board design,sourced,medium,PE-8,Western setup $200-500 (midpoint).
+PCBA,MX,setup_usd,250,130,500,USD per order,2026,25,per board design,simulated,synthetic,PE-8;PE-9,Between CN and US.
+SOC,*,make_weeks,2,1,3,weeks,2026,1000,"1,000 modules",simulated,synthetic,PE-2;TM-10,"Consigned SoM build (SoC + LPDDR5X + PMIC on a 10-12-layer HDI board, X-ray, burn-in): board assembly 1-2 weeks (PCBA make_weeks) plus test."
+SOC,CN,make_price_usd,57.6,,,USD per module,2026,1000,"1,000 modules",simulated,synthetic,PE-7;PE-12,"Assumed 800 placements and a 1.5x factor for HDI, BGA and X-ray: $0.048 per placement x 800 x 1.5. The SoC die itself (CHIP) is not for sale to third parties."
+SOC,SEA,make_price_usd,67.68,,,USD per module,2026,1000,"1,000 modules",simulated,synthetic,PE-7;PE-12,"Assumed 800 placements and a 1.5x factor for HDI, BGA and X-ray: $0.048 x 1.175 per placement x 800 x 1.5. The SoC die itself (CHIP) is not for sale to third parties."
+SOC,US,make_price_usd,222.0,,,USD per module,2026,1000,"1,000 modules",simulated,synthetic,PE-7;PE-12,"Assumed 800 placements and a 1.5x factor for HDI, BGA and X-ray: $0.185 per placement x 800 x 1.5. The SoC die itself (CHIP) is not for sale to third parties."
+COMPUTE,*,make_weeks,1.5,1,2,weeks,2026,100,"10-1,000 units",simulated,synthetic,PE-2;TM-8,"Consigned build: mount the supplied module on the supplied carrier, thermal, enclosure, flash, burn-in. PCBA make 1 week + 0.5 week test."
+COMPUTE,US,make_price_usd,63.64,,,USD per unit,2026,100,"10-1,000 units",derived,estimate,TM-1;TM-2,"1.5 h of electronic-assembler labour at $28.36/h (Bay Area, TM-1) x 1.496 benefit load (TM-2). Hours assumed."
+COMPUTE,CN,make_price_usd,16.53,,,USD per unit,2026,100,"10-1,000 units",derived,estimate,TM-1;TM-2;PE-7,"US value / 3.85 (Altium US vs China assembly cost ratio, PE-7)."
+COMPUTE,TW,make_price_usd,31.82,,,USD per unit,2026,100,"10-1,000 units",simulated,synthetic,PE-7,Between CN and US; guess half the US value.
+DRIVER,*,make_weeks,1.5,1,2.5,weeks,2026,25,"10-1,000 boards",simulated,synthetic,PE-2;TM-10,Board assembly as PCBA (1-2 weeks) + 0.5 week functional test and calibration.
+DRIVER,CN,make_price_usd,13.84,,,USD per board,2026,25,25 boards,derived,estimate,PE-7;PE-9;PE-8,About 150 placements assumed: $0.048 x 150 x 1.20 small-batch premium + $130 setup / 25.
+DRIVER,SEA,make_price_usd,15.35,,,USD per board,2026,25,25 boards,derived,estimate,PE-7;PE-9;PE-8,About 150 placements assumed: $0.048 x 1.175 x 150 x 1.20 small-batch premium + $130 setup / 25.
+DRIVER,US,make_price_usd,47.3,,,USD per board,2026,25,25 boards,derived,estimate,PE-7;PE-9;PE-8,About 150 placements assumed: $0.185 x 150 x 1.20 small-batch premium + $350 setup / 25.
+BMS,*,make_weeks,1.5,1,2.5,weeks,2026,25,"10-1,000 boards",simulated,synthetic,PE-2;TM-10,Board assembly as PCBA (1-2 weeks) + 0.5 week functional test and calibration.
+BMS,CN,make_price_usd,13.84,,,USD per board,2026,25,25 boards,derived,estimate,PE-7;PE-9;PE-8,About 150 placements assumed: $0.048 x 150 x 1.20 small-batch premium + $130 setup / 25.
+BMS,SEA,make_price_usd,15.35,,,USD per board,2026,25,25 boards,derived,estimate,PE-7;PE-9;PE-8,About 150 placements assumed: $0.048 x 1.175 x 150 x 1.20 small-batch premium + $130 setup / 25.
+BMS,US,make_price_usd,47.3,,,USD per board,2026,25,25 boards,derived,estimate,PE-7;PE-9;PE-8,About 150 placements assumed: $0.185 x 150 x 1.20 small-batch premium + $350 setup / 25.
+BMS,*,price_usd,25.2,,,USD each,2026,1000,"1,000 boards",derived,estimate,EC-8;PE-7,"At 1,000: BQ76952 AFE $3.43 at 1,000 (EC-8) + $30 board x 0.726 (CN turnkey board price 1,000 vs 25, PE-7). Pilot basis (10 units) is $34.54."
+CHIP,CN,price_usd,0.8358,0.8094,1.3676,USD each,2026,480,480 units,sourced,medium,CH-6,"GigaDevice GD32F303RCT6 (Cortex-M4 MCU) at LCSC, read in the user's Chrome, 2 Dec 2026. Chinese MCU class."
+POWER-SEMI,CN,price_usd,0.2983,0.277,0.6057,USD each,2026,500,500 units,sourced,low,EC-11,"NCE Power NCEP0178AK 100 V MOSFET at JLCPCB/LCSC, undated snapshot. Chinese class."
+POWER-SEMI,*,lead_time_weeks,26,8,78,weeks,2026,500,500 units,derived,estimate,PE-16;PE-17;PE-18;PE-20;EC-14,"Median DigiKey manufacturer lead time over five power parts (8, 16, 26, 27, 78 weeks)."

@@ -1,0 +1,35 @@
+{
+  "RP": 781723.8532109488,
+  "RP_out": 772404.3201059705,
+  "RP_out_half95": 1147.601583437492,
+  "EV": 672346.7727827554,
+  "EEV_in": 804577.9813598851,
+  "EEV_out": 804597.8721888827,
+  "VSS_out": 32193.55208291218,
+  "RP_in": 774522.6497284982,
+  "VSS_in": 30055.331631386885,
+  "WS": 759269.3304249428,
+  "EVPI": 22454.522786005982,
+  "pass1": {
+    "status": "optimal",
+    "first_cost": 817469.1220341966,
+    "out_mean": 877267.9313425887,
+    "out_half95": 1647.586720958865,
+    "over_budget": {
+      "W2": 5676.763154509361,
+      "W3": 43836.61291262519,
+      "W4": 37916.31554291083,
+      "W5": 114236.01505914237
+    }
+  },
+  "robust": [
+    {
+      "gamma": 0,
+      "status": "infeasible",
+      "first_cost": null,
+      "out_mean": null,
+      "why": "budget",
+      "why_text": "the budget: plans on time with 0 bad case(s) exist, but none fits the budget of $800,000 at the mean duty (D-060); the cheapest costs $817,469 on average ($778,482 in W0, $793,587 in W1, $805,677 in W2, $843,837 in W3, $837,916 in W4, $914,236 in W5)"
+    }
+  ]
+}

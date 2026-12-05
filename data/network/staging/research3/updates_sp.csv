@@ -1,0 +1,481 @@
+node_id,field,old_value,new_value,data_kind,confidence,source_ref,note
+BATT-PACK.EVE.HUIZHOU,price_qty,,1000000,simulated,synthetic,EL-130,"Market average at EV/ESS contract scale; the source gives no lot size. 1,000,000 kWh (1 GWh) is Claude's stand-in for that scale. Do not read it as a quote for a pilot order. Unit: kWh."
+BATT-PACK.EVE.HUIZHOU,price_basis,,market,sourced,low,EL-130,"BNEF / TrendForce regional average, as noted in suppliers.csv (EV-scale benchmark, not a maker quote)."
+BATT-PACK.EVE.HUIZHOU,price_terms,,unknown,simulated,synthetic,EL-130,Benchmark does not state delivery terms. China domestic prices were shown ex-VAT in the file; freight and import duty are not included.
+BATT-PACK.BAK.CN,price_qty,,1000000,simulated,synthetic,EL-130,"Market average at EV/ESS contract scale; the source gives no lot size. 1,000,000 kWh (1 GWh) is Claude's stand-in for that scale. Do not read it as a quote for a pilot order. Unit: kWh."
+BATT-PACK.BAK.CN,price_basis,,market,sourced,low,EL-130,"BNEF / TrendForce regional average, as noted in suppliers.csv (EV-scale benchmark, not a maker quote)."
+BATT-PACK.BAK.CN,price_terms,,unknown,simulated,synthetic,EL-130,Benchmark does not state delivery terms. China domestic prices were shown ex-VAT in the file; freight and import duty are not included.
+BATT-PACK.INVENTUS.MY,price_qty,,1000000,simulated,synthetic,EL-130,"Market average at EV/ESS contract scale; the source gives no lot size. 1,000,000 kWh (1 GWh) is Claude's stand-in for that scale. Do not read it as a quote for a pilot order. Unit: kWh."
+BATT-PACK.INVENTUS.MY,price_basis,,market,sourced,low,EL-130,"BNEF / TrendForce regional average, as noted in suppliers.csv (EV-scale benchmark, not a maker quote)."
+BATT-PACK.INVENTUS.MY,price_terms,,unknown,simulated,synthetic,EL-130,Benchmark does not state delivery terms. China domestic prices were shown ex-VAT in the file; freight and import duty are not included.
+BATT-PACK.INVENTUS.MANAUS,price_qty,,1000000,simulated,synthetic,EL-130,"Market average at EV/ESS contract scale; the source gives no lot size. 1,000,000 kWh (1 GWh) is Claude's stand-in for that scale. Do not read it as a quote for a pilot order. Unit: kWh."
+BATT-PACK.INVENTUS.MANAUS,price_basis,,market,sourced,low,EL-130,"BNEF / TrendForce regional average, as noted in suppliers.csv (EV-scale benchmark, not a maker quote)."
+BATT-PACK.INVENTUS.MANAUS,price_terms,,unknown,simulated,synthetic,EL-130,Benchmark does not state delivery terms. China domestic prices were shown ex-VAT in the file; freight and import duty are not included.
+BATT-PACK.GREEN-CUBES.KOKOMO,price_qty,,1000000,simulated,synthetic,EL-130,"Market average at EV/ESS contract scale; the source gives no lot size. 1,000,000 kWh (1 GWh) is Claude's stand-in for that scale. Do not read it as a quote for a pilot order. Unit: kWh."
+BATT-PACK.GREEN-CUBES.KOKOMO,price_basis,,estimate,derived,estimate,EL-130,"Existing value is a regional ratio applied to a China market price (see suppliers.csv note), so it is an estimate, not a quote."
+BATT-PACK.GREEN-CUBES.KOKOMO,price_terms,,unknown,simulated,synthetic,EL-130,Benchmark does not state delivery terms. China domestic prices were shown ex-VAT in the file; freight and import duty are not included.
+BATT-PACK.INVENTUS.WOODRIDGE,price_qty,,1000000,simulated,synthetic,EL-130,"Market average at EV/ESS contract scale; the source gives no lot size. 1,000,000 kWh (1 GWh) is Claude's stand-in for that scale. Do not read it as a quote for a pilot order. Unit: kWh."
+BATT-PACK.INVENTUS.WOODRIDGE,price_basis,,estimate,derived,estimate,EL-130,"Existing value is a regional ratio applied to a China market price (see suppliers.csv note), so it is an estimate, not a quote."
+BATT-PACK.INVENTUS.WOODRIDGE,price_terms,,unknown,simulated,synthetic,EL-130,Benchmark does not state delivery terms. China domestic prices were shown ex-VAT in the file; freight and import duty are not included.
+BATT-PACK.INVENTUS.TIJUANA,price_qty,,1000000,simulated,synthetic,EL-130,"Market average at EV/ESS contract scale; the source gives no lot size. 1,000,000 kWh (1 GWh) is Claude's stand-in for that scale. Do not read it as a quote for a pilot order. Unit: kWh."
+BATT-PACK.INVENTUS.TIJUANA,price_basis,,estimate,derived,estimate,EL-130,"Existing value is a regional ratio applied to a China market price (see suppliers.csv note), so it is an estimate, not a quote."
+BATT-PACK.INVENTUS.TIJUANA,price_terms,,unknown,simulated,synthetic,EL-130,Benchmark does not state delivery terms. China domestic prices were shown ex-VAT in the file; freight and import duty are not included.
+BATT-PACK.BMZ.KARLSTEIN,price_qty,,1000000,simulated,synthetic,EL-130,"Market average at EV/ESS contract scale; the source gives no lot size. 1,000,000 kWh (1 GWh) is Claude's stand-in for that scale. Do not read it as a quote for a pilot order. Unit: kWh."
+BATT-PACK.BMZ.KARLSTEIN,price_basis,,estimate,derived,estimate,EL-130,"Existing value is a regional ratio applied to a China market price (see suppliers.csv note), so it is an estimate, not a quote."
+BATT-PACK.BMZ.KARLSTEIN,price_terms,,unknown,simulated,synthetic,EL-130,Benchmark does not state delivery terms. China domestic prices were shown ex-VAT in the file; freight and import duty are not included.
+CELL-NMC.CATL.NINGDE,price_qty,,1000000,simulated,synthetic,MA-42,"Market average at EV/ESS contract scale; the source gives no lot size. 1,000,000 kWh (1 GWh) is Claude's stand-in for that scale. Do not read it as a quote for a pilot order. Unit: kWh."
+CELL-NMC.CATL.NINGDE,price_basis,,market,sourced,medium,MA-42,"BNEF / TrendForce regional average, as noted in suppliers.csv (EV-scale benchmark, not a maker quote)."
+CELL-NMC.CATL.NINGDE,price_terms,,unknown,simulated,synthetic,MA-42,Benchmark does not state delivery terms. China domestic prices were shown ex-VAT in the file; freight and import duty are not included.
+CELL-NMC.LGES.QUEEN-CREEK,price_qty,,1000000,simulated,synthetic,MA-42;MA-5,"Market average at EV/ESS contract scale; the source gives no lot size. 1,000,000 kWh (1 GWh) is Claude's stand-in for that scale. Do not read it as a quote for a pilot order. Unit: kWh."
+CELL-NMC.LGES.QUEEN-CREEK,price_basis,,estimate,derived,estimate,MA-42;MA-5,"Existing value is a regional ratio applied to a China market price (see suppliers.csv note), so it is an estimate, not a quote."
+CELL-NMC.LGES.QUEEN-CREEK,price_terms,,unknown,simulated,synthetic,MA-42;MA-5,Benchmark does not state delivery terms. China domestic prices were shown ex-VAT in the file; freight and import duty are not included.
+CELL-NMC.PANASONIC.SPARKS,price_qty,,1000000,simulated,synthetic,MA-42;MA-5,"Market average at EV/ESS contract scale; the source gives no lot size. 1,000,000 kWh (1 GWh) is Claude's stand-in for that scale. Do not read it as a quote for a pilot order. Unit: kWh."
+CELL-NMC.PANASONIC.SPARKS,price_basis,,estimate,derived,estimate,MA-42;MA-5,"Existing value is a regional ratio applied to a China market price (see suppliers.csv note), so it is an estimate, not a quote."
+CELL-NMC.PANASONIC.SPARKS,price_terms,,unknown,simulated,synthetic,MA-42;MA-5,Benchmark does not state delivery terms. China domestic prices were shown ex-VAT in the file; freight and import duty are not included.
+CELL-NMC.LGES.WROCLAW,price_qty,,1000000,simulated,synthetic,MA-42;MA-5,"Market average at EV/ESS contract scale; the source gives no lot size. 1,000,000 kWh (1 GWh) is Claude's stand-in for that scale. Do not read it as a quote for a pilot order. Unit: kWh."
+CELL-NMC.LGES.WROCLAW,price_basis,,estimate,derived,estimate,MA-42;MA-5,"Existing value is a regional ratio applied to a China market price (see suppliers.csv note), so it is an estimate, not a quote."
+CELL-NMC.LGES.WROCLAW,price_terms,,unknown,simulated,synthetic,MA-42;MA-5,Benchmark does not state delivery terms. China domestic prices were shown ex-VAT in the file; freight and import duty are not included.
+CELL-LFP.CATL.NINGDE,price_qty,,1000000,simulated,synthetic,MA-42,"Market average at EV/ESS contract scale; the source gives no lot size. 1,000,000 kWh (1 GWh) is Claude's stand-in for that scale. Do not read it as a quote for a pilot order. Unit: kWh."
+CELL-LFP.CATL.NINGDE,price_basis,,market,sourced,medium,MA-42,"BNEF / TrendForce regional average, as noted in suppliers.csv (EV-scale benchmark, not a maker quote)."
+CELL-LFP.CATL.NINGDE,price_terms,,unknown,simulated,synthetic,MA-42,Benchmark does not state delivery terms. China domestic prices were shown ex-VAT in the file; freight and import duty are not included.
+CELL-LFP.EVE.JINGMEN,price_qty,,1000000,simulated,synthetic,MA-42,"Market average at EV/ESS contract scale; the source gives no lot size. 1,000,000 kWh (1 GWh) is Claude's stand-in for that scale. Do not read it as a quote for a pilot order. Unit: kWh."
+CELL-LFP.EVE.JINGMEN,price_basis,,market,sourced,low,MA-42,"BNEF / TrendForce regional average, as noted in suppliers.csv (EV-scale benchmark, not a maker quote)."
+CELL-LFP.EVE.JINGMEN,price_terms,,unknown,simulated,synthetic,MA-42,Benchmark does not state delivery terms. China domestic prices were shown ex-VAT in the file; freight and import duty are not included.
+CELL-LFP.LGES.HOLLAND,price_qty,,1000000,simulated,synthetic,MA-42;MA-5,"Market average at EV/ESS contract scale; the source gives no lot size. 1,000,000 kWh (1 GWh) is Claude's stand-in for that scale. Do not read it as a quote for a pilot order. Unit: kWh."
+CELL-LFP.LGES.HOLLAND,price_basis,,estimate,derived,estimate,MA-42;MA-5,"Existing value is a regional ratio applied to a China market price (see suppliers.csv note), so it is an estimate, not a quote."
+CELL-LFP.LGES.HOLLAND,price_terms,,unknown,simulated,synthetic,MA-42;MA-5,Benchmark does not state delivery terms. China domestic prices were shown ex-VAT in the file; freight and import duty are not included.
+CELL-LFP.FORD-BLUEOVAL.MARSHALL,price_qty,,1000000,simulated,synthetic,MA-42;MA-5,"Market average at EV/ESS contract scale; the source gives no lot size. 1,000,000 kWh (1 GWh) is Claude's stand-in for that scale. Do not read it as a quote for a pilot order. Unit: kWh."
+CELL-LFP.FORD-BLUEOVAL.MARSHALL,price_basis,,estimate,derived,estimate,MA-42;MA-5,"Existing value is a regional ratio applied to a China market price (see suppliers.csv note), so it is an estimate, not a quote."
+CELL-LFP.FORD-BLUEOVAL.MARSHALL,price_terms,,unknown,simulated,synthetic,MA-42;MA-5,Benchmark does not state delivery terms. China domestic prices were shown ex-VAT in the file; freight and import duty are not included.
+CELL-NMC.SAMSUNG-SDI.SEREMBAN,price_qty,,0.9,derived,estimate,PP-13,Battery Junction 50-99 tier ($7.15/cell) x 50 cells x 18.0 Wh (5.0 Ah x 3.6 V) = 0.9 kWh.
+CELL-NMC.SAMSUNG-SDI.SEREMBAN,price_basis,,distributor,sourced,low,PP-13,"US distributor (Battery Junction) tier price, read via snippet in round 1."
+CELL-NMC.SAMSUNG-SDI.SEREMBAN,price_terms,,duty-paid,sourced,low,PP-13;PP-31,"US distributor stock of an imported cell: landed in the US, duty and margin included; shipping to the buyer extra."
+CELL-NMC.MOLICEL.TAINAN,price_qty,,9.72,derived,estimate,PP-12,Batteries in a Flash 600+ tier ($13.00/cell) x 600 cells x 16.2 Wh (4.5 Ah x 3.6 V) = 9.72 kWh.
+CELL-NMC.MOLICEL.TAINAN,price_basis,,distributor,sourced,low,PP-12,"US distributor tier price (read directly in round 1, in stock)."
+CELL-NMC.MOLICEL.TAINAN,price_terms,,duty-paid,sourced,low,PP-12;PP-31,"US distributor stock: landed, duty and margin included."
+CABLE.IGUS.COLOGNE,price_qty,,4.925,derived,estimate,PP-8,TME 50 m tier ($50.00/m) x 0.0985 kg/m gross (TME sales-unit weight) = 4.925 kg.
+CABLE.IGUS.COLOGNE,price_basis,,distributor,sourced,low,PP-8,"TME (EU distributor) tier price, chainflex CFROBOT8.049."
+CABLE.IGUS.COLOGNE,price_terms,,exw,simulated,synthetic,PP-8,"Distributor stock price, shipping and VAT charged on top (assumed; TME page not re-read). Made in Germany, sold from EU stock: no import duty inside the EU."
+STRUCT.MINTH.CN,unit_price_usd,,20,simulated,synthetic,SP-25;PM-24;SP-35,"Cast + machined structural part, $/kg, at ~1,000 robot sets. China aluminium die-casting plus CNC finishing; Minth is a high-volume auto-body supplier, so the China base is used. Anchors: die castings alone $2.5-5/kg (standard) and $3-8/kg (SP-25, snippet); machining of bores and faces adds roughly as much again for robot parts; CICC's mature-volume humanoid structural content is RMB 6,000/21 kg = $43/kg (PM-24), which also covers machined precision parts."
+STRUCT.MINTH.CN,price_low_usd,,12,simulated,synthetic,SP-25;PM-24;SP-35,Low end of the same reasoning.
+STRUCT.MINTH.CN,price_high_usd,,43,simulated,synthetic,SP-25;PM-24;SP-35,High end of the same reasoning.
+STRUCT.MINTH.CN,price_year,,2026,simulated,synthetic,SP-25;PM-24;SP-35,Year of the anchors used.
+STRUCT.MINTH.CN,price_qty,,21000,simulated,synthetic,SP-25;PM-24;SP-35,"21,000 kg = 1,000 humanoid structure sets x 21 kg. Die-cast and thixomoulded prices only make sense at volume; below ~500 sets the die cost dominates (see setup_usd)."
+STRUCT.MINTH.CN,price_basis,,estimate,simulated,synthetic,SP-25;PM-24;SP-35,"Best guess, not a quote."
+STRUCT.MINTH.CN,price_terms,,exw,simulated,synthetic,SP-25;PM-24;SP-35,Terms assumed (factory gate unless stated).
+STRUCT.MINTH.CN,moq,,10000,simulated,synthetic,SP-25;SP-26,kg; about 500 humanoid sets per order. Die-casters quote per annual volume; small batches are 'negotiable' at best (SP-26). Claude's guess.
+STRUCT.MINTH.CN,setup_usd,,500000,simulated,synthetic,SP-25,"One-time die set for a humanoid structure: ~20 cast part numbers x ~$25k per die (dies run $10k-80k, SP-25 snippet). A cobot arm needs ~8 dies (~$200k). Paid once per design, not per order."
+STRUCT.MINTH.CN,lead_time_weeks,,6,simulated,synthetic,SP-26,"Production lead time with dies already made (~6 weeks). First order needs die build and T1 samples first: add 10-14 weeks (Claude's estimate; a Chinese caster quotes 5-6 weeks from drawing to first article for permanent-mould gravity casting, SP-26, and HPDC dies take longer)."
+STRUCT.MINTH.CN,capacity,,50000000,simulated,synthetic,,"Company-level aluminium/structural parts, simulated: Minth revenue is of order RMB 20+ bn; ~50 kt/yr of aluminium parts assumed. Robot share would be small. Unit: kg/yr."
+STRUCT.MINTH.CN,offers,,turnkey,simulated,synthetic,,Die-casters buy their own alloy (usually with a metal-price pass-through); taking customer-supplied aluminium is not usual. Guess.
+STRUCT.LIZHONG.CN,unit_price_usd,,25,simulated,synthetic,SP-25;PM-24;SP-35,"Cast + machined structural part, $/kg, at ~1,000 robot sets. Magnesium parts (Xinbo): Mg alloy RMB 19,200/t = $2.89/kg (SP-35) costs about the same per kg as aluminium, but Mg parts are bulkier per kg and thixo/Mg die-casting runs slower; +25% on the China aluminium base. Anchors: die castings alone $2.5-5/kg (standard) and $3-8/kg (SP-25, snippet); machining of bores and faces adds roughly as much again for robot parts; CICC's mature-volume humanoid structural content is RMB 6,000/21 kg = $43/kg (PM-24), which also covers machined precision parts."
+STRUCT.LIZHONG.CN,price_low_usd,,15,simulated,synthetic,SP-25;PM-24;SP-35,Low end of the same reasoning.
+STRUCT.LIZHONG.CN,price_high_usd,,43,simulated,synthetic,SP-25;PM-24;SP-35,High end of the same reasoning.
+STRUCT.LIZHONG.CN,price_year,,2026,simulated,synthetic,SP-25;PM-24;SP-35,Year of the anchors used.
+STRUCT.LIZHONG.CN,price_qty,,21000,simulated,synthetic,SP-25;PM-24;SP-35,"21,000 kg = 1,000 humanoid structure sets x 21 kg. Die-cast and thixomoulded prices only make sense at volume; below ~500 sets the die cost dominates (see setup_usd)."
+STRUCT.LIZHONG.CN,price_basis,,estimate,simulated,synthetic,SP-25;PM-24;SP-35,"Best guess, not a quote."
+STRUCT.LIZHONG.CN,price_terms,,exw,simulated,synthetic,SP-25;PM-24;SP-35,Terms assumed (factory gate unless stated).
+STRUCT.LIZHONG.CN,moq,,10000,simulated,synthetic,SP-25;SP-26,kg; about 500 humanoid sets per order. Die-casters quote per annual volume; small batches are 'negotiable' at best (SP-26). Claude's guess.
+STRUCT.LIZHONG.CN,setup_usd,,500000,simulated,synthetic,SP-25,"One-time die set for a humanoid structure: ~20 cast part numbers x ~$25k per die (dies run $10k-80k, SP-25 snippet). A cobot arm needs ~8 dies (~$200k). Paid once per design, not per order."
+STRUCT.LIZHONG.CN,lead_time_weeks,,6,simulated,synthetic,SP-26,"Production lead time with dies already made (~6 weeks). First order needs die build and T1 samples first: add 10-14 weeks (Claude's estimate; a Chinese caster quotes 5-6 weeks from drawing to first article for permanent-mould gravity casting, SP-26, and HPDC dies take longer)."
+STRUCT.LIZHONG.CN,capacity,,5000000,simulated,synthetic,,Simulated: ~5 kt/yr of magnesium parts at Xinbo (company-level guess from its role as a Mg alloy and parts maker). Site not confirmed. Unit: kg/yr.
+STRUCT.LIZHONG.CN,offers,,turnkey,simulated,synthetic,,Die-casters buy their own alloy (usually with a metal-price pass-through); taking customer-supplied aluminium is not usual. Guess.
+STRUCT.WULING-ZHUOTONG.CHONGQING,unit_price_usd,,25,simulated,synthetic,SP-25;PM-24;SP-35,"Cast + machined structural part, $/kg, at ~1,000 robot sets. Thixomoulded magnesium robot frames (Yizumi machines): +25% on the China aluminium die-cast base, as for Lizhong. Anchors: die castings alone $2.5-5/kg (standard) and $3-8/kg (SP-25, snippet); machining of bores and faces adds roughly as much again for robot parts; CICC's mature-volume humanoid structural content is RMB 6,000/21 kg = $43/kg (PM-24), which also covers machined precision parts."
+STRUCT.WULING-ZHUOTONG.CHONGQING,price_low_usd,,15,simulated,synthetic,SP-25;PM-24;SP-35,Low end of the same reasoning.
+STRUCT.WULING-ZHUOTONG.CHONGQING,price_high_usd,,43,simulated,synthetic,SP-25;PM-24;SP-35,High end of the same reasoning.
+STRUCT.WULING-ZHUOTONG.CHONGQING,price_year,,2026,simulated,synthetic,SP-25;PM-24;SP-35,Year of the anchors used.
+STRUCT.WULING-ZHUOTONG.CHONGQING,price_qty,,21000,simulated,synthetic,SP-25;PM-24;SP-35,"21,000 kg = 1,000 humanoid structure sets x 21 kg. Die-cast and thixomoulded prices only make sense at volume; below ~500 sets the die cost dominates (see setup_usd)."
+STRUCT.WULING-ZHUOTONG.CHONGQING,price_basis,,estimate,simulated,synthetic,SP-25;PM-24;SP-35,"Best guess, not a quote."
+STRUCT.WULING-ZHUOTONG.CHONGQING,price_terms,,exw,simulated,synthetic,SP-25;PM-24;SP-35,Terms assumed (factory gate unless stated).
+STRUCT.WULING-ZHUOTONG.CHONGQING,moq,,10000,simulated,synthetic,SP-25;SP-26,kg; about 500 humanoid sets per order. Die-casters quote per annual volume; small batches are 'negotiable' at best (SP-26). Claude's guess.
+STRUCT.WULING-ZHUOTONG.CHONGQING,setup_usd,,500000,simulated,synthetic,SP-25,"One-time die set for a humanoid structure: ~20 cast part numbers x ~$25k per die (dies run $10k-80k, SP-25 snippet). A cobot arm needs ~8 dies (~$200k). Paid once per design, not per order."
+STRUCT.WULING-ZHUOTONG.CHONGQING,lead_time_weeks,,6,simulated,synthetic,SP-26,"Production lead time with dies already made (~6 weeks). First order needs die build and T1 samples first: add 10-14 weeks (Claude's estimate; a Chinese caster quotes 5-6 weeks from drawing to first article for permanent-mould gravity casting, SP-26, and HPDC dies take longer)."
+STRUCT.WULING-ZHUOTONG.CHONGQING,capacity,,2000000,simulated,synthetic,,Simulated: a few thixomoulding cells; ~2 kt/yr of Mg parts at the site. First robot-frame delivery Aug 2026. Unit: kg/yr.
+STRUCT.WULING-ZHUOTONG.CHONGQING,offers,,turnkey,simulated,synthetic,,Die-casters buy their own alloy (usually with a metal-price pass-through); taking customer-supplied aluminium is not usual. Guess.
+STRUCT.XUSHENG.SALTILLO,unit_price_usd,,22,simulated,synthetic,SP-25;PM-24;SP-35,"Cast + machined structural part, $/kg, at ~1,000 robot sets. Mexico: China base x 1.1 (similar labour cost to China, PM-22/PM-23; newer plant, imported tooling and less scale). Anchors: die castings alone $2.5-5/kg (standard) and $3-8/kg (SP-25, snippet); machining of bores and faces adds roughly as much again for robot parts; CICC's mature-volume humanoid structural content is RMB 6,000/21 kg = $43/kg (PM-24), which also covers machined precision parts."
+STRUCT.XUSHENG.SALTILLO,price_low_usd,,14,simulated,synthetic,SP-25;PM-24;SP-35,Low end of the same reasoning.
+STRUCT.XUSHENG.SALTILLO,price_high_usd,,43,simulated,synthetic,SP-25;PM-24;SP-35,High end of the same reasoning.
+STRUCT.XUSHENG.SALTILLO,price_year,,2026,simulated,synthetic,SP-25;PM-24;SP-35,Year of the anchors used.
+STRUCT.XUSHENG.SALTILLO,price_qty,,21000,simulated,synthetic,SP-25;PM-24;SP-35,"21,000 kg = 1,000 humanoid structure sets x 21 kg. Die-cast and thixomoulded prices only make sense at volume; below ~500 sets the die cost dominates (see setup_usd)."
+STRUCT.XUSHENG.SALTILLO,price_basis,,estimate,simulated,synthetic,SP-25;PM-24;SP-35,"Best guess, not a quote."
+STRUCT.XUSHENG.SALTILLO,price_terms,,exw,simulated,synthetic,SP-25;PM-24;SP-35,Terms assumed (factory gate unless stated).
+STRUCT.XUSHENG.SALTILLO,moq,,10000,simulated,synthetic,SP-25;SP-26,kg; about 500 humanoid sets per order. Die-casters quote per annual volume; small batches are 'negotiable' at best (SP-26). Claude's guess.
+STRUCT.XUSHENG.SALTILLO,setup_usd,,500000,simulated,synthetic,SP-25,"One-time die set for a humanoid structure: ~20 cast part numbers x ~$25k per die (dies run $10k-80k, SP-25 snippet). A cobot arm needs ~8 dies (~$200k). Paid once per design, not per order."
+STRUCT.XUSHENG.SALTILLO,lead_time_weeks,,6,simulated,synthetic,SP-26,"Production lead time with dies already made (~6 weeks). First order needs die build and T1 samples first: add 10-14 weeks (Claude's estimate; a Chinese caster quotes 5-6 weeks from drawing to first article for permanent-mould gravity casting, SP-26, and HPDC dies take longer)."
+STRUCT.XUSHENG.SALTILLO,capacity,,10000000,simulated,synthetic,,Simulated: ~10 kt/yr aluminium castings at the Saltillo plant (Chinese-owned automotive die-caster). Unit: kg/yr.
+STRUCT.XUSHENG.SALTILLO,offers,,turnkey,simulated,synthetic,,Die-casters buy their own alloy (usually with a metal-price pass-through); taking customer-supplied aluminium is not usual. Guess.
+STRUCT.JINTUO.SAN-LUIS-POTOSI,unit_price_usd,,22,simulated,synthetic,SP-25;PM-24;SP-35,"Cast + machined structural part, $/kg, at ~1,000 robot sets. Mexico: China base x 1.1, as for Xusheng. Anchors: die castings alone $2.5-5/kg (standard) and $3-8/kg (SP-25, snippet); machining of bores and faces adds roughly as much again for robot parts; CICC's mature-volume humanoid structural content is RMB 6,000/21 kg = $43/kg (PM-24), which also covers machined precision parts."
+STRUCT.JINTUO.SAN-LUIS-POTOSI,price_low_usd,,14,simulated,synthetic,SP-25;PM-24;SP-35,Low end of the same reasoning.
+STRUCT.JINTUO.SAN-LUIS-POTOSI,price_high_usd,,43,simulated,synthetic,SP-25;PM-24;SP-35,High end of the same reasoning.
+STRUCT.JINTUO.SAN-LUIS-POTOSI,price_year,,2026,simulated,synthetic,SP-25;PM-24;SP-35,Year of the anchors used.
+STRUCT.JINTUO.SAN-LUIS-POTOSI,price_qty,,21000,simulated,synthetic,SP-25;PM-24;SP-35,"21,000 kg = 1,000 humanoid structure sets x 21 kg. Die-cast and thixomoulded prices only make sense at volume; below ~500 sets the die cost dominates (see setup_usd)."
+STRUCT.JINTUO.SAN-LUIS-POTOSI,price_basis,,estimate,simulated,synthetic,SP-25;PM-24;SP-35,"Best guess, not a quote."
+STRUCT.JINTUO.SAN-LUIS-POTOSI,price_terms,,exw,simulated,synthetic,SP-25;PM-24;SP-35,Terms assumed (factory gate unless stated).
+STRUCT.JINTUO.SAN-LUIS-POTOSI,moq,,10000,simulated,synthetic,SP-25;SP-26,kg; about 500 humanoid sets per order. Die-casters quote per annual volume; small batches are 'negotiable' at best (SP-26). Claude's guess.
+STRUCT.JINTUO.SAN-LUIS-POTOSI,setup_usd,,500000,simulated,synthetic,SP-25,"One-time die set for a humanoid structure: ~20 cast part numbers x ~$25k per die (dies run $10k-80k, SP-25 snippet). A cobot arm needs ~8 dies (~$200k). Paid once per design, not per order."
+STRUCT.JINTUO.SAN-LUIS-POTOSI,lead_time_weeks,,6,simulated,synthetic,SP-26,"Production lead time with dies already made (~6 weeks). First order needs die build and T1 samples first: add 10-14 weeks (Claude's estimate; a Chinese caster quotes 5-6 weeks from drawing to first article for permanent-mould gravity casting, SP-26, and HPDC dies take longer)."
+STRUCT.JINTUO.SAN-LUIS-POTOSI,capacity,,5000000,simulated,synthetic,,Simulated: plant in trial production since Feb 2026; ~5 kt/yr assumed. Unit: kg/yr.
+STRUCT.JINTUO.SAN-LUIS-POTOSI,offers,,turnkey,simulated,synthetic,,Die-casters buy their own alloy (usually with a metal-price pass-through); taking customer-supplied aluminium is not usual. Guess.
+STRUCT.NEMAK.MONTERREY,unit_price_usd,,22,simulated,synthetic,SP-25;PM-24;SP-35,"Cast + machined structural part, $/kg, at ~1,000 robot sets. Mexico: China base x 1.1. Nemak is a top-tier automotive caster; its scale pushes cost down, its overheads push it up. Anchors: die castings alone $2.5-5/kg (standard) and $3-8/kg (SP-25, snippet); machining of bores and faces adds roughly as much again for robot parts; CICC's mature-volume humanoid structural content is RMB 6,000/21 kg = $43/kg (PM-24), which also covers machined precision parts."
+STRUCT.NEMAK.MONTERREY,price_low_usd,,14,simulated,synthetic,SP-25;PM-24;SP-35,Low end of the same reasoning.
+STRUCT.NEMAK.MONTERREY,price_high_usd,,43,simulated,synthetic,SP-25;PM-24;SP-35,High end of the same reasoning.
+STRUCT.NEMAK.MONTERREY,price_year,,2026,simulated,synthetic,SP-25;PM-24;SP-35,Year of the anchors used.
+STRUCT.NEMAK.MONTERREY,price_qty,,21000,simulated,synthetic,SP-25;PM-24;SP-35,"21,000 kg = 1,000 humanoid structure sets x 21 kg. Die-cast and thixomoulded prices only make sense at volume; below ~500 sets the die cost dominates (see setup_usd)."
+STRUCT.NEMAK.MONTERREY,price_basis,,estimate,simulated,synthetic,SP-25;PM-24;SP-35,"Best guess, not a quote."
+STRUCT.NEMAK.MONTERREY,price_terms,,exw,simulated,synthetic,SP-25;PM-24;SP-35,Terms assumed (factory gate unless stated).
+STRUCT.NEMAK.MONTERREY,moq,,10000,simulated,synthetic,SP-25;SP-26,kg; about 500 humanoid sets per order. Die-casters quote per annual volume; small batches are 'negotiable' at best (SP-26). Claude's guess.
+STRUCT.NEMAK.MONTERREY,setup_usd,,500000,simulated,synthetic,SP-25,"One-time die set for a humanoid structure: ~20 cast part numbers x ~$25k per die (dies run $10k-80k, SP-25 snippet). A cobot arm needs ~8 dies (~$200k). Paid once per design, not per order."
+STRUCT.NEMAK.MONTERREY,lead_time_weeks,,6,simulated,synthetic,SP-26,"Production lead time with dies already made (~6 weeks). First order needs die build and T1 samples first: add 10-14 weeks (Claude's estimate; a Chinese caster quotes 5-6 weeks from drawing to first article for permanent-mould gravity casting, SP-26, and HPDC dies take longer)."
+STRUCT.NEMAK.MONTERREY,capacity,,150000000,simulated,synthetic,SP-34,"Simulated, company Mexico operations: Nemak 2025 revenue $4.93 bn (SP-34) / ~$10/kg typical cast+machined automotive aluminium = ~490 kt/yr company-wide; Mexico share ~30%. Monterrey is HQ; plant split not confirmed. Unit: kg/yr."
+STRUCT.NEMAK.MONTERREY,offers,,turnkey,simulated,synthetic,,Die-casters buy their own alloy (usually with a metal-price pass-through); taking customer-supplied aluminium is not usual. Guess.
+STRUCT.NEMAK.AUGUSTA,unit_price_usd,,30,simulated,synthetic,SP-25;PM-24;SP-35,"Cast + machined structural part, $/kg, at ~1,000 robot sets. US: China base x 1.5 (US labour and energy; die-casting capacity in the US is shrinking, per file note). Anchors: die castings alone $2.5-5/kg (standard) and $3-8/kg (SP-25, snippet); machining of bores and faces adds roughly as much again for robot parts; CICC's mature-volume humanoid structural content is RMB 6,000/21 kg = $43/kg (PM-24), which also covers machined precision parts."
+STRUCT.NEMAK.AUGUSTA,price_low_usd,,20,simulated,synthetic,SP-25;PM-24;SP-35,Low end of the same reasoning.
+STRUCT.NEMAK.AUGUSTA,price_high_usd,,43,simulated,synthetic,SP-25;PM-24;SP-35,High end of the same reasoning.
+STRUCT.NEMAK.AUGUSTA,price_year,,2026,simulated,synthetic,SP-25;PM-24;SP-35,Year of the anchors used.
+STRUCT.NEMAK.AUGUSTA,price_qty,,21000,simulated,synthetic,SP-25;PM-24;SP-35,"21,000 kg = 1,000 humanoid structure sets x 21 kg. Die-cast and thixomoulded prices only make sense at volume; below ~500 sets the die cost dominates (see setup_usd)."
+STRUCT.NEMAK.AUGUSTA,price_basis,,estimate,simulated,synthetic,SP-25;PM-24;SP-35,"Best guess, not a quote."
+STRUCT.NEMAK.AUGUSTA,price_terms,,exw,simulated,synthetic,SP-25;PM-24;SP-35,Terms assumed (factory gate unless stated).
+STRUCT.NEMAK.AUGUSTA,moq,,10000,simulated,synthetic,SP-25;SP-26,kg; about 500 humanoid sets per order. Die-casters quote per annual volume; small batches are 'negotiable' at best (SP-26). Claude's guess.
+STRUCT.NEMAK.AUGUSTA,setup_usd,,500000,simulated,synthetic,SP-25,"One-time die set for a humanoid structure: ~20 cast part numbers x ~$25k per die (dies run $10k-80k, SP-25 snippet). A cobot arm needs ~8 dies (~$200k). Paid once per design, not per order."
+STRUCT.NEMAK.AUGUSTA,lead_time_weeks,,6,simulated,synthetic,SP-26,"Production lead time with dies already made (~6 weeks). First order needs die build and T1 samples first: add 10-14 weeks (Claude's estimate; a Chinese caster quotes 5-6 weeks from drawing to first article for permanent-mould gravity casting, SP-26, and HPDC dies take longer)."
+STRUCT.NEMAK.AUGUSTA,capacity,,10000000,simulated,synthetic,SP-34,Simulated: new structural-casting plant ramping from H2 2026; ~10 kt/yr assumed for the first phase. Unit: kg/yr.
+STRUCT.NEMAK.AUGUSTA,offers,,turnkey,simulated,synthetic,,Die-casters buy their own alloy (usually with a metal-price pass-through); taking customer-supplied aluminium is not usual. Guess.
+STRUCT.FICTIV.SAN-FRANCISCO,unit_price_usd,,372.7,simulated,synthetic,PM-20;PM-21;EL-111,"Machined aluminium, $/kg at 10 robot sets. Fictiv routes jobs to US and Asian partner shops, so the guess is the geometric mean of the China ($208.3) and US ($666.7) 10-piece values in part_values: sqrt(208.3 x 666.7) = 372.7. Range = China to US."
+STRUCT.FICTIV.SAN-FRANCISCO,price_low_usd,,208.3,simulated,synthetic,PM-20;PM-21;EL-111,Low end of the same reasoning.
+STRUCT.FICTIV.SAN-FRANCISCO,price_high_usd,,666.7,simulated,synthetic,PM-20;PM-21;EL-111,High end of the same reasoning.
+STRUCT.FICTIV.SAN-FRANCISCO,price_year,,2026,simulated,synthetic,PM-20;PM-21;EL-111,Year of the anchors used.
+STRUCT.FICTIV.SAN-FRANCISCO,price_qty,,210,simulated,synthetic,PM-20;PM-21;EL-111,"210 kg = 10 humanoid sets x 21 kg, i.e. about 10 pieces per part number (same basis as the part_values 10-piece rows)."
+STRUCT.FICTIV.SAN-FRANCISCO,price_basis,,estimate,simulated,synthetic,PM-20;PM-21;EL-111,"Best guess, not a quote."
+STRUCT.FICTIV.SAN-FRANCISCO,price_terms,,delivered,simulated,synthetic,PM-20;PM-21;EL-111,Terms assumed (factory gate unless stated).
+STRUCT.FICTIV.SAN-FRANCISCO,moq,,7,simulated,synthetic,SP-2,"kg; one cobot set (7 kg), the smallest robot set; was 21 kg (one humanoid set), changed by the main session (D-036). Instant-quote services take 1 piece per part number (Fictiv's own cost model starts at qty 1, SP-2)."
+STRUCT.FICTIV.SAN-FRANCISCO,setup_usd,,0,simulated,synthetic,SP-2;SP-1,"Setup is folded into the per-piece price: CNC fixed cost is $50-500 per job (setup + programming, SP-2); RapidDirect's example is $300 per part number (SP-1)."
+STRUCT.FICTIV.SAN-FRANCISCO,capacity,,2000000,simulated,synthetic,EL-112,"kg/yr, network-wide guess (hundreds of partner shops; MISUMI-owned). Not a site figure."
+STRUCT.FICTIV.SAN-FRANCISCO,offers,,turnkey,simulated,synthetic,,Instant-quote CNC networks supply the stock; customer-supplied material is not offered online. Guess.
+STRUCT.RJC.SHENZHEN,unit_price_usd,,208.3,derived,estimate,PM-20,Same derivation as the round-1 China 10-piece row: RJC 10-pc band $15-30 per 0.108 kg 6061 part (midpoint $22.5 / 0.108 = $208.3/kg). Small-part basis; large links cost less per kg.
+STRUCT.RJC.SHENZHEN,price_low_usd,,138.9,derived,estimate,PM-20,$15 / 0.108 kg.
+STRUCT.RJC.SHENZHEN,price_high_usd,,277.8,derived,estimate,PM-20,$30 / 0.108 kg.
+STRUCT.RJC.SHENZHEN,price_year,,2025,sourced,low,PM-20,RJC page dated Jul 2025.
+STRUCT.RJC.SHENZHEN,price_qty,,210,derived,estimate,PM-20,10 pieces per part number = 10 humanoid sets x 21 kg = 210 kg.
+STRUCT.RJC.SHENZHEN,price_basis,,quote,sourced,low,PM-20,Shop's published price bands and worked example.
+STRUCT.RJC.SHENZHEN,price_terms,,exw,simulated,synthetic,PM-20,"Assumed ex-works Shenzhen; shipping to the US is extra (China 4-8 weeks door to door, PM-25)."
+STRUCT.RJC.SHENZHEN,lead_time_weeks,,1.6,sourced,low,PM-25,"CNC prototypes take 7-15 days to machine in China (Yijin, PM-25): midpoint 11 days = 1.6 weeks. Shipping extra."
+STRUCT.RJC.SHENZHEN,moq,,7,simulated,synthetic,PM-20,"kg; one cobot set (7 kg), the smallest robot set; was 21 kg (one humanoid set), changed by the main session (D-036). RJC quotes from 1 piece."
+STRUCT.RJC.SHENZHEN,setup_usd,,0,simulated,synthetic,PM-20;SP-1,Folded into the piece price (1-pc band $50-120 vs 100-pc $5-10 is mostly setup).
+STRUCT.RJC.SHENZHEN,capacity,,100000,simulated,synthetic,,kg/yr; a mid-size Shenzhen CNC shop (tens of machines). Guess.
+STRUCT.RJC.SHENZHEN,offers,,turnkey,simulated,synthetic,,Job shops normally buy stock; many will machine customer-supplied bar on request. Guess.
+FRAME.JABIL.ST-PETERSBURG,spec_class,,machined-al,simulated,synthetic,EL-86,Jabil assembles Apollo; machined aluminium links assumed for current low volumes.
+FRAME.JABIL.ST-PETERSBURG,unit_price_usd,,251.9,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,"Jabil assembles Apptronik's Apollo (EL-86). Guess = US machined-aluminium 100-piece value in part_values ($251.9/kg = RJC China 100-pc x 3.2 US/China shop-rate ratio, PM-20/PM-21), since a contract manufacturer engages at programme volumes and can source parts globally."
+FRAME.JABIL.ST-PETERSBURG,price_low_usd,,125.9,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,Low end of the same reasoning.
+FRAME.JABIL.ST-PETERSBURG,price_high_usd,,472.2,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,High end of the same reasoning.
+FRAME.JABIL.ST-PETERSBURG,price_year,,2026,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,Year of the anchors used.
+FRAME.JABIL.ST-PETERSBURG,price_qty,,2100,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,"2,100 kg = 100 humanoid sets x 21 kg."
+FRAME.JABIL.ST-PETERSBURG,price_basis,,estimate,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,"Best guess, not a quote."
+FRAME.JABIL.ST-PETERSBURG,price_terms,,exw,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,Terms assumed (factory gate unless stated).
+FRAME.JABIL.ST-PETERSBURG,lead_time_weeks,,10,simulated,synthetic,SP-26;TM-15,Turnkey frame including parts procurement; contract-manufacturer NPI and sourcing (Claude's estimate; Epec-style 4-6 week builds plus part lead time).
+FRAME.JABIL.ST-PETERSBURG,capacity,,210000,simulated,synthetic,,"kg/yr; ~10,000 humanoid frames a year at 21 kg (Apollo scale-up ambition). Site not named; HQ used. Guess."
+FRAME.JABIL.ST-PETERSBURG,offers,,both,simulated,synthetic,,Contract manufacturers routinely build with consigned parts; here the consigned path = we ship STRUCT parts and Jabil assembles. Guess.
+FRAME.JABIL.ST-PETERSBURG,moq,,2100,simulated,synthetic,,kg. 100 humanoid sets.
+FRAME.JABIL.ST-PETERSBURG,setup_usd,,50000,simulated,synthetic,,"One-time new-product introduction (line, fixtures, test) for a contract build. Guess."
+FRAME.WULING-ZHUOTONG.CHONGQING,spec_class,,cast-mg,sourced,medium,EL-101,"Thixomoulded magnesium frames (Yizumi press release, EL-101)."
+FRAME.WULING-ZHUOTONG.CHONGQING,unit_price_usd,,27,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,Thixomoulded magnesium frame: STRUCT cast-mg guess ($25/kg) + ~$2/kg for joining and assembly in China.
+FRAME.WULING-ZHUOTONG.CHONGQING,price_low_usd,,17,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,Low end of the same reasoning.
+FRAME.WULING-ZHUOTONG.CHONGQING,price_high_usd,,45,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,High end of the same reasoning.
+FRAME.WULING-ZHUOTONG.CHONGQING,price_year,,2026,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,Year of the anchors used.
+FRAME.WULING-ZHUOTONG.CHONGQING,price_qty,,21000,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,"21,000 kg = 1,000 humanoid structure sets x 21 kg. Die-cast and thixomoulded prices only make sense at volume; below ~500 sets the die cost dominates (see setup_usd)."
+FRAME.WULING-ZHUOTONG.CHONGQING,price_basis,,estimate,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,"Best guess, not a quote."
+FRAME.WULING-ZHUOTONG.CHONGQING,price_terms,,exw,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,Terms assumed (factory gate unless stated).
+FRAME.WULING-ZHUOTONG.CHONGQING,lead_time_weeks,,6,simulated,synthetic,SP-26;TM-15,With dies made; first order adds 10-14 weeks for dies and samples.
+FRAME.WULING-ZHUOTONG.CHONGQING,capacity,,1000000,simulated,synthetic,,"kg/yr of frames (~50,000 humanoid frames at 21 kg). Guess."
+FRAME.WULING-ZHUOTONG.CHONGQING,offers,,turnkey,simulated,synthetic,,Casters make the parts themselves; frame assembly from someone else's parts is not their model. Guess.
+FRAME.WULING-ZHUOTONG.CHONGQING,moq,,10000,simulated,synthetic,,kg. About 500 humanoid sets (die-cast economics).
+FRAME.WULING-ZHUOTONG.CHONGQING,setup_usd,,500000,simulated,synthetic,SP-25,"Die set, as for STRUCT cast parts (~20 dies x ~$25k, SP-25). Guess."
+FRAME.MINTH.CN,spec_class,,cast-al,simulated,synthetic,EL-104,Aluminium die-caster; frame class assumed from its process.
+FRAME.MINTH.CN,unit_price_usd,,22,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,Die-cast aluminium frame: STRUCT cast-al China guess ($20/kg) + ~$2/kg assembly.
+FRAME.MINTH.CN,price_low_usd,,14,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,Low end of the same reasoning.
+FRAME.MINTH.CN,price_high_usd,,45,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,High end of the same reasoning.
+FRAME.MINTH.CN,price_year,,2026,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,Year of the anchors used.
+FRAME.MINTH.CN,price_qty,,21000,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,"21,000 kg = 1,000 humanoid structure sets x 21 kg. Die-cast and thixomoulded prices only make sense at volume; below ~500 sets the die cost dominates (see setup_usd)."
+FRAME.MINTH.CN,price_basis,,estimate,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,"Best guess, not a quote."
+FRAME.MINTH.CN,price_terms,,exw,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,Terms assumed (factory gate unless stated).
+FRAME.MINTH.CN,lead_time_weeks,,6,simulated,synthetic,SP-26;TM-15,With dies made; first order adds 10-14 weeks.
+FRAME.MINTH.CN,capacity,,2100000,simulated,synthetic,,"kg/yr (~100,000 humanoid frames). Minth also builds for AgiBot in Europe. Guess."
+FRAME.MINTH.CN,offers,,turnkey,simulated,synthetic,,Casters make the parts themselves; frame assembly from someone else's parts is not their model. Guess.
+FRAME.MINTH.CN,moq,,10000,simulated,synthetic,,kg. About 500 humanoid sets (die-cast economics).
+FRAME.MINTH.CN,setup_usd,,500000,simulated,synthetic,SP-25,"Die set (~20 dies x ~$25k, SP-25). Guess."
+FRAME.SAMKEE.KR,spec_class,,cast-al,simulated,synthetic,EL-143,Aluminium die-caster; frame class assumed from its process.
+FRAME.SAMKEE.KR,unit_price_usd,,28,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,Korean die-cast aluminium frame: China cast-al frame guess ($22/kg) x 1.3 for Korean labour and energy costs.
+FRAME.SAMKEE.KR,price_low_usd,,18,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,Low end of the same reasoning.
+FRAME.SAMKEE.KR,price_high_usd,,50,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,High end of the same reasoning.
+FRAME.SAMKEE.KR,price_year,,2026,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,Year of the anchors used.
+FRAME.SAMKEE.KR,price_qty,,21000,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,"21,000 kg = 1,000 humanoid structure sets x 21 kg. Die-cast and thixomoulded prices only make sense at volume; below ~500 sets the die cost dominates (see setup_usd)."
+FRAME.SAMKEE.KR,price_basis,,estimate,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,"Best guess, not a quote."
+FRAME.SAMKEE.KR,price_terms,,exw,simulated,synthetic,PM-20;PM-21;SP-25;PM-24,Terms assumed (factory gate unless stated).
+FRAME.SAMKEE.KR,lead_time_weeks,,7,simulated,synthetic,SP-26;TM-15,"With dies made; programme still in development (selected Jun 2026, EL-143)."
+FRAME.SAMKEE.KR,capacity,,500000,simulated,synthetic,,"kg/yr (~25,000 humanoid frames). Guess."
+FRAME.SAMKEE.KR,offers,,turnkey,simulated,synthetic,,Casters make the parts themselves; frame assembly from someone else's parts is not their model. Guess.
+FRAME.SAMKEE.KR,moq,,10000,simulated,synthetic,,kg. About 500 humanoid sets (die-cast economics).
+FRAME.SAMKEE.KR,setup_usd,,500000,simulated,synthetic,SP-25,"Die set (~20 dies x ~$25k, SP-25). Guess."
+FRAME.JABIL.ST-PETERSBURG,make_weeks,,2,simulated,synthetic,,Assembly-only of consigned STRUCT parts into frames: ~1-2 weeks once parts arrive. Guess.
+FRAME.JABIL.ST-PETERSBURG,make_price_usd,,10.5,simulated,synthetic,TM-1;TM-2,"$/kg, assembly only: ~4 labour-h per 21 kg humanoid frame x $28.36/h x 1.496 benefits (own_plant.csv rates) = $170 = $8.1/kg, x 1.3 contract margin = $10.5/kg. Hours are Claude's guess."
+CABLE.AMPHENOL.US,unit_price_usd,,150,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,"$/kg, cable + connectors blended (the CABLE part is the harness's material). Custom cable assemblies and connectors; connector makers' lead times run 0-52 weeks (SP-8); 10 weeks assumed for a custom assembly. Anchors: LAPP OELFLEX ROBOT 900 P list $181.4/kg at 100 m (SP-27/SP-28); igus CFROBOT8 $444-635/kg at 1-100 m (PP-8, premium thin data cable); harness materials = 50-70% of a ~$167/kg humanoid harness = ~$100/kg (SP-8, EL-141); copper $12.30/kg is the floor."
+CABLE.AMPHENOL.US,price_low_usd,,100,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,Low end of the same reasoning.
+CABLE.AMPHENOL.US,price_high_usd,,181.4,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,High end of the same reasoning.
+CABLE.AMPHENOL.US,price_year,,2026,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,Year of the anchors used.
+CABLE.AMPHENOL.US,price_qty,,1000,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,"1,000 kg OEM order (~330 humanoid harness sets at 3 kg). Guess."
+CABLE.AMPHENOL.US,price_basis,,estimate,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,"Best guess, not a quote."
+CABLE.AMPHENOL.US,price_terms,,exw,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,Terms assumed (factory gate unless stated).
+CABLE.AMPHENOL.US,lead_time_weeks,,10,simulated,synthetic,SP-8,Custom cable assemblies and connectors; connector makers' lead times run 0-52 weeks (SP-8); 10 weeks assumed for a custom assembly.
+CABLE.AMPHENOL.US,capacity,,115000000,simulated,synthetic,EL-113,"kg/yr, company-wide: 2024 revenue $11.51 bn (EL-113) / ~$100/kg blended cable+connector = ~115 kt/yr. Most is not robot cable. Simulated."
+CABLE.AMPHENOL.US,offers,,turnkey,simulated,synthetic,,Cable makers buy their own copper (with a copper-price adder); copper tolling exists only for very large buyers. Guess.
+CABLE.AMPHENOL.US,moq,,100,simulated,synthetic,SP-8,"kg. Cable mills set minimum runs (a specialty cable MOQ of 50,000 ft is cited in SP-8); distributor stock has no MOQ. Guess."
+CABLE.MOLEX.US,unit_price_usd,,140,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,"$/kg, cable + connectors blended (the CABLE part is the harness's material). As Amphenol; MiniMix humanoid connector in full production late 2026 (file). Anchors: LAPP OELFLEX ROBOT 900 P list $181.4/kg at 100 m (SP-27/SP-28); igus CFROBOT8 $444-635/kg at 1-100 m (PP-8, premium thin data cable); harness materials = 50-70% of a ~$167/kg humanoid harness = ~$100/kg (SP-8, EL-141); copper $12.30/kg is the floor."
+CABLE.MOLEX.US,price_low_usd,,100,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,Low end of the same reasoning.
+CABLE.MOLEX.US,price_high_usd,,181.4,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,High end of the same reasoning.
+CABLE.MOLEX.US,price_year,,2026,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,Year of the anchors used.
+CABLE.MOLEX.US,price_qty,,1000,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,"1,000 kg OEM order (~330 humanoid harness sets at 3 kg). Guess."
+CABLE.MOLEX.US,price_basis,,estimate,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,"Best guess, not a quote."
+CABLE.MOLEX.US,price_terms,,exw,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,Terms assumed (factory gate unless stated).
+CABLE.MOLEX.US,lead_time_weeks,,10,simulated,synthetic,SP-8,"Production lead time for OEM cable or assemblies (guess anchored on SP-8: standard wire <1 week, shielded double-insulated cable 8-12 weeks, connectors 0-52 weeks)."
+CABLE.MOLEX.US,capacity,,48700000,simulated,synthetic,EL-113,"kg/yr, company-wide: 2024 revenue $4.87 bn (EL-113) / ~$100/kg. Simulated."
+CABLE.MOLEX.US,offers,,turnkey,simulated,synthetic,,Cable makers buy their own copper (with a copper-price adder); copper tolling exists only for very large buyers. Guess.
+CABLE.MOLEX.US,moq,,100,simulated,synthetic,SP-8,"kg. Cable mills set minimum runs (a specialty cable MOQ of 50,000 ft is cited in SP-8); distributor stock has no MOQ. Guess."
+CABLE.HIROSE.JP,unit_price_usd,,180,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,"$/kg, cable + connectors blended (the CABLE part is the harness's material). Connector-heavy fine-pitch product; Japanese connector lead times typically 8-16 weeks (guess within SP-8's 0-52 week span). Anchors: LAPP OELFLEX ROBOT 900 P list $181.4/kg at 100 m (SP-27/SP-28); igus CFROBOT8 $444-635/kg at 1-100 m (PP-8, premium thin data cable); harness materials = 50-70% of a ~$167/kg humanoid harness = ~$100/kg (SP-8, EL-141); copper $12.30/kg is the floor."
+CABLE.HIROSE.JP,price_low_usd,,120,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,Low end of the same reasoning.
+CABLE.HIROSE.JP,price_high_usd,,250,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,High end of the same reasoning.
+CABLE.HIROSE.JP,price_year,,2026,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,Year of the anchors used.
+CABLE.HIROSE.JP,price_qty,,1000,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,"1,000 kg OEM order (~330 humanoid harness sets at 3 kg). Guess."
+CABLE.HIROSE.JP,price_basis,,estimate,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,"Best guess, not a quote."
+CABLE.HIROSE.JP,price_terms,,exw,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,Terms assumed (factory gate unless stated).
+CABLE.HIROSE.JP,lead_time_weeks,,12,simulated,synthetic,SP-8,Connector-heavy fine-pitch product; Japanese connector lead times typically 8-16 weeks (guess within SP-8's 0-52 week span).
+CABLE.HIROSE.JP,capacity,,5500000,simulated,synthetic,,"kg/yr, company-wide: revenue of order $1.1 bn (Claude's background figure) / ~$200/kg connector-heavy mix. Simulated."
+CABLE.HIROSE.JP,offers,,turnkey,simulated,synthetic,,Cable makers buy their own copper (with a copper-price adder); copper tolling exists only for very large buyers. Guess.
+CABLE.HIROSE.JP,moq,,100,simulated,synthetic,SP-8,"kg. Cable mills set minimum runs (a specialty cable MOQ of 50,000 ft is cited in SP-8); distributor stock has no MOQ. Guess."
+CABLE.LUXSHARE.CN,unit_price_usd,,60,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,"$/kg, cable + connectors blended (the CABLE part is the harness's material). Chinese volume cable and connector maker. Anchors: LAPP OELFLEX ROBOT 900 P list $181.4/kg at 100 m (SP-27/SP-28); igus CFROBOT8 $444-635/kg at 1-100 m (PP-8, premium thin data cable); harness materials = 50-70% of a ~$167/kg humanoid harness = ~$100/kg (SP-8, EL-141); copper $12.30/kg is the floor."
+CABLE.LUXSHARE.CN,price_low_usd,,40,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,Low end of the same reasoning.
+CABLE.LUXSHARE.CN,price_high_usd,,100,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,High end of the same reasoning.
+CABLE.LUXSHARE.CN,price_year,,2026,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,Year of the anchors used.
+CABLE.LUXSHARE.CN,price_qty,,1000,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,"1,000 kg OEM order (~330 humanoid harness sets at 3 kg). Guess."
+CABLE.LUXSHARE.CN,price_basis,,estimate,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,"Best guess, not a quote."
+CABLE.LUXSHARE.CN,price_terms,,exw,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,Terms assumed (factory gate unless stated).
+CABLE.LUXSHARE.CN,lead_time_weeks,,6,simulated,synthetic,SP-8,"Production lead time for OEM cable or assemblies (guess anchored on SP-8: standard wire <1 week, shielded double-insulated cable 8-12 weeks, connectors 0-52 weeks)."
+CABLE.LUXSHARE.CN,capacity,,100000000,simulated,synthetic,EL-113,"kg/yr, company-wide cable and harness; Luxshare is a top-10 connector maker (EL-113). Simulated."
+CABLE.LUXSHARE.CN,offers,,turnkey,simulated,synthetic,,Cable makers buy their own copper (with a copper-price adder); copper tolling exists only for very large buyers. Guess.
+CABLE.LUXSHARE.CN,moq,,1000,simulated,synthetic,SP-8,"kg. Cable mills set minimum runs (a specialty cable MOQ of 50,000 ft is cited in SP-8); distributor stock has no MOQ. Guess."
+CABLE.LUXSHARE.VN,unit_price_usd,,63,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,"$/kg, cable + connectors blended (the CABLE part is the harness's material). Vietnam plant: China guess x 1.05 (some materials imported from China). Anchors: LAPP OELFLEX ROBOT 900 P list $181.4/kg at 100 m (SP-27/SP-28); igus CFROBOT8 $444-635/kg at 1-100 m (PP-8, premium thin data cable); harness materials = 50-70% of a ~$167/kg humanoid harness = ~$100/kg (SP-8, EL-141); copper $12.30/kg is the floor."
+CABLE.LUXSHARE.VN,price_low_usd,,42,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,Low end of the same reasoning.
+CABLE.LUXSHARE.VN,price_high_usd,,105,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,High end of the same reasoning.
+CABLE.LUXSHARE.VN,price_year,,2026,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,Year of the anchors used.
+CABLE.LUXSHARE.VN,price_qty,,1000,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,"1,000 kg OEM order (~330 humanoid harness sets at 3 kg). Guess."
+CABLE.LUXSHARE.VN,price_basis,,estimate,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,"Best guess, not a quote."
+CABLE.LUXSHARE.VN,price_terms,,exw,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,Terms assumed (factory gate unless stated).
+CABLE.LUXSHARE.VN,lead_time_weeks,,7,simulated,synthetic,SP-8,"Production lead time for OEM cable or assemblies (guess anchored on SP-8: standard wire <1 week, shielded double-insulated cable 8-12 weeks, connectors 0-52 weeks)."
+CABLE.LUXSHARE.VN,capacity,,10000000,simulated,synthetic,,kg/yr at the Vietnam site(s). Simulated.
+CABLE.LUXSHARE.VN,offers,,turnkey,simulated,synthetic,,Cable makers buy their own copper (with a copper-price adder); copper tolling exists only for very large buyers. Guess.
+CABLE.LUXSHARE.VN,moq,,1000,simulated,synthetic,SP-8,"kg. Cable mills set minimum runs (a specialty cable MOQ of 50,000 ft is cited in SP-8); distributor stock has no MOQ. Guess."
+CABLE.LEONI.RO,unit_price_usd,,110,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,"$/kg, cable + connectors blended (the CABLE part is the harness's material). Romania (EU low-cost): between the China guess and the LAPP EU list price. Anchors: LAPP OELFLEX ROBOT 900 P list $181.4/kg at 100 m (SP-27/SP-28); igus CFROBOT8 $444-635/kg at 1-100 m (PP-8, premium thin data cable); harness materials = 50-70% of a ~$167/kg humanoid harness = ~$100/kg (SP-8, EL-141); copper $12.30/kg is the floor."
+CABLE.LEONI.RO,price_low_usd,,80,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,Low end of the same reasoning.
+CABLE.LEONI.RO,price_high_usd,,181.4,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,High end of the same reasoning.
+CABLE.LEONI.RO,price_year,,2026,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,Year of the anchors used.
+CABLE.LEONI.RO,price_qty,,1000,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,"1,000 kg OEM order (~330 humanoid harness sets at 3 kg). Guess."
+CABLE.LEONI.RO,price_basis,,estimate,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,"Best guess, not a quote."
+CABLE.LEONI.RO,price_terms,,exw,simulated,synthetic,SP-27;SP-28;PP-8;SP-8,Terms assumed (factory gate unless stated).
+CABLE.LEONI.RO,lead_time_weeks,,7,simulated,synthetic,SP-8,"Production lead time for OEM cable or assemblies (guess anchored on SP-8: standard wire <1 week, shielded double-insulated cable 8-12 weeks, connectors 0-52 weeks)."
+CABLE.LEONI.RO,capacity,,20000000,simulated,synthetic,,kg/yr in Romania; Leoni is a large EU harness and cable maker (Luxshare 50.1%). Simulated.
+CABLE.LEONI.RO,offers,,turnkey,simulated,synthetic,,Cable makers buy their own copper (with a copper-price adder); copper tolling exists only for very large buyers. Guess.
+CABLE.LEONI.RO,moq,,1000,simulated,synthetic,SP-8,"kg. Cable mills set minimum runs (a specialty cable MOQ of 50,000 ft is cited in SP-8); distributor stock has no MOQ. Guess."
+CABLE.IGUS.COLOGNE,lead_time_weeks,,1,simulated,synthetic,PP-8,"chainflex is a stock programme (igus advertises fast delivery; not re-read this round); TME showed this item out of stock on 2 Dec 2026 (PP-8). 1 week from stock, longer when out of stock. Guess."
+CABLE.IGUS.COLOGNE,capacity,,5000000,simulated,synthetic,,"kg/yr, company-level chainflex cable. Guess (igus is a ~EUR 1 bn company; cable is one of several lines)."
+CABLE.IGUS.COLOGNE,offers,,turnkey,simulated,synthetic,,Stock cable; no consigned option. Guess.
+CABLE.IGUS.COLOGNE,moq,,0.0985,derived,estimate,PP-8,kg; TME sells from 1 m (1 m x 0.0985 kg).
+CABLE.IGUS.COLOGNE,setup_usd,,0,simulated,synthetic,PP-8,"Stock cable; cut-to-length, no tooling."
+HARNESS.CLOOM.SHIJIAZHUANG,unit_price_usd,,133,simulated,synthetic,EL-141;PP-11;SP-29,"$/kg. China: QYResearch global average $166.7/kg (EL-141, ~$500 per 3 kg humanoid harness) x 0.8 for China cost. Range up to CICC's China mature-volume value $250.6/kg (PP-11). Per-kg figures move 1:1 with the unsourced 3 kg harness mass (bom.csv)."
+HARNESS.CLOOM.SHIJIAZHUANG,price_low_usd,,100,simulated,synthetic,EL-141;PP-11;SP-29,Low end of the same reasoning.
+HARNESS.CLOOM.SHIJIAZHUANG,price_high_usd,,250.6,simulated,synthetic,EL-141;PP-11;SP-29,High end of the same reasoning.
+HARNESS.CLOOM.SHIJIAZHUANG,price_year,,2026,simulated,synthetic,EL-141;PP-11;SP-29,Year of the anchors used.
+HARNESS.CLOOM.SHIJIAZHUANG,price_qty,,300,simulated,synthetic,EL-141;PP-11;SP-29,300 kg = 100 humanoid harness sets x 3 kg.
+HARNESS.CLOOM.SHIJIAZHUANG,price_basis,,estimate,simulated,synthetic,EL-141;PP-11;SP-29,"Best guess, not a quote."
+HARNESS.CLOOM.SHIJIAZHUANG,price_terms,,exw,simulated,synthetic,EL-141;PP-11;SP-29,Terms assumed (factory gate unless stated).
+HARNESS.CLOOM.SHIJIAZHUANG,capacity,,300000,simulated,synthetic,,"kg/yr; Cloom's China factory (WellPCB shares the address, PP-10). Guess."
+HARNESS.CLOOM.SHIJIAZHUANG,offers,,turnkey,simulated,synthetic,PP-10,"No harness maker confirmed to accept consigned wire and connectors (round 1); WellPCB/Cloom build to client BOMs, which is a design input. Guess."
+HARNESS.CLOOM.SHIJIAZHUANG,moq,,3,simulated,synthetic,SP-8,kg. Cloom offers prototypes (SP-8 shows 1-10 unit prototype runs are normal); 1 set = 3 kg.
+HARNESS.CLOOM.SHIJIAZHUANG,setup_usd,,4000,simulated,synthetic,SP-7;SP-37,"Tooling per harness design: crimp applicators $800-2,500 each, test fixture $200-1,500, nail board $200-500 (SP-7); a $1,200 setup is the worked example in SP-37. 2-3 applicators assumed."
+HARNESS.CLOOM.ROSARIO,unit_price_usd,,140,simulated,synthetic,EL-141;PP-11;SP-29,"$/kg. Philippines: China guess x 1.05 (cheaper labour, imported connectors and wire). Range up to CICC's China mature-volume value $250.6/kg (PP-11). Per-kg figures move 1:1 with the unsourced 3 kg harness mass (bom.csv)."
+HARNESS.CLOOM.ROSARIO,price_low_usd,,105,simulated,synthetic,EL-141;PP-11;SP-29,Low end of the same reasoning.
+HARNESS.CLOOM.ROSARIO,price_high_usd,,250.6,simulated,synthetic,EL-141;PP-11;SP-29,High end of the same reasoning.
+HARNESS.CLOOM.ROSARIO,price_year,,2026,simulated,synthetic,EL-141;PP-11;SP-29,Year of the anchors used.
+HARNESS.CLOOM.ROSARIO,price_qty,,300,simulated,synthetic,EL-141;PP-11;SP-29,300 kg = 100 humanoid sets x 3 kg.
+HARNESS.CLOOM.ROSARIO,price_basis,,estimate,simulated,synthetic,EL-141;PP-11;SP-29,"Best guess, not a quote."
+HARNESS.CLOOM.ROSARIO,price_terms,,exw,simulated,synthetic,EL-141;PP-11;SP-29,Terms assumed (factory gate unless stated).
+HARNESS.CLOOM.ROSARIO,capacity,,150000,simulated,synthetic,,kg/yr; Cloom's Philippine factory (Xudong Philippines). Guess.
+HARNESS.CLOOM.ROSARIO,offers,,turnkey,simulated,synthetic,PP-10,"No harness maker confirmed to accept consigned wire and connectors (round 1); WellPCB/Cloom build to client BOMs, which is a design input. Guess."
+HARNESS.CLOOM.ROSARIO,moq,,3,simulated,synthetic,SP-8,kg. Cloom offers prototypes (SP-8 shows 1-10 unit prototype runs are normal); 1 set = 3 kg.
+HARNESS.CLOOM.ROSARIO,setup_usd,,4000,simulated,synthetic,SP-7;SP-37,"Tooling per harness design: crimp applicators $800-2,500 each, test fixture $200-1,500, nail board $200-500 (SP-7); a $1,200 setup is the worked example in SP-37. 2-3 applicators assumed."
+HARNESS.CLOOM.MEDLEY,unit_price_usd,,160,simulated,synthetic,EL-141;PP-11;SP-29,"$/kg. Medley, FL appears to be a US address, not a plant (PP-9); product would come from the CN or PH factories, so China guess x 1.2 for freight, import and US margin. Range up to CICC's China mature-volume value $250.6/kg (PP-11). Per-kg figures move 1:1 with the unsourced 3 kg harness mass (bom.csv)."
+HARNESS.CLOOM.MEDLEY,price_low_usd,,133,simulated,synthetic,EL-141;PP-11;SP-29,Low end of the same reasoning.
+HARNESS.CLOOM.MEDLEY,price_high_usd,,250.6,simulated,synthetic,EL-141;PP-11;SP-29,High end of the same reasoning.
+HARNESS.CLOOM.MEDLEY,price_year,,2026,simulated,synthetic,EL-141;PP-11;SP-29,Year of the anchors used.
+HARNESS.CLOOM.MEDLEY,price_qty,,300,simulated,synthetic,EL-141;PP-11;SP-29,300 kg = 100 humanoid sets x 3 kg.
+HARNESS.CLOOM.MEDLEY,price_basis,,estimate,simulated,synthetic,EL-141;PP-11;SP-29,"Best guess, not a quote."
+HARNESS.CLOOM.MEDLEY,price_terms,,exw,simulated,synthetic,EL-141;PP-11;SP-29,Terms assumed (factory gate unless stated).
+HARNESS.CLOOM.MEDLEY,capacity,,450000,simulated,synthetic,,"kg/yr, company-level (sum of the CN and PH guesses); Medley itself is not confirmed as a plant."
+HARNESS.CLOOM.MEDLEY,offers,,turnkey,simulated,synthetic,PP-10,"No harness maker confirmed to accept consigned wire and connectors (round 1); WellPCB/Cloom build to client BOMs, which is a design input. Guess."
+HARNESS.CLOOM.MEDLEY,moq,,3,simulated,synthetic,SP-8,kg. Cloom offers prototypes (SP-8 shows 1-10 unit prototype runs are normal); 1 set = 3 kg.
+HARNESS.CLOOM.MEDLEY,setup_usd,,5000,simulated,synthetic,SP-7;SP-37,"Tooling per harness design: crimp applicators $800-2,500 each, test fixture $200-1,500, nail board $200-500 (SP-7); a $1,200 setup is the worked example in SP-37. 2-3 applicators assumed."
+HARNESS.LUXSHARE.CN,unit_price_usd,,76,simulated,synthetic,EL-141;PP-11;SP-29,"$/kg. Volume supplier quoted at 1,000 sets: China 100-set guess ($133) x the harness curve's 1,000-vs-100 ratio (0.289/0.506 = 0.57). Range up to CICC's China mature-volume value $250.6/kg (PP-11). Per-kg figures move 1:1 with the unsourced 3 kg harness mass (bom.csv)."
+HARNESS.LUXSHARE.CN,price_low_usd,,55,simulated,synthetic,EL-141;PP-11;SP-29,Low end of the same reasoning.
+HARNESS.LUXSHARE.CN,price_high_usd,,133,simulated,synthetic,EL-141;PP-11;SP-29,High end of the same reasoning.
+HARNESS.LUXSHARE.CN,price_year,,2026,simulated,synthetic,EL-141;PP-11;SP-29,Year of the anchors used.
+HARNESS.LUXSHARE.CN,price_qty,,3000,simulated,synthetic,EL-141;PP-11;SP-29,"3,000 kg = 1,000 humanoid sets x 3 kg."
+HARNESS.LUXSHARE.CN,price_basis,,estimate,simulated,synthetic,EL-141;PP-11;SP-29,"Best guess, not a quote."
+HARNESS.LUXSHARE.CN,price_terms,,exw,simulated,synthetic,EL-141;PP-11;SP-29,Terms assumed (factory gate unless stated).
+HARNESS.LUXSHARE.CN,lead_time_weeks,,6,simulated,synthetic,SP-8,"Mid-volume harness lead time: SP-8 gives 5-8 weeks for 250-1,000 units and 8-12+ weeks for 1,000+; ~6-7 weeks for a volume supplier with capacity. Guess within the sourced bands."
+HARNESS.LUXSHARE.CN,capacity,,50000000,simulated,synthetic,,"kg/yr, company-level (automotive harness and cable incl. Leoni stake). Guess."
+HARNESS.LUXSHARE.CN,offers,,turnkey,simulated,synthetic,PP-10,"No harness maker confirmed to accept consigned wire and connectors (round 1); WellPCB/Cloom build to client BOMs, which is a design input. Guess."
+HARNESS.LUXSHARE.CN,moq,,3000,simulated,synthetic,,"kg; 1,000 sets. Automotive-scale harness makers want volume. Guess."
+HARNESS.LUXSHARE.CN,setup_usd,,20000,simulated,synthetic,SP-7;SP-37,"Automated cut-strip-crimp programming, applicators and test boards for a volume line; ~$20-25k. Guess (SP-7 tooling items x several connector families)."
+HARNESS.LUXSHARE.VN,unit_price_usd,,72,simulated,synthetic,EL-141;PP-11;SP-29,$/kg. As Luxshare CN x 0.95 (Vietnam labour). Range up to CICC's China mature-volume value $250.6/kg (PP-11). Per-kg figures move 1:1 with the unsourced 3 kg harness mass (bom.csv).
+HARNESS.LUXSHARE.VN,price_low_usd,,52,simulated,synthetic,EL-141;PP-11;SP-29,Low end of the same reasoning.
+HARNESS.LUXSHARE.VN,price_high_usd,,133,simulated,synthetic,EL-141;PP-11;SP-29,High end of the same reasoning.
+HARNESS.LUXSHARE.VN,price_year,,2026,simulated,synthetic,EL-141;PP-11;SP-29,Year of the anchors used.
+HARNESS.LUXSHARE.VN,price_qty,,3000,simulated,synthetic,EL-141;PP-11;SP-29,"3,000 kg = 1,000 humanoid sets x 3 kg."
+HARNESS.LUXSHARE.VN,price_basis,,estimate,simulated,synthetic,EL-141;PP-11;SP-29,"Best guess, not a quote."
+HARNESS.LUXSHARE.VN,price_terms,,exw,simulated,synthetic,EL-141;PP-11;SP-29,Terms assumed (factory gate unless stated).
+HARNESS.LUXSHARE.VN,lead_time_weeks,,7,simulated,synthetic,SP-8,"Mid-volume harness lead time: SP-8 gives 5-8 weeks for 250-1,000 units and 8-12+ weeks for 1,000+; ~6-7 weeks for a volume supplier with capacity. Guess within the sourced bands."
+HARNESS.LUXSHARE.VN,capacity,,10000000,simulated,synthetic,,kg/yr at the Vietnam site(s). Guess.
+HARNESS.LUXSHARE.VN,offers,,turnkey,simulated,synthetic,PP-10,"No harness maker confirmed to accept consigned wire and connectors (round 1); WellPCB/Cloom build to client BOMs, which is a design input. Guess."
+HARNESS.LUXSHARE.VN,moq,,3000,simulated,synthetic,,"kg; 1,000 sets. Automotive-scale harness makers want volume. Guess."
+HARNESS.LUXSHARE.VN,setup_usd,,20000,simulated,synthetic,SP-7;SP-37,"Automated cut-strip-crimp programming, applicators and test boards for a volume line; ~$20-25k. Guess (SP-7 tooling items x several connector families)."
+HARNESS.LEONI.RO,unit_price_usd,,84,simulated,synthetic,EL-141;PP-11;SP-29,"$/kg. As Luxshare CN x 1.1 (Romania labour above China, below Western Europe). Range up to CICC's China mature-volume value $250.6/kg (PP-11). Per-kg figures move 1:1 with the unsourced 3 kg harness mass (bom.csv)."
+HARNESS.LEONI.RO,price_low_usd,,60,simulated,synthetic,EL-141;PP-11;SP-29,Low end of the same reasoning.
+HARNESS.LEONI.RO,price_high_usd,,160,simulated,synthetic,EL-141;PP-11;SP-29,High end of the same reasoning.
+HARNESS.LEONI.RO,price_year,,2026,simulated,synthetic,EL-141;PP-11;SP-29,Year of the anchors used.
+HARNESS.LEONI.RO,price_qty,,3000,simulated,synthetic,EL-141;PP-11;SP-29,"3,000 kg = 1,000 humanoid sets x 3 kg."
+HARNESS.LEONI.RO,price_basis,,estimate,simulated,synthetic,EL-141;PP-11;SP-29,"Best guess, not a quote."
+HARNESS.LEONI.RO,price_terms,,exw,simulated,synthetic,EL-141;PP-11;SP-29,Terms assumed (factory gate unless stated).
+HARNESS.LEONI.RO,lead_time_weeks,,7,simulated,synthetic,SP-8,"Mid-volume harness lead time: SP-8 gives 5-8 weeks for 250-1,000 units and 8-12+ weeks for 1,000+; ~6-7 weeks for a volume supplier with capacity. Guess within the sourced bands."
+HARNESS.LEONI.RO,capacity,,20000000,simulated,synthetic,,kg/yr at Romanian plants (Leoni wiring systems; company harness output is far larger across North Africa and the Americas). Guess.
+HARNESS.LEONI.RO,offers,,turnkey,simulated,synthetic,PP-10,"No harness maker confirmed to accept consigned wire and connectors (round 1); WellPCB/Cloom build to client BOMs, which is a design input. Guess."
+HARNESS.LEONI.RO,moq,,3000,simulated,synthetic,,"kg; 1,000 sets. Automotive-scale harness makers want volume. Guess."
+HARNESS.LEONI.RO,setup_usd,,25000,simulated,synthetic,SP-7;SP-37,"Automated cut-strip-crimp programming, applicators and test boards for a volume line; ~$20-25k. Guess (SP-7 tooling items x several connector families)."
+BATT-PACK.EVE.HUIZHOU,lead_time_weeks,,6,simulated,synthetic,TM-15;TM-17;SP-17;SP-3;SP-4,"Turnkey production of an existing pack design. Chinese cell makers hold their own cells: ~6 weeks (catalogue AGV packs ship in 15 days for 1-7 packs, SP-17). New designs add NRE 4-6 weeks (TM-15/TM-17, SP-4; up to 14 weeks with a moulded plastic case, SP-4) and UN38.3 4-6 weeks (SP-3). Guess."
+BATT-PACK.EVE.HUIZHOU,capacity,,5000000,simulated,synthetic,,kWh/yr of small-format and robot packs at Huizhou (EVE's total cell capacity is far larger). Guess.
+BATT-PACK.EVE.HUIZHOU,offers,,turnkey,simulated,synthetic,SP-19,Cell makers sell packs built with their own cells: turnkey only. Guess.
+BATT-PACK.EVE.HUIZHOU,moq,,23,simulated,synthetic,SP-17,"kWh; ~10 packs (10 x 2.3 kWh humanoid, or 10 x 1.08 kWh AMR for Green Cubes). Catalogue packs sell from 1 (SP-17); custom builds rarely go below ~10. Guess."
+BATT-PACK.EVE.HUIZHOU,setup_usd,,12000,simulated,synthetic,SP-3;SP-5;SP-6,"New pack design NRE: UN38.3 ($5-7k US, SP-3; $1,700 per model at a China lab, SP-6) + IEC 62133 ($6-10k, SP-3) + design and fixtures (ultrasonic weld fixtures $4-12k, SP-5). UL ($15-20k, SP-3) not included. Guess at the total."
+BATT-PACK.BAK.CN,lead_time_weeks,,6,simulated,synthetic,TM-15;TM-17;SP-17;SP-3;SP-4,"Turnkey production of an existing pack design. Chinese cell makers hold their own cells: ~6 weeks (catalogue AGV packs ship in 15 days for 1-7 packs, SP-17). New designs add NRE 4-6 weeks (TM-15/TM-17, SP-4; up to 14 weeks with a moulded plastic case, SP-4) and UN38.3 4-6 weeks (SP-3). Guess."
+BATT-PACK.BAK.CN,capacity,,1000000,simulated,synthetic,,kWh/yr of robot packs (BAK makes RoPower 21700 cells; pack output guessed). Guess.
+BATT-PACK.BAK.CN,offers,,turnkey,simulated,synthetic,SP-19,Cell makers sell packs built with their own cells: turnkey only. Guess.
+BATT-PACK.BAK.CN,moq,,23,simulated,synthetic,SP-17,"kWh; ~10 packs (10 x 2.3 kWh humanoid, or 10 x 1.08 kWh AMR for Green Cubes). Catalogue packs sell from 1 (SP-17); custom builds rarely go below ~10. Guess."
+BATT-PACK.BAK.CN,setup_usd,,12000,simulated,synthetic,SP-3;SP-5;SP-6,"New pack design NRE: UN38.3 ($5-7k US, SP-3; $1,700 per model at a China lab, SP-6) + IEC 62133 ($6-10k, SP-3) + design and fixtures (ultrasonic weld fixtures $4-12k, SP-5). UL ($15-20k, SP-3) not included. Guess at the total."
+BATT-PACK.GREEN-CUBES.KOKOMO,lead_time_weeks,,10,simulated,synthetic,TM-15;TM-17;SP-17;SP-3;SP-4,"Turnkey production of an existing design; Western pack makers import cells (factory cells 3-6 months, distributor stock days), so ~8-12 weeks. New designs add NRE 4-6 weeks (TM-15/TM-17, SP-4; up to 14 weeks with a moulded plastic case, SP-4) and UN38.3 4-6 weeks (SP-3). Guess."
+BATT-PACK.GREEN-CUBES.KOKOMO,capacity,,200000,simulated,synthetic,,kWh/yr; mid-size US pack maker (standard swappable AMR packs). Guess.
+BATT-PACK.GREEN-CUBES.KOKOMO,offers,,turnkey,simulated,synthetic,SP-19,Cell makers sell packs built with their own cells: turnkey only. Guess.
+BATT-PACK.GREEN-CUBES.KOKOMO,moq,,10.8,simulated,synthetic,SP-17,"kWh; ~10 packs (10 x 2.3 kWh humanoid, or 10 x 1.08 kWh AMR for Green Cubes). Catalogue packs sell from 1 (SP-17); custom builds rarely go below ~10. Guess."
+BATT-PACK.GREEN-CUBES.KOKOMO,setup_usd,,24000,simulated,synthetic,SP-3;SP-5;SP-6,"New pack design NRE: UN38.3 ($5-7k US, SP-3; $1,700 per model at a China lab, SP-6) + IEC 62133 ($6-10k, SP-3) + design and fixtures (ultrasonic weld fixtures $4-12k, SP-5). UL ($15-20k, SP-3) not included. Guess at the total."
+BATT-PACK.INVENTUS.WOODRIDGE,lead_time_weeks,,10,simulated,synthetic,TM-15;TM-17;SP-17;SP-3;SP-4,"Turnkey production of an existing design; Western pack makers import cells (factory cells 3-6 months, distributor stock days), so ~8-12 weeks. New designs add NRE 4-6 weeks (TM-15/TM-17, SP-4; up to 14 weeks with a moulded plastic case, SP-4) and UN38.3 4-6 weeks (SP-3). Guess."
+BATT-PACK.INVENTUS.WOODRIDGE,capacity,,100000,simulated,synthetic,,kWh/yr at the US site (HQ and engineering; most volume is in Tijuana and China). Guess.
+BATT-PACK.INVENTUS.WOODRIDGE,offers,,both,simulated,synthetic,SP-19,Custom pack contract manufacturers build to customer-specified cells and commonly accept consigned parts; small shops build with customer-supplied cells (SP-19). Not confirmed for this maker. Guess.
+BATT-PACK.INVENTUS.WOODRIDGE,moq,,23,simulated,synthetic,SP-17,"kWh; ~10 packs (10 x 2.3 kWh humanoid, or 10 x 1.08 kWh AMR for Green Cubes). Catalogue packs sell from 1 (SP-17); custom builds rarely go below ~10. Guess."
+BATT-PACK.INVENTUS.WOODRIDGE,setup_usd,,24000,simulated,synthetic,SP-3;SP-5;SP-6,"New pack design NRE: UN38.3 ($5-7k US, SP-3; $1,700 per model at a China lab, SP-6) + IEC 62133 ($6-10k, SP-3) + design and fixtures (ultrasonic weld fixtures $4-12k, SP-5). UL ($15-20k, SP-3) not included. Guess at the total."
+BATT-PACK.INVENTUS.TIJUANA,lead_time_weeks,,10,simulated,synthetic,TM-15;TM-17;SP-17;SP-3;SP-4,"Turnkey production of an existing design; Western pack makers import cells (factory cells 3-6 months, distributor stock days), so ~8-12 weeks. New designs add NRE 4-6 weeks (TM-15/TM-17, SP-4; up to 14 weeks with a moulded plastic case, SP-4) and UN38.3 4-6 weeks (SP-3). Guess."
+BATT-PACK.INVENTUS.TIJUANA,capacity,,300000,simulated,synthetic,SP-31,"kWh/yr. Site is ~100,000 ft2 with room for +80,000 ft2 and ~400 staff at opening (SP-31, 2018), called one of North America's largest pack plants (file). kWh figure is a guess."
+BATT-PACK.INVENTUS.TIJUANA,offers,,both,simulated,synthetic,SP-19,Custom pack contract manufacturers build to customer-specified cells and commonly accept consigned parts; small shops build with customer-supplied cells (SP-19). Not confirmed for this maker. Guess.
+BATT-PACK.INVENTUS.TIJUANA,moq,,23,simulated,synthetic,SP-17,"kWh; ~10 packs (10 x 2.3 kWh humanoid, or 10 x 1.08 kWh AMR for Green Cubes). Catalogue packs sell from 1 (SP-17); custom builds rarely go below ~10. Guess."
+BATT-PACK.INVENTUS.TIJUANA,setup_usd,,20000,simulated,synthetic,SP-3;SP-5;SP-6,"New pack design NRE: UN38.3 ($5-7k US, SP-3; $1,700 per model at a China lab, SP-6) + IEC 62133 ($6-10k, SP-3) + design and fixtures (ultrasonic weld fixtures $4-12k, SP-5). UL ($15-20k, SP-3) not included. Guess at the total."
+BATT-PACK.INVENTUS.MY,lead_time_weeks,,8,simulated,synthetic,TM-15;TM-17;SP-17;SP-3;SP-4,"Turnkey production of an existing design; Western pack makers import cells (factory cells 3-6 months, distributor stock days), so ~8-12 weeks. New designs add NRE 4-6 weeks (TM-15/TM-17, SP-4; up to 14 weeks with a moulded plastic case, SP-4) and UN38.3 4-6 weeks (SP-3). Guess."
+BATT-PACK.INVENTUS.MY,capacity,,150000,simulated,synthetic,,kWh/yr. Guess.
+BATT-PACK.INVENTUS.MY,offers,,both,simulated,synthetic,SP-19,Custom pack contract manufacturers build to customer-specified cells and commonly accept consigned parts; small shops build with customer-supplied cells (SP-19). Not confirmed for this maker. Guess.
+BATT-PACK.INVENTUS.MY,moq,,23,simulated,synthetic,SP-17,"kWh; ~10 packs (10 x 2.3 kWh humanoid, or 10 x 1.08 kWh AMR for Green Cubes). Catalogue packs sell from 1 (SP-17); custom builds rarely go below ~10. Guess."
+BATT-PACK.INVENTUS.MY,setup_usd,,14000,simulated,synthetic,SP-3;SP-5;SP-6,"New pack design NRE: UN38.3 ($5-7k US, SP-3; $1,700 per model at a China lab, SP-6) + IEC 62133 ($6-10k, SP-3) + design and fixtures (ultrasonic weld fixtures $4-12k, SP-5). UL ($15-20k, SP-3) not included. Guess at the total."
+BATT-PACK.INVENTUS.MANAUS,lead_time_weeks,,12,simulated,synthetic,TM-15;TM-17;SP-17;SP-3;SP-4,"Turnkey production of an existing design; Western pack makers import cells (factory cells 3-6 months, distributor stock days), so ~8-12 weeks. New designs add NRE 4-6 weeks (TM-15/TM-17, SP-4; up to 14 weeks with a moulded plastic case, SP-4) and UN38.3 4-6 weeks (SP-3). Guess."
+BATT-PACK.INVENTUS.MANAUS,capacity,,100000,simulated,synthetic,,kWh/yr. Guess.
+BATT-PACK.INVENTUS.MANAUS,offers,,both,simulated,synthetic,SP-19,Custom pack contract manufacturers build to customer-specified cells and commonly accept consigned parts; small shops build with customer-supplied cells (SP-19). Not confirmed for this maker. Guess.
+BATT-PACK.INVENTUS.MANAUS,moq,,23,simulated,synthetic,SP-17,"kWh; ~10 packs (10 x 2.3 kWh humanoid, or 10 x 1.08 kWh AMR for Green Cubes). Catalogue packs sell from 1 (SP-17); custom builds rarely go below ~10. Guess."
+BATT-PACK.INVENTUS.MANAUS,setup_usd,,20000,simulated,synthetic,SP-3;SP-5;SP-6,"New pack design NRE: UN38.3 ($5-7k US, SP-3; $1,700 per model at a China lab, SP-6) + IEC 62133 ($6-10k, SP-3) + design and fixtures (ultrasonic weld fixtures $4-12k, SP-5). UL ($15-20k, SP-3) not included. Guess at the total."
+BATT-PACK.BMZ.KARLSTEIN,lead_time_weeks,,10,simulated,synthetic,TM-15;TM-17;SP-17;SP-3;SP-4,"Turnkey production of an existing design; Western pack makers import cells (factory cells 3-6 months, distributor stock days), so ~8-12 weeks. New designs add NRE 4-6 weeks (TM-15/TM-17, SP-4; up to 14 weeks with a moulded plastic case, SP-4) and UN38.3 4-6 weeks (SP-3). Guess."
+BATT-PACK.BMZ.KARLSTEIN,capacity,,1000000,simulated,synthetic,,kWh/yr at Karlstein; BMZ group is investing >$140M in capacity (file). Guess.
+BATT-PACK.BMZ.KARLSTEIN,offers,,both,simulated,synthetic,SP-19,Custom pack contract manufacturers build to customer-specified cells and commonly accept consigned parts; small shops build with customer-supplied cells (SP-19). Not confirmed for this maker. Guess.
+BATT-PACK.BMZ.KARLSTEIN,moq,,23,simulated,synthetic,SP-17,"kWh; ~10 packs (10 x 2.3 kWh humanoid, or 10 x 1.08 kWh AMR for Green Cubes). Catalogue packs sell from 1 (SP-17); custom builds rarely go below ~10. Guess."
+BATT-PACK.BMZ.KARLSTEIN,setup_usd,,26000,simulated,synthetic,SP-3;SP-5;SP-6,"New pack design NRE: UN38.3 ($5-7k US, SP-3; $1,700 per model at a China lab, SP-6) + IEC 62133 ($6-10k, SP-3) + design and fixtures (ultrasonic weld fixtures $4-12k, SP-5). UL ($15-20k, SP-3) not included. Guess at the total."
+BATT-PACK.INVENTUS.TIJUANA,make_weeks,,5,simulated,synthetic,TM-15;TM-17,"Consigned build (our cells and BMS): same 4-6 week pilot time as round 1's part value, since the maker no longer waits for cells. Guess."
+BATT-PACK.INVENTUS.TIJUANA,make_price_usd,,172,simulated,synthetic,SP-19;PM-23,"$/kWh, assembly only at 10 humanoid packs: Mexico labour (~$4/h, PM-23) with US-sourced enclosure and busbars. Same build-up as the MX part_values row."
+BATT-PACK.BMZ.KARLSTEIN,make_weeks,,5,simulated,synthetic,TM-15;TM-17,Consigned build: 4-6 weeks pilot (round-1 part value). Guess.
+BATT-PACK.BMZ.KARLSTEIN,make_price_usd,,270,simulated,synthetic,SP-20;SP-19,$/kWh at 10 packs; EU part_values row (see there).
+CELL-NMC.CATL.NINGDE,spec_class,,prismatic-ev,sourced,medium,MA-42,"The file's price is TrendForce's EV NCM prismatic cell. Humanoids use cyl-power 21700 cells (BAK RoPower, Chinese humanoid makers); Atlas reportedly uses LG 46-series (BO-S19)."
+CELL-NMC.LGES.QUEEN-CREEK,spec_class,,cyl-46,sourced,low,MA-46,"US 46-series cylindrical output by end-2026 (file note). Humanoids use cyl-power 21700 cells (BAK RoPower, Chinese humanoid makers); Atlas reportedly uses LG 46-series (BO-S19)."
+CELL-NMC.PANASONIC.SPARKS,spec_class,,cyl-energy,sourced,low,MA-42,"2170 high-energy cylindrical, mostly for Tesla (file note). Humanoids use cyl-power 21700 cells (BAK RoPower, Chinese humanoid makers); Atlas reportedly uses LG 46-series (BO-S19)."
+CELL-NMC.LGES.WROCLAW,spec_class,,pouch-ev,simulated,synthetic,,"LGES Wroclaw is known for EV pouch cells (Claude's background); file says format not stated. Humanoids use cyl-power 21700 cells (BAK RoPower, Chinese humanoid makers); Atlas reportedly uses LG 46-series (BO-S19)."
+CELL-NMC.SAMSUNG-SDI.SEREMBAN,spec_class,,cyl-power,sourced,low,PP-13,"The priced product is the Samsung 50S high-power 21700. Humanoids use cyl-power 21700 cells (BAK RoPower, Chinese humanoid makers); Atlas reportedly uses LG 46-series (BO-S19)."
+CELL-NMC.EVE.KULIM,spec_class,,cyl-energy,simulated,synthetic,MA-47,"EVE makes small cylindrical cells; energy-type 21700 assumed for the Malaysian plant. Humanoids use cyl-power 21700 cells (BAK RoPower, Chinese humanoid makers); Atlas reportedly uses LG 46-series (BO-S19)."
+CELL-NMC.MURATA.FUKUSHIMA,spec_class,,cyl-power,sourced,low,MA-45,"High-power 18650/21700 (ex-Sony, VTC line) per file note. Humanoids use cyl-power 21700 cells (BAK RoPower, Chinese humanoid makers); Atlas reportedly uses LG 46-series (BO-S19)."
+CELL-NMC.LGES.OCHANG,spec_class,,cyl-energy,simulated,synthetic,MA-46,"Ochang also makes EV pouch and 46-series cells; a robot buyer would take 21700 cylindrical. Uncertain. Humanoids use cyl-power 21700 cells (BAK RoPower, Chinese humanoid makers); Atlas reportedly uses LG 46-series (BO-S19)."
+CELL-NMC.MOLICEL.TAINAN,spec_class,,cyl-power,sourced,low,PP-12,"The priced product is the Molicel P45B (45 A) high-power 21700. Humanoids use cyl-power 21700 cells (BAK RoPower, Chinese humanoid makers); Atlas reportedly uses LG 46-series (BO-S19)."
+CELL-NMC.EVE.KULIM,unit_price_usd,,116.1,simulated,synthetic,SP-14;SP-11;SP-12,"$/kWh, factory lots. SMM China 21700 NCM811 5.0 Ah cell $1.90/pc ex-VAT (27 Feb 2026, SP-14) / 18 Wh = $105.6/kWh, x 1.10 for a Malaysian plant (ex-China sites cost more; no figure found). High = EVE 50E at a US distributor, 1,000+ tier $4.75 (SP-11)."
+CELL-NMC.EVE.KULIM,price_low_usd,,105.6,simulated,synthetic,SP-14;SP-11;SP-12,Low end of the same reasoning.
+CELL-NMC.EVE.KULIM,price_high_usd,,263.9,simulated,synthetic,SP-14;SP-11;SP-12,High end of the same reasoning.
+CELL-NMC.EVE.KULIM,price_year,,2026,simulated,synthetic,SP-14;SP-11;SP-12,Year of the anchors used.
+CELL-NMC.EVE.KULIM,price_qty,,1800,simulated,synthetic,SP-14;SP-11;SP-12,"1,800 kWh = ~100,000 cells x 18 Wh (factory lot; Claude's assumption)."
+CELL-NMC.EVE.KULIM,price_basis,,estimate,simulated,synthetic,SP-14;SP-11;SP-12,"Best guess, not a quote."
+CELL-NMC.EVE.KULIM,price_terms,,exw,simulated,synthetic,SP-14;SP-11;SP-12,Terms assumed (factory gate unless stated).
+CELL-NMC.MURATA.FUKUSHIMA,unit_price_usd,,210.0,simulated,synthetic,SP-14;SP-11;SP-12,"$/kWh, factory lots. Japanese high-power cylindrical: about 2x the China energy-cell price ($105.6, SP-14), and about half the US distributor price of a comparable high-power cell (Molicel P50B 1,000+ tier $7.50 = $416.7/kWh, SP-12)."
+CELL-NMC.MURATA.FUKUSHIMA,price_low_usd,,150.0,simulated,synthetic,SP-14;SP-11;SP-12,Low end of the same reasoning.
+CELL-NMC.MURATA.FUKUSHIMA,price_high_usd,,416.7,simulated,synthetic,SP-14;SP-11;SP-12,High end of the same reasoning.
+CELL-NMC.MURATA.FUKUSHIMA,price_year,,2026,simulated,synthetic,SP-14;SP-11;SP-12,Year of the anchors used.
+CELL-NMC.MURATA.FUKUSHIMA,price_qty,,1800,simulated,synthetic,SP-14;SP-11;SP-12,"1,800 kWh = ~100,000 cells x 18 Wh (factory lot; Claude's assumption)."
+CELL-NMC.MURATA.FUKUSHIMA,price_basis,,estimate,simulated,synthetic,SP-14;SP-11;SP-12,"Best guess, not a quote."
+CELL-NMC.MURATA.FUKUSHIMA,price_terms,,exw,simulated,synthetic,SP-14;SP-11;SP-12,Terms assumed (factory gate unless stated).
+CELL-NMC.LGES.OCHANG,unit_price_usd,,126.7,simulated,synthetic,SP-14;SP-11;SP-12,"$/kWh, factory lots. Korean 21700: China $105.6/kWh (SP-14) x 1.2. High = China / 0.70 (the IEA China-vs-North-America pack gap used elsewhere in the file, MA-5)."
+CELL-NMC.LGES.OCHANG,price_low_usd,,105.6,simulated,synthetic,SP-14;SP-11;SP-12,Low end of the same reasoning.
+CELL-NMC.LGES.OCHANG,price_high_usd,,150.8,simulated,synthetic,SP-14;SP-11;SP-12,High end of the same reasoning.
+CELL-NMC.LGES.OCHANG,price_year,,2026,simulated,synthetic,SP-14;SP-11;SP-12,Year of the anchors used.
+CELL-NMC.LGES.OCHANG,price_qty,,1800,simulated,synthetic,SP-14;SP-11;SP-12,"1,800 kWh = ~100,000 cells x 18 Wh (factory lot; Claude's assumption)."
+CELL-NMC.LGES.OCHANG,price_basis,,estimate,simulated,synthetic,SP-14;SP-11;SP-12,"Best guess, not a quote."
+CELL-NMC.LGES.OCHANG,price_terms,,exw,simulated,synthetic,SP-14;SP-11;SP-12,Terms assumed (factory gate unless stated).
+CELL-NMC.CATL.NINGDE,lead_time_weeks,,8,simulated,synthetic,,EV-format cells from China's largest maker; contract volumes. Guess.
+CELL-NMC.LGES.QUEEN-CREEK,lead_time_weeks,,20,simulated,synthetic,,46-series line only starting (end-2026); long first-order lead. Guess.
+CELL-NMC.PANASONIC.SPARKS,lead_time_weeks,,12,simulated,synthetic,,Output mostly committed to Tesla; open-market cells would come from spare line time. Guess.
+CELL-NMC.LGES.WROCLAW,lead_time_weeks,,12,simulated,synthetic,,"EV pouch, contract volumes. Guess."
+CELL-NMC.LGES.OCHANG,lead_time_weeks,,12,simulated,synthetic,,"Guess, as Wroclaw."
+CELL-NMC.CATL.NINGDE,capacity,,100000000,simulated,synthetic,,kWh/yr at Ningde (all chemistries ~100 GWh assumed; CATL company-wide is several hundred GWh). Guess.
+CELL-NMC.LGES.QUEEN-CREEK,capacity,,20000000,derived,estimate,MA-46,"kWh/yr: LGES targets >20 GWh of North American cylindrical capacity by end-2027 (company-wide, file note); all assigned to Queen Creek."
+CELL-NMC.PANASONIC.SPARKS,capacity,,38000000,simulated,synthetic,,"kWh/yr (~38 GWh, Claude's background figure for Panasonic Nevada); mostly Tesla's."
+CELL-NMC.LGES.WROCLAW,capacity,,86000000,simulated,synthetic,,"kWh/yr (~86 GWh, Claude's background figure); EV pouch."
+CELL-NMC.SAMSUNG-SDI.SEREMBAN,capacity,,8000000,simulated,synthetic,,kWh/yr of cylindrical cells. Guess.
+CELL-NMC.EVE.KULIM,capacity,,3000000,simulated,synthetic,MA-47,"kWh/yr; EVE's first overseas mass-production plant, ramping. Guess."
+CELL-NMC.MURATA.FUKUSHIMA,capacity,,2000000,simulated,synthetic,,kWh/yr. Guess.
+CELL-NMC.LGES.OCHANG,capacity,,30000000,simulated,synthetic,,kWh/yr of all formats at the home plant. Guess.
+CELL-NMC.MOLICEL.TAINAN,capacity,,1400000,derived,estimate,SP-33;SP-32,"kWh/yr: group target 3.2 GWh minus the 1.8 GWh Kaohsiung plant (SP-33, 2021 plan) = 1.4 GWh in Tainan. After the Jul 2025 Kaohsiung fire, Tainan took over high-end shipments (SP-32), so actual output may differ."
+CELL-NMC.CATL.NINGDE,moq,,1000,simulated,synthetic,,kWh; EV-format cells are sold on contracts; small buyers go through distributors or pack makers. Guess.
+CELL-NMC.LGES.QUEEN-CREEK,moq,,1000,simulated,synthetic,,kWh; EV-format cells are sold on contracts; small buyers go through distributors or pack makers. Guess.
+CELL-NMC.PANASONIC.SPARKS,moq,,1000,simulated,synthetic,,kWh; EV-format cells are sold on contracts; small buyers go through distributors or pack makers. Guess.
+CELL-NMC.LGES.WROCLAW,moq,,1000,simulated,synthetic,,kWh; EV-format cells are sold on contracts; small buyers go through distributors or pack makers. Guess.
+CELL-NMC.EVE.KULIM,moq,,180,simulated,synthetic,,"kWh = 10,000 cylindrical cells (about a pallet run) for a factory-direct order. Guess."
+CELL-NMC.MURATA.FUKUSHIMA,moq,,180,simulated,synthetic,,"kWh = 10,000 cylindrical cells (about a pallet run) for a factory-direct order. Guess."
+CELL-NMC.LGES.OCHANG,moq,,180,simulated,synthetic,,"kWh = 10,000 cylindrical cells (about a pallet run) for a factory-direct order. Guess."
+CELL-NMC.SAMSUNG-SDI.SEREMBAN,moq,,0.018,derived,estimate,PP-13,kWh; distributors sell single cells (1 x 18 Wh).
+CELL-NMC.MOLICEL.TAINAN,moq,,0.0162,derived,estimate,PP-12,kWh; distributors sell single cells (1 x 16.2 Wh).
+CELL-NMC.CATL.NINGDE,setup_usd,,0,simulated,synthetic,,Catalogue cells: no tooling or NRE per order.
+CELL-NMC.LGES.QUEEN-CREEK,setup_usd,,0,simulated,synthetic,,Catalogue cells: no tooling or NRE per order.
+CELL-NMC.PANASONIC.SPARKS,setup_usd,,0,simulated,synthetic,,Catalogue cells: no tooling or NRE per order.
+CELL-NMC.LGES.WROCLAW,setup_usd,,0,simulated,synthetic,,Catalogue cells: no tooling or NRE per order.
+CELL-NMC.SAMSUNG-SDI.SEREMBAN,setup_usd,,0,simulated,synthetic,,Catalogue cells: no tooling or NRE per order.
+CELL-NMC.EVE.KULIM,setup_usd,,0,simulated,synthetic,,Catalogue cells: no tooling or NRE per order.
+CELL-NMC.MURATA.FUKUSHIMA,setup_usd,,0,simulated,synthetic,,Catalogue cells: no tooling or NRE per order.
+CELL-NMC.LGES.OCHANG,setup_usd,,0,simulated,synthetic,,Catalogue cells: no tooling or NRE per order.
+CELL-NMC.MOLICEL.TAINAN,setup_usd,,0,simulated,synthetic,,Catalogue cells: no tooling or NRE per order.
+CELL-LFP.CATL.NINGDE,lead_time_weeks,,6,simulated,synthetic,,China LFP is in 'sufficient market supply' (file note): ~6 weeks for factory orders. US plants are new or captive: longer. Guess.
+CELL-LFP.CATL.NINGDE,capacity,,60000000,simulated,synthetic,,kWh/yr LFP at Ningde. Guess (CATL company-wide is several hundred GWh).
+CELL-LFP.CATL.NINGDE,moq,,1000,simulated,synthetic,,kWh; contract buyers only. Guess.
+CELL-LFP.CATL.NINGDE,setup_usd,,0,simulated,synthetic,,Catalogue cells: no NRE.
+CELL-LFP.EVE.JINGMEN,lead_time_weeks,,6,simulated,synthetic,,China LFP is in 'sufficient market supply' (file note): ~6 weeks for factory orders. US plants are new or captive: longer. Guess.
+CELL-LFP.EVE.JINGMEN,capacity,,50000000,simulated,synthetic,,kWh/yr LFP at Jingmen. Guess.
+CELL-LFP.EVE.JINGMEN,moq,,34,simulated,synthetic,SP-9,kWh = 100 LF105 cells for a factory-channel order; resellers sell 8-cell lots (SP-9). Guess.
+CELL-LFP.EVE.JINGMEN,setup_usd,,0,simulated,synthetic,,Catalogue cells: no NRE.
+CELL-LFP.LGES.HOLLAND,lead_time_weeks,,20,simulated,synthetic,,New or captive US plant: long first-order lead. Guess.
+CELL-LFP.LGES.HOLLAND,capacity,,16500000,simulated,synthetic,,"kWh/yr (~16.5 GWh ESS LFP, Claude's background figure); high-power LFP 2170 only from 2027."
+CELL-LFP.LGES.HOLLAND,moq,,1000,simulated,synthetic,,kWh. Guess.
+CELL-LFP.LGES.HOLLAND,setup_usd,,0,simulated,synthetic,,Catalogue cells: no NRE.
+CELL-LFP.FORD-BLUEOVAL.MARSHALL,lead_time_weeks,,16,simulated,synthetic,,New or captive US plant: long first-order lead. Guess.
+CELL-LFP.FORD-BLUEOVAL.MARSHALL,capacity,,20000000,simulated,synthetic,,"kWh/yr (~20 GWh planned, Claude's background figure); likely captive to Ford."
+CELL-LFP.FORD-BLUEOVAL.MARSHALL,moq,,1000,simulated,synthetic,,kWh. Guess.
+CELL-LFP.FORD-BLUEOVAL.MARSHALL,setup_usd,,0,simulated,synthetic,,Catalogue cells: no NRE.

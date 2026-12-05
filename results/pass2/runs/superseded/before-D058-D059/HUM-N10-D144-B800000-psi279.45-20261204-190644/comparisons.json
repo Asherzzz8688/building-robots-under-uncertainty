@@ -1,0 +1,35 @@
+{
+  "RP": 796361.5921483092,
+  "RP_out": 786207.183998271,
+  "RP_out_half95": 2287.389678657766,
+  "EV": 775396.5993669644,
+  "EEV_in": 796936.3135194839,
+  "EEV_out": 802366.0245219548,
+  "VSS_out": 16158.840523683815,
+  "RP_in": 789437.3580305703,
+  "VSS_in": 7498.955488913576,
+  "WS": 766228.95022755,
+  "EVPI": 30132.641920759226,
+  "pass1": {
+    "status": "optimal",
+    "first_cost": 817469.1220341966,
+    "out_mean": 904793.9781169315,
+    "out_half95": 3226.9931062301985,
+    "over_budget": {
+      "W2": 5676.763154509361,
+      "W3": 43836.61291262519,
+      "W4": 37916.31554291083,
+      "W5": 114236.01505914237
+    }
+  },
+  "robust": [
+    {
+      "gamma": 0,
+      "status": "infeasible",
+      "first_cost": null,
+      "out_mean": null,
+      "why": "budget",
+      "why_text": "the budget: plans on time with 0 bad case(s) exist, but without promises (the robust model makes none) none fits the budget of $800,000 in every tariff state; the cheapest costs $805,677 in W2, $843,837 in W3, $837,916 in W4, $914,236 in W5"
+    }
+  ]
+}

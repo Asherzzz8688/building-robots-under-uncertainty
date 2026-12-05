@@ -1,0 +1,103 @@
+node_id,field,old_value,new_value,confidence,source_ref,note
+SOC.NVIDIA.SANTA-CLARA,price_low_usd,,999,high,PE-40;PE-41,Low end of the Jetson range for robot use: Orin NX 16GB module $999 at 1KU (NVIDIA FAQ read 2 Dec 2026; was $599 before the Jul 2026 rise). AMR/cobot-class SoC; the $4999 unit price (T5000 1KU) is confirmed for humanoid-class. Orin Nano 8GB $399; AGX Orin 64GB $2999; T4000 $2999.
+SOC.NVIDIA.CN,price_low_usd,,999,high,PE-40;PE-41,Low end of the Jetson range for robot use: Orin NX 16GB module $999 at 1KU (NVIDIA FAQ read 2 Dec 2026; was $599 before the Jul 2026 rise). AMR/cobot-class SoC; the $4999 unit price (T5000 1KU) is confirmed for humanoid-class. Orin Nano 8GB $399; AGX Orin 64GB $2999; T4000 $2999.
+SOC.NVIDIA.VN,price_low_usd,,999,high,PE-40;PE-41,Low end of the Jetson range for robot use: Orin NX 16GB module $999 at 1KU (NVIDIA FAQ read 2 Dec 2026; was $599 before the Jul 2026 rise). AMR/cobot-class SoC; the $4999 unit price (T5000 1KU) is confirmed for humanoid-class. Orin Nano 8GB $399; AGX Orin 64GB $2999; T4000 $2999.
+SOC.ROCKCHIP.FUZHOU,unit_price_usd,500,90,low,PE-46,RK3588S compute module (Orange Pi CM5 8GB RAM/32GB eMMC) $90 at retail (AliExpress; 2024 listing via search snippet). The old $500 was an Orin-class regional price; not Rockchip. 2024 price predates the 2026 DRAM squeeze; expect higher now.
+SOC.ROCKCHIP.FUZHOU,price_low_usd,,70,low,PE-46,Orange Pi CM5 4GB/32GB $70 (2024; search snippet).
+SOC.ROCKCHIP.FUZHOU,price_high_usd,,285,low,PE-47,Radxa CM5 8GB/64GB about $285 (reader comment on a 2022-23 CNX article; search snippet).
+COMPUTE.ADVANTECH.TW,unit_price_usd,7000,12192.79,high,PE-42,Advantech MIC-741-AT7A1 industrial system on Jetson T5000 (Thor; 128GB): $12192.79 qty 1 at DigiKey (read 2 Dec 2026). Humanoid-class compute. Old value was Morgan Stanley regional $7000 (2025).
+COMPUTE.ADVANTECH.TW,price_low_usd,,8865.31,high,PE-43,MIC-741-AT6A1 system on Jetson T4000: $8865.31 qty 1 at DigiKey. Carrier+module kits MIB-741/742: $7947.82-8389.96 (T4000) and $11558.98-11623.10 (T5000).
+COMPUTE.ADVANTECH.TW,price_year,2025,2026,high,PE-42,DigiKey listing read 2 Dec 2026.
+COMPUTE.ADVANTECH.TW,lead_time_weeks,38.5,10,high,PE-42,Manufacturer standard lead time 10 weeks for MIC-741-AT7A1 (0 in stock; 1 due 11 Dec 2026). Old 38.5 was the cross-cutting DRAM-shortage midpoint.
+CAMERA.REALSENSE.TH,unit_price_usd,399,371.64,high,PE-36,RealSense D435i (999AXG) at DigiKey: $371.64 each at 25 units (pilot needs 20-60 cameras); $385.34 at 10; $422.42 at 1. Read 2 Dec 2026. Old $399 was the store single-unit price.
+CAMERA.REALSENSE.TH,price_high_usd,,422.42,high,PE-36,Single-unit DigiKey price.
+CAMERA.REALSENSE.TH,lead_time_weeks,,19,high,PE-36,Manufacturer standard lead time 19 weeks; 348 in stock at DigiKey on 2 Dec 2026.
+CAMERA.REALSENSE.CN,unit_price_usd,399,371.64,high,PE-36,RealSense D435i (999AXG) at DigiKey: $371.64 each at 25 units (pilot needs 20-60 cameras); $385.34 at 10; $422.42 at 1. Read 2 Dec 2026. Old $399 was the store single-unit price.
+CAMERA.REALSENSE.CN,price_high_usd,,422.42,high,PE-36,Single-unit DigiKey price.
+CAMERA.REALSENSE.CN,lead_time_weeks,,19,high,PE-36,Manufacturer standard lead time 19 weeks; 348 in stock at DigiKey on 2 Dec 2026.
+CAMERA.LEOPARD-IMAGING.FREMONT,unit_price_usd,150,399,high,PE-37,"LI-AR0234CS-STEREO-GMSL2-30 stereo camera (2x onsemi AR0234 2.3MP + IMU, GMSL2): $399 qty 1 on Leopard store (52 in stock; page (c) 2026). High volume by quote. Old $150 was a generic HD-camera price (2025)."
+CAMERA.LEOPARD-IMAGING.FREMONT,price_year,2025,2026,high,PE-37,Store page read 2 Dec 2026.
+LIDAR.HESAI.SHANGHAI,unit_price_usd,850,1260,low,PE-48,"Hesai JT128 (robot hemispherical 3D lidar) $1260 at reseller AIFit Lab, marked backordered (search snippet; page returned 429). Inside the old $400-1300 range; replaces its midpoint with a Hesai robot-lidar price."
+LIDAR.HESAI.BANGKOK,unit_price_usd,850,1260,low,PE-48,"Hesai JT128 (robot hemispherical 3D lidar) $1260 at reseller AIFit Lab, marked backordered (search snippet; page returned 429). Inside the old $400-1300 range; replaces its midpoint with a Hesai robot-lidar price."
+LIDAR.OUSTER.TH,unit_price_usd,500,6809.14,low,PE-49;PE-58,"Ouster OS1-32 Gen 2 Rev 6 EUR 6292 sale price at RobotShop EU (undated; search snippet; VAT treatment not shown) x 1.0822 USD/EUR (Alpha Vantage 3 Dec 2026) = $6809.14. Old $500 was a generic lidar price, not Ouster. 3D digital lidar, a different class from AMR 2D safety scanners."
+LIDAR.OUSTER.TH,price_low_usd,,2171.89,low,PE-50,"OS0-32 new, $2171.89 (third-party eBay listing; undated; search snippet)."
+LIDAR.HOKUYO.OSAKA,price_year,,2026,medium,PE-51,"UST-10LX $1200 (sale) at Acroname, in stock; site (c) 2026. Confirms the existing $1200, which had no year."
+LIDAR.HOKUYO.OSAKA,price_high_usd,,2750,low,PE-52,UAM-05LP-T301 safety laser scanner (the AMR safety-rated class) $2750 new at Nextday Automation (search snippet; page returned 429). The UST-10LX is not safety-rated.
+IMU.MURATA.JP,unit_price_usd,400,41.94,high,PE-28,"SCH16T-K10-10 6-DoF IMU (aimed at robots) at DigiKey: $41.94 each at 10 units (pilot needs 10-20); $47.04 at 1; $34.55 at 1000. 1922 in stock. Old $400 was an ADI-class regional lower bound, not Murata."
+IMU.MURATA.JP,price_low_usd,400,34.55,high,PE-28,1000-unit reel price.
+IMU.MURATA.JP,price_high_usd,,47.04,high,PE-28,Single-unit price.
+IMU.MURATA.JP,lead_time_weeks,,17,high,PE-28,Manufacturer standard lead time 17 weeks (DigiKey).
+IMU.ADI.US,unit_price_usd,454.5,505.26,high,PE-29,ADIS16470AMLZ at DigiKey: $505.26 at 10; $516.76 at 5; $547.56 at 1. 203 in stock. Read 2 Dec 2026.
+IMU.ADI.US,price_low_usd,408,505.26,high,PE-29,10-unit price (lowest break listed).
+IMU.ADI.US,price_high_usd,501,547.56,high,PE-29,Single-unit price.
+IMU.ADI.US,lead_time_weeks,15.5,21,high,PE-29,Manufacturer standard lead time 21 weeks (DigiKey).
+IMU.BOSCH-SENSORTEC.REUTLINGEN,unit_price_usd,4,5.10,high,PE-30,BMI088 at DigiKey: $5.10 at 10; $5.92 at 1; $4.07 at 1000. 0 in stock; 437 due 12 Jan 2027.
+IMU.BOSCH-SENSORTEC.REUTLINGEN,price_low_usd,3.3,4.07,high,PE-30,1000-unit price.
+IMU.BOSCH-SENSORTEC.REUTLINGEN,price_high_usd,4.7,5.92,high,PE-30,Single-unit price.
+IMU.BOSCH-SENSORTEC.REUTLINGEN,lead_time_weeks,,16,high,PE-30,Manufacturer standard lead time 16 weeks (DigiKey).
+IMU.STMICRO.GENEVA,unit_price_usd,5.5,7.67,high,PE-31,ISM330DHCX industrial 6-axis IMU at DigiKey: $7.67 at 10; $8.85 at 1; $6.12 at 1000. 0 in stock; 5000 due 13 Apr 2027.
+IMU.STMICRO.GENEVA,price_low_usd,3,6.12,high,PE-31,1000-unit price.
+IMU.STMICRO.GENEVA,price_high_usd,8,8.85,high,PE-31,Single-unit price.
+IMU.STMICRO.GENEVA,lead_time_weeks,,24,high,PE-31,Manufacturer standard lead time 24 weeks (DigiKey).
+IMU.TDK-INVENSENSE.SAN-JOSE,unit_price_usd,5.75,4.53,high,PE-32,ICM-45686 at DigiKey: $4.53 at 10; $5.26 at 1; $3.56 at 1000. 0 in stock; 4285 due 16 Mar 2027.
+IMU.TDK-INVENSENSE.SAN-JOSE,price_low_usd,3.9,3.56,high,PE-32,1000-unit price.
+IMU.TDK-INVENSENSE.SAN-JOSE,price_high_usd,7.6,5.26,high,PE-32,Single-unit price.
+IMU.TDK-INVENSENSE.SAN-JOSE,lead_time_weeks,,45,high,PE-32,Manufacturer standard lead time 45 weeks (DigiKey).
+BMS.TI.SHERMAN,unit_price_usd,31.85,34.54,estimate,PE-24,"BMS board = AFE chip + board. AFE: BQ76952PFBR (3-16S) $4.536 at 10 units at DigiKey; 0 in stock, 1000 due 30 Dec 2026 (read 2 Dec 2026). Board without AFE: $10-50 (earlier notes estimate, midpoint $30). 4.54 + 30 = 34.54. Pilot needs 10 BMS per robot type."
+BMS.TI.SHERMAN,price_low_usd,11.4,14.54,estimate,PE-24,4.54 + 10
+BMS.TI.SHERMAN,price_high_usd,52.3,54.54,estimate,PE-24,4.54 + 50
+BMS.TI.SHERMAN,lead_time_weeks,32.5,26,high,PE-24,Manufacturer standard lead time of the AFE chip at DigiKey (26 weeks). Old 32.5 was the cross-cutting logic-IC midpoint.
+BMS.TI.MELAKA,unit_price_usd,31.85,34.54,estimate,PE-24,"BMS board = AFE chip + board. AFE: BQ76952PFBR (3-16S) $4.536 at 10 units at DigiKey; 0 in stock, 1000 due 30 Dec 2026 (read 2 Dec 2026). Board without AFE: $10-50 (earlier notes estimate, midpoint $30). 4.54 + 30 = 34.54. Pilot needs 10 BMS per robot type."
+BMS.TI.MELAKA,price_low_usd,11.4,14.54,estimate,PE-24,4.54 + 10
+BMS.TI.MELAKA,price_high_usd,52.3,54.54,estimate,PE-24,4.54 + 50
+BMS.TI.MELAKA,lead_time_weeks,32.5,26,high,PE-24,Manufacturer standard lead time of the AFE chip at DigiKey (26 weeks). Old 32.5 was the cross-cutting logic-IC midpoint.
+BMS.STMICRO.GENEVA,unit_price_usd,31.85,39.14,estimate,PE-25,"BMS board = AFE chip + board. AFE: L9963E-TR (14 cells) $9.141 at 10 units at DigiKey; 1138 in stock (read 2 Dec 2026). Board without AFE: $10-50 (earlier notes estimate, midpoint $30). 9.14 + 30 = 39.14. Pilot needs 10 BMS per robot type."
+BMS.STMICRO.GENEVA,price_low_usd,11.4,19.14,estimate,PE-25,9.14 + 10
+BMS.STMICRO.GENEVA,price_high_usd,52.3,59.14,estimate,PE-25,9.14 + 50
+BMS.STMICRO.GENEVA,lead_time_weeks,32.5,99,high,PE-25,Manufacturer standard lead time of the AFE chip at DigiKey (99 weeks). Old 32.5 was the cross-cutting logic-IC midpoint.
+BMS.RENESAS.JP,unit_price_usd,31.85,47.73,estimate,PE-26,"BMS board = AFE chip + board. AFE: ISL94216IRZ (16 cells) $17.73 at 10 units at DigiKey; 122 in stock (read 2 Dec 2026). Board without AFE: $10-50 (earlier notes estimate, midpoint $30). 17.73 + 30 = 47.73. Pilot needs 10 BMS per robot type."
+BMS.RENESAS.JP,price_low_usd,11.4,27.73,estimate,PE-26,17.73 + 10
+BMS.RENESAS.JP,price_high_usd,52.3,67.73,estimate,PE-26,17.73 + 50
+BMS.RENESAS.JP,lead_time_weeks,32.5,24,high,PE-26,Manufacturer standard lead time of the AFE chip at DigiKey (24 weeks). Old 32.5 was the cross-cutting logic-IC midpoint.
+CHIP.ST.CROLLES,unit_price_usd,3,6.55,high,PE-22,STM32G474RET6 (170 MHz Cortex-M4 motor-control MCU) at DigiKey: $6.55 at 500 (pilot needs 250-1230 chips per robot type); $7.05 at 100; $8.31 at 10; $10.70 at 1. 0 in stock. Wafer site for this part not confirmed. Old $3 was an estimate.
+CHIP.ST.CROLLES,price_high_usd,5,10.70,high,PE-22;PE-21,"Single-unit DigiKey price. Brokers ask $11.18-14.36 (Win Source, via Findchips), a shortage signal."
+CHIP.ST.CROLLES,price_low_usd,1,6.55,high,PE-22,500-unit price (largest DigiKey break).
+CHIP.ST.CROLLES,lead_time_weeks,56,52,high,PE-22,Manufacturer standard lead time 52 weeks for STM32G474RET6 (DigiKey; out of stock).
+CHIP.TI.SHERMAN,unit_price_usd,3,1.71,high,PE-23,MSPM0G3507SPMR (80 MHz Cortex-M0+ MCU) at DigiKey: $1.71 at 500; $1.87 at 100; $2.28 at 10; $3.05 at 1; $1.66 at 1000 reel. 610 in stock. Wafer site not confirmed. Old $3 was an estimate.
+CHIP.TI.SHERMAN,price_low_usd,1,1.66,high,PE-23,1000-unit reel price.
+CHIP.TI.SHERMAN,price_high_usd,5,3.05,high,PE-23,Single-unit price.
+CHIP.TI.SHERMAN,lead_time_weeks,40,26,high,PE-23,Manufacturer standard lead time 26 weeks for MSPM0G3507 (DigiKey).
+IMG-SENSOR.SONY.NAGASAKI,unit_price_usd,12.5,7.69,low,PE-35,"Sony IMX290LQR-C (2 MP) at LCSC: $7.691 at 90+ units, $10.3974 at 1 (search snippet; LCSC page shows no price; 0 stock; undated). Fab for this part (Nagasaki or Kumamoto) not confirmed. Old $12.5 was an estimate."
+IMG-SENSOR.SONY.NAGASAKI,price_low_usd,5,7.69,low,PE-35,90+ unit price.
+IMG-SENSOR.SONY.NAGASAKI,price_high_usd,20,10.40,low,PE-35,Single-unit price.
+IMG-SENSOR.SONY.KUMAMOTO,unit_price_usd,12.5,7.69,low,PE-35,"Sony IMX290LQR-C (2 MP) at LCSC: $7.691 at 90+ units, $10.3974 at 1 (search snippet; LCSC page shows no price; 0 stock; undated). Fab for this part (Nagasaki or Kumamoto) not confirmed. Old $12.5 was an estimate."
+IMG-SENSOR.SONY.KUMAMOTO,price_low_usd,5,7.69,low,PE-35,90+ unit price.
+IMG-SENSOR.SONY.KUMAMOTO,price_high_usd,20,10.40,low,PE-35,Single-unit price.
+POWER-SEMI.ST.CATANIA,unit_price_usd,,1.11,high,PE-15,"STL110N10F7 (100 V, 107 A, PowerFLAT 5x6) on ST eStore: $1.11 at 500; $1.37 at 100-499; $1.52 at 10-99; $3.07 at 1-9. In stock. Plant for this part not confirmed (Catania is ST power site). Read 2 Dec 2026."
+POWER-SEMI.ST.CATANIA,price_low_usd,,1.11,high,PE-15,Largest-volume break listed.
+POWER-SEMI.ST.CATANIA,price_high_usd,,1.52,high,PE-15,Small-volume (10-99) price.
+POWER-SEMI.ST.CATANIA,price_year,,2026,high,PE-15,Read 2 Dec 2026.
+POWER-SEMI.INFINEON.DRESDEN,unit_price_usd,,3.01,high,PE-16,"IPT015N10N5ATMA1 (100 V, 300 A, TOLL) at DigiKey: $3.01 at 500; $2.46 at 2000 reel; $4.48 at 10; $6.67 at 1. 31853 in stock. Plant for this part not confirmed. Read 2 Dec 2026."
+POWER-SEMI.INFINEON.DRESDEN,price_low_usd,,2.46,high,PE-16,Largest-volume break listed.
+POWER-SEMI.INFINEON.DRESDEN,price_high_usd,,4.48,high,PE-16,Small-volume (10-99) price.
+POWER-SEMI.INFINEON.DRESDEN,price_year,,2026,high,PE-16,Read 2 Dec 2026.
+POWER-SEMI.INFINEON.DRESDEN,lead_time_weeks,85,8,high,PE-16,Manufacturer standard lead time 8 weeks for this part (DigiKey). Old value was a maker-wide figure from the materials notes.
+POWER-SEMI.INFINEON.KULIM,unit_price_usd,,3.01,high,PE-16,Same part as the Dresden row (IPT015N10N5ATMA1); which Infineon site makes it is not confirmed. Read 2 Dec 2026.
+POWER-SEMI.INFINEON.KULIM,price_low_usd,,2.46,high,PE-16,Largest-volume break listed.
+POWER-SEMI.INFINEON.KULIM,price_high_usd,,4.48,high,PE-16,Small-volume (10-99) price.
+POWER-SEMI.INFINEON.KULIM,price_year,,2026,high,PE-16,Read 2 Dec 2026.
+POWER-SEMI.INFINEON.KULIM,lead_time_weeks,,8,high,PE-16,Manufacturer standard lead time 8 weeks for this part (DigiKey). Old value was a maker-wide figure from the materials notes.
+POWER-SEMI.ONSEMI.ROZNOV,unit_price_usd,,1.23,high,PE-17,"FDMS86101 (100 V, 60 A, PQFN 5x6) at DigiKey: $1.23 at 500; $0.98 at 3000 reel; $2.20 at 10; $3.38 at 1. 4234 in stock. Plant for this part not confirmed. Read 2 Dec 2026."
+POWER-SEMI.ONSEMI.ROZNOV,price_low_usd,,0.98,high,PE-17,Largest-volume break listed.
+POWER-SEMI.ONSEMI.ROZNOV,price_high_usd,,2.20,high,PE-17,Small-volume (10-99) price.
+POWER-SEMI.ONSEMI.ROZNOV,price_year,,2026,high,PE-17,Read 2 Dec 2026.
+POWER-SEMI.ONSEMI.ROZNOV,lead_time_weeks,50,78,high,PE-17,Manufacturer standard lead time 78 weeks for this part (DigiKey). Old value was a maker-wide figure from the materials notes.
+POWER-SEMI.NEXPERIA.HAMBURG,unit_price_usd,,1.17,high,PE-18,"PSMN3R9-100YSFX (100 V, LFPAK56) at DigiKey: $1.17 at 500; $0.93 at 4500 reel; $2.09 at 10; $3.22 at 1. 24002 in stock. Plant for this part not confirmed. Read 2 Dec 2026."
+POWER-SEMI.NEXPERIA.HAMBURG,price_low_usd,,0.93,high,PE-18,Largest-volume break listed.
+POWER-SEMI.NEXPERIA.HAMBURG,price_high_usd,,2.09,high,PE-18,Small-volume (10-99) price.
+POWER-SEMI.NEXPERIA.HAMBURG,price_year,,2026,high,PE-18,Read 2 Dec 2026.
+POWER-SEMI.NEXPERIA.HAMBURG,lead_time_weeks,52,26,high,PE-18,Manufacturer standard lead time 26 weeks for this part (DigiKey). Old value was a maker-wide figure from the materials notes.
+POWER-SEMI.WOLFSPEED.MOHAWK-VALLEY,unit_price_usd,,11.25,high,PE-19,"C3M0065090D (900 V, 36 A SiC MOSFET, TO-247) at DigiKey: $11.25 at 510; $13.40 at 30; $21.33 at 1. 751 in stock. High-voltage SiC class (chargers, not 48 V joint drives). Whether Mohawk Valley makes this part is not confirmed. Read 2 Dec 2026."
+POWER-SEMI.WOLFSPEED.MOHAWK-VALLEY,price_low_usd,,11.25,high,PE-19,Largest-volume break listed.
+POWER-SEMI.WOLFSPEED.MOHAWK-VALLEY,price_high_usd,,21.33,high,PE-19,Single-unit price.
+POWER-SEMI.WOLFSPEED.MOHAWK-VALLEY,price_year,,2026,high,PE-19,Read 2 Dec 2026.

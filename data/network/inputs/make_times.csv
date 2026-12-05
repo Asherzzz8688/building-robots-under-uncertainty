@@ -1,0 +1,4 @@
+tier,make_weeks,data_kind,confidence,source_ref,note
+1,3,simulated,synthetic,,"Design 5.6 placeholder. On 2 Dec 2026 every consigned-path part has a part_values make_weeks (region or '*'), so this fallback is not reached. The part-level values (mostly simulated) have median 2 weeks at tiers 1-2 and 2.5 at tier 3."
+2,3,simulated,synthetic,,As tier 1.
+3,4,simulated,synthetic,,"Design 5.6 placeholder; see tier 1. The sourced tier-3 make times are boards 0.8-1.5 weeks (JLCPCB, PCBWay, PCBCart) and machined structure 1.4-1.6 weeks."

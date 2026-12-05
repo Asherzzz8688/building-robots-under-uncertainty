@@ -1,0 +1,20 @@
+{
+  "status": "infeasible",
+  "size": {
+    "vars": 5065,
+    "binaries": 2308,
+    "constraints": 9347
+  },
+  "lp_bound": null,
+  "optimum": null,
+  "gap": null,
+  "nodes": 0,
+  "seconds": 0.002318859100341797,
+  "bigm_min": 34.0,
+  "bigm_max": 123.5,
+  "recompute_ok": null,
+  "problems": [],
+  "mpf_cap_difference": null,
+  "horizon": 30.0,
+  "idle_fixed_charges_removed": 0.0
+}

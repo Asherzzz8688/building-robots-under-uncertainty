@@ -1,0 +1,156 @@
+PASS HUM cheapest (N=10) recompute: model $640,731.73, recompute $640,731.73, problems none
+PASS HUM cheapest (N=10) proven best: gap 0.0, LP $487,750 <= $640,732
+PASS HUM US-content floor default (D-041): floor 65% (on); US share at the modules level 98.7%
+PASS HUM fastest (N=10) recompute: model $870,301.61, recompute $870,301.61, problems none
+PASS HUM fastest (N=10) proven best: gap 2.675286821413134e-16, LP $487,750 <= $870,302
+PASS HUM fastest (N=10) on time: ready 87.5 <= D 88
+PASS HUM fastest vs cheapest: fastest day 87.5 at $870,302; cheapest day 200.0 at $640,732
+PASS HUM loose (N=10) recompute: model $640,731.73, recompute $640,731.73, problems none
+PASS HUM loose (N=10) proven best: gap 1.0901472492622828e-15, LP $487,750 <= $640,732
+PASS HUM loose (N=10) on time: ready 200.0 <= D 270
+PASS HUM loose (N=10) within budget: $640,732 <= B $800,000
+PASS HUM loose = cheapest: loose $640,732 vs cheapest $640,732
+PASS HUM tight (N=10) recompute: model $778,482.30, recompute $778,482.30, problems none
+PASS HUM tight (N=10) proven best: gap 3.1403691088641396e-15, LP $487,750 <= $778,482
+PASS HUM tight (N=10) on time: ready 142.5 <= D 144
+PASS HUM tight (N=10) within budget: $778,482 <= B $800,000
+PASS HUM tight costs more, is earlier: D=144: $778,482 (+$137,751), ready 142.5
+PASS HUM impossible: no plan: status infeasible
+PASS HUM impossible: diagnosis: fails ['deadline']; short by 57.5 days (fastest 87.5 - 30)
+PASS HUM budget too low: B=$512,585: fails ['budget']; short by $128,147
+PASS HUM deadline + budget together: D=144, B=$709,607: ['deadline and budget together']
+PASS HUM N100_D270 (N=100) recompute: model $4,895,795.45, recompute $4,895,795.45, problems none
+PASS HUM N100_D270 (N=100) proven best: gap 0.0, LP $3,644,625 <= $4,895,795
+PASS HUM N100_D270 (N=100) on time: ready 265.5 <= D 270
+PASS HUM N500_lines1 (N=500) recompute: model $17,459,440.95, recompute $17,459,440.95, problems none
+PASS HUM N500_lines1 (N=500) proven best: gap 4.267364928742521e-16, LP $16,242,004 <= $17,459,441
+PASS HUM N500_lines4 (N=500) recompute: model $17,459,440.95, recompute $17,459,440.95, problems none
+PASS HUM N500_lines4 (N=500) proven best: gap 4.267364928742521e-16, LP $16,242,004 <= $17,459,441
+PASS HUM 4 lines: earlier, no dearer: 1 line day 997.0 $17,459,441; 4 lines day 376.0 $17,459,441
+PASS HUM curve falls steadily: 12 points, $870,302 at day 88 -> $640,732 at day 200
+PASS HUM cost per robot falls with N: 1: $158,556 -> 5: $83,810 -> 10: $64,073 -> 20: $55,935 -> 50: $48,203 -> 100: $43,181 -> 200: $39,366 -> 500: $34,919 -> 1000: $32,235 -> 2000: $31,599 -> 5000: $31,168 -> 10000: $30,927
+PASS HUM no_us_floor (N=10) recompute: model $640,731.73, recompute $640,731.73, problems none
+PASS HUM no_us_floor (N=10) proven best: gap 0.0, LP $487,750 <= $640,732
+PASS HUM no_us_floor: $640,732 (-$0.00)
+PASS HUM us_floor_modules_65 (N=10) recompute: model $640,731.73, recompute $640,731.73, problems none
+PASS HUM us_floor_modules_65 (N=10) proven best: gap 0.0, LP $487,750 <= $640,732
+PASS HUM us_floor_modules_65: $640,732 (+0.0%); US share 98.7% (base 98.7%)
+PASS HUM us_floor_full_65 (N=10) recompute: model $813,626.50, recompute $813,626.50, problems none
+PASS HUM us_floor_full_65 (N=10) proven best: gap 2.1390761653224992e-13, LP $598,939 <= $813,627
+PASS HUM us_floor_full_65: $813,627 (+27.0%); US share 66.3% (base 24.8%)
+INFO HUM exclude_CN: no model: no plan can be built: no maker left for FT-SENS (also blocked above them: HUM-ARM, HUM-LEG, ROBOT-HUM)
+PASS HUM no_spares (N=10) recompute: model $664,556.66, recompute $664,556.66, problems none
+PASS HUM no_spares (N=10) proven best: gap 1.751774221453854e-16, LP $637,057 <= $664,557
+PASS HUM no_spares: $664,557 (+$23,824.93)
+PASS HUM multi_supplier (N=10) recompute: model $640,731.73, recompute $640,731.73, problems none
+PASS HUM multi_supplier (N=10) proven best: gap 1.6715591155355003e-14, LP $487,750 <= $640,732
+PASS HUM multi_supplier: $640,732 (-$0.00)
+PASS HUM N500 (N=500) recompute: model $17,459,440.95, recompute $17,459,440.95, problems none
+PASS HUM N500 (N=500) proven best: gap 4.267364928742521e-16, LP $16,242,004 <= $17,459,441
+--- HUM done in 38s
+PASS COB cheapest (N=10) recompute: model $168,920.90, recompute $168,920.90, problems none
+PASS COB cheapest (N=10) proven best: gap 4.755277430601598e-14, LP $113,128 <= $168,921
+PASS COB US-content floor default (D-041): floor 0% (off); US share at the modules level 100.0%
+PASS COB fastest (N=10) recompute: model $177,739.86, recompute $177,739.86, problems none
+PASS COB fastest (N=10) proven best: gap 0.0, LP $113,128 <= $177,740
+PASS COB fastest (N=10) on time: ready 52.5 <= D 53
+PASS COB fastest vs cheapest: fastest day 52.5 at $177,740; cheapest day 103.5 at $168,921
+PASS COB loose (N=10) recompute: model $168,920.90, recompute $168,920.90, problems none
+PASS COB loose (N=10) proven best: gap 1.0337559631742605e-15, LP $113,128 <= $168,921
+PASS COB loose (N=10) on time: ready 103.5 <= D 270
+PASS COB loose (N=10) within budget: $168,921 <= B $250,000
+PASS COB loose = cheapest: loose $168,921 vs cheapest $168,921
+PASS COB tight (N=10) recompute: model $172,725.52, recompute $172,725.52, problems none
+PASS COB tight (N=10) proven best: gap 0.0, LP $113,128 <= $172,726
+PASS COB tight (N=10) on time: ready 61.5 <= D 78
+PASS COB tight (N=10) within budget: $172,726 <= B $250,000
+PASS COB tight costs more, is earlier: D=78: $172,726 (+$3,805), ready 61.5
+PASS COB impossible: no plan: status infeasible
+PASS COB impossible: diagnosis: fails ['deadline']; short by 22.5 days (fastest 52.5 - 30)
+PASS COB budget too low: B=$135,137: fails ['budget']; short by $33,784
+PASS COB deadline + budget together: D=78, B=$170,823: ['deadline and budget together']
+PASS COB N100_D270 (N=100) recompute: model $1,185,339.13, recompute $1,185,339.13, problems none
+PASS COB N100_D270 (N=100) proven best: gap 1.0214117744799395e-14, LP $1,028,711 <= $1,185,339
+PASS COB N100_D270 (N=100) on time: ready 257.5 <= D 270
+PASS COB N500_lines1 (N=500) recompute: model $4,855,921.31, recompute $4,855,921.31, problems none
+PASS COB N500_lines1 (N=500) proven best: gap 3.835822348040565e-16, LP $4,526,327 <= $4,855,921
+PASS COB N500_lines4 (N=500) recompute: model $4,855,921.31, recompute $4,855,921.31, problems none
+PASS COB N500_lines4 (N=500) proven best: gap 3.835822348040565e-16, LP $4,526,327 <= $4,855,921
+PASS COB 4 lines: earlier, no dearer: 1 line day 901.0 $4,855,921; 4 lines day 376.0 $4,855,921
+PASS COB curve falls steadily: 12 points, $177,740 at day 53 -> $168,921 at day 104
+PASS COB cost per robot falls with N: 1: $40,658 -> 5: $20,291 -> 10: $16,892 -> 20: $14,804 -> 50: $13,043 -> 100: $11,853 -> 200: $10,713 -> 500: $9,712 -> 1000: $8,595 -> 2000: $8,382 -> 5000: $8,226 -> 10000: $8,142
+PASS COB no_us_floor (N=10) recompute: model $168,920.90, recompute $168,920.90, problems none
+PASS COB no_us_floor (N=10) proven best: gap 4.755277430601598e-14, LP $113,128 <= $168,921
+PASS COB no_us_floor: $168,921 (-$0.00)
+PASS COB us_floor_modules_65 (N=10) recompute: model $168,920.90, recompute $168,920.90, problems none
+PASS COB us_floor_modules_65 (N=10) proven best: gap 4.755277430601598e-14, LP $113,128 <= $168,921
+PASS COB us_floor_modules_65: $168,921 (+0.0%); US share 100.0% (base 100.0%)
+PASS COB us_floor_full_65 (N=10) recompute: model $202,851.24, recompute $202,851.24, problems none
+PASS COB us_floor_full_65 (N=10) proven best: gap 9.038847099776985e-15, LP $168,381 <= $202,851
+PASS COB us_floor_full_65: $202,851 (+20.1%); US share 65.0% (base 55.3%)
+PASS COB exclude_CN (N=10) recompute: model $368,699.94, recompute $368,699.94, problems none
+PASS COB exclude_CN (N=10) proven best: gap 1.736599885013716e-15, LP $237,210 <= $368,700
+PASS COB exclude_CN: $368,700 (+118.3%); CN makers used: 0
+PASS COB no_spares (N=10) recompute: model $168,931.34, recompute $168,931.34, problems none
+PASS COB no_spares (N=10) proven best: gap 0.0, LP $168,637 <= $168,931
+PASS COB no_spares: $168,931 (+$10.44)
+PASS COB multi_supplier (N=10) recompute: model $168,920.90, recompute $168,920.90, problems none
+PASS COB multi_supplier (N=10) proven best: gap 4.651901834284172e-14, LP $113,128 <= $168,921
+PASS COB multi_supplier: $168,921 (-$0.00)
+PASS COB N500 (N=500) recompute: model $4,855,921.31, recompute $4,855,921.31, problems none
+PASS COB N500 (N=500) proven best: gap 3.835822348040565e-16, LP $4,526,327 <= $4,855,921
+--- COB done in 10s
+PASS AMR cheapest (N=10) recompute: model $149,766.86, recompute $149,766.86, problems none
+PASS AMR cheapest (N=10) proven best: gap 0.0, LP $115,739 <= $149,767
+PASS AMR US-content floor default (D-041): floor 65% (on); US share at the modules level 100.0%
+PASS AMR fastest (N=10) recompute: model $171,720.17, recompute $171,720.17, problems none
+PASS AMR fastest (N=10) proven best: gap 5.084521623401638e-16, LP $118,854 <= $171,720
+PASS AMR fastest (N=10) on time: ready 57.5 <= D 58
+PASS AMR fastest vs cheapest: fastest day 57.5 at $171,720; cheapest day 141.5 at $149,767
+PASS AMR loose (N=10) recompute: model $149,766.86, recompute $149,766.86, problems none
+PASS AMR loose (N=10) proven best: gap 0.0, LP $115,739 <= $149,767
+PASS AMR loose (N=10) on time: ready 141.5 <= D 270
+PASS AMR loose (N=10) within budget: $149,767 <= B $250,000
+PASS AMR loose = cheapest: loose $149,767 vs cheapest $149,767
+PASS AMR tight (N=10) recompute: model $157,382.04, recompute $157,382.04, problems none
+PASS AMR tight (N=10) proven best: gap 0.0, LP $116,672 <= $157,382
+PASS AMR tight (N=10) on time: ready 93.6 <= D 100
+PASS AMR tight (N=10) within budget: $157,382 <= B $250,000
+PASS AMR tight costs more, is earlier: D=100: $157,382 (+$7,615), ready 93.6
+PASS AMR impossible: no plan: status infeasible
+PASS AMR impossible: diagnosis: fails ['deadline']; short by 27.5 days (fastest 57.5 - 30)
+PASS AMR budget too low: B=$119,813: fails ['budget']; short by $29,954
+PASS AMR deadline + budget together: D=100, B=$153,574: ['deadline and budget together']
+PASS AMR N100_D270 (N=100) recompute: model $806,515.58, recompute $806,515.58, problems none
+PASS AMR N100_D270 (N=100) proven best: gap 0.0, LP $764,548 <= $806,516
+PASS AMR N100_D270 (N=100) on time: ready 231.5 <= D 270
+PASS AMR N500_lines1 (N=500) recompute: model $3,591,783.37, recompute $3,591,783.37, problems none
+PASS AMR N500_lines1 (N=500) proven best: gap 0.0, LP $3,413,841 <= $3,591,783
+PASS AMR N500_lines4 (N=500) recompute: model $3,591,783.37, recompute $3,591,783.37, problems none
+PASS AMR N500_lines4 (N=500) proven best: gap 0.0, LP $3,413,841 <= $3,591,783
+PASS AMR 4 lines: earlier, no dearer: 1 line day 763.6 $3,591,783; 4 lines day 256.5 $3,591,783
+PASS AMR curve falls steadily: 12 points, $171,720 at day 58 -> $149,767 at day 142
+PASS AMR cost per robot falls with N: 1: $77,492 -> 5: $23,607 -> 10: $14,977 -> 20: $11,342 -> 50: $9,147 -> 100: $8,065 -> 200: $7,569 -> 500: $7,184 -> 1000: $6,732 -> 2000: $6,565 -> 5000: $6,410 -> 10000: $5,903
+PASS AMR no_us_floor (N=10) recompute: model $149,766.86, recompute $149,766.86, problems none
+PASS AMR no_us_floor (N=10) proven best: gap 0.0, LP $115,739 <= $149,767
+PASS AMR no_us_floor: $149,767 (-$0.00)
+PASS AMR us_floor_modules_65 (N=10) recompute: model $149,766.86, recompute $149,766.86, problems none
+PASS AMR us_floor_modules_65 (N=10) proven best: gap 0.0, LP $115,739 <= $149,767
+PASS AMR us_floor_modules_65: $149,767 (+0.0%); US share 100.0% (base 100.0%)
+PASS AMR us_floor_full_65 (N=10) recompute: model $160,708.84, recompute $160,708.84, problems none
+PASS AMR us_floor_full_65 (N=10) proven best: gap 0.0, LP $124,062 <= $160,709
+PASS AMR us_floor_full_65: $160,709 (+7.3%); US share 72.7% (base 43.7%)
+PASS AMR exclude_CN (N=10) recompute: model $172,333.60, recompute $172,333.60, problems none
+PASS AMR exclude_CN (N=10) proven best: gap 8.106276810829719e-15, LP $138,082 <= $172,334
+PASS AMR exclude_CN: $172,334 (+15.1%); CN makers used: 0
+PASS AMR no_spares (N=10) recompute: model $154,548.34, recompute $154,548.34, problems none
+PASS AMR no_spares (N=10) proven best: gap 0.0, LP $154,099 <= $154,548
+PASS AMR no_spares: $154,548 (+$4,781.48)
+PASS AMR multi_supplier (N=10) recompute: model $149,766.86, recompute $149,766.86, problems none
+PASS AMR multi_supplier (N=10) proven best: gap 0.0, LP $115,739 <= $149,767
+PASS AMR multi_supplier: $149,767 (-$0.00)
+PASS AMR N500 (N=500) recompute: model $3,591,783.37, recompute $3,591,783.37, problems none
+PASS AMR N500 (N=500) proven best: gap 0.0, LP $3,413,841 <= $3,591,783
+--- AMR done in 12s
+
+150 checks, 0 failed

@@ -1,0 +1,53 @@
+node_id,field,old_value,new_value,confidence,source_ref,note
+HAND.INSPIRE.BEIJING,price_low_usd,,4500,medium,PM-2;PM-1,"RH56H1 $4,500 (GrabaRobot, two US storefronts read 11 Aug 2026). Low end of Inspire's 6-DoF RH56 range. 1 unit, retail. unit_price left at $4,500"
+HAND.INSPIRE.BEIJING,price_high_usd,,10500,medium,PM-1;PM-2,"RH56DFX $10,500 at Robotics Center (11 Nov 2026); other US dealers $5,600-8,199 (GrabaRobot, Aug 2026); Origin of Bots $5,500-8,500. 1 unit, retail"
+HAND.PSYONIC.SAN-DIEGO,unit_price_usd,,8000,low,PM-3,"Ability Hand listed 'UDS 8,000' (aggregator; read as USD). Undated page, so price_year stays blank. Knox Labs and the UR marketplace show no price. 1 unit"
+HAND.SCHUNK.LAUFFEN,unit_price_usd,,37500,low,PM-3,"SVH hand USD 25,000-50,000 (aggregator, undated); unit price is the midpoint. 20-DoF class research hand, not the 6-DoF RH56 class. 1 unit"
+HAND.SCHUNK.LAUFFEN,price_low_usd,,25000,low,PM-3,see unit_price_usd
+HAND.SCHUNK.LAUFFEN,price_high_usd,,50000,low,PM-3,see unit_price_usd
+HAND.TESOLLO.KR,unit_price_usd,,21000,low,PM-3,"DG-5F-S (and DG-5F-M) USD 21,000 (aggregator, undated); Knox Labs says contact for pricing. 20-DoF class. 1 unit"
+HAND.SHADOW.LONDON,unit_price_usd,,80000,low,PM-3;PM-4,"DEX-EE USD 60,000-100,000 (aggregator, undated); unit price is the midpoint. Shadow's own 2022 post: Shadow Hand Plus EUR 110k incl. shipping, installation, training (2022). Research-grade; 1 unit"
+HAND.SHADOW.LONDON,price_low_usd,,60000,low,PM-3,see unit_price_usd
+HAND.SHADOW.LONDON,price_high_usd,,100000,low,PM-3,see unit_price_usd
+HAND.SHARPA.SINGAPORE,unit_price_usd,,55000,low,PM-1,"Sharpa Wave, 22 active DoF, $55,000 (Robotics Center, 11 Nov 2026). Tactile research hand; 1 unit"
+HAND.SHARPA.SINGAPORE,price_year,,2026,low,PM-1,
+ACT-LIN.SANHUA.CN,offers,,both,low,PM-11,"Reported 'sole assembler of Optimus linear actuators' while Tesla 'designs every actuator itself and contracts out the manufacturing' (humanoid.guide, Sep 2026). So Sanhua builds to a customer's design. Whether Tesla consigns the inputs is not stated; sells own modules too"
+FT-SENS.ATI.APEX,unit_price_usd,2600,6500,low,PM-26,"ATI Gamma SI-32-2.5 $6,500 (Robotics Center store guide, 7 Apr 2026). Replaces the derived estimate ($2,600 from the China price / 0.3-0.5). 1 unit, retail"
+FT-SENS.ATI.APEX,price_low_usd,1950,,low,PM-26,"clear: the old range 1,950-3,250 was the derived estimate and no longer applies"
+FT-SENS.ATI.APEX,price_high_usd,3250,,low,PM-26,clear: see price_low_usd
+FT-SENS.BOTA.ZURICH,unit_price_usd,,5430,low,PM-26,"Bota SensONE $5,430 (Robotics Center, 7 Apr 2026). 1 unit, retail"
+FT-SENS.BOTA.ZURICH,price_year,,2026,low,PM-26,
+FT-SENS.ROBOTIQ.LEVIS,unit_price_usd,,10643,low,PM-26,"Robotiq FT 300-S $10,643 (Robotics Center, 7 Apr 2026). A search summary of the same page earlier showed $1,950; the page read directly shows $10,643. Flagged in reality checks. 1 unit"
+FT-SENS.ROBOTIQ.LEVIS,price_year,,2026,low,PM-26,
+TACTILE.XELA.TOKYO,unit_price_usd,,800,low,PM-26,"uSkin fingertip tactile sensor $800 (Robotics Center, 7 Apr 2026). 1 unit, retail. Same page: GelSight Mini $500"
+TACTILE.XELA.TOKYO,price_year,,2026,low,PM-26,
+DRIVER.ELMO.IL,unit_price_usd,,1627.68,low,PM-27,"Gold Solo Twitter 25A/100V (housed version of the Gold Twitter) US$1,627.68 each on eBay, listing updated 27 May 2025 (2025; reseller; search snippet). Larger drive than a humanoid joint board. 1 unit"
+DRIVER.ELMO.IL,price_year,,2025,low,PM-27,
+BEARING.IKO.JP,unit_price_usd,,366.36,low,PM-29,"IKO CRBS 808T1 slim crossed-roller bearing (80 mm class, 0.122 kg), US$366.36, country of origin Japan (Acorn Industrial, UK distributor, read 2 Dec 2026). 1 unit, distributor list"
+BEARING.IKO.JP,price_year,,2026,low,PM-29,
+SCREW-BALL.NSK.JP,unit_price_usd,,685.03,low,PM-30;PM-32,"NSK miniature precision rolling ball screw: 6 mm shaft, 1 mm lead EUR 595.73 ex VAT (RS Ireland) = $644.80; 4 mm shaft, 1 mm lead GBP 559.08 ex VAT (RS UK) = $725.26 (EUR 1.08237, GBP 1.29724 US$, Alpha Vantage 3 Dec 2026). Unit price is the midpoint. 1 unit, distributor"
+SCREW-BALL.NSK.JP,price_low_usd,,644.80,low,PM-30;PM-32,see unit_price_usd
+SCREW-BALL.NSK.JP,price_high_usd,,725.26,low,PM-30;PM-32,see unit_price_usd
+SCREW-BALL.NSK.JP,price_year,,2026,low,PM-30,current RS listing seen in search on 2 Dec 2026
+MOTOR-CL.MAXON.SACHSELN,unit_price_usd,600,125.44,high,PM-28;PM-32,"maxon shop, DCX 16 L (18 V) motor only: EUR 115.89 at 20-49 pcs = $125.44; EUR 135.89 at 5-19; EUR 155.68 at 1-4 = $168.50; 50+ on request (EUR 1.08237 US$, 3 Dec 2026). 10 HUM need 120 hand motors, so the 20-49 tier is the best published. Old $600 was CMBI's 'RMB 4,000+' tier, likely motor + gearhead + encoder"
+MOTOR-CL.MAXON.SACHSELN,price_low_usd,,125.44,high,PM-28;PM-32,20-49 pcs tier
+MOTOR-CL.MAXON.SACHSELN,price_high_usd,,168.50,high,PM-28;PM-32,1-4 pcs tier
+MOTOR-DRV.ORIENTAL-MOTOR.JP,unit_price_usd,,337,high,PM-9;PM-10,"BLMR5100K-A-F, 100 W BLV R Type motor (AGV/AMR line), web price $337 (Oriental Motor USA catalog, (c) 2026); matching BLVD-KRD driver $499. The 400 W R Type package with gearhead and driver is $737-748 (PM-10, snippet). 1 unit, list"
+MOTOR-DRV.ORIENTAL-MOTOR.JP,price_year,,2026,high,PM-9,
+MOTOR-DRV.ZLTECH.SHENZHEN,unit_price_usd,,260,low,PM-7;PM-8;PM-32,"ZLLG80-ASM800 8-inch 800 W hub servo motor (motor + tyre + 4096-line encoder), $260 at a US reseller (backordered; snippet). Same model V2.0 Rp13,379,200 = $722.48 in Indonesia (IDR 0.000054 US$, 3 Dec 2026; 22-day preorder). Lower figure used: closest to a factory price. Undated, so price_year blank"
+MOTOR-DRV.ZLTECH.SHENZHEN,price_low_usd,,260,low,PM-7,see unit_price_usd
+MOTOR-DRV.ZLTECH.SHENZHEN,price_high_usd,,722.48,low,PM-8;PM-32,see unit_price_usd
+DRIVE-UNIT.ZLTECH.SHENZHEN,unit_price_usd,,260,low,PM-7;PM-8;PM-32,"Same ZLLG80-ASM800 hub servo: a direct-drive wheel (motor + tyre + encoder; no gearbox; driver extra). Rated 300 kg per pair of wheels, so light-duty for an OTTO 600 class AMR. Range to $722.48 (Indonesia). Undated listings"
+DRIVE-UNIT.ZLTECH.SHENZHEN,price_low_usd,,260,low,PM-7,see unit_price_usd
+DRIVE-UNIT.ZLTECH.SHENZHEN,price_high_usd,,722.48,low,PM-8;PM-32,see unit_price_usd
+RED-PLAN.APEX-DYNAMICS.TAICHUNG,unit_price_usd,,574.99,low,PM-14,"AB090-S2-P2 (90 mm frame, 2-stage, 80:1) new open-box $574.99; another site lists AB090-S1-P2 at $575 (resellers; search snippets; undated). 1 unit"
+RED-PLAN.APEX-DYNAMICS.TAICHUNG,lead_time_weeks,,3.5,low,PM-33,An Apex ADR090 right-angle unit is 'made to order' with 3-4 week delivery at a UK distributor (snippet). Midpoint
+RED-PLAN.NEUGART.KIPPENHEIM,unit_price_usd,,224.5,low,PM-15,"PLE 80 (80 mm economy planetary) new, $224.50 at a reseller (snippet; undated). 1 unit"
+CASTER.HAMILTON-CASTER.HAMILTON,unit_price_usd,,91.95,low,PM-16,"S-626-MB 6-inch swivel caster $91.95 sale / $117.70 MSRP; R-626-EMB 6-inch rigid caster with Ergo-Tech polyurethane-on-aluminium wheel $78.32 sale / $115.50 MSRP (Access Casters, read 2 Dec 2026). 1 unit"
+CASTER.HAMILTON-CASTER.HAMILTON,price_low_usd,,78.32,low,PM-16,see unit_price_usd
+CASTER.HAMILTON-CASTER.HAMILTON,price_high_usd,,117.70,low,PM-16,see unit_price_usd
+CASTER.HAMILTON-CASTER.HAMILTON,price_year,,2026,low,PM-16,
+CASTER.COLSON.JONESBORO,unit_price_usd,,220.99,low,PM-18,"Colson 4 Series 4-inch swivel plate caster, 600 lb (sized for an OTTO 600 class AMR: ~850 kg gross on 2 drive wheels + 4 casters), $220.99 at Zoro (snippet). Light 4-inch 275 lb Colson caster $31.59 (PM-17). 1 unit"
+CASTER.COLSON.JONESBORO,price_low_usd,,31.59,low,PM-17,275 lb light-duty model; see unit_price_usd
+CASTER.COLSON.JONESBORO,price_high_usd,,220.99,low,PM-18,see unit_price_usd
+CASTER.COLSON.JONESBORO,price_year,,2026,low,PM-17;PM-18,current Zoro listings seen in search on 2 Dec 2026

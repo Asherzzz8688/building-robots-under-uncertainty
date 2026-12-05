@@ -1,0 +1,7 @@
+part_id,field,new_value,data_kind,confidence,source_ref,note
+FRAME,labor_hours_per_unit,0.19,simulated,synthetic,,"About 4 labour-hours per 21 kg humanoid frame set (the sp track's guess behind its FRAME assembly-only price) = 0.19 h per kg: bolting links and plates, fit and alignment checks. Main session, 2 Dec 2026 (D-036)."
+FRAME,labor_rate_usd_per_hour,28.36,sourced,high,TM-1,"BLS OEWS May 2025, 51-2028 assemblers, San Francisco-Oakland-Fremont mean $28.36/h, as the other rows. Main session, 2 Dec 2026 (D-036)."
+FRAME,overhead_share,0.496,derived,estimate,TM-2,"Benefits only: BLS ECEC June 2026, manufacturing benefits $16.12 / wages $32.50 = 0.496, as the other rows. Main session, 2 Dec 2026 (D-036)."
+FRAME,batch_days,5,simulated,synthetic,TM-6;OP-1,"Calendar days for one batch of batch_units on one line: 0.19 h x 210 kg = 40 h over 4 working days, about 1.2 people; parallel with the other modules. Main session, 2 Dec 2026 (D-036)."
+FRAME,batch_units,210,simulated,synthetic,,"kg: 10 humanoid frame sets (21 kg each). Model: make time = batch_days x max(1, units / (batch_units x lines)). Main session, 2 Dec 2026 (D-036)."
+FRAME,setup_usd,322.36,simulated,synthetic,TM-1;TM-2,"Per batch, as the other own-plant rows: 4 technician hours x $53.87/h x (1 + 0.496). Main session, 2 Dec 2026 (D-036)."

@@ -1,0 +1,1 @@
+node_id,company,part_id,region,country,city,lat,lon,unit_price_usd,price_low_usd,price_high_usd,price_year,lead_time_weeks,capacity,us_made,robot_customers,notes,confidence,source_ref

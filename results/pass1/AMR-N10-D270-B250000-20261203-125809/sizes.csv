@@ -1,0 +1,4 @@
+n,status,cost,per_robot,ready,changed
+1,optimal,77492,77492,141.5,CASTER HARNESS PCBA
+50,infeasible,,,,
+100,infeasible,,,,

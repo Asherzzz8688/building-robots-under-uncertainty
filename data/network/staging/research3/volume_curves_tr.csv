@@ -1,0 +1,36 @@
+part_id,qty,ratio,ref_qty,data_kind,confidence,source_ref,note
+RED-HARM,1,1.0,1,derived,estimate,TR-1;TR-2;TR-3,"Extension curve: this part has short break tables (to 500-1,000 units); use the tables where they reach, this curve beyond. Reference."
+RED-HARM,10,0.97,1,derived,estimate,TR-1;TR-2;TR-3,"Mean of the three tables' ratio at 10 units (1.00, 1.00, 391/435 = 0.90)."
+RED-HARM,100,0.86,1,derived,estimate,TR-1;TR-2;TR-3,"Median of ratios at 50-100 units: 294/330 = 0.89, 310/360 = 0.86, 304/435 = 0.70."
+RED-HARM,1000,0.73,1,derived,estimate,TR-1;MO-2,"Log-linear interpolation between 0.861 at 500 (Tinsmith 284/330) and 0.417 at 10,000."
+RED-HARM,10000,0.42,1,derived,estimate,MO-2;MO-29;TR-1;TR-2;TR-3,"CN volume price $150 (CMBI RMB 1,000; Leaderdrive ASP $145-168) / CN 1-unit median $360 = 0.417. Laifual's all-size ASP $86 would give 0.24."
+RED-PLAN,1,1.0,1,derived,estimate,TR-12,Reference. Only one break table found (TG90).
+RED-PLAN,10,0.95,1,simulated,synthetic,TR-12,Between 1.00 and the 100-unit 0.82; catalog gearboxes usually step at 10.
+RED-PLAN,100,0.82,1,derived,estimate,TR-12,OMC TG90: $69.75 at 100+ / $85.04 at 1.
+RED-PLAN,1000,0.7,1,simulated,synthetic,TR-12;TR-1,"0.82 x 0.85, borrowing the harmonic curve's 100-to-1,000 step (0.73/0.86)."
+RED-PLAN,10000,0.6,1,simulated,synthetic,TR-12,Another ~0.85 step; flatter than harmonic at volume because industrial gearheads have no humanoid price war.
+SCREW-PR,1,1.0,1,simulated,synthetic,MO-39;MO-19,"Reference: CN humanoid inverted PRS at 1 unit ~$600 (RMB 4,000, MIR 2025). No break table exists."
+SCREW-PR,10,0.9,1,simulated,synthetic,,Small prototype lots; little discount.
+SCREW-PR,100,0.6,1,simulated,synthetic,MO-2,"~$360: near CMBI 'now' RMB 2,000 ($300) for Optimus-class buying; placed at 100 by judgment."
+SCREW-PR,1000,0.33,1,simulated,synthetic,MO-19,"~$200: Wuzhou 2025 ASP $205 over 87k units, lots of ~1k assumed."
+SCREW-PR,10000,0.13,1,simulated,synthetic,MO-19;MO-39;TR-17,"~$75-80: Shuanglin RMB 499 and H1-2026 quotes ~RMB 500 at mass production. Cost-down history: ~RMB 10,000 to 2,000 in 2025 (TR-17); target RMB 300 (MO-2)."
+SCREW-BALL,1,1.0,1,derived,estimate,TR-19,Reference.
+SCREW-BALL,10,0.93,1,derived,estimate,TR-19;TR-20,LZC0401 280/300 = 0.933; SFU08 44/48 = 0.917 at 40.
+SCREW-BALL,100,0.85,1,simulated,synthetic,TR-1,Harmonic-reducer shape (0.86 at 100) applied to another Chinese precision-ground part.
+SCREW-BALL,1000,0.72,1,simulated,synthetic,TR-1,Harmonic shape (0.73).
+SCREW-BALL,10000,0.45,1,simulated,synthetic,MO-2,"Harmonic shape (0.42), floored a little higher; CMBI micro screw RMB 400 now to RMB 120 target (0.30) mixes time and scale."
+BEARING,1,1.0,1,derived,estimate,TR-27,Reference.
+BEARING,10,0.95,1,derived,estimate,TR-25,XRBC3010: 50.50 at 10+ / 53 at 2-4.
+BEARING,100,0.9,1,derived,estimate,TR-27,"CRBE09025B: 9 at 100+ / 10 at 1-99 (teaser-level prices, ratio only)."
+BEARING,1000,0.7,1,simulated,synthetic,MO-2;TR-31,"Judgment: OEM contracts for crossed rollers run well under catalog; CN benchmark RMB 200 ($30, MO-2) vs CN 1-unit median $80 is 0.375 across sellers."
+BEARING,10000,0.45,1,simulated,synthetic,MO-2,Between the cross-seller 0.375 and the flat within-seller tables.
+WHEEL,1,1.0,1,derived,estimate,TR-40,Reference.
+WHEEL,10,0.88,1,simulated,synthetic,TR-39;TR-40,"Interpolated toward the 100-unit value, as for casters."
+WHEEL,100,0.73,1,derived,estimate,TR-40,"1/1.37: the sample-to-50-tier ratio of a Chinese caster maker (Carsun 15.51/21.2), borrowed because the wheel table starts at 100."
+WHEEL,1000,0.61,1,derived,estimate,TR-35;TR-40,"0.73 x (15/18), the wheel table's 1000+/100 step."
+WHEEL,10000,0.55,1,simulated,synthetic,TR-35,Small further step for a molded commodity part.
+CASTER,1,1.0,1,derived,estimate,TR-39;TR-40,Reference.
+CASTER,10,0.87,1,derived,estimate,TR-39;TR-40,Log-linear between Uline 0.963 at 4 (26/27) and Carsun 0.732 at 50 (15.51/21.2).
+CASTER,100,0.72,1,derived,estimate,TR-40,Carsun 15.30/21.2.
+CASTER,1000,0.71,1,derived,estimate,TR-40,"Carsun 500+ 15.00/21.2, flat beyond."
+CASTER,10000,0.65,1,simulated,synthetic,TR-40,Small further step for very large lots.

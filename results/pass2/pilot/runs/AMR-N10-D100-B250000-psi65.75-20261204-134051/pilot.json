@@ -1,0 +1,142 @@
+[
+  {
+    "S": 25,
+    "method": "ef",
+    "seconds": 3.7637295839376748,
+    "status": "optimal",
+    "objective": 50391648.88111678,
+    "bound": 50391648.88111678,
+    "gap": 0.0,
+    "nodes": 98.0,
+    "cuts": {},
+    "vars": 35649,
+    "binaries": 1597,
+    "rows": 67945,
+    "cut_scale": 15880647849.484947
+  },
+  {
+    "S": 25,
+    "method": "benders",
+    "seconds": 10.23267900000792,
+    "status": "optimal",
+    "objective": 50391648.88114209,
+    "bound": 50391647.687978655,
+    "gap": 2.36778009585512e-08,
+    "nodes": 6399.0,
+    "cuts": {
+      "optimality": 1400,
+      "feasibility": 87,
+      "path": 1321
+    },
+    "vars": 11715,
+    "binaries": 1597,
+    "rows": 21348,
+    "cut_scale": 15880647849.484947,
+    "agrees_with_ef": true
+  },
+  {
+    "S": 50,
+    "method": "ef",
+    "seconds": 6.27315137500409,
+    "status": "optimal",
+    "objective": 64294785.63265673,
+    "bound": 64294785.632656716,
+    "gap": 2.3176313673373584e-16,
+    "nodes": 1.0,
+    "cuts": {},
+    "vars": 67174,
+    "binaries": 1597,
+    "rows": 129172,
+    "cut_scale": 17217395766.379337
+  },
+  {
+    "S": 50,
+    "method": "benders",
+    "seconds": 29.500616875011474,
+    "status": "optimal",
+    "objective": 64294785.63265675,
+    "bound": 64294785.05029696,
+    "gap": 9.057651955312041e-09,
+    "nodes": 11902.0,
+    "cuts": {
+      "optimality": 4844,
+      "feasibility": 48,
+      "path": 4488
+    },
+    "vars": 11740,
+    "binaries": 1597,
+    "rows": 21348,
+    "cut_scale": 17217395766.379337,
+    "agrees_with_ef": true
+  },
+  {
+    "S": 100,
+    "method": "ef",
+    "seconds": 29.113541540922597,
+    "status": "optimal",
+    "objective": 95237173.24206023,
+    "bound": 95237173.24206023,
+    "gap": 0.0,
+    "nodes": 1920.0,
+    "cuts": {},
+    "vars": 130224,
+    "binaries": 1597,
+    "rows": 251574,
+    "cut_scale": 19205480503.65005
+  },
+  {
+    "S": 100,
+    "method": "benders",
+    "seconds": 68.71146254101768,
+    "status": "optimal",
+    "objective": 95237173.24206097,
+    "bound": 95237172.1504519,
+    "gap": 1.1462006257692776e-08,
+    "nodes": 31109.0,
+    "cuts": {
+      "optimality": 11685,
+      "feasibility": 631,
+      "path": 10034
+    },
+    "vars": 11790,
+    "binaries": 1597,
+    "rows": 21348,
+    "cut_scale": 19205480503.65005,
+    "agrees_with_ef": true
+  },
+  {
+    "S": 200,
+    "method": "ef",
+    "seconds": 123.98941437492613,
+    "status": "time_limit",
+    "objective": 251347943.35150778,
+    "bound": 61252488.94863367,
+    "gap": 0.7563039978291264,
+    "nodes": 5109.0,
+    "cuts": {},
+    "vars": 256324,
+    "binaries": 1597,
+    "rows": 496434,
+    "cut_scale": 24857157553.343193
+  },
+  {
+    "S": 200,
+    "method": "benders",
+    "seconds": 11.815734124975279,
+    "status": "time_limit",
+    "objective": 271595951.9929845,
+    "bound": 191967.90782802922,
+    "gap": 0.9992931856810848,
+    "nodes": 140.0,
+    "cuts": {
+      "optimality": 2552,
+      "feasibility": 312,
+      "path": 2396
+    },
+    "vars": 11890,
+    "binaries": 1597,
+    "rows": 21348,
+    "cut_scale": 24857157553.343193,
+    "agrees_with_ef": false
+  }
+]

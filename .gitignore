@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Tools and editors
+.superpowers/
+.claude/
+.DS_Store
+
+# LaTeX build files
+report/latex/*.log
+report/latex/*.aux
+report/latex/*.out
+report/latex/report.pdf
+
+# Excel lock files
+~$*.xlsx

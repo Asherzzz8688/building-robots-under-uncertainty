@@ -1,0 +1,6 @@
+name,status,cost,ready,short_by
+fastest possible,optimal,870302,87.5,57.5
+cheapest,optimal,640732,200,
+cheapest meeting the deadline,infeasible,,,
+fastest within the budget,optimal,786193,131,
+fails: deadline,,,,

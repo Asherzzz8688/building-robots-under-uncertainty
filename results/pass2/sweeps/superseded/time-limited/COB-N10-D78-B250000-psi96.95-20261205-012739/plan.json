@@ -1,0 +1,461 @@
+{
+  "status": "time_limit",
+  "method": "ef",
+  "objective": 179776.70232358668,
+  "first_cost": 172856.7093245238,
+  "recourse": 6919.99299906306,
+  "bound": 178129.55373795106,
+  "gap": 0.00916219156512757,
+  "seconds": 300.1006419658661,
+  "cuts": {},
+  "size": {
+    "vars": 151830,
+    "binaries": 1812,
+    "constraints": 279197,
+    "worlds": 100
+  },
+  "makers": [
+    {
+      "choice": "ACT-ROT.CUBEMARS.NANCHANG|T",
+      "part": "ACT-ROT",
+      "site": "ACT-ROT.CUBEMARS.NANCHANG",
+      "path": "T",
+      "q": 60.0,
+      "tier": 0
+    },
+    {
+      "choice": "COB-ARM.OWN.BAY-AREA|C",
+      "part": "COB-ARM",
+      "site": "COB-ARM.OWN.BAY-AREA",
+      "path": "C",
+      "q": 10.0,
+      "tier": 0
+    },
+    {
+      "choice": "COB-CTRL.OWN.BAY-AREA|C",
+      "part": "COB-CTRL",
+      "site": "COB-CTRL.OWN.BAY-AREA",
+      "path": "C",
+      "q": 10.0,
+      "tier": 0
+    },
+    {
+      "choice": "COB-PENDANT.OWN.BAY-AREA|C",
+      "part": "COB-PENDANT",
+      "site": "COB-PENDANT.OWN.BAY-AREA",
+      "path": "C",
+      "q": 10.0,
+      "tier": 0
+    },
+    {
+      "choice": "COB-WRIST.OWN.BAY-AREA|C",
+      "part": "COB-WRIST",
+      "site": "COB-WRIST.OWN.BAY-AREA",
+      "path": "C",
+      "q": 10.0,
+      "tier": 0
+    },
+    {
+      "choice": "COMPUTE.AAEON.TW|C",
+      "part": "COMPUTE",
+      "site": "COMPUTE.AAEON.TW",
+      "path": "C",
+      "q": 10.0,
+      "tier": 1
+    },
+    {
+      "choice": "FRAME.OWN.BAY-AREA|C",
+      "part": "FRAME",
+      "site": "FRAME.OWN.BAY-AREA",
+      "path": "C",
+      "q": 70.0,
+      "tier": 0
+    },
+    {
+      "choice": "FT-SENS.KUNWEI.CHANGZHOU|T",
+      "part": "FT-SENS",
+      "site": "FT-SENS.KUNWEI.CHANGZHOU",
+      "path": "T",
+      "q": 10.0,
+      "tier": 1
+    },
+    {
+      "choice": "HARNESS.CLOOM.MEDLEY|T",
+      "part": "HARNESS",
+      "site": "HARNESS.CLOOM.MEDLEY",
+      "path": "T",
+      "q": 20.0,
+      "tier": 2
+    },
+    {
+      "choice": "PCBA.JLCPCB.ZHUHAI|T",
+      "part": "PCBA",
+      "site": "PCBA.JLCPCB.ZHUHAI",
+      "path": "T",
+      "q": 9.999999999984146,
+      "tier": 0
+    },
+    {
+      "choice": "PCBA.PCBCART.SAMUT-PRAKAN|T",
+      "part": "PCBA",
+      "site": "PCBA.PCBCART.SAMUT-PRAKAN",
+      "path": "T",
+      "q": 39.99999999997553,
+      "tier": 0
+    },
+    {
+      "choice": "ROBOT-COB.OWN.BAY-AREA|C",
+      "part": "ROBOT-COB",
+      "site": "ROBOT-COB.OWN.BAY-AREA",
+      "path": "C",
+      "q": 10.0,
+      "tier": 0
+    },
+    {
+      "choice": "SOC.NVIDIA-ORIN.SANTA-CLARA|T",
+      "part": "SOC",
+      "site": "SOC.NVIDIA-ORIN.SANTA-CLARA",
+      "path": "T",
+      "q": 10.0,
+      "tier": 0
+    },
+    {
+      "choice": "STRUCT.FICTIV.SAN-FRANCISCO|T",
+      "part": "STRUCT",
+      "site": "STRUCT.FICTIV.SAN-FRANCISCO",
+      "path": "T",
+      "q": 116.0,
+      "tier": 2
+    }
+  ],
+  "lanes": [
+    {
+      "option": "ACT-ROT.CUBEMARS.NANCHANG|T>COB-ARM.OWN.BAY-AREA|C:air",
+      "src": "ACT-ROT.CUBEMARS.NANCHANG|T",
+      "dst": "COB-ARM.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 60.0,
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:air"
+    },
+    {
+      "option": "COB-ARM.OWN.BAY-AREA|C>ROBOT-COB.OWN.BAY-AREA|C:internal",
+      "src": "COB-ARM.OWN.BAY-AREA|C",
+      "dst": "ROBOT-COB.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 10.0,
+      "entry": null
+    },
+    {
+      "option": "COB-CTRL.OWN.BAY-AREA|C>ROBOT-COB.OWN.BAY-AREA|C:internal",
+      "src": "COB-CTRL.OWN.BAY-AREA|C",
+      "dst": "ROBOT-COB.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 10.0,
+      "entry": null
+    },
+    {
+      "option": "COB-PENDANT.OWN.BAY-AREA|C>ROBOT-COB.OWN.BAY-AREA|C:internal",
+      "src": "COB-PENDANT.OWN.BAY-AREA|C",
+      "dst": "ROBOT-COB.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 10.0,
+      "entry": null
+    },
+    {
+      "option": "COB-WRIST.OWN.BAY-AREA|C>ROBOT-COB.OWN.BAY-AREA|C:internal",
+      "src": "COB-WRIST.OWN.BAY-AREA|C",
+      "dst": "ROBOT-COB.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 10.0,
+      "entry": null
+    },
+    {
+      "option": "COMPUTE.AAEON.TW|C>COB-CTRL.OWN.BAY-AREA|C:air",
+      "src": "COMPUTE.AAEON.TW|C",
+      "dst": "COB-CTRL.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 10.0,
+      "entry": "COMPUTE.AAEON.TW>OWN:air"
+    },
+    {
+      "option": "FRAME.OWN.BAY-AREA|C>COB-ARM.OWN.BAY-AREA|C:internal",
+      "src": "FRAME.OWN.BAY-AREA|C",
+      "dst": "COB-ARM.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 70.0,
+      "entry": null
+    },
+    {
+      "option": "FT-SENS.KUNWEI.CHANGZHOU|T>COB-WRIST.OWN.BAY-AREA|C:air",
+      "src": "FT-SENS.KUNWEI.CHANGZHOU|T",
+      "dst": "COB-WRIST.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 10.0,
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air"
+    },
+    {
+      "option": "HARNESS.CLOOM.MEDLEY|T>COB-ARM.OWN.BAY-AREA|C:truck",
+      "src": "HARNESS.CLOOM.MEDLEY|T",
+      "dst": "COB-ARM.OWN.BAY-AREA|C",
+      "mode": "truck",
+      "x": 20.0,
+      "entry": null
+    },
+    {
+      "option": "PCBA.JLCPCB.ZHUHAI|T>COMPUTE.AAEON.TW|C:air",
+      "src": "PCBA.JLCPCB.ZHUHAI|T",
+      "dst": "COMPUTE.AAEON.TW|C",
+      "mode": "air",
+      "x": 9.999999999984212,
+      "entry": null
+    },
+    {
+      "option": "PCBA.PCBCART.SAMUT-PRAKAN|T>COB-CTRL.OWN.BAY-AREA|C:air",
+      "src": "PCBA.PCBCART.SAMUT-PRAKAN|T",
+      "dst": "COB-CTRL.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 19.999999999987622,
+      "entry": "PCBA.PCBCART.SAMUT-PRAKAN>OWN:air"
+    },
+    {
+      "option": "PCBA.PCBCART.SAMUT-PRAKAN|T>COB-PENDANT.OWN.BAY-AREA|C:air",
+      "src": "PCBA.PCBCART.SAMUT-PRAKAN|T",
+      "dst": "COB-PENDANT.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 9.999999999987843,
+      "entry": "PCBA.PCBCART.SAMUT-PRAKAN>OWN:air"
+    },
+    {
+      "option": "PCBA.PCBCART.SAMUT-PRAKAN|T>COB-WRIST.OWN.BAY-AREA|C:air",
+      "src": "PCBA.PCBCART.SAMUT-PRAKAN|T",
+      "dst": "COB-WRIST.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 10.000000000000068,
+      "entry": "PCBA.PCBCART.SAMUT-PRAKAN>OWN:air"
+    },
+    {
+      "option": "SOC.NVIDIA-ORIN.SANTA-CLARA|T>COMPUTE.AAEON.TW|C:air",
+      "src": "SOC.NVIDIA-ORIN.SANTA-CLARA|T",
+      "dst": "COMPUTE.AAEON.TW|C",
+      "mode": "air",
+      "x": 10.0,
+      "entry": null
+    },
+    {
+      "option": "STRUCT.FICTIV.SAN-FRANCISCO|T>COB-CTRL.OWN.BAY-AREA|C:truck",
+      "src": "STRUCT.FICTIV.SAN-FRANCISCO|T",
+      "dst": "COB-CTRL.OWN.BAY-AREA|C",
+      "mode": "truck",
+      "x": 40.0,
+      "entry": null
+    },
+    {
+      "option": "STRUCT.FICTIV.SAN-FRANCISCO|T>COB-PENDANT.OWN.BAY-AREA|C:truck",
+      "src": "STRUCT.FICTIV.SAN-FRANCISCO|T",
+      "dst": "COB-PENDANT.OWN.BAY-AREA|C",
+      "mode": "truck",
+      "x": 5.0,
+      "entry": null
+    },
+    {
+      "option": "STRUCT.FICTIV.SAN-FRANCISCO|T>COB-WRIST.OWN.BAY-AREA|C:truck",
+      "src": "STRUCT.FICTIV.SAN-FRANCISCO|T",
+      "dst": "COB-WRIST.OWN.BAY-AREA|C",
+      "mode": "truck",
+      "x": 1.0,
+      "entry": null
+    },
+    {
+      "option": "STRUCT.FICTIV.SAN-FRANCISCO|T>FRAME.OWN.BAY-AREA|C:truck",
+      "src": "STRUCT.FICTIV.SAN-FRANCISCO|T",
+      "dst": "FRAME.OWN.BAY-AREA|C",
+      "mode": "truck",
+      "x": 70.0,
+      "entry": null
+    }
+  ],
+  "promises": [
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:air",
+      "duty": "EC-CN-FL",
+      "start_by_state": {
+        "W2": 112.0,
+        "W3": 112.0,
+        "W4": 112.0,
+        "W5": 112.0
+      }
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:air",
+      "duty": "R232-CN",
+      "start_by_state": {
+        "W3": 210.0,
+        "W5": 180.0
+      }
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "duty": "EC-CN-FL",
+      "start_by_state": {
+        "W2": 112.0,
+        "W3": 112.0,
+        "W4": 112.0,
+        "W5": 112.0
+      }
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "duty": "R232-CN",
+      "start_by_state": {
+        "W3": 210.0,
+        "W5": 180.0
+      }
+    },
+    {
+      "entry": "PCBA.PCBCART.SAMUT-PRAKAN>OWN:air",
+      "duty": "EC-TH",
+      "start_by_state": {
+        "W1": 112.0,
+        "W2": 112.0,
+        "W3": 112.0,
+        "W4": 112.0,
+        "W5": 112.0
+      }
+    }
+  ],
+  "bond": [
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:air",
+      "state": "W0",
+      "usd": 452.07421875
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:air",
+      "state": "W1",
+      "usd": 452.07421875
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:air",
+      "state": "W2",
+      "usd": 452.07421875
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:air",
+      "state": "W3",
+      "usd": 452.07421875
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:air",
+      "state": "W4",
+      "usd": 452.07421875
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:air",
+      "state": "W5",
+      "usd": 452.07421875
+    },
+    {
+      "entry": "COMPUTE.AAEON.TW>OWN:air",
+      "state": "W0",
+      "usd": 164.38995
+    },
+    {
+      "entry": "COMPUTE.AAEON.TW>OWN:air",
+      "state": "W1",
+      "usd": 164.38995
+    },
+    {
+      "entry": "COMPUTE.AAEON.TW>OWN:air",
+      "state": "W2",
+      "usd": 164.38995
+    },
+    {
+      "entry": "COMPUTE.AAEON.TW>OWN:air",
+      "state": "W3",
+      "usd": 164.38995
+    },
+    {
+      "entry": "COMPUTE.AAEON.TW>OWN:air",
+      "state": "W4",
+      "usd": 164.38995
+    },
+    {
+      "entry": "COMPUTE.AAEON.TW>OWN:air",
+      "state": "W5",
+      "usd": 164.38995
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W0",
+      "usd": 123.3375
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W1",
+      "usd": 123.3375
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W2",
+      "usd": 123.3375
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W3",
+      "usd": 123.3375
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W4",
+      "usd": 123.3375
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W5",
+      "usd": 123.3375
+    },
+    {
+      "entry": "PCBA.PCBCART.SAMUT-PRAKAN>OWN:air",
+      "state": "W0",
+      "usd": 50.0
+    },
+    {
+      "entry": "PCBA.PCBCART.SAMUT-PRAKAN>OWN:air",
+      "state": "W1",
+      "usd": 50.0
+    },
+    {
+      "entry": "PCBA.PCBCART.SAMUT-PRAKAN>OWN:air",
+      "state": "W2",
+      "usd": 50.0
+    },
+    {
+      "entry": "PCBA.PCBCART.SAMUT-PRAKAN>OWN:air",
+      "state": "W3",
+      "usd": 50.0
+    },
+    {
+      "entry": "PCBA.PCBCART.SAMUT-PRAKAN>OWN:air",
+      "state": "W4",
+      "usd": 50.0
+    },
+    {
+      "entry": "PCBA.PCBCART.SAMUT-PRAKAN>OWN:air",
+      "state": "W5",
+      "usd": 50.0
+    }
+  ],
+  "Z_by_state": {
+    "W0": 172856.7093245238,
+    "W1": 172856.7093245238,
+    "W2": 172856.7093245238,
+    "W3": 172856.7093245238,
+    "W4": 172856.7093245238,
+    "W5": 172856.7093245238
+  },
+  "labels": {
+    "new_duty": "simulated",
+    "expedite": "simulated",
+    "lateness": "simulated"
+  }
+}

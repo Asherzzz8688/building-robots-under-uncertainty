@@ -1,0 +1,8 @@
+url,why,what_it_would_give
+https://www.aircargonews.net/airlines/air-cargo-on-time-performance-drops-in-2025/1081153.article,HTTP 403,2025 air cargo on-time (DAP) by month vs 2024: anchors the air spread
+https://dataportuaria.com/en/destacadas/panama-canal-to-set-maximum-draft-of-49-feet-following-driest-november-on-record-f40c99,HTTP 429 (rate limited),"Exact ACP advisory text: 49 ft from 27 Dec 2026, lake levels, any slot cuts planned for Jan-Apr 2027"
+https://sea-intelligence.com (Global Liner Performance full report),Paid report,Transpacific (Asia-North America West Coast) on-time share and late-vessel delay by month; the distribution of delay days
+https://www.sea-intelligence.com/images/press_docs/GLP-Aug2026/20260825_-_Sea-Intelligence_GLP_Press_Release_-_August_2026.pdf,PDF (brief: no PDF fetches),"GLP press release charts, possibly trade-lane figures"
+"Port of Oakland 'Oakland Portal' app, dwell-time dashboard",App only; no public URL,2026 Oakland import dwell days (our ocean lanes discharge at Oakland)
+https://www.gao.gov/assets/gao-25-107379.pdf,PDF (brief: no PDF fetches),CBP inspection-rate performance figures: the share of import containers examined
+https://pmsa.org (monthly LA/LB dwell release),Not attempted (budget),"Official PMSA truck and rail dwell for Oct-Nov 2026, to replace the secondary figures"

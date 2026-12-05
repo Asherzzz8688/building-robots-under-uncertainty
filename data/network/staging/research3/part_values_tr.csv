@@ -1,0 +1,38 @@
+part_id,region,field,value,low,high,unit,year,qty,volume,data_kind,confidence,source_ref,note
+RED-HARM,CN,price_usd,360,330,435,US$/each,2026,1,"1 unit, marketplace",derived,estimate,TR-1;TR-2;TR-3,"Median of the first-tier prices of three Chinese harmonic-reducer tier tables (Tinsmith $330, 25 mm unit $360, TQG CSG17 $435). Made-in-China single units run $251-573 (TR-4), $365 (TR-5), $300 (TR-6)."
+RED-HARM,CN,price_usd,150,145,168,US$/each,2026,10000,>=10k units/yr contracts (assumed),derived,estimate,MO-2;MO-29,"CMBI 'now' Optimus-class benchmark RMB 1,000 / 6.65 = $150 (MO-2); Leaderdrive 2025 ASP $145-168 (MO-29). Quantity basis is Claude's reading of an ASP/benchmark."
+RED-HARM,CN,moq,1,1,2,units,2026,,,sourced,low,TR-4;TR-5,"Chinese makers sell single units (MOQ 1-2). Customized variants: MOQ 1,000 on an Alibaba CSG17-family listing (search snippet)."
+RED-HARM,CN,lead_time_weeks,3.6,3,4.3,weeks,2026,1,"small lots, marketplace",sourced,low,TR-4;TR-6,"15 workdays (off-season) to one month (peak), midpoint; Global Sources 15-35 days. Small lots only: volume orders at Laifual/Leaderdrive face backlogs (26 weeks; order visibility into 2027)."
+RED-HARM,*,setup_usd,0,0,,US$/order,2026,,,simulated,synthetic,,"Catalog strain-wave gears carry no setup charge; custom sizes would carry NRE, not researched."
+RED-PLAN,CN,price_usd,92.52,85.04,100,US$/each,2026,1,1 unit,derived,estimate,TR-12;TR-13,"Median (mean of two) of Chinese servo planetary prices at 1 unit: OMC TG90 $85.04 (TR-12), PLF80 $100 (TR-13). Economy class; the existing * value $230 is the humanoid.guide 1/5-of-harmonic rule."
+RED-PLAN,CN,lead_time_weeks,3,3,4.3,weeks,2026,1,catalog units,sourced,low,TR-13,Within 15 workdays.
+RED-PLAN,CN,moq,1,1,2,units,2026,,,sourced,low,TR-13,MOQ 1 unit; some Alibaba listings MOQ 2.
+RED-PLAN,*,setup_usd,0,0,,US$/order,2026,,,simulated,synthetic,,Catalog gearheads carry no setup charge.
+SCREW-PR,CN,price_usd,600,500,750,US$/each,2026,1,1 unit / prototype lot,simulated,synthetic,MO-39;MO-19;TR-16,"Chinese humanoid inverted PRS bought singly. Anchors: China 2025 price >RMB 4,000 (~$600, MO-39); 'international equivalent' >RMB 5,000 (~$750, MO-19); Kgg industrial PRS 1 unit $650-3,200 (TR-16)."
+SCREW-PR,CN,price_usd,75,75,90,US$/each,2026,10000,mass production (assumed),derived,estimate,MO-19;MO-39,"Shuanglin humanoid screw RMB 499 (Jan 2026, MO-19); MIR H1-2026 quotes ~RMB 500 (MO-39); at 6.65 CNY/US$. Quantity basis is Claude's reading."
+SCREW-PR,CN,lead_time_weeks,8,3,13,weeks,2026,1,small lots,sourced,low,TR-15,Kgg: within 15 workdays / one month / 1-3 months; midpoint of 3-13 weeks.
+SCREW-PR,CN,moq,1,1,100,units,2026,,,sourced,low,TR-15;TR-16,Kgg MOQ 1; a generic Shenzhen seller MOQ 100 at $100.
+SCREW-PR,*,setup_usd,15000,5000,30000,US$/order,2026,,,simulated,synthetic,,"Humanoid inverted PRS are sized to the actuator: design, thread-grinding/rolling setup and qualification samples. No source; guessed from typical custom-precision NRE."
+SCREW-BALL,CN,price_usd,33.75,6,300,US$/each,2026,1,"1 unit, marketplace",derived,estimate,TR-19;TR-22;TR-23,"Median of six Chinese miniature (4-8 mm) listing prices: Shuntai $8 (6-10), ZhuoRui $15 (10-20), ALM $30, Screwtech $37.5 (25-50), Hefei $53.5 (50-57), LZC0401 ground C5 $300."
+SCREW-BALL,CN,lead_time_weeks,2.9,1.4,4.3,weeks,2026,1,small lots,sourced,low,TR-22,"10-30 days, midpoint 20 days."
+SCREW-BALL,CN,moq,1,1,100,units,2026,,,sourced,low,TR-22;TR-23,MOQ 1 set on most listings; 10 or 100 on some.
+SCREW-BALL,*,setup_usd,0,0,3000,US$/order,2026,,,simulated,synthetic,,Catalog miniature screws carry no setup; custom lengths/end machining for a hand could carry ~$1-3k NRE (guess).
+BEARING,CN,price_usd,80,12.98,206.3,US$/each,2026,1,"1 unit, marketplace",derived,estimate,TR-25;TR-26;TR-30;TR-31,"Median of seven Chinese crossed-roller listings for robot joints: Monton CRBS $12.98, XRBC3010 $53, CRBTF305AT $70, RU85 sample $80, Defy XSU $98.5, Yujie XU $112.25 and $196.9."
+BEARING,US,price_usd,424.20,361.28,521.21,US$/each,2026,1,"1 unit, US distributor",derived,estimate,TR-28;TR-29,"Median of three US distributor prices: IKO CRBS508 $361.28, Kaydon KAA10XL0 $424.20, IKO CRBH208AUUC1 $521.21 (Motion)."
+BEARING,CN,lead_time_weeks,3.6,3,4.3,weeks,2026,1,small lots,sourced,low,TR-30,"15 workdays to one month, midpoint."
+BEARING,CN,moq,1,1,100,units,2026,,,sourced,low,TR-30;TR-31,MOQ 1 on most listings; 100 for customization.
+BEARING,*,setup_usd,0,0,,US$/order,2026,,,simulated,synthetic,,Catalog bearings carry no setup charge.
+WHEEL,CN,price_usd,18,17,18,US$/each,2026,100,100-499 pcs,sourced,low,TR-35,"180/200 mm PU AGV drive wheel, Alibaba tier table (100-499 $18, 500-999 $17, 1000+ $15)."
+WHEEL,CN,price_usd,15,15,15,US$/each,2026,1000,1000+ pcs,sourced,low,TR-35,"Same table, top tier."
+WHEEL,CN,moq,100,100,1000,units,2026,,,sourced,low,TR-35,"Lowest tier starts at 100; customization MOQ 1,000."
+WHEEL,US,price_usd,132.97,125.99,139.95,US$/each,2026,1,"1 unit, US distributor",sourced,low,TR-37,"Colson 8 x 2 PU-on-aluminium wheel, midpoint of two distributors (caster wheel used as a drive-wheel proxy)."
+WHEEL,CN,lead_time_weeks,3.6,3,4.3,weeks,2026,,,sourced,low,TR-41,Chinese AGV wheel/caster maker: 15 workdays to one month.
+WHEEL,US,lead_time_weeks,5,4,6,weeks,2026,,made-to-order,sourced,low,TR-46,Hamilton made-to-order 4-6 weeks.
+WHEEL,*,setup_usd,0,0,,US$/order,2026,,,simulated,synthetic,,Catalog wheels carry no setup; a custom hub bore would add a small machining charge (not researched).
+CASTER,CN,price_usd,21.2,15,21.2,US$/each,2026,1,sample,sourced,low,TR-40,"Carsun 5 in Al-core PU swivel, 450 kg, sample price."
+CASTER,CN,price_usd,15.30,15.00,15.51,US$/each,2026,100,100-499 pcs,sourced,low,TR-40,Same table.
+CASTER,US,price_usd,27,26,27,US$/each,2026,2,2-3 pcs,sourced,medium,TR-39,"Uline H-6612S 4 x 2 in PU swivel, 600 lb; $26 at 4+."
+CASTER,CN,lead_time_weeks,4.3,0.4,4.3,weeks,2026,,mass production,sourced,low,TR-40,Mass production about 30 days; stock ships within 72 hours.
+CASTER,US,lead_time_weeks,5,4,6,weeks,2026,,made-to-order,sourced,low,TR-46,Hamilton made-to-order 4-6 weeks.
+CASTER,CN,moq,4,1,4,units,2026,,,sourced,low,TR-40;TR-41,Custom orders from 4 units; stock items in smaller lots.
+CASTER,*,setup_usd,0,0,,US$/order,2026,,,simulated,synthetic,,Catalog casters carry no setup charge.

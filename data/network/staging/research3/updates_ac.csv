@@ -1,0 +1,539 @@
+node_id,field,old_value,new_value,data_kind,confidence,source_ref,note
+HAND.INSPIRE.BEIJING,price_qty,,1,sourced,medium,PM-2;PM-1,"RH56H1 shelf price, single unit (GrabaRobot dealer roundup, Aug 2026)"
+HAND.INSPIRE.BEIJING,price_basis,,distributor,sourced,medium,PM-2,US dealer listing
+HAND.INSPIRE.BEIJING,price_terms,,unknown,sourced,low,PM-2,"US dealer retail of an import; the dealer price likely carries import duty and margin, but the source does not say so"
+HAND.ZHAOWEI.SHENZHEN,price_qty,,100,simulated,synthetic,MO-3,"Regional price is a per-robot BOM figure (RMB 20,000 per hand for a wheeled humanoid) given by an OEM (Wemile) building at pilot scale; Claude assumes ~100-unit batch purchasing"
+HAND.ZHAOWEI.SHENZHEN,price_basis,,market,sourced,low,MO-3,"OEM-reported market figure, not a quote from this maker"
+HAND.ZHAOWEI.SHENZHEN,price_terms,,unknown,sourced,low,MO-3,source does not state delivery or duty terms
+HAND.TOPBAND.SHENZHEN,price_qty,,100,simulated,synthetic,MO-3,"Regional price is a per-robot BOM figure (RMB 20,000 per hand for a wheeled humanoid) given by an OEM (Wemile) building at pilot scale; Claude assumes ~100-unit batch purchasing"
+HAND.TOPBAND.SHENZHEN,price_basis,,market,sourced,low,MO-3,"OEM-reported market figure, not a quote from this maker"
+HAND.TOPBAND.SHENZHEN,price_terms,,unknown,sourced,low,MO-3,source does not state delivery or duty terms
+HAND.PSYONIC.SAN-DIEGO,price_qty,,1,sourced,low,PM-3,Single-unit listed price (product listing / buyer's guide)
+HAND.PSYONIC.SAN-DIEGO,price_basis,,list,sourced,low,PM-3,Maker's list price as relayed by an aggregator or buyer's guide
+HAND.PSYONIC.SAN-DIEGO,price_terms,,unknown,sourced,low,PM-3,source does not state delivery or duty terms
+HAND.SHADOW.LONDON,price_qty,,1,sourced,low,PM-3,Single-unit listed price (product listing / buyer's guide)
+HAND.SHADOW.LONDON,price_basis,,list,sourced,low,PM-3,Maker's list price as relayed by an aggregator or buyer's guide
+HAND.SHADOW.LONDON,price_terms,,unknown,sourced,low,PM-3,source does not state delivery or duty terms
+HAND.TESOLLO.KR,price_qty,,1,sourced,low,PM-3,Single-unit listed price (product listing / buyer's guide)
+HAND.TESOLLO.KR,price_basis,,list,sourced,low,PM-3,Maker's list price as relayed by an aggregator or buyer's guide
+HAND.TESOLLO.KR,price_terms,,unknown,sourced,low,PM-3,source does not state delivery or duty terms
+HAND.SCHUNK.LAUFFEN,price_qty,,1,sourced,low,PM-3,Single-unit listed price (product listing / buyer's guide)
+HAND.SCHUNK.LAUFFEN,price_basis,,list,sourced,low,PM-3,Maker's list price as relayed by an aggregator or buyer's guide
+HAND.SCHUNK.LAUFFEN,price_terms,,unknown,sourced,low,PM-3,source does not state delivery or duty terms
+HAND.SHARPA.SINGAPORE,price_qty,,1,sourced,low,PM-1,Single-unit listed price (product listing / buyer's guide)
+HAND.SHARPA.SINGAPORE,price_basis,,list,sourced,low,PM-1,Maker's list price as relayed by an aggregator or buyer's guide
+HAND.SHARPA.SINGAPORE,price_terms,,unknown,sourced,low,PM-1,source does not state delivery or duty terms
+HAND.LINKERBOT.BEIJING,price_qty,,1,sourced,low,PM-1,Single-unit listed price (product listing / buyer's guide)
+HAND.LINKERBOT.BEIJING,price_basis,,list,sourced,low,PM-1,Maker's list price as relayed by an aggregator or buyer's guide
+HAND.LINKERBOT.BEIJING,price_terms,,unknown,sourced,low,PM-1,source does not state delivery or duty terms
+HAND.BRAINCO.HANGZHOU,price_qty,,1,sourced,low,PM-2;PM-1,Single-unit retail at US dealers (two roundups); unit price is the midpoint of their prices
+HAND.BRAINCO.HANGZHOU,price_basis,,distributor,sourced,low,PM-2;PM-1,US dealer listings
+HAND.BRAINCO.HANGZHOU,price_terms,,unknown,sourced,low,PM-2;PM-1,"US dealer retail of an import; the dealer price likely carries import duty and margin, but the source does not say so"
+HAND.AGIBOT.SHANGHAI,price_qty,,1,sourced,low,PM-1;PM-2,Single-unit retail at US dealers (two roundups); unit price is the midpoint of their prices
+HAND.AGIBOT.SHANGHAI,price_basis,,distributor,sourced,low,PM-1;PM-2,US dealer listings
+HAND.AGIBOT.SHANGHAI,price_terms,,unknown,sourced,low,PM-1;PM-2,"US dealer retail of an import; the dealer price likely carries import duty and margin, but the source does not say so"
+HAND.UNITREE.HANGZHOU,price_qty,,1,sourced,low,PM-2;PM-1,Single-unit retail at US dealers (two roundups); unit price is the midpoint of their prices
+HAND.UNITREE.HANGZHOU,price_basis,,distributor,sourced,low,PM-2;PM-1,US dealer listings
+HAND.UNITREE.HANGZHOU,price_terms,,unknown,sourced,low,PM-2;PM-1,"US dealer retail of an import; the dealer price likely carries import duty and margin, but the source does not say so"
+HAND.PAXINI.SHENZHEN,price_qty,,1,sourced,low,PM-1;PM-2,Single-unit retail at US dealers (two roundups); unit price is the midpoint of their prices
+HAND.PAXINI.SHENZHEN,price_basis,,distributor,sourced,low,PM-1;PM-2,US dealer listings
+HAND.PAXINI.SHENZHEN,price_terms,,unknown,sourced,low,PM-1;PM-2,"US dealer retail of an import; the dealer price likely carries import duty and margin, but the source does not say so"
+ACT-ROT.TUOPU.NINGBO,price_qty,,1000,simulated,synthetic,BO-S7,"'Above CNY 10,000' is a reported Optimus programme price, so it applies to Tesla-scale contract volumes; 1,000 is Claude's floor for that basis"
+ACT-ROT.TUOPU.NINGBO,price_basis,,market,sourced,low,BO-S7,"Press/analyst figure for a contract price, not a quote"
+ACT-ROT.TUOPU.NINGBO,price_terms,,unknown,sourced,low,BO-S7,source does not state delivery or duty terms
+ACT-ROT.SANHUA.CN,price_qty,,150,derived,estimate,MO-2;AC-3;AC-4;AC-5;AC-6;AC-7;AC-8;AC-10;AC-22,"CMBI 'now' price (China B2B sites and supplier websites). Quantity basis assigned by method: CMBI's RMB 4,800 ($722) for an Optimus-class rotary joint is 0.82x the median first-tier price of 8 Chinese harmonic joint modules ($882: AC-3 to AC-8, AC-10, AC-22; 450, 470, 608, 864, 900, 950, 999, 1,620), and the sourced tier tables reach 0.86x at 100 and 0.80x at 200 units, so the CMBI price sits at about 150 units"
+ACT-ROT.SANHUA.CN,price_basis,,market,sourced,medium,MO-2,"CMBI China market benchmark, not this maker's quote"
+ACT-ROT.SANHUA.CN,price_terms,,unknown,sourced,medium,MO-2,source does not state delivery or duty terms
+ACT-ROT.LEADERDRIVE.SUZHOU,price_qty,,150,derived,estimate,MO-2;AC-3;AC-4;AC-5;AC-6;AC-7;AC-8;AC-10;AC-22,"CMBI 'now' price (China B2B sites and supplier websites). Quantity basis assigned by method: CMBI's RMB 4,800 ($722) for an Optimus-class rotary joint is 0.82x the median first-tier price of 8 Chinese harmonic joint modules ($882: AC-3 to AC-8, AC-10, AC-22; 450, 470, 608, 864, 900, 950, 999, 1,620), and the sourced tier tables reach 0.86x at 100 and 0.80x at 200 units, so the CMBI price sits at about 150 units"
+ACT-ROT.LEADERDRIVE.SUZHOU,price_basis,,market,sourced,medium,MO-2,"CMBI China market benchmark, not this maker's quote"
+ACT-ROT.LEADERDRIVE.SUZHOU,price_terms,,unknown,sourced,medium,MO-2,source does not state delivery or duty terms
+ACT-ROT.LEADSHINE.SHENZHEN,price_qty,,150,derived,estimate,MO-2;AC-3;AC-4;AC-5;AC-6;AC-7;AC-8;AC-10;AC-22,"CMBI 'now' price (China B2B sites and supplier websites). Quantity basis assigned by method: CMBI's RMB 4,800 ($722) for an Optimus-class rotary joint is 0.82x the median first-tier price of 8 Chinese harmonic joint modules ($882: AC-3 to AC-8, AC-10, AC-22; 450, 470, 608, 864, 900, 950, 999, 1,620), and the sourced tier tables reach 0.86x at 100 and 0.80x at 200 units, so the CMBI price sits at about 150 units"
+ACT-ROT.LEADSHINE.SHENZHEN,price_basis,,market,sourced,medium,MO-2,"CMBI China market benchmark, not this maker's quote"
+ACT-ROT.LEADSHINE.SHENZHEN,price_terms,,unknown,sourced,medium,MO-2,source does not state delivery or duty terms
+ACT-ROT.SCHAEFFLER.HERZOGENAURACH,price_qty,,150,simulated,synthetic,BO-S7,China-market price range for imported modules (China Robotics Insider via bom.md); quantity basis taken as for the CMBI China benchmark (150)
+ACT-ROT.SCHAEFFLER.HERZOGENAURACH,price_basis,,market,sourced,low,BO-S7,"Market range for imported modules, not this maker's quote"
+ACT-ROT.SCHAEFFLER.HERZOGENAURACH,price_terms,,unknown,sourced,low,BO-S7,China-market price of an import: probably includes Chinese import costs; source silent
+ACT-ROT.MIRLE.RAYONG,price_qty,,150,simulated,synthetic,BO-S7,China-market price range for imported modules (China Robotics Insider via bom.md); quantity basis taken as for the CMBI China benchmark (150)
+ACT-ROT.MIRLE.RAYONG,price_basis,,market,sourced,low,BO-S7,"Market range for imported modules, not this maker's quote"
+ACT-ROT.MIRLE.RAYONG,price_terms,,unknown,sourced,low,BO-S7,China-market price of an import: probably includes Chinese import costs; source silent
+ACT-ROT.HYUNDAI-MOBIS.KR,price_qty,,150,simulated,synthetic,BO-S7,China-market price range for imported modules (China Robotics Insider via bom.md); quantity basis taken as for the CMBI China benchmark (150)
+ACT-ROT.HYUNDAI-MOBIS.KR,price_basis,,market,sourced,low,BO-S7,"Market range for imported modules, not this maker's quote"
+ACT-ROT.HYUNDAI-MOBIS.KR,price_terms,,unknown,sourced,low,BO-S7,China-market price of an import: probably includes Chinese import costs; source silent
+ACT-ROT.CUBEMARS.NANCHANG,price_qty,,1,sourced,medium,AC-1;PM-12,"Maker's store, 1 unit; the page shows no bulk or quantity pricing"
+ACT-ROT.CUBEMARS.NANCHANG,price_basis,,list,sourced,medium,AC-1,Maker's own web store
+ACT-ROT.CUBEMARS.NANCHANG,price_terms,,delivered,sourced,medium,AC-1,Store gives free international express shipping on orders of US$200+ (remote areas excluded); import duty not included or not stated
+ACT-LIN.SANHUA.CN,price_qty,,640000,derived,estimate,BO-S7;PM-11,"Reported ~US$685M Tesla order / unit price $950-1,200 = 571k-721k units; 685M/1,075 = 637k, rounded to 640,000. The order itself is unconfirmed"
+ACT-LIN.SANHUA.CN,price_basis,,estimate,derived,estimate,BO-S7,Unit price is an analyst back-calculation from a reported order value
+ACT-LIN.SANHUA.CN,price_terms,,unknown,sourced,low,BO-S7,source does not state delivery or duty terms
+ACT-LIN.TUOPU.NINGBO,price_qty,,150,simulated,synthetic,MO-2,"CMBI 'now' price; quantity basis 150 taken by analogy with the ACT-ROT check (CMBI = 0.82x the median 1-unit module price, which the sourced tier tables reach at 100-200 units). Not checkable for this part"
+ACT-LIN.TUOPU.NINGBO,price_basis,,market,sourced,medium,MO-2,CMBI China market benchmark
+ACT-LIN.TUOPU.NINGBO,price_terms,,unknown,sourced,medium,MO-2,source does not state delivery or duty terms
+ACT-LIN.SHUANGLIN.NINGBO,price_qty,,150,simulated,synthetic,MO-2,"CMBI 'now' price; quantity basis 150 taken by analogy with the ACT-ROT check (CMBI = 0.82x the median 1-unit module price, which the sourced tier tables reach at 100-200 units). Not checkable for this part"
+ACT-LIN.SHUANGLIN.NINGBO,price_basis,,market,sourced,medium,MO-2,CMBI China market benchmark
+ACT-LIN.SHUANGLIN.NINGBO,price_terms,,unknown,sourced,medium,MO-2,source does not state delivery or duty terms
+ACT-LIN.SCHAEFFLER.HERZOGENAURACH,price_qty,,150,simulated,synthetic,BO-S7,China-market range for imported linear actuators; quantity basis as for the CMBI benchmark (150)
+ACT-LIN.SCHAEFFLER.HERZOGENAURACH,price_basis,,market,sourced,low,BO-S7,"Market range for imported units, not this maker's quote"
+ACT-LIN.SCHAEFFLER.HERZOGENAURACH,price_terms,,unknown,sourced,low,BO-S7,China-market price of an import; source silent on terms
+ACT-LIN.HIWIN.TAICHUNG,price_qty,,150,simulated,synthetic,BO-S7,China-market range for imported linear actuators; quantity basis as for the CMBI benchmark (150)
+ACT-LIN.HIWIN.TAICHUNG,price_basis,,market,sourced,low,BO-S7,"Market range for imported units, not this maker's quote"
+ACT-LIN.HIWIN.TAICHUNG,price_terms,,unknown,sourced,low,BO-S7,China-market price of an import; source silent on terms
+DRIVE-UNIT.ZLTECH.SHENZHEN,price_qty,,1,sourced,low,PM-7,"ZLLG80-ASM800 8-inch 800 W hub servo, 1 unit at a US reseller (backordered)"
+DRIVE-UNIT.ZLTECH.SHENZHEN,price_basis,,distributor,sourced,low,PM-7,US reseller listing
+DRIVE-UNIT.ZLTECH.SHENZHEN,price_terms,,unknown,sourced,low,PM-7,US reseller of an import; duty and shipping not stated
+MOTOR-DRV.ZLTECH.SHENZHEN,price_qty,,1,sourced,low,PM-7,"ZLLG80-ASM800 8-inch 800 W hub servo, 1 unit at a US reseller (backordered)"
+MOTOR-DRV.ZLTECH.SHENZHEN,price_basis,,distributor,sourced,low,PM-7,US reseller listing
+MOTOR-DRV.ZLTECH.SHENZHEN,price_terms,,unknown,sourced,low,PM-7,US reseller of an import; duty and shipping not stated
+MOTOR-DRV.ORIENTAL-MOTOR.JP,price_qty,,1,sourced,high,PM-9,Oriental Motor USA web price for BLMR5100K-A-F; page has a Qty field but no tiered pricing (re-read 2 Dec 2026)
+MOTOR-DRV.ORIENTAL-MOTOR.JP,price_basis,,list,sourced,high,PM-9,Maker's US web price
+MOTOR-DRV.ORIENTAL-MOTOR.JP,price_terms,,unknown,sourced,high,PM-9,Page quotes ship dates but does not state shipping or duty terms
+MOTOR-FL.KOLLMORGEN.RADFORD,price_qty,,150,simulated,synthetic,MO-2,"Price is derived from the CMBI China benchmark (/0.5-0.7), so it inherits CMBI's quantity basis (150, by analogy with ACT-ROT)"
+MOTOR-FL.KOLLMORGEN.RADFORD,price_basis,,estimate,derived,estimate,MO-2,Derived from the China benchmark by a price-gap rule; no maker quote
+MOTOR-FL.KOLLMORGEN.RADFORD,price_terms,,unknown,derived,estimate,MO-2,Derived value; no terms
+MOTOR-FL.AEROTECH.PITTSBURGH,price_qty,,150,simulated,synthetic,MO-2,"Price is derived from the CMBI China benchmark (/0.5-0.7), so it inherits CMBI's quantity basis (150, by analogy with ACT-ROT)"
+MOTOR-FL.AEROTECH.PITTSBURGH,price_basis,,estimate,derived,estimate,MO-2,Derived from the China benchmark by a price-gap rule; no maker quote
+MOTOR-FL.AEROTECH.PITTSBURGH,price_terms,,unknown,derived,estimate,MO-2,Derived value; no terms
+MOTOR-FL.TQ-ROBODRIVE.SEEFELD,price_qty,,150,simulated,synthetic,MO-2,"Price is derived from the CMBI China benchmark (/0.5-0.7), so it inherits CMBI's quantity basis (150, by analogy with ACT-ROT)"
+MOTOR-FL.TQ-ROBODRIVE.SEEFELD,price_basis,,estimate,derived,estimate,MO-2,Derived from the China benchmark by a price-gap rule; no maker quote
+MOTOR-FL.TQ-ROBODRIVE.SEEFELD,price_terms,,unknown,derived,estimate,MO-2,Derived value; no terms
+MOTOR-FL.KINCO.SHANGHAI,price_qty,,150,simulated,synthetic,MO-2,"CMBI 'now' price; quantity basis 150 taken by analogy with the ACT-ROT check (CMBI = 0.82x the median 1-unit module price, which the sourced tier tables reach at 100-200 units). Not checkable for this part"
+MOTOR-FL.KINCO.SHANGHAI,price_basis,,market,sourced,medium,MO-2,CMBI China market benchmark
+MOTOR-FL.KINCO.SHANGHAI,price_terms,,unknown,sourced,medium,MO-2,source does not state delivery or duty terms
+MOTOR-FL.LEADSHINE.SHENZHEN,price_qty,,150,simulated,synthetic,MO-2,"CMBI 'now' price; quantity basis 150 taken by analogy with the ACT-ROT check (CMBI = 0.82x the median 1-unit module price, which the sourced tier tables reach at 100-200 units). Not checkable for this part"
+MOTOR-FL.LEADSHINE.SHENZHEN,price_basis,,market,sourced,medium,MO-2,CMBI China market benchmark
+MOTOR-FL.LEADSHINE.SHENZHEN,price_terms,,unknown,sourced,medium,MO-2,source does not state delivery or duty terms
+MOTOR-FL.WOLONG.SHAOXING,price_qty,,150,simulated,synthetic,MO-2,"CMBI 'now' price; quantity basis 150 taken by analogy with the ACT-ROT check (CMBI = 0.82x the median 1-unit module price, which the sourced tier tables reach at 100-200 units). Not checkable for this part"
+MOTOR-FL.WOLONG.SHAOXING,price_basis,,market,sourced,medium,MO-2,CMBI China market benchmark
+MOTOR-FL.WOLONG.SHAOXING,price_terms,,unknown,sourced,medium,MO-2,source does not state delivery or duty terms
+MOTOR-CL.MAXON.SACHSELN,price_qty,,20,sourced,high,PM-28,"Price is the maker shop's 20-49 tier (EUR 115.89); 1-4 EUR 155.68, 5-19 EUR 135.89, 50+ on request (re-read 2 Dec 2026)"
+MOTOR-CL.MAXON.SACHSELN,price_basis,,list,sourced,high,PM-28,Maker's own web shop
+MOTOR-CL.MAXON.SACHSELN,price_terms,,exw,sourced,high,PM-28,Shop prices exclude VAT and shipping
+MOTOR-CL.MAXON.KR,price_qty,,100,simulated,synthetic,BO-S25;MO-23,TechBuzz price tier (via humanoid.guide) gives no quantity; Claude assumes OEM sample-to-pilot batches of ~100
+MOTOR-CL.MAXON.KR,price_basis,,market,sourced,low,BO-S25;MO-23,"Industry price tier, not a quote"
+MOTOR-CL.MAXON.KR,price_terms,,unknown,sourced,low,BO-S25,source does not state delivery or duty terms
+MOTOR-CL.FAULHABER.SCHOENAICH,price_qty,,100,simulated,synthetic,BO-S25;MO-23,TechBuzz price tier (via humanoid.guide) gives no quantity; Claude assumes OEM sample-to-pilot batches of ~100
+MOTOR-CL.FAULHABER.SCHOENAICH,price_basis,,market,sourced,low,BO-S25;MO-23,"Industry price tier, not a quote"
+MOTOR-CL.FAULHABER.SCHOENAICH,price_terms,,unknown,sourced,low,BO-S25,source does not state delivery or duty terms
+MOTOR-CL.MOONS.SHANGHAI,price_qty,,100,simulated,synthetic,BO-S25;MO-23,TechBuzz price tier (via humanoid.guide) gives no quantity; Claude assumes OEM sample-to-pilot batches of ~100
+MOTOR-CL.MOONS.SHANGHAI,price_basis,,market,sourced,low,BO-S25;MO-23,"Industry price tier, not a quote"
+MOTOR-CL.MOONS.SHANGHAI,price_terms,,unknown,sourced,low,BO-S25,source does not state delivery or duty terms
+MOTOR-CL.AOYI.CN,price_qty,,1000,simulated,synthetic,BO-S25,"Low-end tier (~RMB 100) is a commodity coreless price; commodity micro motors are sold in 1,000s (TT Motor custom MOQ 1,000, AC-24)"
+MOTOR-CL.AOYI.CN,price_basis,,market,sourced,low,BO-S25,"Industry price tier, not a quote"
+MOTOR-CL.AOYI.CN,price_terms,,unknown,sourced,low,BO-S25,source does not state delivery or duty terms
+MOTOR-CL.ZHAOWEI.SHENZHEN,price_qty,,150,simulated,synthetic,MO-2,"CMBI 'now' price; quantity basis 150 taken by analogy with the ACT-ROT check (CMBI = 0.82x the median 1-unit module price, which the sourced tier tables reach at 100-200 units). Not checkable for this part"
+MOTOR-CL.ZHAOWEI.SHENZHEN,price_basis,,market,sourced,medium,MO-2,CMBI China market benchmark
+MOTOR-CL.ZHAOWEI.SHENZHEN,price_terms,,unknown,sourced,medium,MO-2,source does not state delivery or duty terms
+MOTOR-CL.LEILI.CHANGZHOU,price_qty,,150,simulated,synthetic,MO-2,"CMBI 'now' price; quantity basis 150 taken by analogy with the ACT-ROT check (CMBI = 0.82x the median 1-unit module price, which the sourced tier tables reach at 100-200 units). Not checkable for this part"
+MOTOR-CL.LEILI.CHANGZHOU,price_basis,,market,sourced,medium,MO-2,CMBI China market benchmark
+MOTOR-CL.LEILI.CHANGZHOU,price_terms,,unknown,sourced,medium,MO-2,source does not state delivery or duty terms
+ACT-LIN.EXLAR.CHANHASSEN,unit_price_usd,,3500,simulated,synthetic,BO-S7;AC-32,"Best guess. Anchors: imported (non-China) humanoid linear actuators RMB 7,000-15,000 ($986-2,113) in China (bom.md); a Western planetary roller screw alone $1,350-2,700 (J.P. Morgan via AC-32). Exlar's roller-screw actuators are industrial, larger, US-made and sold through distributors at 1 unit, so above the imported humanoid range"
+ACT-LIN.EXLAR.CHANHASSEN,price_low_usd,,2500,simulated,synthetic,BO-S7;AC-32,Low end of the same estimate
+ACT-LIN.EXLAR.CHANHASSEN,price_high_usd,,6000,simulated,synthetic,BO-S7;AC-32,High end of the same estimate
+ACT-LIN.EXLAR.CHANHASSEN,price_year,,2026,simulated,synthetic,BO-S7;AC-32,Year of the estimate
+ACT-LIN.EXLAR.CHANHASSEN,price_qty,,1,simulated,synthetic,BO-S7;AC-32,"Estimate is for a single unit, catalog purchase"
+ACT-LIN.EXLAR.CHANHASSEN,price_basis,,estimate,simulated,synthetic,BO-S7;AC-32,"Best guess, not a quote"
+ACT-LIN.EXLAR.CHANHASSEN,price_terms,,unknown,simulated,synthetic,BO-S7;AC-32,No terms for an estimate
+ACT-LIN.TOLOMATIC.HAMEL,unit_price_usd,,3000,simulated,synthetic,BO-S7;AC-32,"Best guess, same anchors as Exlar; Tolomatic also sells ball-screw lines, so a slightly lower centre"
+ACT-LIN.TOLOMATIC.HAMEL,price_low_usd,,2000,simulated,synthetic,BO-S7;AC-32,Low end of the same estimate
+ACT-LIN.TOLOMATIC.HAMEL,price_high_usd,,5000,simulated,synthetic,BO-S7;AC-32,High end of the same estimate
+ACT-LIN.TOLOMATIC.HAMEL,price_year,,2026,simulated,synthetic,BO-S7;AC-32,Year of the estimate
+ACT-LIN.TOLOMATIC.HAMEL,price_qty,,1,simulated,synthetic,BO-S7;AC-32,"Estimate is for a single unit, catalog purchase"
+ACT-LIN.TOLOMATIC.HAMEL,price_basis,,estimate,simulated,synthetic,BO-S7;AC-32,"Best guess, not a quote"
+ACT-LIN.TOLOMATIC.HAMEL,price_terms,,unknown,simulated,synthetic,BO-S7;AC-32,No terms for an estimate
+DRIVE-UNIT.KINCO.SHANGHAI,unit_price_usd,,600,simulated,synthetic,AC-26;AC-29;AC-30;PM-6,"Best guess per wheel drive unit. Anchors (per wheel): 8-inch hub servo $230-245 FOB (AC-26, light duty, no gearbox); China-made differential units sold at US retail $1,368-1,920 for two motors, i.e. $684-960 per wheel (AC-29, PM-6); Tzbot 400 W unit $1,000-2,100 (AC-30). Kinco sells direct as a listed servo maker, so below US retail"
+DRIVE-UNIT.KINCO.SHANGHAI,price_low_usd,,400,simulated,synthetic,AC-26;AC-29;AC-30;PM-6,Low end of the same estimate
+DRIVE-UNIT.KINCO.SHANGHAI,price_high_usd,,900,simulated,synthetic,AC-26;AC-29;AC-30;PM-6,High end of the same estimate
+DRIVE-UNIT.KINCO.SHANGHAI,price_year,,2026,simulated,synthetic,AC-26;AC-29;AC-30;PM-6,Year of the estimate
+DRIVE-UNIT.KINCO.SHANGHAI,price_qty,,1,simulated,synthetic,AC-26;AC-29;AC-30;PM-6,"Estimate is for a single unit, catalog purchase"
+DRIVE-UNIT.KINCO.SHANGHAI,price_basis,,estimate,simulated,synthetic,AC-26;AC-29;AC-30;PM-6,"Best guess, not a quote"
+DRIVE-UNIT.KINCO.SHANGHAI,price_terms,,unknown,simulated,synthetic,AC-26;AC-29;AC-30;PM-6,No terms for an estimate
+DRIVE-UNIT.ORIENTAL-MOTOR.JP,unit_price_usd,,862.36,derived,estimate,PM-10;PM-19,"Derived: Oriental Motor 400 W BLV R package (motor + gearhead + driver) $737-748, midpoint $742.50 (PM-10, snippet), plus a 200 mm drive wheel $74.74-164.98, midpoint $119.86 (PM-19). 742.50 + 119.86 = 862.36; low 737 + 74.74; high 748 + 164.98. Encoder and brake assumed inside the R-type package"
+DRIVE-UNIT.ORIENTAL-MOTOR.JP,price_low_usd,,811.74,derived,estimate,PM-10;PM-19,Low end of the same estimate
+DRIVE-UNIT.ORIENTAL-MOTOR.JP,price_high_usd,,912.98,derived,estimate,PM-10;PM-19,High end of the same estimate
+DRIVE-UNIT.ORIENTAL-MOTOR.JP,price_year,,2026,derived,estimate,PM-10;PM-19,Year of the estimate
+DRIVE-UNIT.ORIENTAL-MOTOR.JP,price_qty,,1,derived,estimate,PM-10;PM-19,"Estimate is for a single unit, catalog purchase"
+DRIVE-UNIT.ORIENTAL-MOTOR.JP,price_basis,,estimate,derived,estimate,PM-10;PM-19,Derived from list prices
+DRIVE-UNIT.ORIENTAL-MOTOR.JP,price_terms,,unknown,derived,estimate,PM-10;PM-19,No terms for an estimate
+DRIVE-UNIT.NIDEC.JP,unit_price_usd,,900,simulated,synthetic,PM-10;PM-19,Best guess: same Japanese catalog class as the Oriental Motor derivation ($862)
+DRIVE-UNIT.NIDEC.JP,price_low_usd,,700,simulated,synthetic,PM-10;PM-19,Low end of the same estimate
+DRIVE-UNIT.NIDEC.JP,price_high_usd,,1200,simulated,synthetic,PM-10;PM-19,High end of the same estimate
+DRIVE-UNIT.NIDEC.JP,price_year,,2026,simulated,synthetic,PM-10;PM-19,Year of the estimate
+DRIVE-UNIT.NIDEC.JP,price_qty,,1,simulated,synthetic,PM-10;PM-19,"Estimate is for a single unit, catalog purchase"
+DRIVE-UNIT.NIDEC.JP,price_basis,,estimate,simulated,synthetic,PM-10;PM-19,"Best guess, not a quote"
+DRIVE-UNIT.NIDEC.JP,price_terms,,unknown,simulated,synthetic,PM-10;PM-19,No terms for an estimate
+DRIVE-UNIT.SEW-EURODRIVE.BRUCHSAL,unit_price_usd,,1500,simulated,synthetic,PM-10;PM-6,"Best guess: EU premium AGV drive (gearmotor + brake + encoder + wheel), ~1.5-2x the Japanese catalog derivation ($862); market per-wheel figure $960 (half of PM-6's $1,920 differential unit)"
+DRIVE-UNIT.SEW-EURODRIVE.BRUCHSAL,price_low_usd,,1100,simulated,synthetic,PM-10;PM-6,Low end of the same estimate
+DRIVE-UNIT.SEW-EURODRIVE.BRUCHSAL,price_high_usd,,2200,simulated,synthetic,PM-10;PM-6,High end of the same estimate
+DRIVE-UNIT.SEW-EURODRIVE.BRUCHSAL,price_year,,2026,simulated,synthetic,PM-10;PM-6,Year of the estimate
+DRIVE-UNIT.SEW-EURODRIVE.BRUCHSAL,price_qty,,1,simulated,synthetic,PM-10;PM-6,"Estimate is for a single unit, catalog purchase"
+DRIVE-UNIT.SEW-EURODRIVE.BRUCHSAL,price_basis,,estimate,simulated,synthetic,PM-10;PM-6,"Best guess, not a quote"
+DRIVE-UNIT.SEW-EURODRIVE.BRUCHSAL,price_terms,,unknown,simulated,synthetic,PM-10;PM-6,No terms for an estimate
+DRIVE-UNIT.BONFIGLIOLI.BOLOGNA,unit_price_usd,,1300,simulated,synthetic,PM-10;PM-6,"Best guess: EU gearmotor maker, slightly below SEW"
+DRIVE-UNIT.BONFIGLIOLI.BOLOGNA,price_low_usd,,1000,simulated,synthetic,PM-10;PM-6,Low end of the same estimate
+DRIVE-UNIT.BONFIGLIOLI.BOLOGNA,price_high_usd,,2000,simulated,synthetic,PM-10;PM-6,High end of the same estimate
+DRIVE-UNIT.BONFIGLIOLI.BOLOGNA,price_year,,2026,simulated,synthetic,PM-10;PM-6,Year of the estimate
+DRIVE-UNIT.BONFIGLIOLI.BOLOGNA,price_qty,,1,simulated,synthetic,PM-10;PM-6,"Estimate is for a single unit, catalog purchase"
+DRIVE-UNIT.BONFIGLIOLI.BOLOGNA,price_basis,,estimate,simulated,synthetic,PM-10;PM-6,"Best guess, not a quote"
+DRIVE-UNIT.BONFIGLIOLI.BOLOGNA,price_terms,,unknown,simulated,synthetic,PM-10;PM-6,No terms for an estimate
+DRIVE-UNIT.EBM-PAPST.MULFINGEN,unit_price_usd,,1200,simulated,synthetic,PM-10;PM-6,"Best guess: ArgoDrive is a compact integrated AMR drive aimed at volume AMR makers, so below SEW"
+DRIVE-UNIT.EBM-PAPST.MULFINGEN,price_low_usd,,900,simulated,synthetic,PM-10;PM-6,Low end of the same estimate
+DRIVE-UNIT.EBM-PAPST.MULFINGEN,price_high_usd,,1800,simulated,synthetic,PM-10;PM-6,High end of the same estimate
+DRIVE-UNIT.EBM-PAPST.MULFINGEN,price_year,,2026,simulated,synthetic,PM-10;PM-6,Year of the estimate
+DRIVE-UNIT.EBM-PAPST.MULFINGEN,price_qty,,1,simulated,synthetic,PM-10;PM-6,"Estimate is for a single unit, catalog purchase"
+DRIVE-UNIT.EBM-PAPST.MULFINGEN,price_basis,,estimate,simulated,synthetic,PM-10;PM-6,"Best guess, not a quote"
+DRIVE-UNIT.EBM-PAPST.MULFINGEN,price_terms,,unknown,simulated,synthetic,PM-10;PM-6,No terms for an estimate
+MOTOR-DRV.KINCO.SHANGHAI,unit_price_usd,,180,simulated,synthetic,AC-27;PM-7,Best guess. Anchors: 8-inch 350 W geared hub motor $140-158 (AC-27); ZLTECH 800 W hub $260 at a US reseller (PM-7)
+MOTOR-DRV.KINCO.SHANGHAI,price_low_usd,,140,simulated,synthetic,AC-27;PM-7,Low end of the same estimate
+MOTOR-DRV.KINCO.SHANGHAI,price_high_usd,,260,simulated,synthetic,AC-27;PM-7,High end of the same estimate
+MOTOR-DRV.KINCO.SHANGHAI,price_year,,2026,simulated,synthetic,AC-27;PM-7,Year of the estimate
+MOTOR-DRV.KINCO.SHANGHAI,price_qty,,1,simulated,synthetic,AC-27;PM-7,"Estimate is for a single unit, catalog purchase"
+MOTOR-DRV.KINCO.SHANGHAI,price_basis,,estimate,simulated,synthetic,AC-27;PM-7,"Best guess, not a quote"
+MOTOR-DRV.KINCO.SHANGHAI,price_terms,,unknown,simulated,synthetic,AC-27;PM-7,No terms for an estimate
+MOTOR-DRV.NIDEC.JP,unit_price_usd,,400,simulated,synthetic,PM-9,"Best guess. Anchor: Oriental Motor 100 W BLV R motor $337 at list (PM-9); an AMR of the OTTO 600 class needs ~400 W, Nidec prices similar"
+MOTOR-DRV.NIDEC.JP,price_low_usd,,300,simulated,synthetic,PM-9,Low end of the same estimate
+MOTOR-DRV.NIDEC.JP,price_high_usd,,550,simulated,synthetic,PM-9,High end of the same estimate
+MOTOR-DRV.NIDEC.JP,price_year,,2026,simulated,synthetic,PM-9,Year of the estimate
+MOTOR-DRV.NIDEC.JP,price_qty,,1,simulated,synthetic,PM-9,"Estimate is for a single unit, catalog purchase"
+MOTOR-DRV.NIDEC.JP,price_basis,,estimate,simulated,synthetic,PM-9,"Best guess, not a quote"
+MOTOR-DRV.NIDEC.JP,price_terms,,unknown,simulated,synthetic,PM-9,No terms for an estimate
+MOTOR-DRV.SEW-EURODRIVE.BRUCHSAL,unit_price_usd,,600,simulated,synthetic,PM-9,"Best guess: EU premium 400 W-class servo gearmotor, ~1.5x the Japanese anchor"
+MOTOR-DRV.SEW-EURODRIVE.BRUCHSAL,price_low_usd,,450,simulated,synthetic,PM-9,Low end of the same estimate
+MOTOR-DRV.SEW-EURODRIVE.BRUCHSAL,price_high_usd,,900,simulated,synthetic,PM-9,High end of the same estimate
+MOTOR-DRV.SEW-EURODRIVE.BRUCHSAL,price_year,,2026,simulated,synthetic,PM-9,Year of the estimate
+MOTOR-DRV.SEW-EURODRIVE.BRUCHSAL,price_qty,,1,simulated,synthetic,PM-9,"Estimate is for a single unit, catalog purchase"
+MOTOR-DRV.SEW-EURODRIVE.BRUCHSAL,price_basis,,estimate,simulated,synthetic,PM-9,"Best guess, not a quote"
+MOTOR-DRV.SEW-EURODRIVE.BRUCHSAL,price_terms,,unknown,simulated,synthetic,PM-9,No terms for an estimate
+MOTOR-DRV.EBM-PAPST.MULFINGEN,unit_price_usd,,500,simulated,synthetic,PM-9,"Best guess: EU, compact AMR motor line, below SEW"
+MOTOR-DRV.EBM-PAPST.MULFINGEN,price_low_usd,,350,simulated,synthetic,PM-9,Low end of the same estimate
+MOTOR-DRV.EBM-PAPST.MULFINGEN,price_high_usd,,750,simulated,synthetic,PM-9,High end of the same estimate
+MOTOR-DRV.EBM-PAPST.MULFINGEN,price_year,,2026,simulated,synthetic,PM-9,Year of the estimate
+MOTOR-DRV.EBM-PAPST.MULFINGEN,price_qty,,1,simulated,synthetic,PM-9,"Estimate is for a single unit, catalog purchase"
+MOTOR-DRV.EBM-PAPST.MULFINGEN,price_basis,,estimate,simulated,synthetic,PM-9,"Best guess, not a quote"
+MOTOR-DRV.EBM-PAPST.MULFINGEN,price_terms,,unknown,simulated,synthetic,PM-9,No terms for an estimate
+MOTOR-CL.NIDEC.JP,unit_price_usd,,120,simulated,synthetic,PM-28;AC-23,"Best guess for a bare coreless motor. Anchors: maxon DCX16 L $125-169 (EUR 115.89-155.68, PM-28); Faulhaber 2232 BX4 $291 at RS (AC-23). Nidec (Copal) coreless motors are high-volume Japanese lines, so at the low end"
+MOTOR-CL.NIDEC.JP,price_low_usd,,90,simulated,synthetic,PM-28;AC-23,Low end of the same estimate
+MOTOR-CL.NIDEC.JP,price_high_usd,,170,simulated,synthetic,PM-28;AC-23,High end of the same estimate
+MOTOR-CL.NIDEC.JP,price_year,,2026,simulated,synthetic,PM-28;AC-23,Year of the estimate
+MOTOR-CL.NIDEC.JP,price_qty,,1,simulated,synthetic,PM-28;AC-23,"Estimate is for a single unit, catalog purchase"
+MOTOR-CL.NIDEC.JP,price_basis,,estimate,simulated,synthetic,PM-28;AC-23,"Best guess, not a quote"
+MOTOR-CL.NIDEC.JP,price_terms,,unknown,simulated,synthetic,PM-28;AC-23,No terms for an estimate
+MOTOR-CL.ALLIENT.US,unit_price_usd,,170,simulated,synthetic,PM-28;AC-23,Best guess for a bare coreless motor: maxon 1-unit $168.50 and Faulhaber $291 (RS) as the range
+MOTOR-CL.ALLIENT.US,price_low_usd,,125,simulated,synthetic,PM-28;AC-23,Low end of the same estimate
+MOTOR-CL.ALLIENT.US,price_high_usd,,290,simulated,synthetic,PM-28;AC-23,High end of the same estimate
+MOTOR-CL.ALLIENT.US,price_year,,2026,simulated,synthetic,PM-28;AC-23,Year of the estimate
+MOTOR-CL.ALLIENT.US,price_qty,,1,simulated,synthetic,PM-28;AC-23,"Estimate is for a single unit, catalog purchase"
+MOTOR-CL.ALLIENT.US,price_basis,,estimate,simulated,synthetic,PM-28;AC-23,"Best guess, not a quote"
+MOTOR-CL.ALLIENT.US,price_terms,,unknown,simulated,synthetic,PM-28;AC-23,No terms for an estimate
+HAND.INSPIRE.BEIJING,lead_time_weeks,,6,simulated,synthetic,TM-26;TM-31;AC-15,"Best guess 6 weeks: Chinese robots and hands ship in 4-8 weeks (Unitree G1, TM-26); dealers list Inspire hands as special order (TM-31); Inspire is ramping from 10k (2025) to 30-50k (2026) hands (AC-15)"
+HAND.LINKERBOT.BEIJING,lead_time_weeks,,6,simulated,synthetic,TM-26;TM-31;AC-15,"Best guess 6 weeks: Chinese robots and hands ship in 4-8 weeks (Unitree G1, TM-26); dealers list Inspire hands as special order (TM-31); Inspire is ramping from 10k (2025) to 30-50k (2026) hands (AC-15)"
+HAND.BRAINCO.HANGZHOU,lead_time_weeks,,6,simulated,synthetic,TM-26;TM-31;AC-15,"Best guess 6 weeks: Chinese robots and hands ship in 4-8 weeks (Unitree G1, TM-26); dealers list Inspire hands as special order (TM-31); Inspire is ramping from 10k (2025) to 30-50k (2026) hands (AC-15)"
+HAND.AGIBOT.SHANGHAI,lead_time_weeks,,6,simulated,synthetic,TM-26;TM-31;AC-15,"Best guess 6 weeks: Chinese robots and hands ship in 4-8 weeks (Unitree G1, TM-26); dealers list Inspire hands as special order (TM-31); Inspire is ramping from 10k (2025) to 30-50k (2026) hands (AC-15)"
+HAND.UNITREE.HANGZHOU,lead_time_weeks,,6,simulated,synthetic,TM-26;TM-31;AC-15,"Best guess 6 weeks: Chinese robots and hands ship in 4-8 weeks (Unitree G1, TM-26); dealers list Inspire hands as special order (TM-31); Inspire is ramping from 10k (2025) to 30-50k (2026) hands (AC-15)"
+HAND.ZHAOWEI.SHENZHEN,lead_time_weeks,,8,simulated,synthetic,TM-26,"Best guess 8 weeks: OEM batch supply or tactile-hand build, no retail stock; China robot lead times 4-24 weeks (TM-26)"
+HAND.TOPBAND.SHENZHEN,lead_time_weeks,,8,simulated,synthetic,TM-26,"Best guess 8 weeks: OEM batch supply or tactile-hand build, no retail stock; China robot lead times 4-24 weeks (TM-26)"
+HAND.PAXINI.SHENZHEN,lead_time_weeks,,8,simulated,synthetic,TM-26,"Best guess 8 weeks: OEM batch supply or tactile-hand build, no retail stock; China robot lead times 4-24 weeks (TM-26)"
+HAND.PSYONIC.SAN-DIEGO,lead_time_weeks,,8,simulated,synthetic,,Best guess 8 weeks: small US maker building to order
+HAND.SHADOW.LONDON,lead_time_weeks,,16,simulated,synthetic,PM-4,Best guess 16 weeks: research hand built and installed to order (Shadow quotes installation in its price)
+HAND.SCHUNK.LAUFFEN,lead_time_weeks,,16,simulated,synthetic,,Best guess 16 weeks: low-volume research hand built to order
+HAND.TESOLLO.KR,lead_time_weeks,,10,simulated,synthetic,,"Best guess 10 weeks: small maker, 20-DoF hand built to order"
+HAND.SHARPA.SINGAPORE,lead_time_weeks,,12,simulated,synthetic,,"Best guess 12 weeks: new high-DoF hand, early production"
+ACT-ROT.TUOPU.NINGBO,lead_time_weeks,,20,simulated,synthetic,TM-26,Best guess 20 weeks: build-to-print Tier-1 serving Tesla first; a new buyer waits behind programme orders
+ACT-ROT.SANHUA.CN,lead_time_weeks,,20,simulated,synthetic,TM-26,Best guess 20 weeks: same reasoning as Tuopu
+ACT-ROT.SCHAEFFLER.HERZOGENAURACH,lead_time_weeks,,16,simulated,synthetic,,Best guess 16 weeks: EU industrial module maker with a large committed humanoid contract (through 2031)
+ACT-ROT.LEADERDRIVE.SUZHOU,lead_time_weeks,,16,simulated,synthetic,MO-29,"Best guess 16 weeks: Leaderdrive reports order visibility 'into 2027' (TMTPost, in suppliers-motion.md)"
+ACT-ROT.LEADSHINE.SHENZHEN,lead_time_weeks,,12,simulated,synthetic,AC-13,"Best guess 12 weeks: catalog joint modules, but motor backlog >1M units (gap notes)"
+ACT-ROT.MIRLE.RAYONG,lead_time_weeks,,20,simulated,synthetic,,Best guess 20 weeks: JV line serving Tesla
+ACT-ROT.HYUNDAI-MOBIS.KR,lead_time_weeks,,26,simulated,synthetic,,Best guess 26 weeks: captive Atlas supply; outside orders unlikely to be prioritised
+ACT-ROT.CUBEMARS.NANCHANG,lead_time_weeks,,1,simulated,synthetic,AC-1,Best guess 1 week: catalog items sold from the maker's web store (some items show restock notices)
+ACT-LIN.SANHUA.CN,lead_time_weeks,,20,simulated,synthetic,,Best guess 20 weeks: build-to-print for Tesla
+ACT-LIN.TUOPU.NINGBO,lead_time_weeks,,20,simulated,synthetic,,Best guess 20 weeks: build-to-print for Tesla
+ACT-LIN.SHUANGLIN.NINGBO,lead_time_weeks,,20,simulated,synthetic,,Best guess 20 weeks: new linear-joint lines ramping (100k-set screw line since Jun 2026)
+ACT-LIN.SCHAEFFLER.HERZOGENAURACH,lead_time_weeks,,16,simulated,synthetic,,"Best guess 16 weeks, as for its rotary modules"
+ACT-LIN.EXLAR.CHANHASSEN,lead_time_weeks,,8,simulated,synthetic,TM-18,Best guess 8 weeks: US catalog electromechanical product; Allient quotes 4-8 weeks for standard motors (TM-18)
+ACT-LIN.TOLOMATIC.HAMEL,lead_time_weeks,,8,simulated,synthetic,TM-18,"Best guess 8 weeks, as Exlar"
+DRIVE-UNIT.ZLTECH.SHENZHEN,lead_time_weeks,,3.2,sourced,low,AC-28,"ZLTECH-branded 6.5-inch hub listing: mass order 15-30 days = 2.1-4.3 weeks, midpoint 3.2 (sample 7 days). Applied to its 8-inch units"
+DRIVE-UNIT.KINCO.SHANGHAI,lead_time_weeks,,4,simulated,synthetic,AC-28,Best guess 4 weeks: Chinese AGV drive catalog maker; ZLTECH mass orders 15-30 days (AC-28)
+DRIVE-UNIT.ORIENTAL-MOTOR.JP,lead_time_weeks,,4,simulated,synthetic,PM-9,Best guess 4 weeks: catalog AGV motor packages with quoted ship dates (PM-9)
+DRIVE-UNIT.NIDEC.JP,lead_time_weeks,,6,simulated,synthetic,,Best guess 6 weeks: Japanese catalog AGV motors
+DRIVE-UNIT.SEW-EURODRIVE.BRUCHSAL,lead_time_weeks,,6,simulated,synthetic,TM-22,Best guess 6 weeks: SEW P2.e US-assembled gear units 'as short as six weeks' (TM-22) as the anchor for EU gearmotor drive units
+DRIVE-UNIT.BONFIGLIOLI.BOLOGNA,lead_time_weeks,,6,simulated,synthetic,TM-22,Best guess 6 weeks: SEW P2.e US-assembled gear units 'as short as six weeks' (TM-22) as the anchor for EU gearmotor drive units
+DRIVE-UNIT.EBM-PAPST.MULFINGEN,lead_time_weeks,,6,simulated,synthetic,TM-22,Best guess 6 weeks: SEW P2.e US-assembled gear units 'as short as six weeks' (TM-22) as the anchor for EU gearmotor drive units
+MOTOR-DRV.ZLTECH.SHENZHEN,lead_time_weeks,8,3.2,sourced,low,AC-28,"Replaces the 8-week placeholder: ZLTECH-branded hub listing, mass order 15-30 days (midpoint 3.2 weeks)"
+MOTOR-DRV.ORIENTAL-MOTOR.JP,lead_time_weeks,,4,simulated,synthetic,PM-9,Best guess 4 weeks: catalog motor with quoted ship dates; page says quantities may affect the date
+MOTOR-DRV.NIDEC.JP,lead_time_weeks,,6,simulated,synthetic,,Best guess 6 weeks: Japanese catalog motors
+MOTOR-DRV.SEW-EURODRIVE.BRUCHSAL,lead_time_weeks,,6,simulated,synthetic,TM-22,"Best guess 6 weeks, as the EU drive units"
+MOTOR-DRV.EBM-PAPST.MULFINGEN,lead_time_weeks,,6,simulated,synthetic,TM-22,"Best guess 6 weeks, as the EU drive units"
+MOTOR-FL.KOLLMORGEN.RADFORD,lead_time_weeks,,6,derived,estimate,TM-18,"US market value (Allient FAQ: standard 4-8 weeks, customised 8-10) applied to this US frameless maker"
+MOTOR-FL.AEROTECH.PITTSBURGH,lead_time_weeks,,6,derived,estimate,TM-18,"US market value (Allient FAQ: standard 4-8 weeks, customised 8-10) applied to this US frameless maker"
+MOTOR-FL.TQ-ROBODRIVE.SEEFELD,lead_time_weeks,21,10,simulated,synthetic,TM-18,"Replaces the 21-week placeholder (meant for harmonic reducers in a tight market). Best guess 10 weeks: frameless motors are catalog parts, Allient 4-10 weeks (TM-18); TQ is a small maker, so the top of that range"
+MOTOR-FL.LEADSHINE.SHENZHEN,lead_time_weeks,8,16,simulated,synthetic,,"Replaces the 8-week placeholder: Leadshine's backlog is >1M units, ~8x its 2025 deliveries (gap notes), so a new buyer waits longer"
+MOTOR-CL.MAXON.SACHSELN,lead_time_weeks,21,6,simulated,synthetic,TM-18;PM-28,Replaces the 21-week placeholder (meant for tight-market precision parts). Best guess 6 weeks: catalog coreless motor; Allient standard motors 4-8 weeks (TM-18); maxon advertises short delivery times for configured drives (PM-28)
+MOTOR-CL.MAXON.KR,lead_time_weeks,,6,simulated,synthetic,TM-18,"Best guess 6 weeks, as maxon Sachseln"
+MOTOR-CL.FAULHABER.SCHOENAICH,lead_time_weeks,21,6,simulated,synthetic,TM-18,"Replaces the 21-week placeholder; best guess 6 weeks, as maxon"
+MOTOR-CL.NIDEC.JP,lead_time_weeks,21,8,simulated,synthetic,TM-18,Replaces the 21-week placeholder; best guess 8 weeks for a Japanese catalog micro motor
+HAND.INSPIRE.BEIJING,capacity,,40000,derived,estimate,AC-15;AC-14,"Company: midpoint of its 2026 shipment target of 30,000-50,000 hands (2025 actual >10,000). A target, used as a capacity proxy"
+HAND.LINKERBOT.BEIJING,capacity,,48000,derived,estimate,AC-14,"Company: monthly shipments >4,000 x 12 = 48,000/yr (2026 target 50,000-100,000)"
+HAND.BRAINCO.HANGZHOU,capacity,,10000,simulated,synthetic,AC-14,"Company, best guess: cumulative ~13,000 hands, tied 2nd in 2025 shipments (industry total 19,200)"
+HAND.AGIBOT.SHANGHAI,capacity,,10000,simulated,synthetic,AC-14,"Company, best guess: in-house hands for its own robots plus external sales; 2026 China hand demand ~70,200 (AC-14)"
+HAND.UNITREE.HANGZHOU,capacity,,10000,simulated,synthetic,AC-14,"Company, best guess: in-house hands for its own robots plus external sales; 2026 China hand demand ~70,200 (AC-14)"
+HAND.ZHAOWEI.SHENZHEN,capacity,,10000,simulated,synthetic,AC-14,"Company, best guess: established Shenzhen electromechanical maker in early hand production; 2026 China market ~70,200 hands"
+HAND.TOPBAND.SHENZHEN,capacity,,10000,simulated,synthetic,AC-14,"Company, best guess: established Shenzhen electromechanical maker in early hand production; 2026 China market ~70,200 hands"
+HAND.HITBOT.SHENZHEN,capacity,,10000,simulated,synthetic,AC-14,"Company, best guess: established Shenzhen electromechanical maker in early hand production; 2026 China market ~70,200 hands"
+HAND.PAXINI.SHENZHEN,capacity,,5000,simulated,synthetic,AC-14,"Company, best guess: tactile-led hand maker; no shipment figure"
+HAND.PSYONIC.SAN-DIEGO,capacity,,1000,simulated,synthetic,,"Company, best guess: small US prosthetic/research hand maker"
+HAND.SHADOW.LONDON,capacity,,200,simulated,synthetic,,"Company, best guess: research hands built to order"
+HAND.SCHUNK.LAUFFEN,capacity,,200,simulated,synthetic,,"Company (SVH line), best guess: research hand"
+HAND.TESOLLO.KR,capacity,,500,simulated,synthetic,,"Company, best guess: small Korean maker"
+HAND.SHARPA.SINGAPORE,capacity,,1000,simulated,synthetic,,"Company, best guess: new high-DoF hand maker"
+ACT-ROT.TUOPU.NINGBO,capacity,,100000,simulated,synthetic,AC-13,"Company, best guess: an analyst's 300k 'sets'/yr is unit-unclear; Chinese module makers run 100k-720k/yr (Quanzhibo ~60k/month, AC-13)"
+ACT-ROT.SANHUA.CN,capacity,,100000,simulated,synthetic,AC-13,"Company, best guess, same anchors as Tuopu (Sanhua's main robot line is linear actuators)"
+ACT-ROT.SCHAEFFLER.HERZOGENAURACH,capacity,,100000,simulated,synthetic,,"Company, best guess: preferred supplier for >50% of one humanoid developer's joints through 2031"
+ACT-ROT.LEADSHINE.SHENZHEN,capacity,,100000,simulated,synthetic,AC-13,"Company, best guess: >120k motors delivered in 2025 (AC-13); joint modules to ~100 customers"
+ACT-ROT.MIRLE.RAYONG,capacity,,50000,simulated,synthetic,,"Site (Rayong JV), best guess"
+ACT-ROT.HYUNDAI-MOBIS.KR,capacity,,100000,simulated,synthetic,,"Company, best guess: signed for Atlas actuator mass production"
+ACT-ROT.CUBEMARS.NANCHANG,capacity,,50000,simulated,synthetic,AC-13,"Company, best guess: catalog actuator maker in the T-Motor group; peer module makers ship ~95k-100k+/yr (AC-13)"
+ACT-LIN.SANHUA.CN,capacity,,300000,simulated,synthetic,BO-S7,"Company, best guess: reported ~500k 'sets'/yr (unit unclear); a reported ~640k-unit Tesla order implies hundreds of thousands per year"
+ACT-LIN.TUOPU.NINGBO,capacity,,100000,simulated,synthetic,,"Company, best guess"
+ACT-LIN.SCHAEFFLER.HERZOGENAURACH,capacity,,50000,simulated,synthetic,,"Company, best guess"
+ACT-LIN.HIWIN.TAICHUNG,capacity,,50000,simulated,synthetic,,"Company, best guess: roller screws in mass production; humanoid lower-limb modules planned"
+ACT-LIN.EXLAR.CHANHASSEN,capacity,,20000,simulated,synthetic,,"Site, best guess: industrial roller-screw actuators"
+ACT-LIN.TOLOMATIC.HAMEL,capacity,,20000,simulated,synthetic,,"Site, best guess: industrial actuators"
+DRIVE-UNIT.ZLTECH.SHENZHEN,capacity,,100000,simulated,synthetic,,"Company, best guess for AGV/AMR drive units: established motor/gearmotor maker; AMR drive is a small share of output"
+DRIVE-UNIT.KINCO.SHANGHAI,capacity,,50000,simulated,synthetic,,"Company, best guess for AGV/AMR drive units: established motor/gearmotor maker; AMR drive is a small share of output"
+DRIVE-UNIT.ORIENTAL-MOTOR.JP,capacity,,100000,simulated,synthetic,,"Company, best guess for AGV/AMR drive units: established motor/gearmotor maker; AMR drive is a small share of output"
+DRIVE-UNIT.NIDEC.JP,capacity,,100000,simulated,synthetic,,"Company, best guess for AGV/AMR drive units: established motor/gearmotor maker; AMR drive is a small share of output"
+DRIVE-UNIT.SEW-EURODRIVE.BRUCHSAL,capacity,,100000,simulated,synthetic,,"Company, best guess for AGV/AMR drive units: established motor/gearmotor maker; AMR drive is a small share of output"
+DRIVE-UNIT.BONFIGLIOLI.BOLOGNA,capacity,,50000,simulated,synthetic,,"Company, best guess for AGV/AMR drive units: established motor/gearmotor maker; AMR drive is a small share of output"
+DRIVE-UNIT.EBM-PAPST.MULFINGEN,capacity,,50000,simulated,synthetic,,"Company, best guess for AGV/AMR drive units: established motor/gearmotor maker; AMR drive is a small share of output"
+MOTOR-DRV.ZLTECH.SHENZHEN,capacity,,100000,simulated,synthetic,,"Company, best guess for 100-800 W wheel/servo motors"
+MOTOR-DRV.KINCO.SHANGHAI,capacity,,100000,simulated,synthetic,,"Company, best guess for 100-800 W wheel/servo motors"
+MOTOR-DRV.ORIENTAL-MOTOR.JP,capacity,,200000,simulated,synthetic,,"Company, best guess for 100-800 W wheel/servo motors"
+MOTOR-DRV.NIDEC.JP,capacity,,200000,simulated,synthetic,,"Company, best guess for 100-800 W wheel/servo motors"
+MOTOR-DRV.SEW-EURODRIVE.BRUCHSAL,capacity,,100000,simulated,synthetic,,"Company, best guess for 100-800 W wheel/servo motors"
+MOTOR-DRV.EBM-PAPST.MULFINGEN,capacity,,100000,simulated,synthetic,,"Company, best guess for 100-800 W wheel/servo motors"
+MOTOR-FL.KOLLMORGEN.RADFORD,capacity,,300000,simulated,synthetic,MO-2,"Company, best guess: world frameless market ~2.7M units in 2025 (QYResearch via CMBI); Kollmorgen is a leader"
+MOTOR-FL.AEROTECH.PITTSBURGH,capacity,,30000,simulated,synthetic,MO-2,"Company, best guess: precision motion maker, smaller frameless volumes"
+MOTOR-FL.TQ-ROBODRIVE.SEEFELD,capacity,,20000,simulated,synthetic,,"Company, best guess: specialist robot frameless maker"
+MOTOR-FL.KINCO.SHANGHAI,capacity,,230000,derived,estimate,MO-16,"Company: ~114k humanoid-joint motors output in H1 2026 x 2 = 228k/yr, rounded; output used as a capacity floor"
+MOTOR-FL.WOLONG.SHAOXING,capacity,,200000,simulated,synthetic,,"Company, best guess: robot revenue RMB 516M in 2025; large motor group"
+MOTOR-FL.CUBEMARS.NANCHANG,capacity,,50000,simulated,synthetic,,"Company, best guess, as its actuators"
+MOTOR-CL.MAXON.SACHSELN,capacity,,3000000,simulated,synthetic,,"Company, best guess: maxon makes 5M drive units/yr across all products and 10 sites; coreless and micro BLDC are the bulk, Claude takes ~60%"
+MOTOR-CL.MAXON.KR,capacity,,200000,simulated,synthetic,,"Site, best guess: Korean unit making ALLEX motors"
+MOTOR-CL.FAULHABER.SCHOENAICH,capacity,,2000000,simulated,synthetic,,"Company, best guess: major micromotor group"
+MOTOR-CL.MOONS.SHANGHAI,capacity,,1000000,simulated,synthetic,,"Company, best guess: sizes 8-30 mm; works with >100 hand/humanoid makers"
+MOTOR-CL.AOYI.CN,capacity,,5000000,simulated,synthetic,,"Company, best guess: commodity micro-motor maker"
+MOTOR-CL.ZHAOWEI.SHENZHEN,capacity,,500000,simulated,synthetic,,"Company, best guess: 4 mm coreless only in small batches"
+MOTOR-CL.LEILI.CHANGZHOU,capacity,,1000000,simulated,synthetic,,"Company, best guess: 8 mm in mass production"
+MOTOR-CL.NIDEC.JP,capacity,,5000000,simulated,synthetic,,"Company, best guess: very large micro-motor group"
+MOTOR-CL.ALLIENT.US,capacity,,500000,simulated,synthetic,,"Company, best guess"
+HAND.PSYONIC.SAN-DIEGO,us_made,,yes,simulated,synthetic,,Best guess: San Diego maker that builds its Ability Hand in-house; site does not say where it is made
+MOTOR-CL.ALLIENT.US,us_made,,yes,simulated,synthetic,,Best guess: US company with US motor plants; its coreless lines may also be made abroad
+HAND.INSPIRE.BEIJING,offers,,turnkey,simulated,synthetic,PM-11,Best guess: sells its own hand design; round 1 found no hand maker offering assembly-only work
+HAND.ZHAOWEI.SHENZHEN,offers,,both,simulated,synthetic,,Best guess: Zhaowei is an ODM micro-drive maker used to building to customers' designs
+HAND.TOPBAND.SHENZHEN,offers,,turnkey,simulated,synthetic,PM-11,Best guess: sells its own hand design; round 1 found no hand maker offering assembly-only work
+HAND.PSYONIC.SAN-DIEGO,offers,,turnkey,simulated,synthetic,PM-11,Best guess: sells its own hand design; round 1 found no hand maker offering assembly-only work
+HAND.SHADOW.LONDON,offers,,turnkey,simulated,synthetic,PM-11,Best guess: sells its own hand design; round 1 found no hand maker offering assembly-only work
+HAND.TESOLLO.KR,offers,,turnkey,simulated,synthetic,PM-11,Best guess: sells its own hand design; round 1 found no hand maker offering assembly-only work
+HAND.SCHUNK.LAUFFEN,offers,,turnkey,simulated,synthetic,PM-11,Best guess: sells its own hand design; round 1 found no hand maker offering assembly-only work
+HAND.SHARPA.SINGAPORE,offers,,turnkey,simulated,synthetic,PM-11,Best guess: sells its own hand design; round 1 found no hand maker offering assembly-only work
+HAND.LINKERBOT.BEIJING,offers,,turnkey,simulated,synthetic,PM-11,Best guess: sells its own hand design; round 1 found no hand maker offering assembly-only work
+HAND.BRAINCO.HANGZHOU,offers,,turnkey,simulated,synthetic,PM-11,Best guess: sells its own hand design; round 1 found no hand maker offering assembly-only work
+HAND.AGIBOT.SHANGHAI,offers,,turnkey,simulated,synthetic,PM-11,Best guess: sells its own hand design; round 1 found no hand maker offering assembly-only work
+HAND.UNITREE.HANGZHOU,offers,,turnkey,simulated,synthetic,PM-11,Best guess: sells its own hand design; round 1 found no hand maker offering assembly-only work
+HAND.PAXINI.SHENZHEN,offers,,turnkey,simulated,synthetic,PM-11,Best guess: sells its own hand design; round 1 found no hand maker offering assembly-only work
+HAND.HITBOT.SHENZHEN,offers,,turnkey,simulated,synthetic,PM-11,Best guess: sells its own hand design; round 1 found no hand maker offering assembly-only work
+ACT-ROT.TUOPU.NINGBO,offers,,both,sourced,low,PM-11,"Tesla 'designs every actuator itself and contracts out the manufacturing' (humanoid.guide, Sep 2026): Tuopu builds to the customer's design. Whether the customer supplies the parts is not stated"
+ACT-ROT.SANHUA.CN,offers,,both,sourced,low,PM-11,Same evidence as Sanhua's linear actuators
+ACT-LIN.TUOPU.NINGBO,offers,,both,sourced,low,PM-11,Same evidence as Tuopu's rotary actuators
+ACT-ROT.MIRLE.RAYONG,offers,,both,simulated,synthetic,,"Best guess: JV building joint modules for Tesla, likely to Tesla's design"
+ACT-ROT.HYUNDAI-MOBIS.KR,offers,,both,simulated,synthetic,,"Best guess: makes Atlas actuators for Boston Dynamics, likely to its design"
+ACT-ROT.SCHAEFFLER.HERZOGENAURACH,offers,,turnkey,simulated,synthetic,,"Best guess: sells its own module designs, with parts made in-house"
+ACT-ROT.LEADERDRIVE.SUZHOU,offers,,turnkey,simulated,synthetic,,"Best guess: sells its own module designs, with parts made in-house"
+ACT-ROT.LEADSHINE.SHENZHEN,offers,,turnkey,simulated,synthetic,,"Best guess: sells its own module designs, with parts made in-house"
+ACT-LIN.SHUANGLIN.NINGBO,offers,,turnkey,simulated,synthetic,,"Best guess: sells its own module designs, with parts made in-house"
+ACT-LIN.SCHAEFFLER.HERZOGENAURACH,offers,,turnkey,simulated,synthetic,,"Best guess: sells its own module designs, with parts made in-house"
+ACT-LIN.HIWIN.TAICHUNG,offers,,turnkey,simulated,synthetic,,"Best guess: sells its own module designs, with parts made in-house"
+ACT-LIN.EXLAR.CHANHASSEN,offers,,turnkey,simulated,synthetic,,"Best guess: sells its own module designs, with parts made in-house"
+ACT-LIN.TOLOMATIC.HAMEL,offers,,turnkey,simulated,synthetic,,"Best guess: sells its own module designs, with parts made in-house"
+ACT-ROT.CUBEMARS.NANCHANG,offers,,turnkey,sourced,low,AC-1,Sells catalog modules and links a 'Customization' service (custom turnkey); no assembly-only offer seen
+DRIVE-UNIT.ZLTECH.SHENZHEN,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+DRIVE-UNIT.KINCO.SHANGHAI,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+DRIVE-UNIT.ORIENTAL-MOTOR.JP,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+DRIVE-UNIT.NIDEC.JP,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+DRIVE-UNIT.SEW-EURODRIVE.BRUCHSAL,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+DRIVE-UNIT.BONFIGLIOLI.BOLOGNA,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+DRIVE-UNIT.EBM-PAPST.MULFINGEN,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+MOTOR-DRV.ZLTECH.SHENZHEN,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+MOTOR-DRV.KINCO.SHANGHAI,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+MOTOR-DRV.ORIENTAL-MOTOR.JP,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+MOTOR-DRV.NIDEC.JP,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+MOTOR-DRV.SEW-EURODRIVE.BRUCHSAL,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+MOTOR-DRV.EBM-PAPST.MULFINGEN,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+MOTOR-FL.KOLLMORGEN.RADFORD,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+MOTOR-FL.AEROTECH.PITTSBURGH,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+MOTOR-FL.TQ-ROBODRIVE.SEEFELD,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+MOTOR-FL.KINCO.SHANGHAI,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+MOTOR-FL.LEADSHINE.SHENZHEN,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+MOTOR-FL.WOLONG.SHAOXING,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+MOTOR-CL.MAXON.SACHSELN,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+MOTOR-CL.MAXON.KR,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+MOTOR-CL.FAULHABER.SCHOENAICH,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+MOTOR-CL.MOONS.SHANGHAI,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+MOTOR-CL.AOYI.CN,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+MOTOR-CL.ZHAOWEI.SHENZHEN,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+MOTOR-CL.LEILI.CHANGZHOU,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+MOTOR-CL.NIDEC.JP,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+MOTOR-CL.ALLIENT.US,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+MOTOR-FL.CUBEMARS.NANCHANG,offers,,turnkey,simulated,synthetic,TM-34,"Best guess: catalog maker that makes its own parts. Contract winders do accept customer laminations (TM-34), but none in this table says so"
+HAND.INSPIRE.BEIJING,moq,,1,sourced,low,PM-1;PM-2;PM-3,Sold as single units (listed single-unit price)
+HAND.INSPIRE.BEIJING,setup_usd,,0,simulated,synthetic,,Catalog/retail product: no one-time charge expected
+HAND.PSYONIC.SAN-DIEGO,moq,,1,sourced,low,PM-1;PM-2;PM-3,Sold as single units (listed single-unit price)
+HAND.PSYONIC.SAN-DIEGO,setup_usd,,0,simulated,synthetic,,Catalog/retail product: no one-time charge expected
+HAND.SHADOW.LONDON,moq,,1,sourced,low,PM-1;PM-2;PM-3,Sold as single units (listed single-unit price)
+HAND.SHADOW.LONDON,setup_usd,,0,simulated,synthetic,,Catalog/retail product: no one-time charge expected
+HAND.TESOLLO.KR,moq,,1,sourced,low,PM-1;PM-2;PM-3,Sold as single units (listed single-unit price)
+HAND.TESOLLO.KR,setup_usd,,0,simulated,synthetic,,Catalog/retail product: no one-time charge expected
+HAND.SCHUNK.LAUFFEN,moq,,1,sourced,low,PM-1;PM-2;PM-3,Sold as single units (listed single-unit price)
+HAND.SCHUNK.LAUFFEN,setup_usd,,0,simulated,synthetic,,Catalog/retail product: no one-time charge expected
+HAND.SHARPA.SINGAPORE,moq,,1,sourced,low,PM-1;PM-2;PM-3,Sold as single units (listed single-unit price)
+HAND.SHARPA.SINGAPORE,setup_usd,,0,simulated,synthetic,,Catalog/retail product: no one-time charge expected
+HAND.LINKERBOT.BEIJING,moq,,1,sourced,low,PM-1;PM-2;PM-3,Sold as single units (listed single-unit price)
+HAND.LINKERBOT.BEIJING,setup_usd,,0,simulated,synthetic,,Catalog/retail product: no one-time charge expected
+HAND.BRAINCO.HANGZHOU,moq,,1,sourced,low,PM-1;PM-2;PM-3,Sold as single units (listed single-unit price)
+HAND.BRAINCO.HANGZHOU,setup_usd,,0,simulated,synthetic,,Catalog/retail product: no one-time charge expected
+HAND.AGIBOT.SHANGHAI,moq,,1,sourced,low,PM-1;PM-2;PM-3,Sold as single units (listed single-unit price)
+HAND.AGIBOT.SHANGHAI,setup_usd,,0,simulated,synthetic,,Catalog/retail product: no one-time charge expected
+HAND.UNITREE.HANGZHOU,moq,,1,sourced,low,PM-1;PM-2;PM-3,Sold as single units (listed single-unit price)
+HAND.UNITREE.HANGZHOU,setup_usd,,0,simulated,synthetic,,Catalog/retail product: no one-time charge expected
+HAND.PAXINI.SHENZHEN,moq,,1,sourced,low,PM-1;PM-2;PM-3,Sold as single units (listed single-unit price)
+HAND.PAXINI.SHENZHEN,setup_usd,,0,simulated,synthetic,,Catalog/retail product: no one-time charge expected
+HAND.HITBOT.SHENZHEN,moq,,1,simulated,synthetic,AC-16,Best guess: listed as a product with a unit price
+HAND.HITBOT.SHENZHEN,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+HAND.ZHAOWEI.SHENZHEN,moq,,100,simulated,synthetic,,"Best guess: OEM batch supply, no retail channel seen"
+HAND.ZHAOWEI.SHENZHEN,setup_usd,,5000,simulated,synthetic,,Best guess: integration/adaptation charge for an OEM customer's hand interface
+HAND.TOPBAND.SHENZHEN,moq,,100,simulated,synthetic,,"Best guess: OEM batch supply, no retail channel seen"
+HAND.TOPBAND.SHENZHEN,setup_usd,,5000,simulated,synthetic,,Best guess: integration/adaptation charge for an OEM customer's hand interface
+ACT-ROT.TUOPU.NINGBO,moq,,1000,simulated,synthetic,,Best guess: build-to-print Tier-1 serving programme volumes; unlikely to take pilot orders
+ACT-ROT.TUOPU.NINGBO,setup_usd,,30000,simulated,synthetic,,"Best guess: line qualification, fixtures and first-article sampling for a new customer design (order of magnitude of automotive-style NRE)"
+ACT-ROT.SANHUA.CN,moq,,1000,simulated,synthetic,,Best guess: build-to-print Tier-1 serving programme volumes; unlikely to take pilot orders
+ACT-ROT.SANHUA.CN,setup_usd,,30000,simulated,synthetic,,"Best guess: line qualification, fixtures and first-article sampling for a new customer design (order of magnitude of automotive-style NRE)"
+ACT-ROT.MIRLE.RAYONG,moq,,1000,simulated,synthetic,,Best guess: build-to-print Tier-1 serving programme volumes; unlikely to take pilot orders
+ACT-ROT.MIRLE.RAYONG,setup_usd,,30000,simulated,synthetic,,"Best guess: line qualification, fixtures and first-article sampling for a new customer design (order of magnitude of automotive-style NRE)"
+ACT-ROT.HYUNDAI-MOBIS.KR,moq,,1000,simulated,synthetic,,Best guess: build-to-print Tier-1 serving programme volumes; unlikely to take pilot orders
+ACT-ROT.HYUNDAI-MOBIS.KR,setup_usd,,30000,simulated,synthetic,,"Best guess: line qualification, fixtures and first-article sampling for a new customer design (order of magnitude of automotive-style NRE)"
+ACT-LIN.SANHUA.CN,moq,,1000,simulated,synthetic,,Best guess: build-to-print Tier-1 serving programme volumes; unlikely to take pilot orders
+ACT-LIN.SANHUA.CN,setup_usd,,30000,simulated,synthetic,,"Best guess: line qualification, fixtures and first-article sampling for a new customer design (order of magnitude of automotive-style NRE)"
+ACT-LIN.TUOPU.NINGBO,moq,,1000,simulated,synthetic,,Best guess: build-to-print Tier-1 serving programme volumes; unlikely to take pilot orders
+ACT-LIN.TUOPU.NINGBO,setup_usd,,30000,simulated,synthetic,,"Best guess: line qualification, fixtures and first-article sampling for a new customer design (order of magnitude of automotive-style NRE)"
+ACT-ROT.SCHAEFFLER.HERZOGENAURACH,moq,,100,simulated,synthetic,,"Best guess: own modules sold to humanoid OEMs, not retail"
+ACT-ROT.SCHAEFFLER.HERZOGENAURACH,setup_usd,,10000,simulated,synthetic,,Best guess: application engineering for a new OEM integration
+ACT-LIN.SCHAEFFLER.HERZOGENAURACH,moq,,100,simulated,synthetic,,"Best guess: own modules sold to humanoid OEMs, not retail"
+ACT-LIN.SCHAEFFLER.HERZOGENAURACH,setup_usd,,10000,simulated,synthetic,,Best guess: application engineering for a new OEM integration
+ACT-LIN.SHUANGLIN.NINGBO,moq,,100,simulated,synthetic,,"Best guess: own modules sold to humanoid OEMs, not retail"
+ACT-LIN.SHUANGLIN.NINGBO,setup_usd,,10000,simulated,synthetic,,Best guess: application engineering for a new OEM integration
+ACT-ROT.LEADERDRIVE.SUZHOU,moq,,10,simulated,synthetic,AC-3;AC-4,"Best guess: catalog joint modules; Alibaba module tiers start at 1-2 pcs (AC-3, AC-4)"
+ACT-ROT.LEADERDRIVE.SUZHOU,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+ACT-ROT.LEADSHINE.SHENZHEN,moq,,10,simulated,synthetic,AC-3;AC-4,"Best guess: catalog joint modules; Alibaba module tiers start at 1-2 pcs (AC-3, AC-4)"
+ACT-ROT.LEADSHINE.SHENZHEN,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+ACT-ROT.CUBEMARS.NANCHANG,moq,,1,sourced,medium,AC-1,Maker's store sells single units
+ACT-ROT.CUBEMARS.NANCHANG,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+ACT-LIN.HIWIN.TAICHUNG,moq,,1,simulated,synthetic,,Best guess: catalog industrial actuators sold through distributors
+ACT-LIN.HIWIN.TAICHUNG,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+ACT-LIN.EXLAR.CHANHASSEN,moq,,1,simulated,synthetic,,Best guess: catalog industrial actuators sold through distributors
+ACT-LIN.EXLAR.CHANHASSEN,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+ACT-LIN.TOLOMATIC.HAMEL,moq,,1,simulated,synthetic,,Best guess: catalog industrial actuators sold through distributors
+ACT-LIN.TOLOMATIC.HAMEL,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+DRIVE-UNIT.ZLTECH.SHENZHEN,moq,,1,sourced,low,AC-28,ZLTECH hub listing priced from 1 set
+MOTOR-DRV.ZLTECH.SHENZHEN,moq,,1,sourced,low,AC-28,ZLTECH hub listing priced from 1 set
+MOTOR-DRV.ORIENTAL-MOTOR.JP,moq,,1,sourced,high,PM-9,Web store sells single units
+DRIVE-UNIT.KINCO.SHANGHAI,moq,,1,simulated,synthetic,,Best guess: catalog drive products sold in single units
+DRIVE-UNIT.ORIENTAL-MOTOR.JP,moq,,1,simulated,synthetic,,Best guess: catalog drive products sold in single units
+DRIVE-UNIT.SEW-EURODRIVE.BRUCHSAL,moq,,1,simulated,synthetic,,Best guess: catalog drive products sold in single units
+DRIVE-UNIT.BONFIGLIOLI.BOLOGNA,moq,,1,simulated,synthetic,,Best guess: catalog drive products sold in single units
+MOTOR-DRV.KINCO.SHANGHAI,moq,,1,simulated,synthetic,,Best guess: catalog drive products sold in single units
+MOTOR-DRV.SEW-EURODRIVE.BRUCHSAL,moq,,1,simulated,synthetic,,Best guess: catalog drive products sold in single units
+DRIVE-UNIT.NIDEC.JP,moq,,10,simulated,synthetic,,Best guess: OEM-oriented AMR drive line
+DRIVE-UNIT.EBM-PAPST.MULFINGEN,moq,,10,simulated,synthetic,,Best guess: OEM-oriented AMR drive line
+MOTOR-DRV.NIDEC.JP,moq,,10,simulated,synthetic,,Best guess: OEM-oriented AMR drive line
+MOTOR-DRV.EBM-PAPST.MULFINGEN,moq,,10,simulated,synthetic,,Best guess: OEM-oriented AMR drive line
+DRIVE-UNIT.ZLTECH.SHENZHEN,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+DRIVE-UNIT.KINCO.SHANGHAI,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+DRIVE-UNIT.ORIENTAL-MOTOR.JP,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+DRIVE-UNIT.NIDEC.JP,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+DRIVE-UNIT.SEW-EURODRIVE.BRUCHSAL,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+DRIVE-UNIT.BONFIGLIOLI.BOLOGNA,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+DRIVE-UNIT.EBM-PAPST.MULFINGEN,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+MOTOR-DRV.ZLTECH.SHENZHEN,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+MOTOR-DRV.KINCO.SHANGHAI,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+MOTOR-DRV.ORIENTAL-MOTOR.JP,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+MOTOR-DRV.NIDEC.JP,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+MOTOR-DRV.SEW-EURODRIVE.BRUCHSAL,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+MOTOR-DRV.EBM-PAPST.MULFINGEN,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+MOTOR-FL.KOLLMORGEN.RADFORD,moq,,1,simulated,synthetic,,Best guess: catalog frameless kits sold through distributors
+MOTOR-FL.KOLLMORGEN.RADFORD,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge; Kollmorgen notes a unit-price increase (not a setup charge) for modified motors
+MOTOR-FL.AEROTECH.PITTSBURGH,moq,,1,simulated,synthetic,,Best guess: catalog frameless kits sold through distributors
+MOTOR-FL.AEROTECH.PITTSBURGH,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge; Kollmorgen notes a unit-price increase (not a setup charge) for modified motors
+MOTOR-FL.TQ-ROBODRIVE.SEEFELD,moq,,1,simulated,synthetic,,Best guess: catalog frameless kits sold through distributors
+MOTOR-FL.TQ-ROBODRIVE.SEEFELD,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge; Kollmorgen notes a unit-price increase (not a setup charge) for modified motors
+MOTOR-FL.KINCO.SHANGHAI,moq,,10,simulated,synthetic,AC-19;AC-20,"Best guess: Alibaba frameless tiers start at 2 pcs (AC-19, AC-20); listed makers sell samples"
+MOTOR-FL.KINCO.SHANGHAI,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+MOTOR-FL.LEADSHINE.SHENZHEN,moq,,10,simulated,synthetic,AC-19;AC-20,"Best guess: Alibaba frameless tiers start at 2 pcs (AC-19, AC-20); listed makers sell samples"
+MOTOR-FL.LEADSHINE.SHENZHEN,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+MOTOR-FL.WOLONG.SHAOXING,moq,,100,simulated,synthetic,,Best guess: large OEM-oriented motor group
+MOTOR-FL.WOLONG.SHAOXING,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+MOTOR-FL.CUBEMARS.NANCHANG,moq,,1,sourced,medium,AC-2,Maker's store sells single units
+MOTOR-FL.CUBEMARS.NANCHANG,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+MOTOR-CL.MAXON.SACHSELN,moq,,1,sourced,high,PM-28,Shop price tier starts at 1-4 units
+MOTOR-CL.MAXON.KR,moq,,1,simulated,synthetic,PM-28,"Best guess, as maxon's shop"
+MOTOR-CL.FAULHABER.SCHOENAICH,moq,,1,sourced,low,AC-23,Sold in single units through RS
+MOTOR-CL.MOONS.SHANGHAI,moq,,10,simulated,synthetic,,Best guess: catalog motor maker selling samples
+MOTOR-CL.AOYI.CN,moq,,1000,simulated,synthetic,AC-24,"Best guess: commodity coreless motors; TT Motor sets MOQ 1,000 for customised motors (AC-24)"
+MOTOR-CL.ZHAOWEI.SHENZHEN,moq,,100,simulated,synthetic,,"Best guess: samples to hand makers, then batches"
+MOTOR-CL.LEILI.CHANGZHOU,moq,,100,simulated,synthetic,,"Best guess: samples to hand makers, then batches"
+MOTOR-CL.NIDEC.JP,moq,,1000,simulated,synthetic,,Best guess: high-volume OEM micro-motor lines
+MOTOR-CL.ALLIENT.US,moq,,1,simulated,synthetic,TM-18,Best guess: catalog standard motors (Allient FAQ)
+MOTOR-CL.MAXON.SACHSELN,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+MOTOR-CL.MAXON.KR,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+MOTOR-CL.FAULHABER.SCHOENAICH,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+MOTOR-CL.MOONS.SHANGHAI,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+MOTOR-CL.ALLIENT.US,setup_usd,,0,simulated,synthetic,,Catalog product: no one-time charge expected
+MOTOR-CL.AOYI.CN,setup_usd,,2000,simulated,synthetic,AC-24,"Best guess: custom winding/gearhead tooling for an OEM order (custom options carry a 1,000-pc MOQ at TT Motor, AC-24)"
+MOTOR-CL.ZHAOWEI.SHENZHEN,setup_usd,,2000,simulated,synthetic,AC-24,"Best guess: custom winding/gearhead tooling for an OEM order (custom options carry a 1,000-pc MOQ at TT Motor, AC-24)"
+MOTOR-CL.LEILI.CHANGZHOU,setup_usd,,2000,simulated,synthetic,AC-24,"Best guess: custom winding/gearhead tooling for an OEM order (custom options carry a 1,000-pc MOQ at TT Motor, AC-24)"
+MOTOR-CL.NIDEC.JP,setup_usd,,2000,simulated,synthetic,AC-24,"Best guess: custom winding/gearhead tooling for an OEM order (custom options carry a 1,000-pc MOQ at TT Motor, AC-24)"
+HAND.INSPIRE.BEIJING,spec_class,,6dof-linkage,derived,estimate,AC-17;BO-S25,6 active DoF (AC-17); linear micro-servo + linkage fingers per background knowledge. The class the reference humanoid uses (parts.csv: RH56 class)
+HAND.HITBOT.SHENZHEN,spec_class,,6dof-linkage,derived,estimate,AC-16,6 DoF; coreless motors + planetary reducers + micro push rods + linkage (AC-16)
+HAND.LINKERBOT.BEIJING,spec_class,,6dof-linkage,derived,estimate,PM-1,Priced model O6: 6 active + 5 passive DoF (PM-1); linkage per background knowledge
+HAND.BRAINCO.HANGZHOU,spec_class,,6dof-linkage,derived,estimate,PM-2,Revo 2: 6 active DoF per background knowledge (not confirmed this session)
+HAND.PSYONIC.SAN-DIEGO,spec_class,,6dof-linkage,derived,estimate,PM-3,"Ability Hand: 6 DoF, linkage fingers per background knowledge"
+HAND.TOPBAND.SHENZHEN,spec_class,,6dof-tendon,derived,estimate,MO-2,'6-DoF tendon hand in batch supply' (CMBI)
+HAND.AGIBOT.SHANGHAI,spec_class,,mid-linkage,derived,estimate,PM-1,OmniHand 2025: 10 active DoF (PM-1); linkage per background knowledge
+HAND.UNITREE.HANGZHOU,spec_class,,mid-direct,derived,estimate,PM-2,"Dex3-1: 3 fingers, 7 DoF (PM-2); motors in the joints per background knowledge"
+HAND.PAXINI.SHENZHEN,spec_class,,mid-other,derived,estimate,PM-1,DexH13: 13 active DoF with tactile skin (PM-1); drive not confirmed
+HAND.SCHUNK.LAUFFEN,spec_class,,mid-linkage,derived,estimate,PM-3,"SVH: 9 drives over 20 joints, coupled by linkages (background knowledge)"
+HAND.SHADOW.LONDON,spec_class,,mid-tendon,derived,estimate,PM-3,"DEX-EE: three fingers, ~12 DoF, tendon-driven, 15 maxon DCX16 motors (background knowledge; motor count from the gap notes)"
+HAND.TESOLLO.KR,spec_class,,high-direct,derived,estimate,PM-3,DG-5F: 20 DoF with actuators in the hand (background knowledge)
+HAND.SHARPA.SINGAPORE,spec_class,,high-other,derived,estimate,PM-1,Wave: 22 active DoF (PM-1); drive not confirmed
+HAND.ZHAOWEI.SHENZHEN,spec_class,,high-direct,derived,estimate,MO-2,"B20: 20 active DoF, 600 g (CMBI). Drive type assumed (micro gear drives). Note the site's price is a generic China hand figure, not the B20"
+MOTOR-CL.MAXON.SACHSELN,spec_class,,bare-motor-premium,derived,estimate,PM-28,"Priced item is a DCX 16 L motor alone (precious-metal brushes, ironless winding), no gearhead or encoder"
+MOTOR-CL.MAXON.KR,spec_class,,drive-premium,derived,estimate,BO-S25;MO-23,"'>=RMB 4,000' premium tier: likely motor + gearhead + encoder (round-1 reality check)"
+MOTOR-CL.FAULHABER.SCHOENAICH,spec_class,,drive-premium,derived,estimate,BO-S25;MO-23,Same premium tier as maxon KR
+MOTOR-CL.MOONS.SHANGHAI,spec_class,,drive-cn,derived,estimate,BO-S25,"RMB 1,200-2,300 tier, sizes 8-30 mm, sold to hand makers; assumed with gearhead/encoder"
+MOTOR-CL.ZHAOWEI.SHENZHEN,spec_class,,drive-cn,derived,estimate,MO-2,"CMBI hand-motor benchmark (RMB 1,400); Zhaowei sells micro drive systems"
+MOTOR-CL.LEILI.CHANGZHOU,spec_class,,drive-cn,derived,estimate,MO-2,CMBI hand-motor benchmark; 8 mm in mass production
+MOTOR-CL.AOYI.CN,spec_class,,commodity,derived,estimate,BO-S25,~RMB 100 low-end tier: brushed coreless without gearhead or encoder
+MOTOR-CL.NIDEC.JP,spec_class,,bare-motor-premium,simulated,synthetic,MO-2,"Best guess: foreign coreless leader (CMBI); no product priced, so tagged and priced as a bare motor"
+MOTOR-CL.ALLIENT.US,spec_class,,bare-motor-premium,simulated,synthetic,MO-2,"Best guess: US option named by CMBI; no product priced, so tagged and priced as a bare motor"
+MOTOR-FL.CUBEMARS.NANCHANG,unit_price_usd,,140.4,sourced,medium,AC-2,"RI80 V2.0 KV75 midpoint of $132.9-147.9 (maker's store, 1 unit)"
+MOTOR-FL.CUBEMARS.NANCHANG,price_low_usd,,123.9,sourced,medium,AC-2,RI70 KV95 low end
+MOTOR-FL.CUBEMARS.NANCHANG,price_high_usd,,163.9,sourced,medium,AC-2,RI100 KV105 high end
+MOTOR-FL.CUBEMARS.NANCHANG,price_year,,2026,sourced,medium,AC-2,Read 2 Dec 2026
+MOTOR-FL.CUBEMARS.NANCHANG,price_qty,,1,sourced,medium,AC-2,"Maker's store, single unit; no quantity pricing shown"
+MOTOR-FL.CUBEMARS.NANCHANG,price_basis,,list,sourced,medium,AC-2,Maker's web store
+MOTOR-FL.CUBEMARS.NANCHANG,price_terms,,delivered,sourced,medium,AC-1,Same store: free international express shipping on orders of US$200+; duty not stated
+MOTOR-FL.CUBEMARS.NANCHANG,lead_time_weeks,,1,simulated,synthetic,AC-2,Best guess 1 week: catalog motors sold from the maker's store
+HAND.HITBOT.SHENZHEN,unit_price_usd,,420,sourced,low,AC-16,"eHand-6 launch price (May 2025), humanoid.guide; basis not explained. Flagged: 0.09x Inspire's US retail"
+HAND.HITBOT.SHENZHEN,price_year,,2025,sourced,low,AC-16,Launch date May 2025
+HAND.HITBOT.SHENZHEN,price_qty,,1,simulated,synthetic,AC-16,"Launch list price; quantity not stated, assumed 1"
+HAND.HITBOT.SHENZHEN,price_basis,,list,sourced,low,AC-16,Launch price on a product database
+HAND.HITBOT.SHENZHEN,price_terms,,unknown,sourced,low,AC-16,source does not state delivery or duty terms
+HAND.HITBOT.SHENZHEN,lead_time_weeks,,6,simulated,synthetic,TM-26,"Best guess 6 weeks: Chinese robots and hands ship in 4-8 weeks (Unitree G1, TM-26); dealers list Inspire hands as special order (TM-31); Inspire is ramping from 10k (2025) to 30-50k (2026) hands (AC-15)"

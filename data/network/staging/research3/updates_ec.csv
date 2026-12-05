@@ -1,0 +1,479 @@
+node_id,field,old_value,new_value,data_kind,confidence,source_ref,note
+SOC.NVIDIA.SANTA-CLARA,price_qty,,1000,sourced,high,PE-40,"NVIDIA quotes Jetson T5000 at $4,999 as a 1KU price (1,000-unit budgetary price, Jetson FAQ read 2 Dec 2026). Single units cost about 12% more at distributors: Seeed $5,599 excl. VAT (EC-4); T4000 $3,399 vs $2,999 1KU (EC-5)."
+SOC.NVIDIA.SANTA-CLARA,price_basis,,list,sourced,high,PE-40,Maker list (1KU budgetary) price.
+SOC.NVIDIA.SANTA-CLARA,price_terms,,unknown,sourced,high,PE-40,NVIDIA does not state delivery terms for 1KU prices.
+SOC.NVIDIA.SANTA-CLARA,moq,,1,sourced,low,EC-4;EC-9;EC-10,"Distributors sell single modules (Seeed; Arrow, with a purchase limit of 1 on some SKUs; Robu backorder). The $4,999 applies only at 1,000."
+SOC.NVIDIA.SANTA-CLARA,setup_usd,,0,simulated,synthetic,,Catalog module: no one-time charge.
+SOC.NVIDIA.SANTA-CLARA,capacity,,500000,simulated,synthetic,TM-24,"Site share (US). Jetson output is not published; guess about 1.5M Jetson modules/yr company-wide, split evenly over the three assembly countries (US, CN, VN). LPDDR5X memory supply is the real limit (TM-24)."
+SOC.NVIDIA.SANTA-CLARA,offers,,turnkey,simulated,synthetic,,NVIDIA sells finished modules only; no assembly-only service.
+SOC.NVIDIA.SANTA-CLARA,spec_class,,thor-class,sourced,high,PE-40,Priced product is Jetson T5000 (Thor). The row also spans Orin modules: price_low $999 is Orin NX 16GB (orin-class). Humanoid uses thor-class; AMR and cobot use orin-class.
+SOC.NVIDIA.CN,price_qty,,1000,sourced,high,PE-40,"NVIDIA quotes Jetson T5000 at $4,999 as a 1KU price (1,000-unit budgetary price, Jetson FAQ read 2 Dec 2026). Single units cost about 12% more at distributors: Seeed $5,599 excl. VAT (EC-4); T4000 $3,399 vs $2,999 1KU (EC-5)."
+SOC.NVIDIA.CN,price_basis,,list,sourced,high,PE-40,Maker list (1KU budgetary) price.
+SOC.NVIDIA.CN,price_terms,,unknown,sourced,high,PE-40,NVIDIA does not state delivery terms for 1KU prices.
+SOC.NVIDIA.CN,moq,,1,sourced,low,EC-4;EC-9;EC-10,"Distributors sell single modules (Seeed; Arrow, with a purchase limit of 1 on some SKUs; Robu backorder). The $4,999 applies only at 1,000."
+SOC.NVIDIA.CN,setup_usd,,0,simulated,synthetic,,Catalog module: no one-time charge.
+SOC.NVIDIA.CN,capacity,,500000,simulated,synthetic,TM-24,"Site share (CN). Jetson output is not published; guess about 1.5M Jetson modules/yr company-wide, split evenly over the three assembly countries (US, CN, VN). LPDDR5X memory supply is the real limit (TM-24)."
+SOC.NVIDIA.CN,offers,,turnkey,simulated,synthetic,,NVIDIA sells finished modules only; no assembly-only service.
+SOC.NVIDIA.CN,spec_class,,thor-class,sourced,high,PE-40,Priced product is Jetson T5000 (Thor). The row also spans Orin modules: price_low $999 is Orin NX 16GB (orin-class). Humanoid uses thor-class; AMR and cobot use orin-class.
+SOC.NVIDIA.VN,price_qty,,1000,sourced,high,PE-40,"NVIDIA quotes Jetson T5000 at $4,999 as a 1KU price (1,000-unit budgetary price, Jetson FAQ read 2 Dec 2026). Single units cost about 12% more at distributors: Seeed $5,599 excl. VAT (EC-4); T4000 $3,399 vs $2,999 1KU (EC-5)."
+SOC.NVIDIA.VN,price_basis,,list,sourced,high,PE-40,Maker list (1KU budgetary) price.
+SOC.NVIDIA.VN,price_terms,,unknown,sourced,high,PE-40,NVIDIA does not state delivery terms for 1KU prices.
+SOC.NVIDIA.VN,moq,,1,sourced,low,EC-4;EC-9;EC-10,"Distributors sell single modules (Seeed; Arrow, with a purchase limit of 1 on some SKUs; Robu backorder). The $4,999 applies only at 1,000."
+SOC.NVIDIA.VN,setup_usd,,0,simulated,synthetic,,Catalog module: no one-time charge.
+SOC.NVIDIA.VN,capacity,,500000,simulated,synthetic,TM-24,"Site share (VN). Jetson output is not published; guess about 1.5M Jetson modules/yr company-wide, split evenly over the three assembly countries (US, CN, VN). LPDDR5X memory supply is the real limit (TM-24)."
+SOC.NVIDIA.VN,offers,,turnkey,simulated,synthetic,,NVIDIA sells finished modules only; no assembly-only service.
+SOC.NVIDIA.VN,spec_class,,thor-class,sourced,high,PE-40,Priced product is Jetson T5000 (Thor). The row also spans Orin modules: price_low $999 is Orin NX 16GB (orin-class). Humanoid uses thor-class; AMR and cobot use orin-class.
+SOC.D-ROBOTICS.CN,unit_price_usd,559.5,499,sourced,low,EC-49,"RDK S100 dev kit: maker retail price USD 499 excl. tax (Switch Science cites the maker price; DFRobot lists $499). Replaces 559.5, the midpoint of two reseller prices ($439 Spotpear 2025; JPY 102,300 incl. tax). Dev kit only; the volume module or chip price is quote-only."
+SOC.D-ROBOTICS.CN,price_year,2026,2026,sourced,low,EC-49,Switch Science listing launched 20 Jan 2026.
+SOC.D-ROBOTICS.CN,price_qty,,1,sourced,low,EC-49,Single dev kit.
+SOC.D-ROBOTICS.CN,price_basis,,list,sourced,low,EC-49,Maker retail price.
+SOC.D-ROBOTICS.CN,price_terms,,unknown,sourced,low,EC-49,Excl. tax; shipping not stated.
+SOC.D-ROBOTICS.CN,lead_time_weeks,,12,simulated,synthetic,EC-49;EC-7;TM-23,"Dev kit in reseller stock (Switch Science 18 units; DFRobot out of stock). No volume lead time published. Guess 12 weeks, between Orin NX modules at DigiKey (4 weeks, EC-7) and the T5000 (24 weeks, TM-23)."
+SOC.D-ROBOTICS.CN,capacity,,200000,simulated,synthetic,,"Young Horizon Robotics spin-off ($100M Series A; >50 clients evaluating). Guess 200k robot SoCs/yr, company-wide."
+SOC.D-ROBOTICS.CN,offers,,turnkey,simulated,synthetic,,"Sells chips, modules and kits; no assembly-only service."
+SOC.D-ROBOTICS.CN,moq,,1,sourced,low,EC-49,Dev kits sold singly. Volume module MOQ not published.
+SOC.D-ROBOTICS.CN,setup_usd,,0,simulated,synthetic,,Catalog kit: no one-time charge.
+SOC.D-ROBOTICS.CN,spec_class,,cn-robot-soc,sourced,low,EC-49,"S100: 80 TOPS BPU, 12 GB LPDDR5; S100P: 128 TOPS, 24 GB."
+SOC.ROCKCHIP.FUZHOU,price_qty,,1,sourced,low,PE-46,"Orange Pi CM5 RK3588S module, single retail unit (2024)."
+SOC.ROCKCHIP.FUZHOU,price_basis,,marketplace,sourced,low,PE-46,AliExpress retail listing.
+SOC.ROCKCHIP.FUZHOU,price_terms,,unknown,sourced,low,PE-46,
+SOC.ROCKCHIP.FUZHOU,lead_time_weeks,,8,simulated,synthetic,EC-2,RK3588S chips were in LCSC stock in the snapshots read (EC-2). Guess 8 weeks for volume orders of a Chinese catalog SoC.
+SOC.ROCKCHIP.FUZHOU,capacity,,4000000,simulated,synthetic,,"Rockchip ships tens of millions of SoCs a year across all lines (no figure read). Guess 4M RK3588-class/yr, company-wide."
+SOC.ROCKCHIP.FUZHOU,offers,,turnkey,simulated,synthetic,,"Chip maker; modules come from partners (Orange Pi, Radxa). No assembly-only service."
+SOC.ROCKCHIP.FUZHOU,moq,,1,sourced,low,EC-2,LCSC sells single RK3588S chips ($61.95 at 1).
+SOC.ROCKCHIP.FUZHOU,setup_usd,,0,simulated,synthetic,,Catalog chip: no one-time charge.
+SOC.ROCKCHIP.FUZHOU,spec_class,,arm-npu-soc,sourced,low,PE-46,"RK3588/RK3588S: 8-core Arm, 6 TOPS NPU. Far below Jetson class."
+PCBA.FOXCONN.HOUSTON,capacity,,1000000,simulated,synthetic,,Site. Houston AI-server board plant; guess 1M boards/yr of a controller-class board.
+PCBA.FOXCONN.HOUSTON,offers,,both,simulated,synthetic,TM-12;TM-13;PE-59,"Assumption. Large EMS run consigned or buy-sell programs for key parts of large OEMs, but the industry trend is turnkey-first (IEC 10-K, TM-12; Jabil names only consigned supplier-managed inventory, TM-13; Kimball/Benchmark pages mention only turnkey, PE-59). The high MOQ below is meant to keep consigned builds to large programs. Consider a scenario with consigned off for big EMS."
+PCBA.FOXCONN.HOUSTON,make_weeks,,3,simulated,synthetic,PE-2;TM-10;TM-11,"Consigned build of a new board at a big EMS: new-product setup and line booking add time over quick-turn shops (1-2 weeks, PE-2, TM-10, TM-11). Guess 3 weeks once kits are complete."
+PCBA.FOXCONN.HOUSTON,moq,,500,simulated,synthetic,,Big EMS do not take 10-board orders; guess 500 boards per order (tier-1 EMS).
+PCBA.FOXCONN.HOUSTON,setup_usd,,10000,simulated,synthetic,PE-8;EC-27,"New-product introduction per board design: programming, stencils, test fixture (an ICT fixture alone is several thousand dollars). Quick-turn shops charge $45-500 (EC-27, PE-8); guess $10,000 for a tier-1 EMS."
+PCBA.JABIL.ST-PETERSBURG,capacity,,50000000,simulated,synthetic,,Whole company (>120 sites; HQ row). FY2026 revenue about US$30B (not re-read); guess 50M controller-class boards/yr across the company.
+PCBA.JABIL.ST-PETERSBURG,offers,,both,simulated,synthetic,TM-12;TM-13;PE-59,"Assumption. Large EMS run consigned or buy-sell programs for key parts of large OEMs, but the industry trend is turnkey-first (IEC 10-K, TM-12; Jabil names only consigned supplier-managed inventory, TM-13; Kimball/Benchmark pages mention only turnkey, PE-59). The high MOQ below is meant to keep consigned builds to large programs. Consider a scenario with consigned off for big EMS."
+PCBA.JABIL.ST-PETERSBURG,make_weeks,,3,simulated,synthetic,PE-2;TM-10;TM-11,"Consigned build of a new board at a big EMS: new-product setup and line booking add time over quick-turn shops (1-2 weeks, PE-2, TM-10, TM-11). Guess 3 weeks once kits are complete."
+PCBA.JABIL.ST-PETERSBURG,moq,,500,simulated,synthetic,,Big EMS do not take 10-board orders; guess 500 boards per order (tier-1 EMS).
+PCBA.JABIL.ST-PETERSBURG,setup_usd,,10000,simulated,synthetic,PE-8;EC-27,"New-product introduction per board design: programming, stencils, test fixture (an ICT fixture alone is several thousand dollars). Quick-turn shops charge $45-500 (EC-27, PE-8); guess $10,000 for a tier-1 EMS."
+PCBA.LUXSHARE.CN,capacity,,50000000,simulated,synthetic,,Whole company (HQ row). Very large ODM/EMS; guess 50M boards/yr.
+PCBA.LUXSHARE.CN,offers,,both,simulated,synthetic,TM-12;TM-13;PE-59,"Assumption. Large EMS run consigned or buy-sell programs for key parts of large OEMs, but the industry trend is turnkey-first (IEC 10-K, TM-12; Jabil names only consigned supplier-managed inventory, TM-13; Kimball/Benchmark pages mention only turnkey, PE-59). The high MOQ below is meant to keep consigned builds to large programs. Consider a scenario with consigned off for big EMS."
+PCBA.LUXSHARE.CN,make_weeks,,3,simulated,synthetic,PE-2;TM-10;TM-11,"Consigned build of a new board at a big EMS: new-product setup and line booking add time over quick-turn shops (1-2 weeks, PE-2, TM-10, TM-11). Guess 3 weeks once kits are complete."
+PCBA.LUXSHARE.CN,moq,,500,simulated,synthetic,,Big EMS do not take 10-board orders; guess 500 boards per order (tier-1 EMS).
+PCBA.LUXSHARE.CN,setup_usd,,10000,simulated,synthetic,PE-8;EC-27,"New-product introduction per board design: programming, stencils, test fixture (an ICT fixture alone is several thousand dollars). Quick-turn shops charge $45-500 (EC-27, PE-8); guess $10,000 for a tier-1 EMS."
+PCBA.BENCHMARK.TH,capacity,,1000000,simulated,synthetic,,Site. Benchmark has 20 facilities; one Thai site guessed at 1M boards/yr (it plans >100k Ouster lidars/yr by end 2027).
+PCBA.BENCHMARK.TH,offers,,both,simulated,synthetic,TM-12;TM-13;PE-59,"Assumption. Large EMS run consigned or buy-sell programs for key parts of large OEMs, but the industry trend is turnkey-first (IEC 10-K, TM-12; Jabil names only consigned supplier-managed inventory, TM-13; Kimball/Benchmark pages mention only turnkey, PE-59). The high MOQ below is meant to keep consigned builds to large programs. Consider a scenario with consigned off for big EMS."
+PCBA.BENCHMARK.TH,make_weeks,,3,simulated,synthetic,PE-2;TM-10;TM-11,"Consigned build of a new board at a big EMS: new-product setup and line booking add time over quick-turn shops (1-2 weeks, PE-2, TM-10, TM-11). Guess 3 weeks once kits are complete."
+PCBA.BENCHMARK.TH,moq,,100,simulated,synthetic,,Big EMS do not take 10-board orders; guess 100 boards per order (mid-tier EMS).
+PCBA.BENCHMARK.TH,setup_usd,,5000,simulated,synthetic,PE-8;EC-27,"New-product introduction per board design: programming, stencils, test fixture (an ICT fixture alone is several thousand dollars). Quick-turn shops charge $45-500 (EC-27, PE-8); guess $5,000 for a mid-tier EMS."
+PCBA.KIMBALL.REYNOSA,capacity,,1000000,simulated,synthetic,TM-14,"Site. Kimball FY2026 sales $1,431M (TM-14) over about 9 sites = about $160M per site; at $100-160 of value per board that is about 1M boards/yr per site."
+PCBA.KIMBALL.REYNOSA,offers,,both,simulated,synthetic,TM-12;TM-13;PE-59,"Assumption. Large EMS run consigned or buy-sell programs for key parts of large OEMs, but the industry trend is turnkey-first (IEC 10-K, TM-12; Jabil names only consigned supplier-managed inventory, TM-13; Kimball/Benchmark pages mention only turnkey, PE-59). The high MOQ below is meant to keep consigned builds to large programs. Consider a scenario with consigned off for big EMS."
+PCBA.KIMBALL.REYNOSA,make_weeks,,3,simulated,synthetic,PE-2;TM-10;TM-11,"Consigned build of a new board at a big EMS: new-product setup and line booking add time over quick-turn shops (1-2 weeks, PE-2, TM-10, TM-11). Guess 3 weeks once kits are complete."
+PCBA.KIMBALL.REYNOSA,moq,,100,simulated,synthetic,,Big EMS do not take 10-board orders; guess 100 boards per order (mid-tier EMS).
+PCBA.KIMBALL.REYNOSA,setup_usd,,5000,simulated,synthetic,PE-8;EC-27,"New-product introduction per board design: programming, stencils, test fixture (an ICT fixture alone is several thousand dollars). Quick-turn shops charge $45-500 (EC-27, PE-8); guess $5,000 for a mid-tier EMS."
+PCBA.KIMBALL.LAEM-CHABANG,capacity,,1000000,simulated,synthetic,TM-14,"Site. Kimball FY2026 sales $1,431M (TM-14) over about 9 sites = about $160M per site; at $100-160 of value per board that is about 1M boards/yr per site."
+PCBA.KIMBALL.LAEM-CHABANG,offers,,both,simulated,synthetic,TM-12;TM-13;PE-59,"Assumption. Large EMS run consigned or buy-sell programs for key parts of large OEMs, but the industry trend is turnkey-first (IEC 10-K, TM-12; Jabil names only consigned supplier-managed inventory, TM-13; Kimball/Benchmark pages mention only turnkey, PE-59). The high MOQ below is meant to keep consigned builds to large programs. Consider a scenario with consigned off for big EMS."
+PCBA.KIMBALL.LAEM-CHABANG,make_weeks,,3,simulated,synthetic,PE-2;TM-10;TM-11,"Consigned build of a new board at a big EMS: new-product setup and line booking add time over quick-turn shops (1-2 weeks, PE-2, TM-10, TM-11). Guess 3 weeks once kits are complete."
+PCBA.KIMBALL.LAEM-CHABANG,moq,,100,simulated,synthetic,,Big EMS do not take 10-board orders; guess 100 boards per order (mid-tier EMS).
+PCBA.KIMBALL.LAEM-CHABANG,setup_usd,,5000,simulated,synthetic,PE-8;EC-27,"New-product introduction per board design: programming, stencils, test fixture (an ICT fixture alone is several thousand dollars). Quick-turn shops charge $45-500 (EC-27, PE-8); guess $5,000 for a mid-tier EMS."
+PCBA.KIMBALL.NANJING,capacity,,1000000,simulated,synthetic,TM-14,"Site. Kimball FY2026 sales $1,431M (TM-14) over about 9 sites = about $160M per site; at $100-160 of value per board that is about 1M boards/yr per site."
+PCBA.KIMBALL.NANJING,offers,,both,simulated,synthetic,TM-12;TM-13;PE-59,"Assumption. Large EMS run consigned or buy-sell programs for key parts of large OEMs, but the industry trend is turnkey-first (IEC 10-K, TM-12; Jabil names only consigned supplier-managed inventory, TM-13; Kimball/Benchmark pages mention only turnkey, PE-59). The high MOQ below is meant to keep consigned builds to large programs. Consider a scenario with consigned off for big EMS."
+PCBA.KIMBALL.NANJING,make_weeks,,3,simulated,synthetic,PE-2;TM-10;TM-11,"Consigned build of a new board at a big EMS: new-product setup and line booking add time over quick-turn shops (1-2 weeks, PE-2, TM-10, TM-11). Guess 3 weeks once kits are complete."
+PCBA.KIMBALL.NANJING,moq,,100,simulated,synthetic,,Big EMS do not take 10-board orders; guess 100 boards per order (mid-tier EMS).
+PCBA.KIMBALL.NANJING,setup_usd,,5000,simulated,synthetic,PE-8;EC-27,"New-product introduction per board design: programming, stencils, test fixture (an ICT fixture alone is several thousand dollars). Quick-turn shops charge $45-500 (EC-27, PE-8); guess $5,000 for a mid-tier EMS."
+PCBA.KIMBALL.POZNAN,capacity,,1000000,simulated,synthetic,TM-14,"Site. Kimball FY2026 sales $1,431M (TM-14) over about 9 sites = about $160M per site; at $100-160 of value per board that is about 1M boards/yr per site."
+PCBA.KIMBALL.POZNAN,offers,,both,simulated,synthetic,TM-12;TM-13;PE-59,"Assumption. Large EMS run consigned or buy-sell programs for key parts of large OEMs, but the industry trend is turnkey-first (IEC 10-K, TM-12; Jabil names only consigned supplier-managed inventory, TM-13; Kimball/Benchmark pages mention only turnkey, PE-59). The high MOQ below is meant to keep consigned builds to large programs. Consider a scenario with consigned off for big EMS."
+PCBA.KIMBALL.POZNAN,make_weeks,,3,simulated,synthetic,PE-2;TM-10;TM-11,"Consigned build of a new board at a big EMS: new-product setup and line booking add time over quick-turn shops (1-2 weeks, PE-2, TM-10, TM-11). Guess 3 weeks once kits are complete."
+PCBA.KIMBALL.POZNAN,moq,,100,simulated,synthetic,,Big EMS do not take 10-board orders; guess 100 boards per order (mid-tier EMS).
+PCBA.KIMBALL.POZNAN,setup_usd,,5000,simulated,synthetic,PE-8;EC-27,"New-product introduction per board design: programming, stencils, test fixture (an ICT fixture alone is several thousand dollars). Quick-turn shops charge $45-500 (EC-27, PE-8); guess $5,000 for a mid-tier EMS."
+PCBA.KIMBALL.PUNE,capacity,,1000000,simulated,synthetic,TM-14,"Site. Kimball FY2026 sales $1,431M (TM-14) over about 9 sites = about $160M per site; at $100-160 of value per board that is about 1M boards/yr per site."
+PCBA.KIMBALL.PUNE,offers,,both,simulated,synthetic,TM-12;TM-13;PE-59,"Assumption. Large EMS run consigned or buy-sell programs for key parts of large OEMs, but the industry trend is turnkey-first (IEC 10-K, TM-12; Jabil names only consigned supplier-managed inventory, TM-13; Kimball/Benchmark pages mention only turnkey, PE-59). The high MOQ below is meant to keep consigned builds to large programs. Consider a scenario with consigned off for big EMS."
+PCBA.KIMBALL.PUNE,make_weeks,,3,simulated,synthetic,PE-2;TM-10;TM-11,"Consigned build of a new board at a big EMS: new-product setup and line booking add time over quick-turn shops (1-2 weeks, PE-2, TM-10, TM-11). Guess 3 weeks once kits are complete."
+PCBA.KIMBALL.PUNE,moq,,100,simulated,synthetic,,Big EMS do not take 10-board orders; guess 100 boards per order (mid-tier EMS).
+PCBA.KIMBALL.PUNE,setup_usd,,5000,simulated,synthetic,PE-8;EC-27,"New-product introduction per board design: programming, stencils, test fixture (an ICT fixture alone is several thousand dollars). Quick-turn shops charge $45-500 (EC-27, PE-8); guess $5,000 for a mid-tier EMS."
+PCBA.JLCPCB.ZHUHAI,lead_time_weeks,,2,derived,estimate,PE-2;PE-3;EC-30,"Turnkey with parts from JLCPCB/LCSC stock: SMT done 24-48 h after PCB fab (>90% of orders, EC-30), order-to-delivery 3-7 business days (PE-3), plus PCB fab: about 2 weeks. Valid only while the BOM parts are in stock; LCSC held 147 STM32G474RET6 in the snapshot (EC-1), so above about 100 boards the chip lead time (PCBA * 25 weeks) governs."
+PCBA.JLCPCB.ZHUHAI,capacity,,30000000,simulated,synthetic,EC-30,"JLCPCB says it receives thousands of orders a day (EC-30). Guess 5,000 assembly orders/day x 20 boards x 300 days = 30M boards/yr (company)."
+PCBA.JLCPCB.ZHUHAI,offers,,both,sourced,medium,PE-2,FAQ: customers may consign their own parts; turnkey from its parts library.
+PCBA.JLCPCB.ZHUHAI,make_weeks,,1.0,sourced,medium,PE-2;PE-3,Assembly-only: order-to-delivery 3-7 business days (value 5 days = 1.0 week).
+PCBA.JLCPCB.ZHUHAI,make_price_usd,,5.49,derived,estimate,PE-1,"At 25 boards, assembly only, reference board (about 500 joints, 40 part types): fixed $104.83 per order + $1.30 per board (rate card). $11.78 at 10; $2.35 at 100; $1.40 at 1,000 (see price_breaks)."
+PCBA.JLCPCB.ZHUHAI,moq,,2,sourced,low,EC-30,"Standard PCBA takes 2-80,000 pcs per order; Economic PCBA 2-50."
+PCBA.JLCPCB.ZHUHAI,setup_usd,,104.83,derived,estimate,PE-1;EC-31,"Per order for the reference board: setup $25.56 per side + stencil $8.21 + feeder loading $1.53 x 40 part types (round-1 total $104.83). The plain setup fee alone is $25 single-sided, $50 double-sided (EC-31)."
+PCBA.PCBWAY.SHENZHEN,lead_time_weeks,,3,simulated,synthetic,PE-5,Turnkey: parts buying about 1-2 weeks plus a 3-5 day build (PE-5). Guess 3 weeks when parts are available; shortage chips take longer.
+PCBA.PCBWAY.SHENZHEN,capacity,,5000000,simulated,synthetic,PE-6,SMT factories with 20 and 8 lines (PE-6). Guess about 600 boards per line-day x 28 lines x 300 days = 5M boards/yr.
+PCBA.PCBWAY.SHENZHEN,offers,,both,sourced,medium,PE-5,Kitted and turnkey assembly.
+PCBA.PCBWAY.SHENZHEN,make_weeks,,0.8,sourced,medium,PE-5,Build 3-5 days (4 days = 0.8 week).
+PCBA.PCBWAY.SHENZHEN,make_price_usd,,3.45,derived,estimate,PE-5,At 20 boards: promotional assembly $29 for 20 pcs ($1.45 per board) + stencil midpoint $40 / 20 = $3.45. Promotional; likely for simple boards.
+PCBA.PCBWAY.SHENZHEN,moq,,5,sourced,medium,PE-5,Quote form starts at 5 pcs.
+PCBA.PCBWAY.SHENZHEN,setup_usd,,40,sourced,medium,PE-5,Midpoint of the stencil charge $10-70.
+PCBA.PCBCART.SAMUT-PRAKAN,lead_time_weeks,,3,simulated,synthetic,EC-28,Standard assembly 7-14 days (EC-28) plus parts buying. Guess 3 weeks.
+PCBA.PCBCART.SAMUT-PRAKAN,capacity,,1000000,simulated,synthetic,,New Thai factory; guess 1M boards/yr.
+PCBA.PCBCART.SAMUT-PRAKAN,offers,,both,simulated,synthetic,PE-9,Turnkey stated (PE-9). Kitted assembly is standard among Chinese-owned quick-turn shops but not confirmed for PCBCart; assumption.
+PCBA.PCBCART.SAMUT-PRAKAN,make_weeks,,1.5,sourced,medium,EC-28,Standard lead times 7-14 days (midpoint 10.5 days = 1.5 weeks).
+PCBA.PCBCART.SAMUT-PRAKAN,moq,,5,derived,estimate,PE-9,Small-batch premium table starts at 5 units.
+PCBA.PCBCART.SAMUT-PRAKAN,setup_usd,,160,derived,estimate,PE-9,"Midpoints: stencil $30-80 ($55) + NRE $0-150 ($75) + programming $10-50 per unique part ($30, one part) = $160."
+BMS.TI.SHERMAN,price_qty,,10,derived,estimate,PE-24,The AFE chip part of the price is the 10-unit distributor price; the $30 board is an estimate with no quantity. Pilot basis.
+BMS.TI.SHERMAN,price_basis,,estimate,derived,estimate,PE-24,AFE chip at a distributor + estimated board.
+BMS.TI.SHERMAN,price_terms,,unknown,derived,estimate,PE-24,Distributor price; terms not stated.
+BMS.TI.SHERMAN,capacity,,5000000,simulated,synthetic,,Site (Sherman wafers). TI is #1 in EV BMS chips (19.6%). Guess 5M BQ769x2-class AFEs/yr per site.
+BMS.TI.SHERMAN,offers,,turnkey,simulated,synthetic,,Chip maker: the BMS board would be built by a pack maker or EMS around its AFE; it offers no assembly-only service.
+BMS.TI.SHERMAN,moq,,1,sourced,high,EC-8,DigiKey sells BQ76952 from 1 unit (cut tape).
+BMS.TI.SHERMAN,setup_usd,,1500,simulated,synthetic,,"One-time cost of a custom 13-16S BMS board around this AFE (test fixture, calibration, stencil). Guess $1,500."
+BMS.TI.MELAKA,price_qty,,10,derived,estimate,PE-24,The AFE chip part of the price is the 10-unit distributor price; the $30 board is an estimate with no quantity. Pilot basis.
+BMS.TI.MELAKA,price_basis,,estimate,derived,estimate,PE-24,AFE chip at a distributor + estimated board.
+BMS.TI.MELAKA,price_terms,,unknown,derived,estimate,PE-24,Distributor price; terms not stated.
+BMS.TI.MELAKA,capacity,,5000000,simulated,synthetic,,Site (Melaka assembly/test). Guess 5M AFEs/yr.
+BMS.TI.MELAKA,offers,,turnkey,simulated,synthetic,,Chip maker: the BMS board would be built by a pack maker or EMS around its AFE; it offers no assembly-only service.
+BMS.TI.MELAKA,moq,,1,sourced,high,EC-8,DigiKey sells BQ76952 from 1 unit (cut tape).
+BMS.TI.MELAKA,setup_usd,,1500,simulated,synthetic,,"One-time cost of a custom 13-16S BMS board around this AFE (test fixture, calibration, stencil). Guess $1,500."
+BMS.ADI.US,price_qty,,30,derived,estimate,PE-24,"Proxy AFE price $1.4-2.3 spans LCSC breaks from 1+ to 1,000+; the geometric middle is about 30 units. Board ($30) is an estimate."
+BMS.ADI.US,price_basis,,estimate,derived,estimate,PE-27,AFE chip at a distributor + estimated board.
+BMS.ADI.US,price_terms,,unknown,derived,estimate,PE-27,Distributor price; terms not stated.
+BMS.ADI.US,capacity,,5000000,simulated,synthetic,,Whole company. Guess 5M multicell AFEs/yr.
+BMS.ADI.US,offers,,turnkey,simulated,synthetic,,Chip maker: the BMS board would be built by a pack maker or EMS around its AFE; it offers no assembly-only service.
+BMS.ADI.US,moq,,1,simulated,synthetic,PE-27,"ADI parts are constrained (LTC6813, ADBMS6830 discontinued at DigiKey, no backorders). Guess MOQ 1 through distributors when stocked."
+BMS.ADI.US,setup_usd,,1500,simulated,synthetic,,"One-time cost of a custom 13-16S BMS board around this AFE (test fixture, calibration, stencil). Guess $1,500."
+BMS.STMICRO.GENEVA,price_qty,,10,derived,estimate,PE-25,The AFE chip part of the price is the 10-unit distributor price; the $30 board is an estimate with no quantity. Pilot basis.
+BMS.STMICRO.GENEVA,price_basis,,estimate,derived,estimate,PE-25,AFE chip at a distributor + estimated board.
+BMS.STMICRO.GENEVA,price_terms,,unknown,derived,estimate,PE-25,Distributor price; terms not stated.
+BMS.STMICRO.GENEVA,capacity,,5000000,simulated,synthetic,,Whole company. Guess 5M AFEs/yr.
+BMS.STMICRO.GENEVA,offers,,turnkey,simulated,synthetic,,Chip maker: the BMS board would be built by a pack maker or EMS around its AFE; it offers no assembly-only service.
+BMS.STMICRO.GENEVA,moq,,1,sourced,high,PE-25,DigiKey sells L9963E from 1 unit.
+BMS.STMICRO.GENEVA,setup_usd,,1500,simulated,synthetic,,"One-time cost of a custom 13-16S BMS board around this AFE (test fixture, calibration, stencil). Guess $1,500."
+BMS.RENESAS.JP,price_qty,,10,derived,estimate,PE-26,The AFE chip part of the price is the 10-unit distributor price; the $30 board is an estimate with no quantity. Pilot basis.
+BMS.RENESAS.JP,price_basis,,estimate,derived,estimate,PE-26,AFE chip at a distributor + estimated board.
+BMS.RENESAS.JP,price_terms,,unknown,derived,estimate,PE-26,Distributor price; terms not stated.
+BMS.RENESAS.JP,capacity,,3000000,simulated,synthetic,,Whole company. Guess 3M AFEs/yr.
+BMS.RENESAS.JP,offers,,turnkey,simulated,synthetic,,Chip maker: the BMS board would be built by a pack maker or EMS around its AFE; it offers no assembly-only service.
+BMS.RENESAS.JP,moq,,1,sourced,high,PE-26,DigiKey sells ISL94216 from 1 unit.
+BMS.RENESAS.JP,setup_usd,,1500,simulated,synthetic,,"One-time cost of a custom 13-16S BMS board around this AFE (test fixture, calibration, stencil). Guess $1,500."
+BMS.BYD-SEMI.CN,price_qty,,30,derived,estimate,PE-24,"Proxy AFE price $1.4-2.3 spans LCSC breaks from 1+ to 1,000+; the geometric middle is about 30 units. Board ($30) is an estimate."
+BMS.BYD-SEMI.CN,price_basis,,estimate,derived,estimate,PE-24,AFE chip at a distributor + estimated board.
+BMS.BYD-SEMI.CN,price_terms,,unknown,derived,estimate,PE-24,Distributor price; terms not stated.
+BMS.BYD-SEMI.CN,capacity,,20000000,simulated,synthetic,,"Whole company. >100M automotive BMS AFEs shipped (cumulative, 2026 notes); guess 20M/yr."
+BMS.BYD-SEMI.CN,offers,,turnkey,simulated,synthetic,,Chip maker: the BMS board would be built by a pack maker or EMS around its AFE; it offers no assembly-only service.
+BMS.BYD-SEMI.CN,moq,,1000,simulated,synthetic,,"Sells to automotive and pack OEMs, not distributors. Guess 1,000."
+BMS.BYD-SEMI.CN,setup_usd,,1500,simulated,synthetic,,"One-time cost of a custom 13-16S BMS board around this AFE (test fixture, calibration, stencil). Guess $1,500."
+BMS.DALY.DONGGUAN,price_qty,,1,sourced,low,PE-56,Single board at an Indian reseller.
+BMS.DALY.DONGGUAN,price_basis,,marketplace,sourced,low,PE-56,Reseller listing.
+BMS.DALY.DONGGUAN,price_terms,,unknown,sourced,low,PE-56,Indian retail; probably includes GST.
+BMS.DALY.DONGGUAN,lead_time_weeks,,3,simulated,synthetic,EC-24,"Catalog boards ship from stock (Alibaba MOQ 1-2, EC-24). A custom robot BMS takes longer. Guess 3 weeks."
+BMS.DALY.DONGGUAN,capacity,,20000000,sourced,low,EC-26,"Company-wide, self-reported: over 20 million units/yr (2026). Older profile says 6 million/yr on 8 lines."
+BMS.DALY.DONGGUAN,offers,,turnkey,simulated,synthetic,,Sells finished boards and OEM/ODM custom boards; assembly-only not offered.
+BMS.DALY.DONGGUAN,moq,,2,sourced,low,EC-24,A Daly 16S listing on Alibaba shows Min. order: 2; others show 1.
+BMS.DALY.DONGGUAN,setup_usd,,0,simulated,synthetic,,Catalog board: no one-time charge. A custom humanoid BMS would add NRE.
+COMPUTE.NVIDIA.CN,price_qty,,1,sourced,high,PE-40,"Dev kit MSRP, single unit."
+COMPUTE.NVIDIA.CN,price_basis,,list,sourced,high,PE-40,
+COMPUTE.NVIDIA.CN,price_terms,,unknown,sourced,high,PE-40,
+COMPUTE.NVIDIA.CN,moq,,1,sourced,high,PE-40,Sold singly.
+COMPUTE.NVIDIA.CN,setup_usd,,0,simulated,synthetic,,Catalog product.
+COMPUTE.NVIDIA.CN,capacity,,100000,simulated,synthetic,,Dev kits are a small share of Jetson output; guess 100k/yr.
+COMPUTE.NVIDIA.CN,offers,,turnkey,simulated,synthetic,,Finished dev kit only.
+COMPUTE.NVIDIA.CN,spec_class,,thor-system,sourced,high,PE-40,Jetson AGX Thor Developer Kit (T5000 module on carrier with thermal solution).
+COMPUTE.ADVANTECH.TW,price_qty,,1,sourced,high,PE-42,DigiKey qty-1 price.
+COMPUTE.ADVANTECH.TW,price_basis,,distributor,sourced,high,PE-42,
+COMPUTE.ADVANTECH.TW,price_terms,,unknown,sourced,high,PE-42,DigiKey price; duty and shipping not stated.
+COMPUTE.ADVANTECH.TW,moq,,1,sourced,high,PE-42,
+COMPUTE.ADVANTECH.TW,setup_usd,,0,simulated,synthetic,,Catalog system. A custom carrier design would carry NRE.
+COMPUTE.ADVANTECH.TW,capacity,,50000,simulated,synthetic,,"Large industrial-PC maker; Jetson-based systems are one line. Guess 50k Jetson systems/yr, company-wide."
+COMPUTE.ADVANTECH.TW,offers,,both,simulated,synthetic,PE-43,"Advantech sells carrier+module kits and carriers (MIB-741/742, PE-43) and offers carrier design services; building a customer-supplied module into its carrier is plausible but not confirmed."
+COMPUTE.ADVANTECH.TW,spec_class,,thor-system,sourced,high,PE-42,MIC-741 on Jetson T5000 (low: T4000).
+COMPUTE.AAEON.TW,unit_price_usd,7000,2733,sourced,low,EC-48,"AAEON's own eShop: BOXER-8641AI-PLUS (Jetson AGX Orin box) 'as low as US$2,733', qty 1 (search snippet; page returned 403). Replaces $7,000, which was Morgan Stanley's 'chips and software' per humanoid, not an AAEON product price. Class change: this is an Orin box; AAEON's T4000 (Thor) system is still unpriced. Listing undated; it may predate NVIDIA's Jul 2026 module price rise (AGX Orin 32GB $899 to $1,799)."
+COMPUTE.AAEON.TW,price_year,2025,2026,sourced,low,EC-48,Read Dec 2026; listing undated.
+COMPUTE.AAEON.TW,price_high_usd,,7000,sourced,low,BO-S3,Keeps the old Morgan Stanley figure as the high end (humanoid compute incl. software).
+COMPUTE.AAEON.TW,price_qty,,1,sourced,low,EC-48,
+COMPUTE.AAEON.TW,price_basis,,list,sourced,low,EC-48,Maker web shop.
+COMPUTE.AAEON.TW,price_terms,,unknown,sourced,low,EC-48,
+COMPUTE.AAEON.TW,moq,,1,sourced,low,EC-48,Web shop sells single units.
+COMPUTE.AAEON.TW,setup_usd,,0,simulated,synthetic,,Catalog system.
+COMPUTE.AAEON.TW,capacity,,30000,simulated,synthetic,,"ASUS subsidiary, smaller than Advantech. Guess 30k Jetson systems/yr, company-wide."
+COMPUTE.AAEON.TW,offers,,both,simulated,synthetic,,"Sells boards and systems; builds on customer-supplied modules plausible, not confirmed."
+COMPUTE.AAEON.TW,spec_class,,orin-system,sourced,low,EC-48,"Priced product is an AGX Orin box. Row notes describe a T4000 system (thor-system), not priced."
+COMPUTE.IMOTION.CN,price_qty,,1000,simulated,synthetic,BO-S3,"Morgan Stanley's $3,000 'chips and software' (China-sourced) is a per-robot cost at production volume; the quantity is not stated. 1,000 assumed."
+COMPUTE.IMOTION.CN,price_basis,,estimate,sourced,low,BO-S3,"Analyst estimate, not a product price."
+COMPUTE.IMOTION.CN,price_terms,,unknown,sourced,low,BO-S3,
+COMPUTE.IMOTION.CN,price_low_usd,,700,simulated,synthetic,EC-49,"A Chinese domain controller on D-Robotics S100: dev kit retail $499 (EC-49); a rugged controller with enclosure and I/O at volume guessed at $700. The $3,000 includes software."
+COMPUTE.IMOTION.CN,moq,,1000,simulated,synthetic,,"Tier-1 controller makers sell to OEM programs, not single units. Guess 1,000."
+COMPUTE.IMOTION.CN,setup_usd,,50000,simulated,synthetic,,"Program NRE to adapt a domain controller to a robot (I/O, thermal, BSP). Guess $50k."
+COMPUTE.IMOTION.CN,capacity,,500000,simulated,synthetic,,"Robot controllers per year, from company scale (ODM giants Luxshare and Huaqin largest). Coarse guess, company-wide."
+COMPUTE.IMOTION.CN,offers,,turnkey,simulated,synthetic,,ODM builds to its own controller design.
+COMPUTE.IMOTION.CN,spec_class,,cn-domain-controller,sourced,low,EC-49,Co-developing robot controllers on D-Robotics S100 (Jul 2025).
+COMPUTE.LUXSHARE.CN,price_qty,,1000,simulated,synthetic,BO-S3,"Morgan Stanley's $3,000 'chips and software' (China-sourced) is a per-robot cost at production volume; the quantity is not stated. 1,000 assumed."
+COMPUTE.LUXSHARE.CN,price_basis,,estimate,sourced,low,BO-S3,"Analyst estimate, not a product price."
+COMPUTE.LUXSHARE.CN,price_terms,,unknown,sourced,low,BO-S3,
+COMPUTE.LUXSHARE.CN,price_low_usd,,700,simulated,synthetic,EC-49,"A Chinese domain controller on D-Robotics S100: dev kit retail $499 (EC-49); a rugged controller with enclosure and I/O at volume guessed at $700. The $3,000 includes software."
+COMPUTE.LUXSHARE.CN,moq,,1000,simulated,synthetic,,"Tier-1 controller makers sell to OEM programs, not single units. Guess 1,000."
+COMPUTE.LUXSHARE.CN,setup_usd,,50000,simulated,synthetic,,"Program NRE to adapt a domain controller to a robot (I/O, thermal, BSP). Guess $50k."
+COMPUTE.LUXSHARE.CN,capacity,,1000000,simulated,synthetic,,"Robot controllers per year, from company scale (ODM giants Luxshare and Huaqin largest). Coarse guess, company-wide."
+COMPUTE.LUXSHARE.CN,offers,,turnkey,simulated,synthetic,,ODM builds to its own controller design.
+COMPUTE.LUXSHARE.CN,spec_class,,cn-domain-controller,sourced,low,EC-49,Co-developing robot controllers on D-Robotics S100 (Jul 2025).
+COMPUTE.SIM-TECH.CN,price_qty,,1000,simulated,synthetic,BO-S3,"Morgan Stanley's $3,000 'chips and software' (China-sourced) is a per-robot cost at production volume; the quantity is not stated. 1,000 assumed."
+COMPUTE.SIM-TECH.CN,price_basis,,estimate,sourced,low,BO-S3,"Analyst estimate, not a product price."
+COMPUTE.SIM-TECH.CN,price_terms,,unknown,sourced,low,BO-S3,
+COMPUTE.SIM-TECH.CN,price_low_usd,,700,simulated,synthetic,EC-49,"A Chinese domain controller on D-Robotics S100: dev kit retail $499 (EC-49); a rugged controller with enclosure and I/O at volume guessed at $700. The $3,000 includes software."
+COMPUTE.SIM-TECH.CN,moq,,1000,simulated,synthetic,,"Tier-1 controller makers sell to OEM programs, not single units. Guess 1,000."
+COMPUTE.SIM-TECH.CN,setup_usd,,50000,simulated,synthetic,,"Program NRE to adapt a domain controller to a robot (I/O, thermal, BSP). Guess $50k."
+COMPUTE.SIM-TECH.CN,capacity,,200000,simulated,synthetic,,"Robot controllers per year, from company scale (ODM giants Luxshare and Huaqin largest). Coarse guess, company-wide."
+COMPUTE.SIM-TECH.CN,offers,,turnkey,simulated,synthetic,,ODM builds to its own controller design.
+COMPUTE.SIM-TECH.CN,spec_class,,cn-domain-controller,sourced,low,EC-49,Co-developing robot controllers on D-Robotics S100 (Jul 2025).
+COMPUTE.HUAQIN.CN,price_qty,,1000,simulated,synthetic,BO-S3,"Morgan Stanley's $3,000 'chips and software' (China-sourced) is a per-robot cost at production volume; the quantity is not stated. 1,000 assumed."
+COMPUTE.HUAQIN.CN,price_basis,,estimate,sourced,low,BO-S3,"Analyst estimate, not a product price."
+COMPUTE.HUAQIN.CN,price_terms,,unknown,sourced,low,BO-S3,
+COMPUTE.HUAQIN.CN,price_low_usd,,700,simulated,synthetic,EC-49,"A Chinese domain controller on D-Robotics S100: dev kit retail $499 (EC-49); a rugged controller with enclosure and I/O at volume guessed at $700. The $3,000 includes software."
+COMPUTE.HUAQIN.CN,moq,,1000,simulated,synthetic,,"Tier-1 controller makers sell to OEM programs, not single units. Guess 1,000."
+COMPUTE.HUAQIN.CN,setup_usd,,50000,simulated,synthetic,,"Program NRE to adapt a domain controller to a robot (I/O, thermal, BSP). Guess $50k."
+COMPUTE.HUAQIN.CN,capacity,,500000,simulated,synthetic,,"Robot controllers per year, from company scale (ODM giants Luxshare and Huaqin largest). Coarse guess, company-wide."
+COMPUTE.HUAQIN.CN,offers,,turnkey,simulated,synthetic,,ODM builds to its own controller design.
+COMPUTE.HUAQIN.CN,spec_class,,cn-domain-controller,sourced,low,EC-49,Co-developing robot controllers on D-Robotics S100 (Jul 2025).
+COMPUTE.G-PULSE.CN,price_qty,,1000,simulated,synthetic,BO-S3,"Morgan Stanley's $3,000 'chips and software' (China-sourced) is a per-robot cost at production volume; the quantity is not stated. 1,000 assumed."
+COMPUTE.G-PULSE.CN,price_basis,,estimate,sourced,low,BO-S3,"Analyst estimate, not a product price."
+COMPUTE.G-PULSE.CN,price_terms,,unknown,sourced,low,BO-S3,
+COMPUTE.G-PULSE.CN,price_low_usd,,700,simulated,synthetic,EC-49,"A Chinese domain controller on D-Robotics S100: dev kit retail $499 (EC-49); a rugged controller with enclosure and I/O at volume guessed at $700. The $3,000 includes software."
+COMPUTE.G-PULSE.CN,moq,,1000,simulated,synthetic,,"Tier-1 controller makers sell to OEM programs, not single units. Guess 1,000."
+COMPUTE.G-PULSE.CN,setup_usd,,50000,simulated,synthetic,,"Program NRE to adapt a domain controller to a robot (I/O, thermal, BSP). Guess $50k."
+COMPUTE.G-PULSE.CN,capacity,,100000,simulated,synthetic,,"Robot controllers per year, from company scale (ODM giants Luxshare and Huaqin largest). Coarse guess, company-wide."
+COMPUTE.G-PULSE.CN,offers,,turnkey,simulated,synthetic,,ODM builds to its own controller design.
+COMPUTE.G-PULSE.CN,spec_class,,cn-domain-controller,sourced,low,EC-49,Co-developing robot controllers on D-Robotics S100 (Jul 2025).
+COMPUTE.SEEED.SHENZHEN,price_qty,,1,sourced,medium,PE-44,DigiKey qty-1 price.
+COMPUTE.SEEED.SHENZHEN,price_basis,,distributor,sourced,medium,PE-44,
+COMPUTE.SEEED.SHENZHEN,price_terms,,unknown,sourced,medium,PE-44,
+COMPUTE.SEEED.SHENZHEN,moq,,1,sourced,medium,PE-44,
+COMPUTE.SEEED.SHENZHEN,setup_usd,,0,simulated,synthetic,,Catalog system.
+COMPUTE.SEEED.SHENZHEN,capacity,,100000,simulated,synthetic,,Seeed ships reComputer Jetson boxes in volume (no figure). Guess 100k/yr.
+COMPUTE.SEEED.SHENZHEN,offers,,both,simulated,synthetic,EC-47,"Sells carriers (A203 V2 $179, A206 $199, EC-47) and modules separately, so a buyer can consign modules; Seeed assembly of customer modules not confirmed."
+COMPUTE.SEEED.SHENZHEN,spec_class,,orin-system,sourced,medium,PE-44,reComputer J4012 on Orin NX 16GB.
+CHIP.TI.SHERMAN,price_qty,,500,sourced,high,PE-23,MSPM0G3507 at DigiKey 500-unit break.
+CHIP.TI.SHERMAN,price_basis,,distributor,sourced,high,PE-23,
+CHIP.TI.SHERMAN,price_terms,,unknown,sourced,high,PE-23,
+CHIP.TI.SHERMAN,capacity,,3650000000,derived,estimate,EC-37,"Site, at full ramp: TI says SM1 will 'ultimately' make tens of millions of chips daily; 10M/day x 365. Ramp follows demand."
+CHIP.TI.SHERMAN,moq,,1,sourced,high,PE-23,
+CHIP.TI.SHERMAN,setup_usd,,0,simulated,synthetic,,Catalog MCU.
+CHIP.ST.CROLLES,price_qty,,500,sourced,high,PE-22,STM32G474RET6 at DigiKey 500-unit break.
+CHIP.ST.CROLLES,price_basis,,distributor,sourced,high,PE-22,
+CHIP.ST.CROLLES,price_terms,,unknown,sourced,high,PE-22,
+CHIP.ST.CROLLES,capacity,,1000000000,simulated,synthetic,,"Site. No figure read. Guess 200k 300 mm wafer-equivalents/yr x 5,000 MCU dies = 1.0B chips/yr."
+CHIP.ST.CROLLES,moq,,1,sourced,high,PE-22,
+CHIP.ST.CROLLES,setup_usd,,0,simulated,synthetic,,Catalog MCU.
+CHIP.TSMC.HSINCHU,lead_time_weeks,,27,derived,estimate,EC-34;EC-35,Silicon Analysts put TSMC N5 lead time at 22-32 weeks (trade-report estimate); midpoint 27. Base case without allocation: wafer fab up to 12 weeks + assembly/test 4-8 (EC-35).
+CHIP.TSMC.HSINCHU,capacity,,9350000000,derived,estimate,EC-33,Whole company: >17M 12-inch-equivalent wafers in 2025 (EC-33) x 550 good dies (100 mm2 SoC-class die on 300 mm at ~80% yield; Claude assumption). Hsinchu share not stated.
+CHIP.TSMC.HSINCHU,moq,,13750,simulated,synthetic,,"One 25-wafer lot expressed in good dies. A foundry sells wafers to chip companies, not packaged chips to robot makers."
+CHIP.TSMC.HSINCHU,setup_usd,,15000000,simulated,synthetic,,Mask set and NRE for an N4/N3/SF2 SoC; widely reported at $10-20M+ (not read this pass).
+CHIP.TSMC.PHOENIX,lead_time_weeks,,30,simulated,synthetic,EC-34,"Hsinchu figure + 3 weeks: Fab 1 runs N4, but advanced packaging is mostly in Taiwan."
+CHIP.TSMC.PHOENIX,capacity,,66000000,derived,estimate,MA-50;MA-52;MA-55,Site: Fab 1 about 10k wafers/month (row notes) x 12 x 550 good dies.
+CHIP.TSMC.PHOENIX,moq,,13750,simulated,synthetic,,"One 25-wafer lot expressed in good dies. A foundry sells wafers to chip companies, not packaged chips to robot makers."
+CHIP.TSMC.PHOENIX,setup_usd,,15000000,simulated,synthetic,,Mask set and NRE for an N4/N3/SF2 SoC; widely reported at $10-20M+ (not read this pass).
+CHIP.SAMSUNG.TAYLOR,lead_time_weeks,,24,simulated,synthetic,EC-39,New fab about 30% utilised (Sep 2026) but SF2 yields unproven and volume starts 2027. Guess 24.
+CHIP.SAMSUNG.TAYLOR,capacity,,92400000,derived,estimate,EC-39,"Site: about 14k wafers/month now (20k target in 2H 2027 minus 6k being added; reports conflict, 20k-50k) x 12 x 550."
+CHIP.SAMSUNG.TAYLOR,moq,,13750,simulated,synthetic,,"One 25-wafer lot expressed in good dies. A foundry sells wafers to chip companies, not packaged chips to robot makers."
+CHIP.SAMSUNG.TAYLOR,setup_usd,,15000000,simulated,synthetic,,Mask set and NRE for an N4/N3/SF2 SoC; widely reported at $10-20M+ (not read this pass).
+CHIP.SAMSUNG.HWASEONG,lead_time_weeks,,24,simulated,synthetic,,Same as Taylor; Samsung reportedly turned away some small new clients in Q1 2026.
+CHIP.SAMSUNG.HWASEONG,capacity,,1980000000,simulated,synthetic,,Korean foundry capacity not read; guess 300k 12-inch wafers/month x 12 x 550.
+CHIP.SAMSUNG.HWASEONG,moq,,13750,simulated,synthetic,,"One 25-wafer lot expressed in good dies. A foundry sells wafers to chip companies, not packaged chips to robot makers."
+CHIP.SAMSUNG.HWASEONG,setup_usd,,15000000,simulated,synthetic,,Mask set and NRE for an N4/N3/SF2 SoC; widely reported at $10-20M+ (not read this pass).
+CHIP.JASM.KIKUYO,lead_time_weeks,,18,derived,estimate,EC-35,Mature node: wafer fab up to 12 weeks + assembly/test 4-8 weeks (midpoint 6).
+CHIP.JASM.KIKUYO,capacity,,1320000000,derived,estimate,MA-61;MA-52,"Site: Fab 1 about 55k wafers/month (row notes) x 12 x 2,000 good dies (28/16 nm, ~30 mm2 die; assumption)."
+CHIP.JASM.KIKUYO,moq,,50000,simulated,synthetic,,"One 25-wafer lot expressed in good dies. A foundry sells wafers to chip companies, not packaged chips to robot makers."
+CHIP.JASM.KIKUYO,setup_usd,,2000000,simulated,synthetic,,Mask set for a mature-node (16-55 nm) chip; guess $1-2M (not read this pass).
+CHIP.SMIC.SHANGHAI,lead_time_weeks,,20,simulated,synthetic,EC-35;EC-32,Mature-node base 18 weeks (EC-35) + 2 for utilisation near 94% (EC-32).
+CHIP.SMIC.SHANGHAI,capacity,,28960800000,derived,estimate,EC-32,"Whole company: 1.097M 8-inch-equivalent wafers/month (Q2 2026) x 12 x 2,200 good 10 mm2 MCU dies per 8-inch wafer (assumption)."
+CHIP.SMIC.SHANGHAI,moq,,55000,simulated,synthetic,,"One 25-wafer lot expressed in good dies. A foundry sells wafers to chip companies, not packaged chips to robot makers."
+CHIP.SMIC.SHANGHAI,setup_usd,,1000000,simulated,synthetic,,Mask set for a mature-node (16-55 nm) chip; guess $1-2M (not read this pass).
+CHIP.GLOBALFOUNDRIES.SINGAPORE,lead_time_weeks,,18,derived,estimate,EC-35,Mature node: wafer fab up to 12 weeks + assembly/test 4-8 weeks.
+CHIP.GLOBALFOUNDRIES.SINGAPORE,capacity,,7500000000,derived,estimate,EC-38,"Site: about 1.5M 300 mm wafers/yr (EDB, 2023) x 5,000 good 10 mm2 MCU dies (assumption)."
+CHIP.GLOBALFOUNDRIES.SINGAPORE,moq,,125000,simulated,synthetic,,"One 25-wafer lot expressed in good dies. A foundry sells wafers to chip companies, not packaged chips to robot makers."
+CHIP.GLOBALFOUNDRIES.SINGAPORE,setup_usd,,1000000,simulated,synthetic,,Mask set for a mature-node (16-55 nm) chip; guess $1-2M (not read this pass).
+POWER-SEMI.INFINEON.DRESDEN,price_qty,,500,sourced,high,PE-16,Distributor break the unit price was read at (round 1).
+POWER-SEMI.INFINEON.DRESDEN,price_basis,,distributor,sourced,high,PE-16,
+POWER-SEMI.INFINEON.DRESDEN,price_terms,,unknown,sourced,high,PE-16,
+POWER-SEMI.INFINEON.DRESDEN,capacity,,2000000000,simulated,synthetic,,Site (300 mm power fab). Guess 2B power devices/yr.
+POWER-SEMI.INFINEON.DRESDEN,spec_class,,si-mosfet-lv,sourced,high,PE-16,"IPT015N10N5 100 V 300 A TOLL. Robots use si-mosfet-lv (48 V joint inverters, BMS)."
+POWER-SEMI.INFINEON.DRESDEN,moq,,1,sourced,high,PE-16,Sold from 1 unit (cut tape / tube).
+POWER-SEMI.INFINEON.DRESDEN,setup_usd,,0,simulated,synthetic,,Catalog part.
+POWER-SEMI.INFINEON.KULIM,price_qty,,500,sourced,high,PE-16,Distributor break the unit price was read at (round 1).
+POWER-SEMI.INFINEON.KULIM,price_basis,,distributor,sourced,high,PE-16,
+POWER-SEMI.INFINEON.KULIM,price_terms,,unknown,sourced,high,PE-16,
+POWER-SEMI.INFINEON.KULIM,capacity,,1000000000,simulated,synthetic,,Site. Guess 1B power devices/yr.
+POWER-SEMI.INFINEON.KULIM,spec_class,,si-mosfet-lv,sourced,high,PE-16,"Priced part is a 100 V Si MOSFET; Kulim also runs Infineon SiC. Robots use si-mosfet-lv (48 V joint inverters, BMS)."
+POWER-SEMI.INFINEON.KULIM,moq,,1,sourced,high,PE-16,Sold from 1 unit (cut tape / tube).
+POWER-SEMI.INFINEON.KULIM,setup_usd,,0,simulated,synthetic,,Catalog part.
+POWER-SEMI.WOLFSPEED.MOHAWK-VALLEY,price_qty,,510,sourced,high,PE-19,Distributor break the unit price was read at (round 1).
+POWER-SEMI.WOLFSPEED.MOHAWK-VALLEY,price_basis,,distributor,sourced,high,PE-19,
+POWER-SEMI.WOLFSPEED.MOHAWK-VALLEY,price_terms,,unknown,sourced,high,PE-19,
+POWER-SEMI.WOLFSPEED.MOHAWK-VALLEY,capacity,,30000000,simulated,synthetic,,Whole company. Quarterly revenue about $155M; guess 30M SiC devices/yr.
+POWER-SEMI.WOLFSPEED.MOHAWK-VALLEY,spec_class,,sic-hv,sourced,high,PE-19,"C3M0065090D 900 V SiC; not a 48 V joint-drive part. Robots use si-mosfet-lv (48 V joint inverters, BMS)."
+POWER-SEMI.WOLFSPEED.MOHAWK-VALLEY,moq,,1,sourced,high,PE-19,Sold from 1 unit (cut tape / tube).
+POWER-SEMI.WOLFSPEED.MOHAWK-VALLEY,setup_usd,,0,simulated,synthetic,,Catalog part.
+POWER-SEMI.ST.CATANIA,price_qty,,500,sourced,high,PE-15,Distributor break the unit price was read at (round 1).
+POWER-SEMI.ST.CATANIA,price_basis,,list,sourced,high,PE-15,ST eStore is the maker's own store.
+POWER-SEMI.ST.CATANIA,price_terms,,unknown,sourced,high,PE-15,
+POWER-SEMI.ST.CATANIA,capacity,,1500000000,simulated,synthetic,,Site. Guess 1.5B power devices/yr.
+POWER-SEMI.ST.CATANIA,spec_class,,si-mosfet-lv,sourced,high,PE-15,"STL110N10F7 100 V; Catania also makes ST SiC. Robots use si-mosfet-lv (48 V joint inverters, BMS)."
+POWER-SEMI.ST.CATANIA,moq,,1,sourced,high,PE-15,Sold from 1 unit (cut tape / tube).
+POWER-SEMI.ST.CATANIA,setup_usd,,0,simulated,synthetic,,Catalog part.
+POWER-SEMI.ONSEMI.ROZNOV,price_qty,,500,sourced,high,PE-17,Distributor break the unit price was read at (round 1).
+POWER-SEMI.ONSEMI.ROZNOV,price_basis,,distributor,sourced,high,PE-17,
+POWER-SEMI.ONSEMI.ROZNOV,price_terms,,unknown,sourced,high,PE-17,
+POWER-SEMI.ONSEMI.ROZNOV,capacity,,500000000,simulated,synthetic,,Site. Guess 500M devices/yr.
+POWER-SEMI.ONSEMI.ROZNOV,spec_class,,si-mosfet-lv,sourced,high,PE-17,"FDMS86101 100 V; Roznov also makes SiC. Robots use si-mosfet-lv (48 V joint inverters, BMS)."
+POWER-SEMI.ONSEMI.ROZNOV,moq,,1,sourced,high,PE-17,Sold from 1 unit (cut tape / tube).
+POWER-SEMI.ONSEMI.ROZNOV,setup_usd,,0,simulated,synthetic,,Catalog part.
+POWER-SEMI.NEXPERIA.HAMBURG,price_qty,,500,sourced,high,PE-18,Distributor break the unit price was read at (round 1).
+POWER-SEMI.NEXPERIA.HAMBURG,price_basis,,distributor,sourced,high,PE-18,
+POWER-SEMI.NEXPERIA.HAMBURG,price_terms,,unknown,sourced,high,PE-18,
+POWER-SEMI.NEXPERIA.HAMBURG,capacity,,2000000000,simulated,synthetic,,Site (wafer fab). Guess 2B power MOSFET-class devices/yr; Nexperia ships far more small-signal parts.
+POWER-SEMI.NEXPERIA.HAMBURG,spec_class,,si-mosfet-lv,sourced,high,PE-18,"PSMN3R9-100YSFX 100 V LFPAK56. Robots use si-mosfet-lv (48 V joint inverters, BMS)."
+POWER-SEMI.NEXPERIA.HAMBURG,moq,,1,sourced,high,PE-18,Sold from 1 unit (cut tape / tube).
+POWER-SEMI.NEXPERIA.HAMBURG,setup_usd,,0,simulated,synthetic,,Catalog part.
+POWER-SEMI.WOLFSPEED.MOHAWK-VALLEY,lead_time_weeks,,16,simulated,synthetic,EC-40;EC-41,Peer SiC maker Microchip publishes 12 weeks or less below 5K pcs and 20 or less above (EC-40); a procurement blog says 52+ (EC-41). Wolfspeed has spare capacity (negative gross margin). Guess 16.
+POWER-SEMI.ST.CATANIA,lead_time_weeks,,26,derived,estimate,PE-16;PE-17;PE-18,"Median manufacturer lead time of the three peer 100 V MOSFETs at DigiKey (Infineon 8, Nexperia 26, onsemi 78). STL110N10F7 was in stock at the ST eStore."
+POWER-SEMI.NEXPERIA-CHINA.DONGGUAN,unit_price_usd,,0.376,derived,estimate,EC-13;EC-11,"Log-interpolated at 500 between LCSC breaks for PSMN6R9-100YSFQ (100 V LFPAK56): $0.411 at 100, $0.354 at 1,500 (undated snippet). Whether the -YSFQ variant is made by Nexperia China is not confirmed. A Chinese 100 V MOSFET, NCE NCEP0178AK, is $0.298 at 500 (EC-11), the same price level. The same Nexperia family (-YSFX) is $1.48-2.30 at LCSC."
+POWER-SEMI.NEXPERIA-CHINA.DONGGUAN,price_low_usd,,0.354,sourced,low,EC-13,"1,500-unit break."
+POWER-SEMI.NEXPERIA-CHINA.DONGGUAN,price_high_usd,,0.662,sourced,low,EC-13,Single-unit price.
+POWER-SEMI.NEXPERIA-CHINA.DONGGUAN,price_year,,2026,sourced,low,EC-13,Undated snapshot read Dec 2026.
+POWER-SEMI.NEXPERIA-CHINA.DONGGUAN,price_qty,,500,derived,estimate,EC-13,Interpolated to the 500-unit pilot basis used for POWER-SEMI.
+POWER-SEMI.NEXPERIA-CHINA.DONGGUAN,price_basis,,distributor,sourced,low,EC-13,LCSC.
+POWER-SEMI.NEXPERIA-CHINA.DONGGUAN,price_terms,,unknown,sourced,low,EC-13,
+POWER-SEMI.NEXPERIA-CHINA.DONGGUAN,lead_time_weeks,,12,simulated,synthetic,EC-13,Claims a fully domestic supply chain on new 12-inch lines; LCSC showed 0 stock of -YSFQ. Guess 12 weeks.
+POWER-SEMI.NEXPERIA-CHINA.DONGGUAN,capacity,,2000000000,simulated,synthetic,,"Site (Dongguan assembly/test, the bulk of Nexperia back-end). Guess 2B power devices/yr."
+POWER-SEMI.NEXPERIA-CHINA.DONGGUAN,spec_class,,si-mosfet-lv,sourced,low,EC-13,100 V LFPAK56 MOSFET.
+POWER-SEMI.NEXPERIA-CHINA.DONGGUAN,moq,,1,sourced,low,EC-13,LCSC sells from 1.
+POWER-SEMI.NEXPERIA-CHINA.DONGGUAN,setup_usd,,0,simulated,synthetic,,Catalog part.
+POWER-SEMI.ROHM.CHIKUGO,unit_price_usd,,16.45,sourced,high,EC-14,"SCT3080KLHRC11 (1200 V 31 A SiC MOSFET, TO-247N) at the 120-unit DigiKey break (largest), read 2 Dec 2026. Plant for this part not confirmed. A charger-class SiC part, not a 48 V joint-drive part."
+POWER-SEMI.ROHM.CHIKUGO,price_low_usd,,16.45,sourced,high,EC-14,Largest break (120).
+POWER-SEMI.ROHM.CHIKUGO,price_high_usd,,28.77,sourced,high,EC-14,Single-unit price.
+POWER-SEMI.ROHM.CHIKUGO,price_year,,2026,sourced,high,EC-14,
+POWER-SEMI.ROHM.CHIKUGO,price_qty,,120,sourced,high,EC-14,
+POWER-SEMI.ROHM.CHIKUGO,price_basis,,distributor,sourced,high,EC-14,
+POWER-SEMI.ROHM.CHIKUGO,price_terms,,unknown,sourced,high,EC-14,
+POWER-SEMI.ROHM.CHIKUGO,lead_time_weeks,,27,sourced,high,EC-14,DigiKey manufacturer standard lead time; 612 in stock.
+POWER-SEMI.ROHM.CHIKUGO,capacity,,50000000,simulated,synthetic,,Whole company SiC devices/yr; guess.
+POWER-SEMI.ROHM.CHIKUGO,spec_class,,sic-hv,sourced,high,EC-14,1200 V SiC MOSFET. Rohm also sells LV Si MOSFETs (not priced).
+POWER-SEMI.ROHM.CHIKUGO,moq,,1,sourced,high,EC-14,
+POWER-SEMI.ROHM.CHIKUGO,setup_usd,,0,simulated,synthetic,,Catalog part.
+DRIVER.ELMO.IL,price_qty,,1,sourced,low,PM-27,eBay single unit.
+DRIVER.ELMO.IL,price_basis,,marketplace,sourced,low,PM-27,
+DRIVER.ELMO.IL,price_terms,,unknown,sourced,low,PM-27,
+DRIVER.ELMO.IL,lead_time_weeks,,12,simulated,synthetic,EC-51,Western servo drives: Kollmorgen express 6 weeks; market reports 26-52 weeks for drives in general (EC-51). Guess 12 for Elmo catalog micro drives.
+DRIVER.ELMO.IL,capacity,,400000,simulated,synthetic,MO-53,">4.5M drives installed (MO-53) over about 15 years of Twitter-class products = about 300k/yr; guess 400k/yr now, company-wide."
+DRIVER.ELMO.IL,offers,,turnkey,simulated,synthetic,,Catalog and custom OEM drives; no assembly-only service.
+DRIVER.ELMO.IL,moq,,1,sourced,low,PM-27,Single units on sale.
+DRIVER.ELMO.IL,setup_usd,,0,simulated,synthetic,,Catalog drive.
+DRIVER.ELMO.IL,spec_class,,micro-servo-module,sourced,medium,EC-44,"Gold Twitter class: 18 g, 50 A / 100 V, EtherCAT/CANopen."
+DRIVER.COPLEY.CANTON,unit_price_usd,,430.38,sourced,low,EC-17,"Accelnet CANopen module 800-2005 (12-48 VDC, 10 A continuous) $430.38 at a non-authorised reseller (search snippet, undated). The module class is the closest Copley product to a robot joint board."
+DRIVER.COPLEY.CANTON,price_high_usd,,473.42,sourced,low,EC-17,Top of the listed range.
+DRIVER.COPLEY.CANTON,price_year,,2026,sourced,low,EC-17,Read Dec 2026; undated.
+DRIVER.COPLEY.CANTON,price_qty,,1,sourced,low,EC-17,
+DRIVER.COPLEY.CANTON,price_basis,,marketplace,sourced,low,EC-17,
+DRIVER.COPLEY.CANTON,price_terms,,unknown,sourced,low,EC-17,
+DRIVER.COPLEY.CANTON,lead_time_weeks,,10,simulated,synthetic,EC-51,US catalog drives; Kollmorgen express 6 weeks (EC-51). Guess 10.
+DRIVER.COPLEY.CANTON,capacity,,100000,simulated,synthetic,,Novanta precision-motion unit; guess 100k drives/yr.
+DRIVER.COPLEY.CANTON,offers,,turnkey,simulated,synthetic,,
+DRIVER.COPLEY.CANTON,moq,,1,sourced,low,EC-17,
+DRIVER.COPLEY.CANTON,setup_usd,,0,simulated,synthetic,,Catalog drive.
+DRIVER.COPLEY.CANTON,spec_class,,micro-servo-module,sourced,low,EC-17,"PCB-mount Accelnet module, 12-48 VDC."
+DRIVER.AMC.CAMARILLO,unit_price_usd,,350,simulated,synthetic,EC-17;EC-21,"No AMC price found (its pages show none). Anchors: Copley module $430 (EC-17), Kinco drive $202 (EC-21). AMC micro drives usually sell below Copley and Elmo. Guess $350 at qty 1."
+DRIVER.AMC.CAMARILLO,price_year,,2026,simulated,synthetic,,
+DRIVER.AMC.CAMARILLO,price_qty,,1,simulated,synthetic,,
+DRIVER.AMC.CAMARILLO,price_basis,,estimate,simulated,synthetic,,
+DRIVER.AMC.CAMARILLO,price_terms,,unknown,simulated,synthetic,,
+DRIVER.AMC.CAMARILLO,lead_time_weeks,,6,simulated,synthetic,EC-51,"US-made catalog drives; guess 6 weeks (Kollmorgen express 6, EC-51)."
+DRIVER.AMC.CAMARILLO,capacity,,100000,simulated,synthetic,,Guess 100k drives/yr.
+DRIVER.AMC.CAMARILLO,offers,,turnkey,simulated,synthetic,,
+DRIVER.AMC.CAMARILLO,moq,,1,simulated,synthetic,,
+DRIVER.AMC.CAMARILLO,setup_usd,,0,simulated,synthetic,,Catalog drive.
+DRIVER.AMC.CAMARILLO,spec_class,,micro-servo-module,simulated,synthetic,,AMC makes PCB-mount micro drives as well as panel drives; class assigned by Claude.
+DRIVER.SYNAPTICON.DE,unit_price_usd,,500,simulated,synthetic,EC-50;EC-17;PM-27,"Quote-only (catalog price list shows EUR 0.00 with RFQ, EC-50). Integro/Circulo integrated joint drives. Guess $500, between the Copley module ($430, EC-17) and Elmo Gold Solo Twitter ($1,628, PM-27), for an EU maker."
+DRIVER.SYNAPTICON.DE,price_year,,2026,simulated,synthetic,,
+DRIVER.SYNAPTICON.DE,price_qty,,1,simulated,synthetic,,
+DRIVER.SYNAPTICON.DE,price_basis,,estimate,simulated,synthetic,,
+DRIVER.SYNAPTICON.DE,price_terms,,unknown,simulated,synthetic,,
+DRIVER.SYNAPTICON.DE,lead_time_weeks,,12,simulated,synthetic,EC-51,Guess 12 weeks.
+DRIVER.SYNAPTICON.DE,capacity,,50000,simulated,synthetic,,Small company (maxon minority stake); guess 50k drives/yr.
+DRIVER.SYNAPTICON.DE,offers,,turnkey,simulated,synthetic,,
+DRIVER.SYNAPTICON.DE,moq,,10,simulated,synthetic,EC-50,RFQ-based sales; guess 10.
+DRIVER.SYNAPTICON.DE,setup_usd,,0,simulated,synthetic,,Catalog drive.
+DRIVER.SYNAPTICON.DE,spec_class,,micro-servo-module,sourced,low,EC-50,"Circulo: drive, two encoders, brake control and functional safety in a 72 mm hollow-shaft package."
+DRIVER.INOVANCE.SHENZHEN,price_qty,,1000,simulated,synthetic,MO-2,"CMBI's RMB 300 joint drive is a Chinese humanoid production-volume cost; quantity not stated. 1,000 assumed."
+DRIVER.INOVANCE.SHENZHEN,price_basis,,market,sourced,low,MO-2,Analyst market price level.
+DRIVER.INOVANCE.SHENZHEN,price_terms,,unknown,sourced,low,MO-2,
+DRIVER.INOVANCE.SHENZHEN,capacity,,3000000,simulated,synthetic,,"Large Chinese servo maker; guess drives/yr, company-wide (Inovance is China's largest)."
+DRIVER.INOVANCE.SHENZHEN,offers,,turnkey,simulated,synthetic,,
+DRIVER.INOVANCE.SHENZHEN,moq,,100,simulated,synthetic,,Guess 100 for a joint-drive OEM order. Catalog AC drives sell from 1.
+DRIVER.INOVANCE.SHENZHEN,setup_usd,,0,simulated,synthetic,,Catalog drive. A custom humanoid joint board would add NRE.
+DRIVER.INOVANCE.SHENZHEN,spec_class,,joint-board,simulated,synthetic,EC-18;EC-19,"Row price is a humanoid joint drive (CMBI). The catalog products are AC servo drives (Leadshine EL7 $199 list, EC-18; Inovance SV660 $370-390 Alibaba, EC-19): a different class."
+DRIVER.LEADSHINE.SHENZHEN,price_qty,,1000,simulated,synthetic,MO-2,"CMBI's RMB 300 joint drive is a Chinese humanoid production-volume cost; quantity not stated. 1,000 assumed."
+DRIVER.LEADSHINE.SHENZHEN,price_basis,,market,sourced,low,MO-2,Analyst market price level.
+DRIVER.LEADSHINE.SHENZHEN,price_terms,,unknown,sourced,low,MO-2,
+DRIVER.LEADSHINE.SHENZHEN,capacity,,1000000,simulated,synthetic,,"Large Chinese servo maker; guess drives/yr, company-wide (Inovance is China's largest)."
+DRIVER.LEADSHINE.SHENZHEN,offers,,turnkey,simulated,synthetic,,
+DRIVER.LEADSHINE.SHENZHEN,moq,,100,simulated,synthetic,,Guess 100 for a joint-drive OEM order. Catalog AC drives sell from 1.
+DRIVER.LEADSHINE.SHENZHEN,setup_usd,,0,simulated,synthetic,,Catalog drive. A custom humanoid joint board would add NRE.
+DRIVER.LEADSHINE.SHENZHEN,spec_class,,joint-board,simulated,synthetic,EC-18;EC-19,"Row price is a humanoid joint drive (CMBI). The catalog products are AC servo drives (Leadshine EL7 $199 list, EC-18; Inovance SV660 $370-390 Alibaba, EC-19): a different class."
+DRIVER.YASKAWA.JP,unit_price_usd,,495.21,sourced,low,EC-20,"Sigma-7 SGD7S-2R8A00A002 (200 V, 400 W) sale price at PLC-Direct (non-authorised; $654.74 list). Industrial AC servo class, not a joint board."
+DRIVER.YASKAWA.JP,price_low_usd,,300.08,sourced,low,EC-20,eBay new unit from a China seller.
+DRIVER.YASKAWA.JP,price_high_usd,,674.24,sourced,low,EC-20,PLC-Direct SGD7S-2R8AA0A.
+DRIVER.YASKAWA.JP,price_year,,2026,sourced,low,EC-20,Read Dec 2026; undated.
+DRIVER.YASKAWA.JP,price_qty,,1,sourced,low,EC-20,
+DRIVER.YASKAWA.JP,price_basis,,marketplace,sourced,low,EC-20,
+DRIVER.YASKAWA.JP,price_terms,,unknown,sourced,low,EC-20,
+DRIVER.YASKAWA.JP,lead_time_weeks,,8,simulated,synthetic,EC-51,Peer: Panasonic AC servo drive shows an 8-week factory lead time at Mouser (EC-51). Guess 8.
+DRIVER.YASKAWA.JP,capacity,,2000000,simulated,synthetic,,"Guess 2M servo drives/yr, company-wide."
+DRIVER.YASKAWA.JP,offers,,turnkey,simulated,synthetic,,
+DRIVER.YASKAWA.JP,moq,,1,sourced,low,EC-20,
+DRIVER.YASKAWA.JP,setup_usd,,0,simulated,synthetic,,Catalog drive.
+DRIVER.YASKAWA.JP,spec_class,,ac-servo-drive,sourced,low,EC-20,Sigma-7 SERVOPACK.
+DRIVER.DELTA.TW,unit_price_usd,,330,simulated,synthetic,EC-18;EC-19;EC-20,"ASDA-B3 400 W class; no price read. Anchors: Leadshine EL7 $199 (EC-18), Inovance SV660 $370-390 (EC-19), Yaskawa SGD7S $495 (EC-20). Delta sits between Chinese and Japanese brands; guess $330."
+DRIVER.DELTA.TW,price_year,,2026,simulated,synthetic,,
+DRIVER.DELTA.TW,price_qty,,1,simulated,synthetic,,
+DRIVER.DELTA.TW,price_basis,,estimate,simulated,synthetic,,
+DRIVER.DELTA.TW,price_terms,,unknown,simulated,synthetic,,
+DRIVER.DELTA.TW,lead_time_weeks,,8,simulated,synthetic,EC-51,Same peer as Yaskawa. Guess 8.
+DRIVER.DELTA.TW,capacity,,2000000,simulated,synthetic,,"Guess 2M servo drives/yr, company-wide."
+DRIVER.DELTA.TW,offers,,turnkey,simulated,synthetic,,
+DRIVER.DELTA.TW,moq,,1,simulated,synthetic,,
+DRIVER.DELTA.TW,setup_usd,,0,simulated,synthetic,,Catalog drive.
+DRIVER.DELTA.TW,spec_class,,ac-servo-drive,simulated,synthetic,,Delta ASDA series; class assigned by Claude.
+DRIVER.ORIENTAL-MOTOR.JP,price_qty,,1,sourced,high,PM-9,"Web catalog price, 1 unit."
+DRIVER.ORIENTAL-MOTOR.JP,price_basis,,list,sourced,high,PM-9,
+DRIVER.ORIENTAL-MOTOR.JP,price_terms,,unknown,sourced,high,PM-9,US web price; shipping not stated.
+DRIVER.ORIENTAL-MOTOR.JP,lead_time_weeks,,2,simulated,synthetic,,Catalog item stocked by Oriental Motor USA; guess 2 weeks.
+DRIVER.ORIENTAL-MOTOR.JP,capacity,,1000000,simulated,synthetic,,"Guess 1M drivers/yr, company-wide."
+DRIVER.ORIENTAL-MOTOR.JP,offers,,turnkey,simulated,synthetic,,
+DRIVER.ORIENTAL-MOTOR.JP,moq,,1,sourced,high,PM-9,
+DRIVER.ORIENTAL-MOTOR.JP,setup_usd,,0,simulated,synthetic,,Catalog drive.
+DRIVER.ORIENTAL-MOTOR.JP,spec_class,,dc-servo-drive,sourced,high,PM-9,BLVD-KRD 24-48 VDC brushless driver for AGV/AMR wheel motors.
+POWER-SEMI.NCE-POWER.WUXI,unit_price_usd,,0.2983,sourced,low,EC-11,"NCEP0178AK (100 V, 78 A, TO-252) at the 500 break (JLCPCB/LCSC snapshot, undated)."
+POWER-SEMI.NCE-POWER.WUXI,price_low_usd,,0.277,sourced,low,EC-11,"1,000 break."
+POWER-SEMI.NCE-POWER.WUXI,price_high_usd,,0.6057,sourced,low,EC-11,Single unit.
+POWER-SEMI.NCE-POWER.WUXI,price_year,,2026,sourced,low,EC-11,Undated snapshot read Dec 2026.
+POWER-SEMI.NCE-POWER.WUXI,price_qty,,500,sourced,low,EC-11,
+POWER-SEMI.NCE-POWER.WUXI,price_basis,,distributor,sourced,low,EC-11,
+POWER-SEMI.NCE-POWER.WUXI,price_terms,,unknown,sourced,low,EC-11,
+POWER-SEMI.NCE-POWER.WUXI,moq,,1,sourced,low,EC-11,
+POWER-SEMI.NCE-POWER.WUXI,setup_usd,,0,simulated,synthetic,,Catalog part.
+POWER-SEMI.NCE-POWER.WUXI,lead_time_weeks,,8,simulated,synthetic,EC-11,"LCSC showed 6,814 in stock. Guess 8 weeks for volume."
+POWER-SEMI.NCE-POWER.WUXI,capacity,,1000000000,simulated,synthetic,,Company-wide; guess 1B MOSFETs/yr.
+POWER-SEMI.NCE-POWER.WUXI,us_made,,no,sourced,low,EC-11,Chinese maker.
+POWER-SEMI.NCE-POWER.WUXI,spec_class,,si-mosfet-lv,sourced,low,EC-11,"100 V N-channel, 12 mOhm."
+CHIP.GIGADEVICE.BEIJING,unit_price_usd,,0.8358,sourced,medium,CH-6,"GD32F303RCT6 (120 MHz Cortex-M4, 256 KB flash, LQFP-64) at the 480 break, LCSC, read in the user's Chrome, 2 Dec 2026."
+CHIP.GIGADEVICE.BEIJING,price_low_usd,,0.6099,sourced,low,EC-12,960 break.
+CHIP.GIGADEVICE.BEIJING,price_high_usd,,1.1748,sourced,low,EC-12,Single unit. Another snapshot shows $1.58 at 1 and $1.01 at 960.
+CHIP.GIGADEVICE.BEIJING,price_year,,2026,sourced,low,EC-12,Undated snapshot read Dec 2026.
+CHIP.GIGADEVICE.BEIJING,price_qty,,480,sourced,low,EC-12,
+CHIP.GIGADEVICE.BEIJING,price_basis,,distributor,sourced,low,EC-12,
+CHIP.GIGADEVICE.BEIJING,price_terms,,unknown,sourced,low,EC-12,
+CHIP.GIGADEVICE.BEIJING,moq,,1,sourced,low,EC-12,
+CHIP.GIGADEVICE.BEIJING,setup_usd,,0,simulated,synthetic,,Catalog MCU.
+CHIP.GIGADEVICE.BEIJING,lead_time_weeks,,8,simulated,synthetic,EC-12,"26,287 in LCSC stock in one snapshot. Guess 8 weeks for volume."
+CHIP.GIGADEVICE.BEIJING,capacity,,500000000,simulated,synthetic,,Company-wide; guess 500M MCUs/yr.
+CHIP.GIGADEVICE.BEIJING,us_made,,no,sourced,low,EC-12,
+DRIVER.ODRIVE.SAN-FRANCISCO,unit_price_usd,,143,sourced,low,EC-15,ODrive S1 (48 V BLDC joint controller) at the 100 break on the ODrive store (search snippet). 300 boards would equip 10 humanoids.
+DRIVER.ODRIVE.SAN-FRANCISCO,price_low_usd,,139,sourced,low,EC-16,"1,000-unit price in an unofficial 2025 spreadsheet."
+DRIVER.ODRIVE.SAN-FRANCISCO,price_high_usd,,149,sourced,low,EC-15,Single unit.
+DRIVER.ODRIVE.SAN-FRANCISCO,price_year,,2026,sourced,low,EC-15,
+DRIVER.ODRIVE.SAN-FRANCISCO,price_qty,,100,sourced,low,EC-15,
+DRIVER.ODRIVE.SAN-FRANCISCO,price_basis,,list,sourced,low,EC-15,Maker web store.
+DRIVER.ODRIVE.SAN-FRANCISCO,price_terms,,unknown,sourced,low,EC-15,
+DRIVER.ODRIVE.SAN-FRANCISCO,moq,,1,sourced,low,EC-15,From 1; 40+ through an RFQ/order form; OEM pricing on request.
+DRIVER.ODRIVE.SAN-FRANCISCO,setup_usd,,0,simulated,synthetic,,Catalog board.
+DRIVER.ODRIVE.SAN-FRANCISCO,lead_time_weeks,,4,simulated,synthetic,EC-15,One store page shows the S1 sold out. Guess 4 weeks.
+DRIVER.ODRIVE.SAN-FRANCISCO,capacity,,50000,simulated,synthetic,,Small company; guess 50k boards/yr.
+DRIVER.ODRIVE.SAN-FRANCISCO,us_made,,no,simulated,synthetic,,US design company; board manufacturing location not confirmed. Assumed contract-built in Asia.
+DRIVER.ODRIVE.SAN-FRANCISCO,offers,,turnkey,simulated,synthetic,,
+DRIVER.ODRIVE.SAN-FRANCISCO,spec_class,,joint-board,sourced,medium,EC-46,"S1: 35 g, 66 x 50 mm."

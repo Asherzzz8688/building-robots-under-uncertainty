@@ -1,0 +1,744 @@
+{
+  "status": "optimal",
+  "method": "ef",
+  "objective": 5172097.769135152,
+  "first_cost": 5060888.830932676,
+  "recourse": 111208.93820247623,
+  "bound": 5126933.591857883,
+  "gap": 0.008732273491074792,
+  "seconds": 594.1180529594421,
+  "cuts": {},
+  "size": {
+    "vars": 103518,
+    "binaries": 2787,
+    "constraints": 201432,
+    "worlds": 50
+  },
+  "makers": [
+    {
+      "choice": "ACT-LIN.TUOPU.NINGBO|C",
+      "part": "ACT-LIN",
+      "site": "ACT-LIN.TUOPU.NINGBO",
+      "path": "C",
+      "q": 1400.0,
+      "tier": 1
+    },
+    {
+      "choice": "ACT-ROT.CUBEMARS.NANCHANG|T",
+      "part": "ACT-ROT",
+      "site": "ACT-ROT.CUBEMARS.NANCHANG",
+      "path": "T",
+      "q": 1400.0,
+      "tier": 0
+    },
+    {
+      "choice": "BATT-PACK.BAK.CN|T",
+      "part": "BATT-PACK",
+      "site": "BATT-PACK.BAK.CN",
+      "path": "T",
+      "q": 230.0,
+      "tier": 2
+    },
+    {
+      "choice": "BEARING.SUZHOU-BEARING.SUZHOU|T",
+      "part": "BEARING",
+      "site": "BEARING.SUZHOU-BEARING.SUZHOU",
+      "path": "T",
+      "q": 2800.0,
+      "tier": 3
+    },
+    {
+      "choice": "COMPUTE.ADVANTECH.TW|T",
+      "part": "COMPUTE",
+      "site": "COMPUTE.ADVANTECH.TW",
+      "path": "T",
+      "q": 100.0,
+      "tier": 2
+    },
+    {
+      "choice": "DRIVER.INOVANCE.SHENZHEN|T",
+      "part": "DRIVER",
+      "site": "DRIVER.INOVANCE.SHENZHEN",
+      "path": "T",
+      "q": 1400.0,
+      "tier": 0
+    },
+    {
+      "choice": "ENCODER.MOONS.SHANGHAI|T",
+      "part": "ENCODER",
+      "site": "ENCODER.MOONS.SHANGHAI",
+      "path": "T",
+      "q": 1400.0,
+      "tier": 0
+    },
+    {
+      "choice": "FRAME.OWN.BAY-AREA|C",
+      "part": "FRAME",
+      "site": "FRAME.OWN.BAY-AREA",
+      "path": "C",
+      "q": 2100.0,
+      "tier": 0
+    },
+    {
+      "choice": "FT-SENS.KUNWEI.CHANGZHOU|T",
+      "part": "FT-SENS",
+      "site": "FT-SENS.KUNWEI.CHANGZHOU",
+      "path": "T",
+      "q": 400.0,
+      "tier": 3
+    },
+    {
+      "choice": "HAND.HITBOT.SHENZHEN|T",
+      "part": "HAND",
+      "site": "HAND.HITBOT.SHENZHEN",
+      "path": "T",
+      "q": 200.0,
+      "tier": 0
+    },
+    {
+      "choice": "HARNESS.CLOOM.MEDLEY|T",
+      "part": "HARNESS",
+      "site": "HARNESS.CLOOM.MEDLEY",
+      "path": "T",
+      "q": 300.0,
+      "tier": 3
+    },
+    {
+      "choice": "HUM-ARM.OWN.BAY-AREA|C",
+      "part": "HUM-ARM",
+      "site": "HUM-ARM.OWN.BAY-AREA",
+      "path": "C",
+      "q": 200.0,
+      "tier": 0
+    },
+    {
+      "choice": "HUM-HEAD.OWN.BAY-AREA|C",
+      "part": "HUM-HEAD",
+      "site": "HUM-HEAD.OWN.BAY-AREA",
+      "path": "C",
+      "q": 100.0,
+      "tier": 0
+    },
+    {
+      "choice": "HUM-LEG.OWN.BAY-AREA|C",
+      "part": "HUM-LEG",
+      "site": "HUM-LEG.OWN.BAY-AREA",
+      "path": "C",
+      "q": 200.0,
+      "tier": 0
+    },
+    {
+      "choice": "HUM-TORSO.OWN.BAY-AREA|C",
+      "part": "HUM-TORSO",
+      "site": "HUM-TORSO.OWN.BAY-AREA",
+      "path": "C",
+      "q": 100.0,
+      "tier": 0
+    },
+    {
+      "choice": "MOTOR-FL.CUBEMARS.NANCHANG|T",
+      "part": "MOTOR-FL",
+      "site": "MOTOR-FL.CUBEMARS.NANCHANG",
+      "path": "T",
+      "q": 1400.0,
+      "tier": 0
+    },
+    {
+      "choice": "ROBOT-HUM.OWN.BAY-AREA|C",
+      "part": "ROBOT-HUM",
+      "site": "ROBOT-HUM.OWN.BAY-AREA",
+      "path": "C",
+      "q": 100.0,
+      "tier": 0
+    },
+    {
+      "choice": "SCREW-PR.SHUANGLIN.NINGBO|T",
+      "part": "SCREW-PR",
+      "site": "SCREW-PR.SHUANGLIN.NINGBO",
+      "path": "T",
+      "q": 1400.0,
+      "tier": 4
+    },
+    {
+      "choice": "SENSOR-HEAD.ORBBEC.SHUNDE|T",
+      "part": "SENSOR-HEAD",
+      "site": "SENSOR-HEAD.ORBBEC.SHUNDE",
+      "path": "T",
+      "q": 100.0,
+      "tier": 2
+    },
+    {
+      "choice": "STRUCT.RJC.SHENZHEN|T",
+      "part": "STRUCT",
+      "site": "STRUCT.RJC.SHENZHEN",
+      "path": "T",
+      "q": 2160.0,
+      "tier": 3
+    },
+    {
+      "choice": "TORQUE-SENS.KELI.NINGBO|T",
+      "part": "TORQUE-SENS",
+      "site": "TORQUE-SENS.KELI.NINGBO",
+      "path": "T",
+      "q": 1400.0,
+      "tier": 3
+    }
+  ],
+  "lanes": [
+    {
+      "option": "ACT-LIN.TUOPU.NINGBO|C>HUM-ARM.OWN.BAY-AREA|C:air",
+      "src": "ACT-LIN.TUOPU.NINGBO|C",
+      "dst": "HUM-ARM.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 800.0,
+      "entry": "ACT-LIN.TUOPU.NINGBO>OWN:air"
+    },
+    {
+      "option": "ACT-LIN.TUOPU.NINGBO|C>HUM-LEG.OWN.BAY-AREA|C:air",
+      "src": "ACT-LIN.TUOPU.NINGBO|C",
+      "dst": "HUM-LEG.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 600.0,
+      "entry": "ACT-LIN.TUOPU.NINGBO>OWN:air"
+    },
+    {
+      "option": "ACT-ROT.CUBEMARS.NANCHANG|T>HUM-ARM.OWN.BAY-AREA|C:ocean",
+      "src": "ACT-ROT.CUBEMARS.NANCHANG|T",
+      "dst": "HUM-ARM.OWN.BAY-AREA|C",
+      "mode": "ocean",
+      "x": 600.0,
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:ocean"
+    },
+    {
+      "option": "ACT-ROT.CUBEMARS.NANCHANG|T>HUM-LEG.OWN.BAY-AREA|C:ocean",
+      "src": "ACT-ROT.CUBEMARS.NANCHANG|T",
+      "dst": "HUM-LEG.OWN.BAY-AREA|C",
+      "mode": "ocean",
+      "x": 600.0,
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:ocean"
+    },
+    {
+      "option": "ACT-ROT.CUBEMARS.NANCHANG|T>HUM-TORSO.OWN.BAY-AREA|C:ocean",
+      "src": "ACT-ROT.CUBEMARS.NANCHANG|T",
+      "dst": "HUM-TORSO.OWN.BAY-AREA|C",
+      "mode": "ocean",
+      "x": 200.0,
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:ocean"
+    },
+    {
+      "option": "BATT-PACK.BAK.CN|T>HUM-TORSO.OWN.BAY-AREA|C:ocean",
+      "src": "BATT-PACK.BAK.CN|T",
+      "dst": "HUM-TORSO.OWN.BAY-AREA|C",
+      "mode": "ocean",
+      "x": 230.0,
+      "entry": "BATT-PACK.BAK.CN>OWN:ocean"
+    },
+    {
+      "option": "BEARING.SUZHOU-BEARING.SUZHOU|T>ACT-LIN.TUOPU.NINGBO|C:truck",
+      "src": "BEARING.SUZHOU-BEARING.SUZHOU|T",
+      "dst": "ACT-LIN.TUOPU.NINGBO|C",
+      "mode": "truck",
+      "x": 2800.0,
+      "entry": null
+    },
+    {
+      "option": "COMPUTE.ADVANTECH.TW|T>HUM-TORSO.OWN.BAY-AREA|C:air",
+      "src": "COMPUTE.ADVANTECH.TW|T",
+      "dst": "HUM-TORSO.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 100.0,
+      "entry": "COMPUTE.ADVANTECH.TW>OWN:air"
+    },
+    {
+      "option": "DRIVER.INOVANCE.SHENZHEN|T>ACT-LIN.TUOPU.NINGBO|C:truck",
+      "src": "DRIVER.INOVANCE.SHENZHEN|T",
+      "dst": "ACT-LIN.TUOPU.NINGBO|C",
+      "mode": "truck",
+      "x": 1400.0,
+      "entry": null
+    },
+    {
+      "option": "ENCODER.MOONS.SHANGHAI|T>ACT-LIN.TUOPU.NINGBO|C:truck",
+      "src": "ENCODER.MOONS.SHANGHAI|T",
+      "dst": "ACT-LIN.TUOPU.NINGBO|C",
+      "mode": "truck",
+      "x": 1400.0,
+      "entry": null
+    },
+    {
+      "option": "FRAME.OWN.BAY-AREA|C>HUM-ARM.OWN.BAY-AREA|C:internal",
+      "src": "FRAME.OWN.BAY-AREA|C",
+      "dst": "HUM-ARM.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 400.0,
+      "entry": null
+    },
+    {
+      "option": "FRAME.OWN.BAY-AREA|C>HUM-HEAD.OWN.BAY-AREA|C:internal",
+      "src": "FRAME.OWN.BAY-AREA|C",
+      "dst": "HUM-HEAD.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 100.0,
+      "entry": null
+    },
+    {
+      "option": "FRAME.OWN.BAY-AREA|C>HUM-LEG.OWN.BAY-AREA|C:internal",
+      "src": "FRAME.OWN.BAY-AREA|C",
+      "dst": "HUM-LEG.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 600.0,
+      "entry": null
+    },
+    {
+      "option": "FRAME.OWN.BAY-AREA|C>HUM-TORSO.OWN.BAY-AREA|C:internal",
+      "src": "FRAME.OWN.BAY-AREA|C",
+      "dst": "HUM-TORSO.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 1000.0,
+      "entry": null
+    },
+    {
+      "option": "FT-SENS.KUNWEI.CHANGZHOU|T>HUM-ARM.OWN.BAY-AREA|C:air",
+      "src": "FT-SENS.KUNWEI.CHANGZHOU|T",
+      "dst": "HUM-ARM.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 200.0,
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air"
+    },
+    {
+      "option": "FT-SENS.KUNWEI.CHANGZHOU|T>HUM-LEG.OWN.BAY-AREA|C:air",
+      "src": "FT-SENS.KUNWEI.CHANGZHOU|T",
+      "dst": "HUM-LEG.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 200.0,
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air"
+    },
+    {
+      "option": "HAND.HITBOT.SHENZHEN|T>ROBOT-HUM.OWN.BAY-AREA|C:air",
+      "src": "HAND.HITBOT.SHENZHEN|T",
+      "dst": "ROBOT-HUM.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 200.0,
+      "entry": "HAND.HITBOT.SHENZHEN>OWN:air"
+    },
+    {
+      "option": "HARNESS.CLOOM.MEDLEY|T>HUM-TORSO.OWN.BAY-AREA|C:truck",
+      "src": "HARNESS.CLOOM.MEDLEY|T",
+      "dst": "HUM-TORSO.OWN.BAY-AREA|C",
+      "mode": "truck",
+      "x": 300.0,
+      "entry": null
+    },
+    {
+      "option": "HUM-ARM.OWN.BAY-AREA|C>ROBOT-HUM.OWN.BAY-AREA|C:internal",
+      "src": "HUM-ARM.OWN.BAY-AREA|C",
+      "dst": "ROBOT-HUM.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 200.0,
+      "entry": null
+    },
+    {
+      "option": "HUM-HEAD.OWN.BAY-AREA|C>ROBOT-HUM.OWN.BAY-AREA|C:internal",
+      "src": "HUM-HEAD.OWN.BAY-AREA|C",
+      "dst": "ROBOT-HUM.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 100.0,
+      "entry": null
+    },
+    {
+      "option": "HUM-LEG.OWN.BAY-AREA|C>ROBOT-HUM.OWN.BAY-AREA|C:internal",
+      "src": "HUM-LEG.OWN.BAY-AREA|C",
+      "dst": "ROBOT-HUM.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 200.0,
+      "entry": null
+    },
+    {
+      "option": "HUM-TORSO.OWN.BAY-AREA|C>ROBOT-HUM.OWN.BAY-AREA|C:internal",
+      "src": "HUM-TORSO.OWN.BAY-AREA|C",
+      "dst": "ROBOT-HUM.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 100.0,
+      "entry": null
+    },
+    {
+      "option": "MOTOR-FL.CUBEMARS.NANCHANG|T>ACT-LIN.TUOPU.NINGBO|C:truck",
+      "src": "MOTOR-FL.CUBEMARS.NANCHANG|T",
+      "dst": "ACT-LIN.TUOPU.NINGBO|C",
+      "mode": "truck",
+      "x": 1400.0,
+      "entry": null
+    },
+    {
+      "option": "SCREW-PR.SHUANGLIN.NINGBO|T>ACT-LIN.TUOPU.NINGBO|C:truck",
+      "src": "SCREW-PR.SHUANGLIN.NINGBO|T",
+      "dst": "ACT-LIN.TUOPU.NINGBO|C",
+      "mode": "truck",
+      "x": 1400.0,
+      "entry": null
+    },
+    {
+      "option": "SENSOR-HEAD.ORBBEC.SHUNDE|T>HUM-HEAD.OWN.BAY-AREA|C:air",
+      "src": "SENSOR-HEAD.ORBBEC.SHUNDE|T",
+      "dst": "HUM-HEAD.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 100.0,
+      "entry": "SENSOR-HEAD.ORBBEC.SHUNDE>OWN:air"
+    },
+    {
+      "option": "STRUCT.RJC.SHENZHEN|T>FRAME.OWN.BAY-AREA|C:ocean",
+      "src": "STRUCT.RJC.SHENZHEN|T",
+      "dst": "FRAME.OWN.BAY-AREA|C",
+      "mode": "ocean",
+      "x": 2160.0,
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:ocean"
+    },
+    {
+      "option": "TORQUE-SENS.KELI.NINGBO|T>ACT-LIN.TUOPU.NINGBO|C:truck",
+      "src": "TORQUE-SENS.KELI.NINGBO|T",
+      "dst": "ACT-LIN.TUOPU.NINGBO|C",
+      "mode": "truck",
+      "x": 1400.0,
+      "entry": null
+    }
+  ],
+  "promises": [
+    {
+      "entry": "ACT-LIN.TUOPU.NINGBO>OWN:air",
+      "duty": "R232-CN",
+      "start_by_state": {
+        "W3": 210.0,
+        "W5": 180.0
+      }
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:ocean",
+      "duty": "EC-CN-FL",
+      "start_by_state": {
+        "W2": 112.0,
+        "W3": 112.0,
+        "W4": 112.0,
+        "W5": 112.0
+      }
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:ocean",
+      "duty": "R232-CN",
+      "start_by_state": {
+        "W3": 210.0,
+        "W5": 180.0
+      }
+    },
+    {
+      "entry": "BATT-PACK.BAK.CN>OWN:ocean",
+      "duty": "EC-CN-FL",
+      "start_by_state": {
+        "W2": 112.0,
+        "W3": 112.0,
+        "W4": 112.0,
+        "W5": 112.0
+      }
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "duty": "EC-CN-FL",
+      "start_by_state": {
+        "W2": 112.0,
+        "W3": 112.0,
+        "W4": 112.0,
+        "W5": 112.0
+      }
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "duty": "R232-CN",
+      "start_by_state": {
+        "W3": 210.0,
+        "W5": 180.0
+      }
+    },
+    {
+      "entry": "HAND.HITBOT.SHENZHEN>OWN:air",
+      "duty": "EC-CN-FL",
+      "start_by_state": {
+        "W2": 112.0,
+        "W3": 112.0,
+        "W4": 112.0,
+        "W5": 112.0
+      }
+    },
+    {
+      "entry": "HAND.HITBOT.SHENZHEN>OWN:air",
+      "duty": "R232-CN",
+      "start_by_state": {
+        "W3": 210.0,
+        "W5": 180.0
+      }
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:ocean",
+      "duty": "EC-CN-M",
+      "start_by_state": {
+        "W2": 112.0,
+        "W3": 112.0,
+        "W4": 112.0,
+        "W5": 112.0
+      }
+    }
+  ],
+  "bond": [
+    {
+      "entry": "ACT-LIN.TUOPU.NINGBO>OWN:air",
+      "state": "W0",
+      "usd": 7152.7389855026095
+    },
+    {
+      "entry": "ACT-LIN.TUOPU.NINGBO>OWN:air",
+      "state": "W1",
+      "usd": 7152.7389855026095
+    },
+    {
+      "entry": "ACT-LIN.TUOPU.NINGBO>OWN:air",
+      "state": "W2",
+      "usd": 7542.888384711842
+    },
+    {
+      "entry": "ACT-LIN.TUOPU.NINGBO>OWN:air",
+      "state": "W3",
+      "usd": 7542.888384711842
+    },
+    {
+      "entry": "ACT-LIN.TUOPU.NINGBO>OWN:air",
+      "state": "W4",
+      "usd": 8583.28678260313
+    },
+    {
+      "entry": "ACT-LIN.TUOPU.NINGBO>OWN:air",
+      "state": "W5",
+      "usd": 8583.28678260313
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:ocean",
+      "state": "W0",
+      "usd": 10548.39843749996
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:ocean",
+      "state": "W1",
+      "usd": 10548.39843749996
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:ocean",
+      "state": "W2",
+      "usd": 10548.39843749996
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:ocean",
+      "state": "W3",
+      "usd": 10548.398437499949
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:ocean",
+      "state": "W4",
+      "usd": 10548.398437499953
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:ocean",
+      "state": "W5",
+      "usd": 10548.398437499949
+    },
+    {
+      "entry": "BATT-PACK.BAK.CN>OWN:ocean",
+      "state": "W0",
+      "usd": 664.8912134303459
+    },
+    {
+      "entry": "BATT-PACK.BAK.CN>OWN:ocean",
+      "state": "W1",
+      "usd": 664.8912134303459
+    },
+    {
+      "entry": "BATT-PACK.BAK.CN>OWN:ocean",
+      "state": "W2",
+      "usd": 664.8912134303459
+    },
+    {
+      "entry": "BATT-PACK.BAK.CN>OWN:ocean",
+      "state": "W3",
+      "usd": 664.8912134303459
+    },
+    {
+      "entry": "BATT-PACK.BAK.CN>OWN:ocean",
+      "state": "W4",
+      "usd": 664.8912134303459
+    },
+    {
+      "entry": "BATT-PACK.BAK.CN>OWN:ocean",
+      "state": "W5",
+      "usd": 664.8912134303459
+    },
+    {
+      "entry": "COMPUTE.ADVANTECH.TW>OWN:air",
+      "state": "W0",
+      "usd": 6254.90127
+    },
+    {
+      "entry": "COMPUTE.ADVANTECH.TW>OWN:air",
+      "state": "W1",
+      "usd": 6254.90127
+    },
+    {
+      "entry": "COMPUTE.ADVANTECH.TW>OWN:air",
+      "state": "W2",
+      "usd": 6254.90127
+    },
+    {
+      "entry": "COMPUTE.ADVANTECH.TW>OWN:air",
+      "state": "W3",
+      "usd": 6254.90127
+    },
+    {
+      "entry": "COMPUTE.ADVANTECH.TW>OWN:air",
+      "state": "W4",
+      "usd": 6254.90127
+    },
+    {
+      "entry": "COMPUTE.ADVANTECH.TW>OWN:air",
+      "state": "W5",
+      "usd": 6254.90127
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W0",
+      "usd": 2957.0748139848415
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W1",
+      "usd": 2957.0748139848415
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W2",
+      "usd": 2957.0748139848415
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W3",
+      "usd": 2957.0748139848415
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W4",
+      "usd": 2957.0748139848415
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W5",
+      "usd": 2957.0748139848415
+    },
+    {
+      "entry": "HAND.HITBOT.SHENZHEN>OWN:air",
+      "state": "W0",
+      "usd": 866.25
+    },
+    {
+      "entry": "HAND.HITBOT.SHENZHEN>OWN:air",
+      "state": "W1",
+      "usd": 866.25
+    },
+    {
+      "entry": "HAND.HITBOT.SHENZHEN>OWN:air",
+      "state": "W2",
+      "usd": 866.25
+    },
+    {
+      "entry": "HAND.HITBOT.SHENZHEN>OWN:air",
+      "state": "W3",
+      "usd": 866.25
+    },
+    {
+      "entry": "HAND.HITBOT.SHENZHEN>OWN:air",
+      "state": "W4",
+      "usd": 866.25
+    },
+    {
+      "entry": "HAND.HITBOT.SHENZHEN>OWN:air",
+      "state": "W5",
+      "usd": 866.25
+    },
+    {
+      "entry": "SENSOR-HEAD.ORBBEC.SHUNDE>OWN:air",
+      "state": "W0",
+      "usd": 1675.3914374999997
+    },
+    {
+      "entry": "SENSOR-HEAD.ORBBEC.SHUNDE>OWN:air",
+      "state": "W1",
+      "usd": 1675.3914374999997
+    },
+    {
+      "entry": "SENSOR-HEAD.ORBBEC.SHUNDE>OWN:air",
+      "state": "W2",
+      "usd": 1766.7764249999998
+    },
+    {
+      "entry": "SENSOR-HEAD.ORBBEC.SHUNDE>OWN:air",
+      "state": "W3",
+      "usd": 1766.7764249999998
+    },
+    {
+      "entry": "SENSOR-HEAD.ORBBEC.SHUNDE>OWN:air",
+      "state": "W4",
+      "usd": 2010.4697249999997
+    },
+    {
+      "entry": "SENSOR-HEAD.ORBBEC.SHUNDE>OWN:air",
+      "state": "W5",
+      "usd": 2010.4697249999997
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:ocean",
+      "state": "W0",
+      "usd": 1995.5969999999986
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:ocean",
+      "state": "W1",
+      "usd": 1995.5969999999986
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:ocean",
+      "state": "W2",
+      "usd": 1995.5969999999984
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:ocean",
+      "state": "W3",
+      "usd": 1995.5969999999984
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:ocean",
+      "state": "W4",
+      "usd": 1995.5969999999984
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:ocean",
+      "state": "W5",
+      "usd": 1995.5969999999984
+    }
+  ],
+  "Z_by_state": {
+    "W0": 4985852.932566398,
+    "W1": 4985852.932566398,
+    "W2": 5050539.051847672,
+    "W3": 5050539.051847672,
+    "W4": 5223035.369931068,
+    "W5": 5223035.369931068
+  },
+  "labels": {
+    "new_duty": "simulated",
+    "expedite": "simulated",
+    "lateness": "simulated"
+  }
+}

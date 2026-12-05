@@ -1,0 +1,4 @@
+n,status,cost,per_robot,ready,changed
+1,optimal,158556,158556,201.5,ACT-LIN HARNESS SOC
+50,infeasible,,,,
+100,infeasible,,,,

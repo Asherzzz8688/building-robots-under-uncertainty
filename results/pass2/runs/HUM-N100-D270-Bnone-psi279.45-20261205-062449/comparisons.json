@@ -1,0 +1,38 @@
+{
+  "RP": 5172097.769135152,
+  "RP_out": 5210167.430852565,
+  "RP_out_half95": 11043.049446514846,
+  "EV": 4687455.257308984,
+  "EEV_in": 5874585.189895885,
+  "EEV_out": 5805860.558439039,
+  "VSS_out": 595693.1275864737,
+  "RP_in": 5132153.809180539,
+  "VSS_in": 742431.380715346,
+  "WS": 4997843.661849207,
+  "EVPI": 174254.10728594474,
+  "pass1": {
+    "status": "optimal",
+    "first_cost": 5304295.825897618,
+    "out_mean": 5436986.195381996,
+    "out_half95": 15039.658387727948,
+    "over_budget": {}
+  },
+  "robust": [
+    {
+      "gamma": 0,
+      "status": "optimal",
+      "first_cost": 5241115.727711704,
+      "out_mean": 5391251.394113209,
+      "why": null,
+      "why_text": null
+    },
+    {
+      "gamma": 1,
+      "status": "infeasible",
+      "first_cost": null,
+      "out_mean": null,
+      "why": "deadline",
+      "why_text": "the deadline: no plan reaches the robot by day 270 when 1 lane(s) or quote(s) go to their bad case"
+    }
+  ]
+}

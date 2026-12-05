@@ -1,0 +1,56 @@
+item,value,note
+one more robot ($),7533.05,"valid while the chosen makers and price tiers stay as chosen; reduced costs ignore timing and fixed charges, and are given for options into makers the plan uses; an unused consigned maker's inputs are counted at their reference values"
+one more COB-ARM into the robot ($),6498.08,"valid while the chosen makers and price tiers stay as chosen; reduced costs ignore timing and fixed charges, and are given for options into makers the plan uses; an unused consigned maker's inputs are counted at their reference values"
+one more COB-CTRL into the robot ($),296.927,"valid while the chosen makers and price tiers stay as chosen; reduced costs ignore timing and fixed charges, and are given for options into makers the plan uses; an unused consigned maker's inputs are counted at their reference values"
+one more COB-PENDANT into the robot ($),127.254,"valid while the chosen makers and price tiers stay as chosen; reduced costs ignore timing and fixed charges, and are given for options into makers the plan uses; an unused consigned maker's inputs are counted at their reference values"
+one more COB-WRIST into the robot ($),127.254,"valid while the chosen makers and price tiers stay as chosen; reduced costs ignore timing and fixed charges, and are given for options into makers the plan uses; an unused consigned maker's inputs are counted at their reference values"
+reduced cost: PCBA.PCBWAY.SHENZHEN|C>COMPUTE.AAEON.TW|C:air ($/unit),-54.1583,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.PCBWAY.SHENZHEN|C>COMPUTE.AAEON.TW|C:ocean ($/unit),-54.0785,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.JLCPCB.ZHUHAI|C>COMPUTE.AAEON.TW|C:air ($/unit),-52.1183,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.JLCPCB.ZHUHAI|C>COMPUTE.AAEON.TW|C:ocean ($/unit),-52.0385,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.KIMBALL.NANJING|C>COMPUTE.AAEON.TW|C:air ($/unit),-45.2683,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.LUXSHARE.CN|C>COMPUTE.AAEON.TW|C:air ($/unit),-45.2683,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.KIMBALL.NANJING|C>COMPUTE.AAEON.TW|C:ocean ($/unit),-45.1885,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.LUXSHARE.CN|C>COMPUTE.AAEON.TW|C:ocean ($/unit),-45.1885,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.BENCHMARK.TH|C>COMPUTE.AAEON.TW|C:air ($/unit),-44.01,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.KIMBALL.LAEM-CHABANG|C>COMPUTE.AAEON.TW|C:air ($/unit),-44.01,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.PCBCART.SAMUT-PRAKAN|C>COMPUTE.AAEON.TW|C:air ($/unit),-44.01,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.PCBCART.SAMUT-PRAKAN|C>COB-WRIST.OWN.BAY-AREA|C:air ($/unit),-44.01,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.PCBCART.SAMUT-PRAKAN|C>COB-CTRL.OWN.BAY-AREA|C:air ($/unit),-44.01,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.PCBCART.SAMUT-PRAKAN|C>COB-PENDANT.OWN.BAY-AREA|C:air ($/unit),-44.01,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.KIMBALL.REYNOSA|C>COB-WRIST.OWN.BAY-AREA|C:truck ($/unit),-43.9507,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.KIMBALL.REYNOSA|C>COB-CTRL.OWN.BAY-AREA|C:truck ($/unit),-43.9507,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.KIMBALL.REYNOSA|C>COB-PENDANT.OWN.BAY-AREA|C:truck ($/unit),-43.9507,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.BENCHMARK.TH|C>COMPUTE.AAEON.TW|C:ocean ($/unit),-43.8513,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.KIMBALL.LAEM-CHABANG|C>COMPUTE.AAEON.TW|C:ocean ($/unit),-43.8513,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.PCBCART.SAMUT-PRAKAN|C>COMPUTE.AAEON.TW|C:ocean ($/unit),-43.8513,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.KIMBALL.REYNOSA|C>COB-WRIST.OWN.BAY-AREA|C:rail ($/unit),-43.7837,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.KIMBALL.REYNOSA|C>COB-CTRL.OWN.BAY-AREA|C:rail ($/unit),-43.7837,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.KIMBALL.REYNOSA|C>COB-PENDANT.OWN.BAY-AREA|C:rail ($/unit),-43.7837,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.BENCHMARK.TH|C>COB-WRIST.OWN.BAY-AREA|C:air ($/unit),-43.1273,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.KIMBALL.LAEM-CHABANG|C>COB-WRIST.OWN.BAY-AREA|C:air ($/unit),-43.1273,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.BENCHMARK.TH|C>COB-CTRL.OWN.BAY-AREA|C:air ($/unit),-43.1273,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.KIMBALL.LAEM-CHABANG|C>COB-CTRL.OWN.BAY-AREA|C:air ($/unit),-43.1273,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.BENCHMARK.TH|C>COB-PENDANT.OWN.BAY-AREA|C:air ($/unit),-43.1273,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.KIMBALL.LAEM-CHABANG|C>COB-PENDANT.OWN.BAY-AREA|C:air ($/unit),-43.1273,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.BENCHMARK.TH|C>COB-WRIST.OWN.BAY-AREA|C:ocean ($/unit),-42.7828,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.KIMBALL.LAEM-CHABANG|C>COB-WRIST.OWN.BAY-AREA|C:ocean ($/unit),-42.7828,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.PCBCART.SAMUT-PRAKAN|C>COB-WRIST.OWN.BAY-AREA|C:ocean ($/unit),-42.7828,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.BENCHMARK.TH|C>COB-CTRL.OWN.BAY-AREA|C:ocean ($/unit),-42.7828,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.KIMBALL.LAEM-CHABANG|C>COB-CTRL.OWN.BAY-AREA|C:ocean ($/unit),-42.7828,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.PCBCART.SAMUT-PRAKAN|C>COB-CTRL.OWN.BAY-AREA|C:ocean ($/unit),-42.7828,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.BENCHMARK.TH|C>COB-PENDANT.OWN.BAY-AREA|C:ocean ($/unit),-42.7828,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.KIMBALL.LAEM-CHABANG|C>COB-PENDANT.OWN.BAY-AREA|C:ocean ($/unit),-42.7828,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.PCBCART.SAMUT-PRAKAN|C>COB-PENDANT.OWN.BAY-AREA|C:ocean ($/unit),-42.7828,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.PCBWAY.SHENZHEN|C>COB-WRIST.OWN.BAY-AREA|C:ocean ($/unit),-34.9199,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.PCBWAY.SHENZHEN|C>COB-CTRL.OWN.BAY-AREA|C:ocean ($/unit),-34.9199,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.PCBWAY.SHENZHEN|C>COB-PENDANT.OWN.BAY-AREA|C:ocean ($/unit),-34.9199,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.PCBWAY.SHENZHEN|C>COB-WRIST.OWN.BAY-AREA|C:air ($/unit),-34.8497,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.PCBWAY.SHENZHEN|C>COB-CTRL.OWN.BAY-AREA|C:air ($/unit),-34.8497,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.PCBWAY.SHENZHEN|C>COB-PENDANT.OWN.BAY-AREA|C:air ($/unit),-34.8497,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.KIMBALL.REYNOSA|C>COMPUTE.AAEON.TW|C:air ($/unit),-34.1889,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.KIMBALL.REYNOSA|C>COMPUTE.AAEON.TW|C:ocean ($/unit),-33.9915,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.JLCPCB.ZHUHAI|C>COB-WRIST.OWN.BAY-AREA|C:ocean ($/unit),-32.8799,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.JLCPCB.ZHUHAI|C>COB-CTRL.OWN.BAY-AREA|C:ocean ($/unit),-32.8799,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.JLCPCB.ZHUHAI|C>COB-PENDANT.OWN.BAY-AREA|C:ocean ($/unit),-32.8799,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.JLCPCB.ZHUHAI|C>COB-WRIST.OWN.BAY-AREA|C:air ($/unit),-32.8097,how much cheaper a unit on this unused option must get

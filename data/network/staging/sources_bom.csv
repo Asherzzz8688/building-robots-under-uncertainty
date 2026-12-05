@@ -1,0 +1,37 @@
+source_ref,title,publisher,url,date,file
+BO-S1,Humanoid Robot Bill of Materials: Where the ~$55K Actually Sits,GrabaRobot,https://www.grabarobot.com/blog/humanoid-robot-bill-of-materials-cost-2026/,24 Jul 2026,docs/research/network/bom.md
+BO-S2,Robot Actuator Market Statistics (2026),Cervo-tech,https://www.cervo-tech.com/blog/robot-actuator-market-statistics-2026.html,17 Jul 2026,docs/research/network/bom.md
+BO-S3,China packs a patent punch in the race to build humanoid robots,South China Morning Post,https://www.scmp.com/tech/article/3337151/china-packs-patent-punch-race-build-humanoid-robots,,docs/research/network/bom.md
+BO-S4,"Physical AI, part 2: Humanoid robots",Bank of America Institute,https://institute.bankofamerica.com/content/dam/transformation/physical-ai-part-2.pdf,12 Mar 2026,docs/research/network/bom.md
+BO-S5,What Does a Humanoid Robot Joint Cost? Inside the Actuator Bill of Materials,humanoid.guide,https://humanoid.guide/humanoid-joint-actuator-cost/,Aug 2026,docs/research/network/bom.md
+BO-S6,Where the Money Goes in a Humanoid Robot: Frameless Torque Motors Down 75%…,Nimotion,https://www.nimotion.com/news/detail/humanoid-robot-bom-cost-breakdown-2026,17 Sep 2026,docs/research/network/bom.md
+BO-S7,Humanoid Robot BOM Cost Breakdown 2026,China Robotics Insider,https://www.robotichina.com/humanoid-robot-bom-cost-breakdown.html,21 Sep 2026,docs/research/network/bom.md
+BO-S8,Humanoid Robot Actuator Cost & BOM Analysis,Core Matter,https://read.corematter.com/p/humanoid-robot-actuator-cost-bom-analysis,11 Sep 2026,docs/research/network/bom.md
+BO-S9,"In the Humanoid Robot Race, Japan's Edge Lies in the Joints",Xenospectrum,https://xenospectrum.com/en/humanoid-robot-bom-actuator-cost/,13 Sep 2026,docs/research/network/bom.md
+BO-S10,Linear vs rotary actuators: why Tesla bet on the roller screw,humanoid.guide,https://humanoid.guide/linear-vs-rotary-actuators-humanoid-joints/,Aug 2026,docs/research/network/bom.md
+BO-S11,"Actuators Part 4: Tesla, Figure, and Unitree's Supplier Wars",Machine Narratives,https://www.machinenarratives.com/p/tesla-figure-and-unitrees-supplier,2 Jun 2026,docs/research/network/bom.md
+BO-S12,"Elon Musk's Plan to Build One Million Robots: How Many Motors, Reducers, and Lead Screws Are Made in China?",36Kr / BT财经,https://eu.36kr.com/en/p/3780414717129481,24 Apr 2026,docs/research/network/bom.md
+BO-S13,Rare-Earth Magnets in Humanoid Joints,humanoid.guide,https://humanoid.guide/?p=18793,Aug 2026,docs/research/network/bom.md
+BO-S14,The next commodity battleground: humanoid robots,CRU Group,https://www.crugroup.com/en/communities/thought-leadership/2025/the-next-commodity-battleground-humanoid-robots/,16 Oct 2025,docs/research/network/bom.md
+BO-S15,"Unitree G1 teardown, Zhongyou Securities estimate",Edaily (via Daum),https://v.daum.net/v/20260729163938585,29 Jul 2026,docs/research/network/bom.md
+BO-S17,China's Unitree Will Dominate Global Robotics,SemiAnalysis,https://newsletter.semianalysis.com/p/chinas-unitree-will-dominate-global,8 Jun 2026,docs/research/network/bom.md
+BO-S18,H1 product page,Unitree,https://www.unitree.com/h1,Accessed 2 Dec 2026,docs/research/network/bom.md
+BO-S19,Humanoid Robot Batteries: Requirements and Cell Choices,BatteryDesign.net,https://www.batterydesign.net/?p=23344,16 Oct 2026,docs/research/network/bom.md
+BO-S20,F.03 Battery Development,Figure AI,https://www.figure.ai/news/f-03-battery-development,17 Jul 2025,docs/research/network/bom.md
+BO-S21,Jetson Thor blog,NVIDIA,https://blogs.nvidia.com/blog/jetson-thor-physical-ai-edge,25 Aug 2025,docs/research/network/bom.md
+BO-S23,Robot hand cost 2026,GrabaRobot,https://www.grabarobot.com/blog/robot-hand-cost-2026/,11 Aug 2026,docs/research/network/bom.md
+BO-S24,一台机器人70%成本都花在这儿了,ifeng Finance,https://finance.ifeng.com/c/8uXxX7LtdJL,6 Jul 2026,docs/research/network/bom.md
+BO-S25,Actuators & Motors: The Muscles of China's Robots,TechBuzz China,https://robotics.techbuzzchina.com/reports/actuators-motors.html,Dated 14 Mar 2026,docs/research/network/bom.md
+BO-S26,Humanoid actuator supplier landscape,humanoid.guide,https://humanoid.guide/humanoid-actuator-supplier-landscape/,Sep 2026,docs/research/network/bom.md
+BO-S27,"Industrial Robot Reducer Comparison: Harmonic, RV and Cycloidal (2026)",EVS Tech,https://www.evsint.com/industrial-robot-reducers-harmonic-cycloidal-rv-comparison-2026/,6 May 2026,docs/research/network/bom.md
+BO-S28,Beyond Competitive Benchmarking: A Systematic Approach to Cost Reduction in Robotics Manufacturing,ZaneRobotics,https://zanerobotics.substack.com/p/beyond-competitive-benchmarking-a,26 Dec 2025,docs/research/network/bom.md
+BO-S29,cobot joint module cost structure,Qianzhan Industry Research,https://www.qianzhan.com/analyst/detail/220/200511-73f62f29.html,12 May 2020,docs/research/network/bom.md
+BO-S30,Universal Robots UR5e specs,Wevolver,https://www.wevolver.com/specs/universal-robots-ur5e,Accessed 2 Dec 2026,docs/research/network/bom.md
+BO-S31,CRX-10iA,FANUC America,https://crx.fanucamerica.com/crx-10ia,Accessed 2 Dec 2026,docs/research/network/bom.md
+BO-S32,MiR250 specifications,Mobile Industrial Robots,https://mobile-industrial-robots.com/products/robots/mir250/specifications,Accessed 2 Dec 2026,docs/research/network/bom.md
+BO-S33,OTTO 100 V2.5 robot and manuals,OTTO by Rockwell,https://docs.ottomotors.com/en/127045-85489-otto-100-v2-5-robot-and-manuals.html,Accessed 2 Dec 2026,docs/research/network/bom.md
+BO-S34,OTTO 600 robot and manuals,OTTO by Rockwell,https://docs.ottomotors.com/en/127045-87307-otto-600-robot-and-manuals.html,Accessed 2 Dec 2026,docs/research/network/bom.md
+BO-S35,OTTO 1500 V2 robot and manuals,OTTO by Rockwell,https://docs.ottomotors.com/en/127045-85485-otto-1500-v2-robot-and-manuals.html,Accessed 2 Dec 2026,docs/research/network/bom.md
+BO-S36,Locus Origin,Locus Robotics,https://locusrobotics.com/platform/locus-origin/,Accessed 2 Dec 2026,docs/research/network/bom.md
+BO-S37,Locus Vector,Locus Robotics,https://locusrobotics.com/platform/locus-vector/,Accessed 2 Dec 2026,docs/research/network/bom.md
+BO-S38,UBTECH Walker S2 listing,RobotShop,https://www.robotshop.com/products/ubtech-walker-s2-industrial-humanoid-robot,Accessed 2 Dec 2026,docs/research/network/bom.md

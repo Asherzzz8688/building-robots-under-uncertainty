@@ -1,0 +1,4 @@
+n,status,cost,per_robot,ready,changed
+1,optimal,40657.6,40657.6,95.6,ACT-ROT HARNESS PCBA
+50,infeasible,,,,
+100,infeasible,,,,

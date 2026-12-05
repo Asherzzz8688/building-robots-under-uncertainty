@@ -1,0 +1,941 @@
+{
+  "status": "time_limit",
+  "method": "benders",
+  "objective": 6054173.533450754,
+  "first_cost": 4554161.271562455,
+  "recourse": 1500012.2618882987,
+  "bound": 4918138.486792968,
+  "gap": 0.1876449428449518,
+  "seconds": 301.35181416699197,
+  "cuts": {
+    "optimality": 10423,
+    "feasibility": 1402,
+    "path": 8601
+  },
+  "size": {
+    "vars": 18748,
+    "binaries": 2837,
+    "constraints": 33876
+  },
+  "makers": [
+    {
+      "choice": "ACT-LIN.SHUANGLIN.NINGBO|T",
+      "part": "ACT-LIN",
+      "site": "ACT-LIN.SHUANGLIN.NINGBO",
+      "path": "T",
+      "q": 1400.0,
+      "tier": 3
+    },
+    {
+      "choice": "ACT-ROT.CUBEMARS.NANCHANG|T",
+      "part": "ACT-ROT",
+      "site": "ACT-ROT.CUBEMARS.NANCHANG",
+      "path": "T",
+      "q": 1400.0,
+      "tier": 0
+    },
+    {
+      "choice": "BATT-PACK.EVE.HUIZHOU|T",
+      "part": "BATT-PACK",
+      "site": "BATT-PACK.EVE.HUIZHOU",
+      "path": "T",
+      "q": 230.0,
+      "tier": 2
+    },
+    {
+      "choice": "CAMERA.REALSENSE.CN|T",
+      "part": "CAMERA",
+      "site": "CAMERA.REALSENSE.CN",
+      "path": "T",
+      "q": 500.0,
+      "tier": 0
+    },
+    {
+      "choice": "CHIP.GIGADEVICE.BEIJING|T",
+      "part": "CHIP",
+      "site": "CHIP.GIGADEVICE.BEIJING",
+      "path": "T",
+      "q": 600.0,
+      "tier": 4
+    },
+    {
+      "choice": "COMPUTE.ADVANTECH.TW|C",
+      "part": "COMPUTE",
+      "site": "COMPUTE.ADVANTECH.TW",
+      "path": "C",
+      "q": 100.0,
+      "tier": 2
+    },
+    {
+      "choice": "FRAME.JABIL.ST-PETERSBURG|C",
+      "part": "FRAME",
+      "site": "FRAME.JABIL.ST-PETERSBURG",
+      "path": "C",
+      "q": 0.0034659963388808694,
+      "tier": 0
+    },
+    {
+      "choice": "FRAME.OWN.BAY-AREA|C",
+      "part": "FRAME",
+      "site": "FRAME.OWN.BAY-AREA",
+      "path": "C",
+      "q": 2099.996534003417,
+      "tier": 0
+    },
+    {
+      "choice": "FT-SENS.KUNWEI.CHANGZHOU|T",
+      "part": "FT-SENS",
+      "site": "FT-SENS.KUNWEI.CHANGZHOU",
+      "path": "T",
+      "q": 400.0,
+      "tier": 3
+    },
+    {
+      "choice": "HAND.HITBOT.SHENZHEN|T",
+      "part": "HAND",
+      "site": "HAND.HITBOT.SHENZHEN",
+      "path": "T",
+      "q": 200.0,
+      "tier": 0
+    },
+    {
+      "choice": "HARNESS.CLOOM.MEDLEY|T",
+      "part": "HARNESS",
+      "site": "HARNESS.CLOOM.MEDLEY",
+      "path": "T",
+      "q": 300.0,
+      "tier": 3
+    },
+    {
+      "choice": "HUM-ARM.OWN.BAY-AREA|C",
+      "part": "HUM-ARM",
+      "site": "HUM-ARM.OWN.BAY-AREA",
+      "path": "C",
+      "q": 200.0,
+      "tier": 0
+    },
+    {
+      "choice": "HUM-HEAD.OWN.BAY-AREA|C",
+      "part": "HUM-HEAD",
+      "site": "HUM-HEAD.OWN.BAY-AREA",
+      "path": "C",
+      "q": 100.0,
+      "tier": 0
+    },
+    {
+      "choice": "HUM-LEG.OWN.BAY-AREA|C",
+      "part": "HUM-LEG",
+      "site": "HUM-LEG.OWN.BAY-AREA",
+      "path": "C",
+      "q": 200.0,
+      "tier": 0
+    },
+    {
+      "choice": "HUM-TORSO.OWN.BAY-AREA|C",
+      "part": "HUM-TORSO",
+      "site": "HUM-TORSO.OWN.BAY-AREA",
+      "path": "C",
+      "q": 100.0,
+      "tier": 0
+    },
+    {
+      "choice": "IMU.TDK-INVENSENSE.SAN-JOSE|T",
+      "part": "IMU",
+      "site": "IMU.TDK-INVENSENSE.SAN-JOSE",
+      "path": "T",
+      "q": 100.0,
+      "tier": 1
+    },
+    {
+      "choice": "PCBA.PCBWAY.SHENZHEN|C",
+      "part": "PCBA",
+      "site": "PCBA.PCBWAY.SHENZHEN",
+      "path": "C",
+      "q": 200.0,
+      "tier": 0
+    },
+    {
+      "choice": "POWER-SEMI.NCE-POWER.WUXI|T",
+      "part": "POWER-SEMI",
+      "site": "POWER-SEMI.NCE-POWER.WUXI",
+      "path": "T",
+      "q": 400.0,
+      "tier": 3
+    },
+    {
+      "choice": "ROBOT-HUM.OWN.BAY-AREA|C",
+      "part": "ROBOT-HUM",
+      "site": "ROBOT-HUM.OWN.BAY-AREA",
+      "path": "C",
+      "q": 100.0,
+      "tier": 0
+    },
+    {
+      "choice": "SENSOR-HEAD.ORBBEC.BAC-NINH|C",
+      "part": "SENSOR-HEAD",
+      "site": "SENSOR-HEAD.ORBBEC.BAC-NINH",
+      "path": "C",
+      "q": 100.0,
+      "tier": 2
+    },
+    {
+      "choice": "SOC.NVIDIA.CN|T",
+      "part": "SOC",
+      "site": "SOC.NVIDIA.CN",
+      "path": "T",
+      "q": 100.0,
+      "tier": 0
+    },
+    {
+      "choice": "STRUCT.FICTIV.SAN-FRANCISCO|T",
+      "part": "STRUCT",
+      "site": "STRUCT.FICTIV.SAN-FRANCISCO",
+      "path": "T",
+      "q": 0.0001652603868917551,
+      "tier": 1
+    },
+    {
+      "choice": "STRUCT.MINTH.CN|T",
+      "part": "STRUCT",
+      "site": "STRUCT.MINTH.CN",
+      "path": "T",
+      "q": 0.001090515889000763,
+      "tier": 1
+    },
+    {
+      "choice": "STRUCT.NEMAK.AUGUSTA|T",
+      "part": "STRUCT",
+      "site": "STRUCT.NEMAK.AUGUSTA",
+      "path": "T",
+      "q": 0.004573981043495801,
+      "tier": 1
+    },
+    {
+      "choice": "STRUCT.RJC.SHENZHEN|T",
+      "part": "STRUCT",
+      "site": "STRUCT.RJC.SHENZHEN",
+      "path": "T",
+      "q": 2159.992913062395,
+      "tier": 3
+    }
+  ],
+  "lanes": [
+    {
+      "option": "ACT-LIN.SHUANGLIN.NINGBO|T>HUM-ARM.OWN.BAY-AREA|C:ocean",
+      "src": "ACT-LIN.SHUANGLIN.NINGBO|T",
+      "dst": "HUM-ARM.OWN.BAY-AREA|C",
+      "mode": "ocean",
+      "x": 800.0,
+      "entry": "ACT-LIN.SHUANGLIN.NINGBO>OWN:ocean"
+    },
+    {
+      "option": "ACT-LIN.SHUANGLIN.NINGBO|T>HUM-LEG.OWN.BAY-AREA|C:ocean",
+      "src": "ACT-LIN.SHUANGLIN.NINGBO|T",
+      "dst": "HUM-LEG.OWN.BAY-AREA|C",
+      "mode": "ocean",
+      "x": 600.0,
+      "entry": "ACT-LIN.SHUANGLIN.NINGBO>OWN:ocean"
+    },
+    {
+      "option": "ACT-ROT.CUBEMARS.NANCHANG|T>HUM-ARM.OWN.BAY-AREA|C:ocean",
+      "src": "ACT-ROT.CUBEMARS.NANCHANG|T",
+      "dst": "HUM-ARM.OWN.BAY-AREA|C",
+      "mode": "ocean",
+      "x": 600.0,
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:ocean"
+    },
+    {
+      "option": "ACT-ROT.CUBEMARS.NANCHANG|T>HUM-LEG.OWN.BAY-AREA|C:ocean",
+      "src": "ACT-ROT.CUBEMARS.NANCHANG|T",
+      "dst": "HUM-LEG.OWN.BAY-AREA|C",
+      "mode": "ocean",
+      "x": 600.0,
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:ocean"
+    },
+    {
+      "option": "ACT-ROT.CUBEMARS.NANCHANG|T>HUM-TORSO.OWN.BAY-AREA|C:ocean",
+      "src": "ACT-ROT.CUBEMARS.NANCHANG|T",
+      "dst": "HUM-TORSO.OWN.BAY-AREA|C",
+      "mode": "ocean",
+      "x": 200.0,
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:ocean"
+    },
+    {
+      "option": "BATT-PACK.EVE.HUIZHOU|T>HUM-TORSO.OWN.BAY-AREA|C:ocean",
+      "src": "BATT-PACK.EVE.HUIZHOU|T",
+      "dst": "HUM-TORSO.OWN.BAY-AREA|C",
+      "mode": "ocean",
+      "x": 230.0,
+      "entry": "BATT-PACK.EVE.HUIZHOU>OWN:ocean"
+    },
+    {
+      "option": "CAMERA.REALSENSE.CN|T>SENSOR-HEAD.ORBBEC.BAC-NINH|C:truck",
+      "src": "CAMERA.REALSENSE.CN|T",
+      "dst": "SENSOR-HEAD.ORBBEC.BAC-NINH|C",
+      "mode": "truck",
+      "x": 500.0,
+      "entry": null
+    },
+    {
+      "option": "CHIP.GIGADEVICE.BEIJING|T>PCBA.PCBWAY.SHENZHEN|C:truck",
+      "src": "CHIP.GIGADEVICE.BEIJING|T",
+      "dst": "PCBA.PCBWAY.SHENZHEN|C",
+      "mode": "truck",
+      "x": 600.0,
+      "entry": null
+    },
+    {
+      "option": "COMPUTE.ADVANTECH.TW|C>HUM-TORSO.OWN.BAY-AREA|C:ocean",
+      "src": "COMPUTE.ADVANTECH.TW|C",
+      "dst": "HUM-TORSO.OWN.BAY-AREA|C",
+      "mode": "ocean",
+      "x": 100.0,
+      "entry": "COMPUTE.ADVANTECH.TW>OWN:ocean"
+    },
+    {
+      "option": "FRAME.JABIL.ST-PETERSBURG|C>HUM-ARM.OWN.BAY-AREA|C:truck",
+      "src": "FRAME.JABIL.ST-PETERSBURG|C",
+      "dst": "HUM-ARM.OWN.BAY-AREA|C",
+      "mode": "truck",
+      "x": 0.0006601900238285635,
+      "entry": null
+    },
+    {
+      "option": "FRAME.JABIL.ST-PETERSBURG|C>HUM-HEAD.OWN.BAY-AREA|C:truck",
+      "src": "FRAME.JABIL.ST-PETERSBURG|C",
+      "dst": "HUM-HEAD.OWN.BAY-AREA|C",
+      "mode": "truck",
+      "x": 0.00016504695555674695,
+      "entry": null
+    },
+    {
+      "option": "FRAME.JABIL.ST-PETERSBURG|C>HUM-LEG.OWN.BAY-AREA|C:truck",
+      "src": "FRAME.JABIL.ST-PETERSBURG|C",
+      "dst": "HUM-LEG.OWN.BAY-AREA|C",
+      "mode": "truck",
+      "x": 0.0009902846687134758,
+      "entry": null
+    },
+    {
+      "option": "FRAME.JABIL.ST-PETERSBURG|C>HUM-TORSO.OWN.BAY-AREA|C:truck",
+      "src": "FRAME.JABIL.ST-PETERSBURG|C",
+      "dst": "HUM-TORSO.OWN.BAY-AREA|C",
+      "mode": "truck",
+      "x": 0.0016504746913007238,
+      "entry": null
+    },
+    {
+      "option": "FRAME.OWN.BAY-AREA|C>HUM-ARM.OWN.BAY-AREA|C:internal",
+      "src": "FRAME.OWN.BAY-AREA|C",
+      "dst": "HUM-ARM.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 399.9993398099765,
+      "entry": null
+    },
+    {
+      "option": "FRAME.OWN.BAY-AREA|C>HUM-HEAD.OWN.BAY-AREA|C:internal",
+      "src": "FRAME.OWN.BAY-AREA|C",
+      "dst": "HUM-HEAD.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 99.99983495280001,
+      "entry": null
+    },
+    {
+      "option": "FRAME.OWN.BAY-AREA|C>HUM-LEG.OWN.BAY-AREA|C:internal",
+      "src": "FRAME.OWN.BAY-AREA|C",
+      "dst": "HUM-LEG.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 599.9990097153318,
+      "entry": null
+    },
+    {
+      "option": "FRAME.OWN.BAY-AREA|C>HUM-TORSO.OWN.BAY-AREA|C:internal",
+      "src": "FRAME.OWN.BAY-AREA|C",
+      "dst": "HUM-TORSO.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 999.9983495253086,
+      "entry": null
+    },
+    {
+      "option": "FT-SENS.KUNWEI.CHANGZHOU|T>HUM-ARM.OWN.BAY-AREA|C:air",
+      "src": "FT-SENS.KUNWEI.CHANGZHOU|T",
+      "dst": "HUM-ARM.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 200.0,
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air"
+    },
+    {
+      "option": "FT-SENS.KUNWEI.CHANGZHOU|T>HUM-LEG.OWN.BAY-AREA|C:air",
+      "src": "FT-SENS.KUNWEI.CHANGZHOU|T",
+      "dst": "HUM-LEG.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 200.0,
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air"
+    },
+    {
+      "option": "HAND.HITBOT.SHENZHEN|T>ROBOT-HUM.OWN.BAY-AREA|C:air",
+      "src": "HAND.HITBOT.SHENZHEN|T",
+      "dst": "ROBOT-HUM.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 200.0,
+      "entry": "HAND.HITBOT.SHENZHEN>OWN:air"
+    },
+    {
+      "option": "HARNESS.CLOOM.MEDLEY|T>HUM-TORSO.OWN.BAY-AREA|C:truck",
+      "src": "HARNESS.CLOOM.MEDLEY|T",
+      "dst": "HUM-TORSO.OWN.BAY-AREA|C",
+      "mode": "truck",
+      "x": 300.0,
+      "entry": null
+    },
+    {
+      "option": "HUM-ARM.OWN.BAY-AREA|C>ROBOT-HUM.OWN.BAY-AREA|C:internal",
+      "src": "HUM-ARM.OWN.BAY-AREA|C",
+      "dst": "ROBOT-HUM.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 200.0,
+      "entry": null
+    },
+    {
+      "option": "HUM-HEAD.OWN.BAY-AREA|C>ROBOT-HUM.OWN.BAY-AREA|C:internal",
+      "src": "HUM-HEAD.OWN.BAY-AREA|C",
+      "dst": "ROBOT-HUM.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 100.0,
+      "entry": null
+    },
+    {
+      "option": "HUM-LEG.OWN.BAY-AREA|C>ROBOT-HUM.OWN.BAY-AREA|C:internal",
+      "src": "HUM-LEG.OWN.BAY-AREA|C",
+      "dst": "ROBOT-HUM.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 200.0,
+      "entry": null
+    },
+    {
+      "option": "HUM-TORSO.OWN.BAY-AREA|C>ROBOT-HUM.OWN.BAY-AREA|C:internal",
+      "src": "HUM-TORSO.OWN.BAY-AREA|C",
+      "dst": "ROBOT-HUM.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 100.0,
+      "entry": null
+    },
+    {
+      "option": "IMU.TDK-INVENSENSE.SAN-JOSE|T>SENSOR-HEAD.ORBBEC.BAC-NINH|C:ocean",
+      "src": "IMU.TDK-INVENSENSE.SAN-JOSE|T",
+      "dst": "SENSOR-HEAD.ORBBEC.BAC-NINH|C",
+      "mode": "ocean",
+      "x": 100.0,
+      "entry": null
+    },
+    {
+      "option": "PCBA.PCBWAY.SHENZHEN|C>COMPUTE.ADVANTECH.TW|C:air",
+      "src": "PCBA.PCBWAY.SHENZHEN|C",
+      "dst": "COMPUTE.ADVANTECH.TW|C",
+      "mode": "air",
+      "x": 100.0,
+      "entry": null
+    },
+    {
+      "option": "PCBA.PCBWAY.SHENZHEN|C>SENSOR-HEAD.ORBBEC.BAC-NINH|C:truck",
+      "src": "PCBA.PCBWAY.SHENZHEN|C",
+      "dst": "SENSOR-HEAD.ORBBEC.BAC-NINH|C",
+      "mode": "truck",
+      "x": 100.0,
+      "entry": null
+    },
+    {
+      "option": "POWER-SEMI.NCE-POWER.WUXI|T>PCBA.PCBWAY.SHENZHEN|C:truck",
+      "src": "POWER-SEMI.NCE-POWER.WUXI|T",
+      "dst": "PCBA.PCBWAY.SHENZHEN|C",
+      "mode": "truck",
+      "x": 400.0,
+      "entry": null
+    },
+    {
+      "option": "SENSOR-HEAD.ORBBEC.BAC-NINH|C>HUM-HEAD.OWN.BAY-AREA|C:air",
+      "src": "SENSOR-HEAD.ORBBEC.BAC-NINH|C",
+      "dst": "HUM-HEAD.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 100.0,
+      "entry": "SENSOR-HEAD.ORBBEC.BAC-NINH>OWN:air"
+    },
+    {
+      "option": "SOC.NVIDIA.CN|T>COMPUTE.ADVANTECH.TW|C:air",
+      "src": "SOC.NVIDIA.CN|T",
+      "dst": "COMPUTE.ADVANTECH.TW|C",
+      "mode": "air",
+      "x": 100.0,
+      "entry": null
+    },
+    {
+      "option": "STRUCT.FICTIV.SAN-FRANCISCO|T>FRAME.OWN.BAY-AREA|C:truck",
+      "src": "STRUCT.FICTIV.SAN-FRANCISCO|T",
+      "dst": "FRAME.OWN.BAY-AREA|C",
+      "mode": "truck",
+      "x": 0.0001652603868917551,
+      "entry": null
+    },
+    {
+      "option": "STRUCT.MINTH.CN|T>FRAME.JABIL.ST-PETERSBURG|C:ocean",
+      "src": "STRUCT.MINTH.CN|T",
+      "dst": "FRAME.JABIL.ST-PETERSBURG|C",
+      "mode": "ocean",
+      "x": 0.001090515889000763,
+      "entry": "STRUCT.MINTH.CN>FRAME.JABIL.ST-PETERSBURG:ocean"
+    },
+    {
+      "option": "STRUCT.NEMAK.AUGUSTA|T>FRAME.OWN.BAY-AREA|C:truck",
+      "src": "STRUCT.NEMAK.AUGUSTA|T",
+      "dst": "FRAME.OWN.BAY-AREA|C",
+      "mode": "truck",
+      "x": 0.004573981043495801,
+      "entry": null
+    },
+    {
+      "option": "STRUCT.RJC.SHENZHEN|T>FRAME.JABIL.ST-PETERSBURG|C:ocean",
+      "src": "STRUCT.RJC.SHENZHEN|T",
+      "dst": "FRAME.JABIL.ST-PETERSBURG|C",
+      "mode": "ocean",
+      "x": 0.0023754804498801064,
+      "entry": "STRUCT.RJC.SHENZHEN>FRAME.JABIL.ST-PETERSBURG:ocean"
+    },
+    {
+      "option": "STRUCT.RJC.SHENZHEN|T>FRAME.OWN.BAY-AREA|C:air",
+      "src": "STRUCT.RJC.SHENZHEN|T",
+      "dst": "FRAME.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 0.004300954550456579,
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:air"
+    },
+    {
+      "option": "STRUCT.RJC.SHENZHEN|T>FRAME.OWN.BAY-AREA|C:ocean",
+      "src": "STRUCT.RJC.SHENZHEN|T",
+      "dst": "FRAME.OWN.BAY-AREA|C",
+      "mode": "ocean",
+      "x": 2159.9862366273946,
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:ocean"
+    }
+  ],
+  "promises": [
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:ocean",
+      "duty": "EC-CN-FL",
+      "start_by_state": {
+        "W2": 112.0,
+        "W3": 112.0,
+        "W4": 112.0,
+        "W5": 112.0
+      }
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:ocean",
+      "duty": "R232-CN",
+      "start_by_state": {
+        "W3": 210.0,
+        "W5": 180.0
+      }
+    },
+    {
+      "entry": "BATT-PACK.EVE.HUIZHOU>OWN:ocean",
+      "duty": "EC-CN-FL",
+      "start_by_state": {
+        "W2": 112.0,
+        "W3": 112.0,
+        "W4": 112.0,
+        "W5": 112.0
+      }
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "duty": "EC-CN-FL",
+      "start_by_state": {
+        "W2": 112.0,
+        "W3": 112.0,
+        "W4": 112.0,
+        "W5": 112.0
+      }
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "duty": "R232-CN",
+      "start_by_state": {
+        "W3": 210.0,
+        "W5": 180.0
+      }
+    },
+    {
+      "entry": "HAND.HITBOT.SHENZHEN>OWN:air",
+      "duty": "EC-CN-FL",
+      "start_by_state": {
+        "W2": 112.0,
+        "W3": 112.0,
+        "W4": 112.0,
+        "W5": 112.0
+      }
+    },
+    {
+      "entry": "HAND.HITBOT.SHENZHEN>OWN:air",
+      "duty": "R232-CN",
+      "start_by_state": {
+        "W3": 210.0,
+        "W5": 180.0
+      }
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:ocean",
+      "duty": "EC-CN-M",
+      "start_by_state": {
+        "W2": 112.0,
+        "W3": 112.0,
+        "W4": 112.0,
+        "W5": 112.0
+      }
+    }
+  ],
+  "bond": [
+    {
+      "entry": "ACT-LIN.SHUANGLIN.NINGBO>OWN:ocean",
+      "state": "W0",
+      "usd": 7152.738985502866
+    },
+    {
+      "entry": "ACT-LIN.SHUANGLIN.NINGBO>OWN:ocean",
+      "state": "W1",
+      "usd": 7152.738985502866
+    },
+    {
+      "entry": "ACT-LIN.SHUANGLIN.NINGBO>OWN:ocean",
+      "state": "W2",
+      "usd": 7542.888384712113
+    },
+    {
+      "entry": "ACT-LIN.SHUANGLIN.NINGBO>OWN:ocean",
+      "state": "W3",
+      "usd": 8843.386382076267
+    },
+    {
+      "entry": "ACT-LIN.SHUANGLIN.NINGBO>OWN:ocean",
+      "state": "W4",
+      "usd": 8583.28678260344
+    },
+    {
+      "entry": "ACT-LIN.SHUANGLIN.NINGBO>OWN:ocean",
+      "state": "W5",
+      "usd": 11184.282777331748
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:ocean",
+      "state": "W0",
+      "usd": 10548.398437490421
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:ocean",
+      "state": "W1",
+      "usd": 10548.398437490421
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:ocean",
+      "state": "W2",
+      "usd": 10548.398437490421
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:ocean",
+      "state": "W3",
+      "usd": 10548.398437490421
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:ocean",
+      "state": "W4",
+      "usd": 10548.398437490421
+    },
+    {
+      "entry": "ACT-ROT.CUBEMARS.NANCHANG>OWN:ocean",
+      "state": "W5",
+      "usd": 10548.398437490421
+    },
+    {
+      "entry": "BATT-PACK.EVE.HUIZHOU>OWN:ocean",
+      "state": "W0",
+      "usd": 664.891213430332
+    },
+    {
+      "entry": "BATT-PACK.EVE.HUIZHOU>OWN:ocean",
+      "state": "W1",
+      "usd": 664.891213430332
+    },
+    {
+      "entry": "BATT-PACK.EVE.HUIZHOU>OWN:ocean",
+      "state": "W2",
+      "usd": 664.891213430332
+    },
+    {
+      "entry": "BATT-PACK.EVE.HUIZHOU>OWN:ocean",
+      "state": "W3",
+      "usd": 664.891213430332
+    },
+    {
+      "entry": "BATT-PACK.EVE.HUIZHOU>OWN:ocean",
+      "state": "W4",
+      "usd": 664.891213430332
+    },
+    {
+      "entry": "BATT-PACK.EVE.HUIZHOU>OWN:ocean",
+      "state": "W5",
+      "usd": 664.891213430332
+    },
+    {
+      "entry": "COMPUTE.ADVANTECH.TW>OWN:ocean",
+      "state": "W0",
+      "usd": 6254.90127
+    },
+    {
+      "entry": "COMPUTE.ADVANTECH.TW>OWN:ocean",
+      "state": "W1",
+      "usd": 6254.90127
+    },
+    {
+      "entry": "COMPUTE.ADVANTECH.TW>OWN:ocean",
+      "state": "W2",
+      "usd": 6254.90127
+    },
+    {
+      "entry": "COMPUTE.ADVANTECH.TW>OWN:ocean",
+      "state": "W3",
+      "usd": 6254.90127
+    },
+    {
+      "entry": "COMPUTE.ADVANTECH.TW>OWN:ocean",
+      "state": "W4",
+      "usd": 6254.90127
+    },
+    {
+      "entry": "COMPUTE.ADVANTECH.TW>OWN:ocean",
+      "state": "W5",
+      "usd": 6254.90127
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W0",
+      "usd": 2957.0748139848415
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W1",
+      "usd": 2957.0748139848415
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W2",
+      "usd": 2957.0748139848415
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W3",
+      "usd": 2957.0748139848415
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W4",
+      "usd": 2957.0748139848415
+    },
+    {
+      "entry": "FT-SENS.KUNWEI.CHANGZHOU>OWN:air",
+      "state": "W5",
+      "usd": 2957.0748139848415
+    },
+    {
+      "entry": "HAND.HITBOT.SHENZHEN>OWN:air",
+      "state": "W0",
+      "usd": 866.25
+    },
+    {
+      "entry": "HAND.HITBOT.SHENZHEN>OWN:air",
+      "state": "W1",
+      "usd": 866.25
+    },
+    {
+      "entry": "HAND.HITBOT.SHENZHEN>OWN:air",
+      "state": "W2",
+      "usd": 866.25
+    },
+    {
+      "entry": "HAND.HITBOT.SHENZHEN>OWN:air",
+      "state": "W3",
+      "usd": 866.25
+    },
+    {
+      "entry": "HAND.HITBOT.SHENZHEN>OWN:air",
+      "state": "W4",
+      "usd": 866.25
+    },
+    {
+      "entry": "HAND.HITBOT.SHENZHEN>OWN:air",
+      "state": "W5",
+      "usd": 866.25
+    },
+    {
+      "entry": "SENSOR-HEAD.ORBBEC.BAC-NINH>OWN:air",
+      "state": "W0",
+      "usd": 1370.7748124999998
+    },
+    {
+      "entry": "SENSOR-HEAD.ORBBEC.BAC-NINH>OWN:air",
+      "state": "W1",
+      "usd": 1644.9297750014812
+    },
+    {
+      "entry": "SENSOR-HEAD.ORBBEC.BAC-NINH>OWN:air",
+      "state": "W2",
+      "usd": 1644.9297750000842
+    },
+    {
+      "entry": "SENSOR-HEAD.ORBBEC.BAC-NINH>OWN:air",
+      "state": "W3",
+      "usd": 1644.9297750014812
+    },
+    {
+      "entry": "SENSOR-HEAD.ORBBEC.BAC-NINH>OWN:air",
+      "state": "W4",
+      "usd": 1644.9297749999987
+    },
+    {
+      "entry": "SENSOR-HEAD.ORBBEC.BAC-NINH>OWN:air",
+      "state": "W5",
+      "usd": 1644.9297749999987
+    },
+    {
+      "entry": "STRUCT.MINTH.CN>FRAME.JABIL.ST-PETERSBURG:ocean",
+      "state": "W0",
+      "usd": 0.0002928340008132334
+    },
+    {
+      "entry": "STRUCT.MINTH.CN>FRAME.JABIL.ST-PETERSBURG:ocean",
+      "state": "W1",
+      "usd": 0.0002928340008132334
+    },
+    {
+      "entry": "STRUCT.MINTH.CN>FRAME.JABIL.ST-PETERSBURG:ocean",
+      "state": "W2",
+      "usd": 0.0002928340008132334
+    },
+    {
+      "entry": "STRUCT.MINTH.CN>FRAME.JABIL.ST-PETERSBURG:ocean",
+      "state": "W3",
+      "usd": 0.0002928340008132334
+    },
+    {
+      "entry": "STRUCT.MINTH.CN>FRAME.JABIL.ST-PETERSBURG:ocean",
+      "state": "W4",
+      "usd": 0.0002928340008132334
+    },
+    {
+      "entry": "STRUCT.MINTH.CN>FRAME.JABIL.ST-PETERSBURG:ocean",
+      "state": "W5",
+      "usd": 0.0002928340008132334
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>FRAME.JABIL.ST-PETERSBURG:ocean",
+      "state": "W0",
+      "usd": 0.002194676694138607
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>FRAME.JABIL.ST-PETERSBURG:ocean",
+      "state": "W1",
+      "usd": 0.002194676694138607
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>FRAME.JABIL.ST-PETERSBURG:ocean",
+      "state": "W2",
+      "usd": 0.002194676694138607
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>FRAME.JABIL.ST-PETERSBURG:ocean",
+      "state": "W3",
+      "usd": 0.002194676694138607
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>FRAME.JABIL.ST-PETERSBURG:ocean",
+      "state": "W4",
+      "usd": 0.002194676694138607
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>FRAME.JABIL.ST-PETERSBURG:ocean",
+      "state": "W5",
+      "usd": 0.002194676694138607
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:air",
+      "state": "W0",
+      "usd": 0.003973598147234953
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:air",
+      "state": "W1",
+      "usd": 0.003973598147234953
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:air",
+      "state": "W2",
+      "usd": 0.003973598147234953
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:air",
+      "state": "W3",
+      "usd": 0.003973598147234953
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:air",
+      "state": "W4",
+      "usd": 0.003973598147234953
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:air",
+      "state": "W5",
+      "usd": 0.003973598147234953
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:ocean",
+      "state": "W0",
+      "usd": 1995.584284192092
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:ocean",
+      "state": "W1",
+      "usd": 1995.584284192092
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:ocean",
+      "state": "W2",
+      "usd": 1995.584284192092
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:ocean",
+      "state": "W3",
+      "usd": 1995.5842841920917
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:ocean",
+      "state": "W4",
+      "usd": 1995.584284192092
+    },
+    {
+      "entry": "STRUCT.RJC.SHENZHEN>OWN:ocean",
+      "state": "W5",
+      "usd": 1995.584284192092
+    }
+  ],
+  "Z_by_state": {
+    "W0": 4408820.626232131,
+    "W1": 4445648.776194633,
+    "W2": 4498058.845488464,
+    "W3": 4672759.076467674,
+    "W4": 4637819.030272026,
+    "W5": 4987219.492230528
+  },
+  "labels": {
+    "new_duty": "simulated",
+    "expedite": "simulated",
+    "lateness": "simulated"
+  }
+}

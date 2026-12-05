@@ -1,0 +1,11 @@
+part_id,qty,ratio,ref_qty,data_kind,confidence,source_ref,note
+ACT-LIN,1,1.0,1,derived,estimate,AC-3;AC-4;AC-5;AC-6;AC-7;AC-8;MO-3;MO-2,No linear-actuator break table found; curve borrowed from Chinese rotary joint modules (same makers and channel). Reference
+ACT-LIN,10,1.0,1,derived,estimate,AC-3;AC-4;AC-5;AC-6;AC-7;AC-8;MO-3;MO-2,No linear-actuator break table found; curve borrowed from Chinese rotary joint modules (same makers and channel). Alibaba module tiers do not break before 50 units (AC-3..AC-8)
+ACT-LIN,100,0.86,1,derived,estimate,AC-3;AC-4;AC-5;AC-6;AC-7;AC-8;MO-3;MO-2,"No linear-actuator break table found; curve borrowed from Chinese rotary joint modules (same makers and channel). Median of sourced ACT-ROT tier ratios at 100 (0.855, 0.80, 0.866, 0.881)"
+ACT-LIN,1000,0.55,1,derived,estimate,AC-3;AC-4;AC-5;AC-6;AC-7;AC-8;MO-3;MO-2,No linear-actuator break table found; curve borrowed from Chinese rotary joint modules (same makers and channel). 0.80 (tier median at 200) x 0.85^log2(1000/200); 15%/doubling from MO-3
+ACT-LIN,10000,0.32,1,derived,estimate,AC-3;AC-4;AC-5;AC-6;AC-7;AC-8;MO-3;MO-2,"No linear-actuator break table found; curve borrowed from Chinese rotary joint modules (same makers and channel). Same formula; CMBI target/now for ACT-LIN is 0.212, which this curve reaches near 100k units"
+HAND,1,1.0,1,derived,estimate,PM-2;AC-14;MO-3,"Reference: US dealer single-unit retail (RH56H1 $4,500)"
+HAND,10,1.0,1,derived,estimate,PM-2;AC-14;MO-3,Dealers sell at list for small lots
+HAND,100,0.62,1,derived,estimate,PM-2;AC-14;MO-3,"Power law from 10 (1.0) to the 10,000 anchor: ratio = (q/10)^-0.210 (about 13.6% per doubling)"
+HAND,1000,0.38,1,derived,estimate,PM-2;AC-14;MO-3,Same power law
+HAND,10000,0.23,1,derived,estimate,PM-2;AC-14;MO-3,"Anchor: China 6-DoF market price RMB 6,000-8,000 (midpoint $1,053) at Inspire's >10k/yr volume (AC-14) / $4,500 US retail. Mixes channel (US dealer vs China OEM) and a 2024-25 price collapse"

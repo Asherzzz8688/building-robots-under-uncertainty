@@ -1,0 +1,1 @@
+Pilot run from before the Benders scale guard (Task 15): its plan was solved by Benders at cut scale ~1.5e10 and closed at $300.3M against the true SAA optimum $210.5M. Kept as evidence; see the research log entry on the pilot.

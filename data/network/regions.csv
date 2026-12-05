@@ -1,0 +1,10 @@
+region,name,gateway,lat,lon,status,countries
+US,United States,Oakland (Bay Area build site),37.8,-122.27,decided,United States
+MX,Mexico,Monterrey; Laredo border crossing,25.69,-100.32,decided,Mexico
+CN,China,Shanghai,31.23,121.47,decided,China (mainland); Hong Kong
+JP,Japan,Yokohama / Tokyo,35.44,139.64,decided,Japan
+EU,Europe,Rotterdam / Hamburg,51.92,4.48,decided,"EU-27. UK, Switzerland and Norway are proposed to join (O-010)"
+SEA,Southeast Asia,Singapore,1.29,103.85,decided,Vietnam; Thailand; Malaysia; Singapore; Indonesia; Philippines; Myanmar
+TW,Taiwan,Kaohsiung,22.62,120.3,proposed,Taiwan (O-010)
+KR,South Korea,Busan,35.1,129.04,proposed,South Korea (O-010)
+ROW,Rest of world,"Fremantle, Australia (reference point only)",-32.06,115.74,proposed,Australia; Chile; Peru; DR Congo; Guinea; Brazil; Canada; Israel; India; others (O-010)

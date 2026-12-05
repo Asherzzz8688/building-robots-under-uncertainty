@@ -1,0 +1,40 @@
+robot,part_id,spec_class,role,data_kind,confidence,source_ref,note
+HUM,SOC,thor-class,reference,derived,estimate,BO-S21,The humanoid's compute is a Jetson Thor module (bom.csv; ec track).
+HUM,COMPUTE,thor-system,reference,derived,estimate,BO-S3;BO-S21,"A Thor-based compute system, to match the SoC (ec track)."
+HUM,DRIVER,joint-board,reference,derived,estimate,BO-S8;MO-2,Joint drive boards (ec track). The hand's 6 drivers (MO-2) are counted as the same class: Claude's judgement.
+HUM,POWER-SEMI,si-mosfet-lv,reference,simulated,synthetic,,"48 V joint drives, boards and BMS use 100 V silicon MOSFETs (ec track judgement). GaN would also work but is not the reference design."
+HUM,IMU,consumer-mems,reference,derived,estimate,BO-S28,A 6-axis chip on the head board (se track).
+HUM,IMU,industrial-mems,alternative,simulated,synthetic,,The se track's drop-in upgrade: a better chip on the same board.
+HUM,FT-SENS,cn-humanoid-ft,reference,derived,estimate,BO-S5;BO-S7,"Compact 6-axis sensors at wrist and ankle, 2 per robot (se track)."
+HUM,TACTILE,multi-axis-tactile,reference,derived,estimate,BO-S2,Fingertip modules (se track).
+HUM,TACTILE,e-skin,alternative,derived,estimate,BO-S2,The se track's other fingertip option. Visuotactile (camera-in-gel) is research-grade and left out.
+HUM,HAND,6dof-linkage,reference,derived,estimate,BO-S1;BO-S23,The RH56 class: a 6-DoF linkage hand (ac track). Larger hands (e.g. Optimus V3's 22 DoF) are a different design and are left out.
+HUM,MOTOR-CL,drive-cn,reference,derived,estimate,BO-S25;BO-S26,The hand recipe (a motor plus a separate ball screw) implies a small motor with its drive (ac track).
+HUM,MOTOR-CL,drive-premium,alternative,derived,estimate,BO-S25;BO-S26,The same class from Western makers (ac track).
+HUM,SCREW-BALL,micro-ground,reference,derived,estimate,BO-S10,"Ground miniature screws, 4-8 mm, C3-C5, for the hand (tr track)."
+HUM,SCREW-PR,inverted-humanoid-std,reference,derived,estimate,BO-S10;BO-S24,Inverted roller screws. Tesla qualifying Beite suggests the Chinese standard grade is acceptable (tr track).
+HUM,SCREW-PR,inverted-humanoid-precision,alternative,derived,estimate,BO-S10;BO-S24,"Fully ground inverted screws, Western or Taiwanese (tr track)."
+HUM,BEARING,crossed-roller-slim,reference,derived,estimate,BO-S7;BO-S18,"Joint output bearings (tr track). The robot also has thin-section and small bearings, but the recipe's BEARING lines are the joint bearings."
+HUM,BEARING,crossed-roller-std,alternative,derived,estimate,BO-S7;BO-S18,Slim or standard crossed-roller (tr track).
+HUM,FRAME,machined-al,reference,derived,estimate,BO-S14,Machined aluminium links and plates at pilot volume (sp track).
+HUM,FRAME,cast-al,alternative,derived,estimate,BO-S14,Die-cast aluminium at volume (sp track). Its die set and minimum order are in the site data.
+HUM,FRAME,cast-mg,alternative,sourced,low,SP-35,"Optimus Gen2, XPeng IRON and AgiBot are reported to use magnesium (sp track)."
+HUM,CELL-NMC,cyl-power,reference,derived,estimate,BO-S19,High-rate 21700 cells (sp track: BAK RoPower and the Chinese humanoid makers). Atlas's 46-series cells belong to a different pack design and are left out.
+COB,SOC,orin-class,reference,derived,estimate,BO-S21,Orin NX or AGX Orin (ec track). The ec track also names an ARM SoC for the control box; it is left out because the cobot's COMPUTE is an Orin system.
+COB,COMPUTE,orin-system,reference,derived,estimate,BO-S28,An Orin-based compute system (ec track).
+COB,DRIVER,joint-board,reference,derived,estimate,BO-S29;BO-S8,Joint drive boards (ec track).
+COB,DRIVER,micro-servo-module,alternative,derived,estimate,BO-S29;BO-S8,A servo module built into the joint (ec track).
+COB,POWER-SEMI,si-mosfet-lv,reference,simulated,synthetic,,As for the humanoid (ec track judgement).
+COB,FT-SENS,industrial-ft,reference,derived,estimate,BO-S30,A UR e-Series-style flange sensor; the closest bought class is industrial-ft at its low end (se track).
+COB,FT-SENS,cn-humanoid-ft,alternative,simulated,synthetic,,The se track's judgement.
+COB,BEARING,crossed-roller-slim,reference,simulated,synthetic,,"Joint output bearings, slim or standard (tr track judgement; the cobot's bearing line has no source)."
+COB,BEARING,crossed-roller-std,alternative,simulated,synthetic,,As above.
+COB,FRAME,machined-al,reference,derived,estimate,BO-S28,Machined aluminium links at pilot volume (sp track).
+COB,FRAME,cast-al,alternative,sourced,low,BO-S28,UR-type cobots use cast links (sp track).
+AMR,SOC,orin-class,reference,derived,estimate,BO-S21;BO-S34,Orin NX or AGX Orin (ec track).
+AMR,COMPUTE,orin-system,reference,derived,estimate,BO-S34,An Orin-based compute system (ec track).
+AMR,DRIVER,dc-servo-drive,reference,simulated,synthetic,,A low-voltage DC drive for the wheel motors (ec track judgement). AC servo drives need mains power and are left out.
+AMR,POWER-SEMI,si-mosfet-lv,reference,simulated,synthetic,,As for the humanoid (ec track judgement).
+AMR,LIDAR,safety-2d,reference,sourced,medium,BO-S32;BO-S34,"Two certified safety laser scanners: the MiR250 uses SICK nanoScan3, and OTTO lists ISO 3691-4 (se track)."
+AMR,IMU,industrial-mems,reference,derived,estimate,BO-S34,OTTO 600: '6-axis IMU' (se track).
+AMR,FRAME,welded-steel,reference,derived,estimate,BO-S34,"A cut, bent and welded steel chassis, 195.5 kg per robot (bom.csv; sp track). The mast and power-bay frames are counted as the same class."

@@ -1,0 +1,24 @@
+url,part_id,node_id,product,wanted,priority,note
+https://www.arrow.com/en/products/82635d435idk5p-999afr/intel,CAMERA,CAMERA.REALSENSE.TH,RealSense D435i 82635D435IDK5P,Full break table (1/10/100/1000+); confirm 1000+ $363.69 and 34-week lead time,1,Seen only in a search snippet.
+https://www.digikey.com/en/products/result?keywords=orbbec%20gemini%20335,CAMERA,CAMERA.ORBBEC.SHUNDE,Orbbec Gemini 335 bulk pack,Break table and stock for the bulk pack ($210.43 seen in a snippet),1,DigiKey blocks automated reads.
+https://azcus.digikey.com/en/products/detail/orbbec/100100553/26490493,CAMERA,CAMERA.ORBBEC.SHUNDE,Orbbec Gemini 335LE bulk (100100553),Break table; confirm 16-week lead time,2,Snippet only.
+https://www.avnet.com/americas/product/intel/82635dsawgprq%20%20954010/evolve-36891953/,CAMERA,CAMERA.REALSENSE.TH,RealSense D430 module 82635DSAWGPRQ,Full tier table (100+ to 1600+) and lead time (112 weeks looks stale),2,Snippet only.
+https://nz.element14.com/sick/nans3-caaz30aa1/safety-laser-scanner-type-3-sil2/dp/4723530,LIDAR,LIDAR.SICK.WALDKIRCH,SICK nanoScan3 NANS3-CAAZ30AA1,Exact tier prices at 1/5/10/25/50 and lead time,1,Timed out twice; percentages came from a search summary.
+https://sg.element14.com/sick/nans3-aaaz30an1/safety-laser-scanner-275deg-40m/dp/4416061,LIDAR,LIDAR.SICK.WALDKIRCH,SICK nanoScan3 NANS3-AAAZ30AN1,Tier prices and the 11-week lead time,2,Timed out.
+https://store.robosense.ai/products/e1r,LIDAR,LIDAR.ROBOSENSE.SHENZHEN,"RoboSense E1R (and Airy, AC1 on the same store)",Maker list price and any quantity tiers,2,HTTP 429.
+https://openelab.io/products/robosense-e1r-solid-state-lidar,LIDAR,LIDAR.ROBOSENSE.SHENZHEN,RoboSense E1R,"Confirm the EUR 999 / 1,249 reseller price",3,Attribution from a search summary.
+https://www.alibaba.co.uk/product-detail/Livox-Mid-360-3D-Lidar-Sensor_1601757759218.html,LIDAR,LIDAR.LIVOX.SHENZHEN,Livox Mid-360,Tiered prices (1-9 / 10-99 / 100+) and lead time,2,Snippet showed only the sample price and MOQ.
+https://www.alibaba.com/product-detail/Kunwei-Analog-Signal-Cheap-6axis-Torque_1601117304088.html,FT-SENS,FT-SENS.KUNWEI.CHANGZHOU,Kunwei 6-axis F/T sensor (analog),"Tiered prices, MOQ and lead time",1,Page returned empty content.
+https://www.alibaba.com/product-detail/Kunwei-6-Axis-Force-Sensor-Load_1601112264417.html,FT-SENS,FT-SENS.KUNWEI.CHANGZHOU,Kunwei 6-axis force sensor load cell,"Tiered prices, MOQ and lead time",2,Not tried after the first Alibaba page failed.
+https://robotiq.com/products/ft-300-force-torque-sensor,FT-SENS,FT-SENS.ROBOTIQ.LEVIS,Robotiq FT 300-S,"Settle $1,950 vs $10,643 (PM-26 conflict)",1,Not tried (search budget spent); maker may only quote.
+https://www.analog.com/en/products/adis16470.html,IMU,IMU.ADI.US,ADIS16470,ADI budgetary 1KU price,1,Timed out.
+https://www.mouser.com/c/?q=M-G370PDG0,IMU,IMU.EPSON.JP,Epson M-G370PDG0 (or M-G366/M-G370 family),Any distributor price and lead time for an Epson IMU,1,Epson is quote-only; Mouser may list it.
+https://www.digikey.com/en/products/detail/honeywell-aerospace/HG4930CA51/6562993,IMU,,Honeywell HG4930CA51,US price and breaks for the tactical class (context only),3,Snippet only.
+https://www.lcsc.com/search?q=GC2053,IMG-SENSOR,IMG-SENSOR.GALAXYCORE.SHANGHAI,GalaxyCore GC2053 (2 MP),LCSC break table,1,Search budget ran out before the LCSC code was found.
+https://www.lcsc.com/search?q=OV9282,IMG-SENSOR,IMG-SENSOR.OMNIVISION.HSINCHU,OmniVision OV9282 (1 MP global shutter),LCSC break table,1,As above.
+https://www.mabrobotics.pl/product-page/rls-aksim-2,ENCODER,ENCODER.RLS.KOMENDA,RLS AksIM-2,"Confirm EUR 221.27, the variant and VAT; any quantity price",2,Page truncated.
+https://www.rls.si/eng/aksim-2-off-axis-rotary-absolute-encoder,ENCODER,ENCODER.RLS.KOMENDA,RLS AksIM-2 (configure-and-buy),Configured price at 1/10/100,2,Prices shown only after configuration.
+https://www.usdigital.com/products/encoders/incremental/kit/e5/,ENCODER,,US Digital E5 optical kit encoder,Configured price table at 1/10/50/100/500 (an optical-kit break table),3,Configurator required.
+https://aifitlab.com/products/paxini-tech-px-6ax-gen3-multidimensional-tactile-sensor,TACTILE,TACTILE.PAXINI.SHENZHEN,PaXini PX-6AX GEN3 Elite M2020,Confirm $70.25 is a sensor (not an accessory) and any quantity price,2,Snippet only; a similar snippet elsewhere was a connector price.
+https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688322,CAMERA,CAMERA.ORBBEC.SHUNDE,Orbbec 2025 annual report (full text),Sales volume of 3D vision sensors (produce/sell/stock table) to derive the ASP at volume,3,Only the summary PDF was readable.
+https://store.stereolabs.com/en-de/products/zed-x-oem,CAMERA,CAMERA.STEREOLABS.FR,Stereolabs ZED X OEM,OEM price and any volume tiers,3,Snippet only.

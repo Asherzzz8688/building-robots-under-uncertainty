@@ -1,0 +1,4 @@
+robot,low_usd,high_usd,basis,data_kind,confidence,source_ref,note
+HUM,15000,150000,BOM per robot,sourced,low,BO-S7;BO-S9,"China Robotics Insider: $15,000-40,000 for a full-size humanoid at low volume (Sep 2026); Goldman Sachs and McKinsey: $30,000-150,000 (bom.md 1.1)"
+COB,5000,30000,BOM per robot,derived,estimate,BO-S7;BO-S27,"Built up from joint modules: $5k-13k China-sourced, $10k-30k non-China (bom.md 2.1)"
+AMR,5000,20000,BOM per robot,derived,estimate,BO-S28,"$5k-7k with generic China parts (bom.md 3.2); the high end is $7k x 2.8, the humanoid's non-China ratio, a placeholder"

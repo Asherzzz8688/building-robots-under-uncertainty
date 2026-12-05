@@ -1,0 +1,91 @@
+part_id,node_id,company,region,product,qty,unit_price_usd,price_basis,price_terms,year,data_kind,confidence,source_ref,note
+LIDAR,LIDAR.ROBOSENSE.SHENZHEN,RoboSense,CN,"Airy 96-beam robot lidar, retail",1,1154.50,marketplace,unknown,2026,sourced,low,EL-41,"Airy retail range $1,010-1,299, midpoint (existing row)."
+LIDAR,LIDAR.ROBOSENSE.SHENZHEN,RoboSense,CN,"E1R solid-state robot lidar, EU reseller",1,1081.12,marketplace,unknown,2026,sourced,low,SE-4;PE-58,"EUR 999 sale (EUR 1,249 regular) x 1.0822. Attribution to a specific reseller unconfirmed."
+LIDAR,LIDAR.ROBOSENSE.SHENZHEN,RoboSense,CN,"Robotics-and-other lidar, company average price",24400,1218.05,market,unknown,2024,sourced,high,SE-1,"2024 ASP RMB 8,100 over ~24,400 units, mostly mechanical Helios/Bpearl (3d-long-range class). qty = units sold in the year, not one order."
+LIDAR,LIDAR.ROBOSENSE.SHENZHEN,RoboSense,CN,"Robotics-and-other lidar, company average price",303000,345.86,market,unknown,2025,sourced,high,SE-1,"2025 ASP RMB 2,300 over ~303,000 units, mostly E1R and Airy to lawn-mower makers (3d-robot class). qty = units sold in the year."
+LIDAR,LIDAR.ROBOSENSE.SHENZHEN,RoboSense,CN,"Robotics-and-other lidar, company average price",221200,235.70,market,unknown,2025,derived,estimate,SE-1,"Q4 2025: revenue RMB 346.7M / ~221,200 units = RMB 1,567 = $235.70. qty = units sold in the quarter."
+LIDAR,LIDAR.HESAI.SHANGHAI,Hesai,CN,"JT128 robot lidar, reseller",1,1260.00,marketplace,unknown,2026,sourced,low,PE-48,Backordered (search snippet).
+LIDAR,LIDAR.HESAI.SHANGHAI,Hesai,CN,"All lidar, company average price (Q3 2026)",729673,201.51,market,unknown,2026,derived,estimate,EL-33,"Lidar revenue RMB 977.8M / 729,673 units = RMB 1,340 = $201.51. Mostly ADAS (638,055 units); robotics lidar ASP is higher than ADAS, lawn-mower lidar lower (SE-2). qty = units sold in the quarter."
+LIDAR,LIDAR.LIVOX.SHENZHEN,Livox (DJI),CN,Mid-360,1,749.00,list,unknown,2023,sourced,medium,EL-44,Launch 'trial sample' price; 'competitive quotations' for large-bulk purchases (10 Jan 2023).
+LIDAR,LIDAR.LIVOX.SHENZHEN,Livox (DJI),CN,Mid-360,1,740.00,marketplace,unknown,2026,sourced,low,SE-3;CH-9,"Alibaba sample price $710-770 midpoint, MOQ 1 (HK trading company, no quantity tiers; read in the user's Chrome, 2 Dec 2026)."
+LIDAR,LIDAR.LIVOX.SHENZHEN,Livox (DJI),CN,Mid-360,1,979.00,list,duty-paid,2026,sourced,low,EL-43,US listing including tariffs.
+LIDAR,LIDAR.LIVOX.SHENZHEN,Livox (DJI),CN,Mid-360,1,577.44,market,unknown,2026,sourced,low,BO-S15,"China retail RMB 3,840 at 6.65."
+LIDAR,LIDAR.UNITREE.HANGZHOU,Unitree,CN,4D LiDAR L2,1,419.00,list,delivered,2026,sourced,medium,EL-45;SE-26,"Unitree store; free shipping, duty not included."
+LIDAR,LIDAR.UNITREE.HANGZHOU,Unitree,CN,4D LiDAR L2,1,477.80,marketplace,duty-paid,2026,sourced,low,SE-26,"RobotShop, incl. US tariffs."
+LIDAR,LIDAR.OUSTER.TH,Ouster,SEA,OS1-32 Gen 2 Rev 6,1,6809.14,marketplace,unknown,2026,sourced,low,PE-49,"EUR 6,292 reseller sale price (undated)."
+LIDAR,LIDAR.OUSTER.TH,Ouster,SEA,"All sensors, company average revenue per sensor (Q3 2026)",27000,2185.19,market,unknown,2026,derived,estimate,EL-46,"~$59M revenue / >27,000 sensors = at most $2,185; revenue includes software and other items. qty = sensors shipped in the quarter."
+LIDAR,LIDAR.SICK.WALDKIRCH,SICK,EU,nanoScan3 NANS3-CAAZ30AA1,1,4316.10,distributor,unknown,2026,sourced,medium,CH-8;PM-32,"element14 NZ, NZD 7,981.30 ex GST x 0.540777 (read in the user's Chrome, 2 Dec 2026). 50 / 1 = 0.92."
+LIDAR,LIDAR.SICK.WALDKIRCH,SICK,EU,nanoScan3 NANS3-CAAZ30AA1,5,4229.78,distributor,unknown,2026,sourced,medium,CH-8;PM-32,"element14 NZ, NZD 7,821.67 ex GST x 0.540777 (read in the user's Chrome, 2 Dec 2026). 50 / 1 = 0.92."
+LIDAR,LIDAR.SICK.WALDKIRCH,SICK,EU,nanoScan3 NANS3-CAAZ30AA1,10,4143.46,distributor,unknown,2026,sourced,medium,CH-8;PM-32,"element14 NZ, NZD 7,662.05 ex GST x 0.540777 (read in the user's Chrome, 2 Dec 2026). 50 / 1 = 0.92."
+LIDAR,LIDAR.SICK.WALDKIRCH,SICK,EU,nanoScan3 NANS3-CAAZ30AA1,25,4057.14,distributor,unknown,2026,sourced,medium,CH-8;PM-32,"element14 NZ, NZD 7,502.42 ex GST x 0.540777 (read in the user's Chrome, 2 Dec 2026). 50 / 1 = 0.92."
+LIDAR,LIDAR.SICK.WALDKIRCH,SICK,EU,nanoScan3 NANS3-CAAZ30AA1,50,3970.82,distributor,unknown,2026,sourced,medium,CH-8;PM-32,"element14 NZ, NZD 7,342.80 ex GST x 0.540777 (read in the user's Chrome, 2 Dec 2026). 50 / 1 = 0.92."
+LIDAR,LIDAR.HOKUYO.OSAKA,Hokuyo,JP,UST-10LX 2D scanner (non-safety),1,1200.00,distributor,duty-paid,2026,sourced,medium,PE-51,"Acroname, in stock."
+LIDAR,LIDAR.HOKUYO-UAM.OSAKA,Hokuyo,JP,UAM-05LP-T301 safety scanner,1,2750.00,distributor,duty-paid,2026,sourced,low,PE-52,Nextday Automation (snippet).
+CAMERA,CAMERA.REALSENSE.TH,RealSense,SEA,D435i depth camera,1,422.42,distributor,duty-paid,2026,sourced,high,PE-36,"DigiKey, read 2 Dec 2026."
+CAMERA,CAMERA.REALSENSE.TH,RealSense,SEA,D435i depth camera,10,385.34,distributor,duty-paid,2026,sourced,high,PE-36,"DigiKey, read 2 Dec 2026."
+CAMERA,CAMERA.REALSENSE.TH,RealSense,SEA,D435i depth camera,25,371.64,distributor,duty-paid,2026,sourced,high,PE-36,"DigiKey, read 2 Dec 2026."
+CAMERA,CAMERA.REALSENSE.TH,RealSense,SEA,D435i depth camera,1000,363.69,distributor,duty-paid,2026,sourced,low,SE-5,"Arrow 1000+ (34-week lead time), search snippet."
+CAMERA,CAMERA.REALSENSE.TH,RealSense,SEA,"D430 depth module (no case, no RGB)",100,138.66,distributor,duty-paid,2026,sourced,low,SE-6,Avnet 100+ break (tiers to 1600+); factory lead time shown as 112 weeks.
+CAMERA,CAMERA.ORBBEC.SHUNDE,Orbbec,CN,Gemini 335,1,264.00,list,unknown,2026,sourced,medium,EL-22,Orbbec store.
+CAMERA,CAMERA.ORBBEC.SHUNDE,Orbbec,CN,Gemini 335,1,280.50,distributor,duty-paid,2026,sourced,medium,EL-22,"DigiKey, retail box."
+CAMERA,CAMERA.ORBBEC.SHUNDE,Orbbec,CN,Gemini 335 (bulk pack),1,210.43,distributor,duty-paid,2026,sourced,low,SE-7,"DigiKey bulk packaging (no retail box), 54 in stock; $236.02 in Aug 2025. Break table not seen."
+CAMERA,CAMERA.STEREOLABS.FR,Stereolabs,EU,ZED X,1,599.00,list,unknown,2026,sourced,medium,EL-27;SE-9,Store list price.
+CAMERA,CAMERA.STEREOLABS.FR,Stereolabs,EU,ZED X OEM (no enclosure),1,648.24,list,unknown,2026,sourced,low,SE-9,EUR 599 (EUR 649/659 with other lens options) x 1.0822; no quantity break shown.
+CAMERA,CAMERA.LEOPARD-IMAGING.FREMONT,Leopard Imaging,US,LI-AR0234CS-STEREO-GMSL2-30,1,399.00,list,unknown,2026,sourced,high,PE-37,Store; volume by quote.
+IMU,IMU.BOSCH-SENSORTEC.REUTLINGEN,Bosch Sensortec,EU,BMI088 (LCSC C194919),1,6.25,distributor,exw,2026,sourced,high,SE-10,"LCSC, 13,749 in stock."
+IMU,IMU.BOSCH-SENSORTEC.REUTLINGEN,Bosch Sensortec,EU,BMI088 (LCSC C194919),10,5.54,distributor,exw,2026,sourced,high,SE-10,"LCSC, 13,749 in stock."
+IMU,IMU.BOSCH-SENSORTEC.REUTLINGEN,Bosch Sensortec,EU,BMI088 (LCSC C194919),30,5.09,distributor,exw,2026,sourced,high,SE-10,"LCSC, 13,749 in stock."
+IMU,IMU.BOSCH-SENSORTEC.REUTLINGEN,Bosch Sensortec,EU,BMI088 (LCSC C194919),100,4.28,distributor,exw,2026,sourced,high,SE-10,"LCSC, 13,749 in stock."
+IMU,IMU.BOSCH-SENSORTEC.REUTLINGEN,Bosch Sensortec,EU,BMI088 (DigiKey),1,5.92,distributor,duty-paid,2026,sourced,high,PE-30,0 stock; 16-week lead time.
+IMU,IMU.BOSCH-SENSORTEC.REUTLINGEN,Bosch Sensortec,EU,BMI088 (DigiKey),10,5.10,distributor,duty-paid,2026,sourced,high,PE-30,0 stock; 16-week lead time.
+IMU,IMU.BOSCH-SENSORTEC.REUTLINGEN,Bosch Sensortec,EU,BMI088 (DigiKey),1000,4.07,distributor,duty-paid,2026,sourced,high,PE-30,0 stock; 16-week lead time.
+IMU,IMU.TDK-INVENSENSE.SAN-JOSE,TDK InvenSense,US,ICM-45686 (DigiKey),1,5.26,distributor,duty-paid,2026,sourced,high,PE-32,0 stock; 45-week lead time.
+IMU,IMU.TDK-INVENSENSE.SAN-JOSE,TDK InvenSense,US,ICM-45686 (DigiKey),10,4.53,distributor,duty-paid,2026,sourced,high,PE-32,0 stock; 45-week lead time.
+IMU,IMU.TDK-INVENSENSE.SAN-JOSE,TDK InvenSense,US,ICM-45686 (DigiKey),1000,3.56,distributor,duty-paid,2026,sourced,high,PE-32,0 stock; 45-week lead time.
+IMU,IMU.TDK-INVENSENSE.SAN-JOSE,TDK InvenSense,US,ICM-42688-P (LCSC C1850418),1,26.99,distributor,exw,2026,sourced,high,SE-11,"LCSC, 1,522 in stock. Shortage-level price, ~6x the newer ICM-45686 at DigiKey; not used for the site."
+IMU,IMU.TDK-INVENSENSE.SAN-JOSE,TDK InvenSense,US,ICM-42688-P (LCSC C1850418),30,25.65,distributor,exw,2026,sourced,high,SE-11,LCSC.
+IMU,IMU.TDK-INVENSENSE.SAN-JOSE,TDK InvenSense,US,ICM-42688-P (LCSC C1850418),1000,21.46,distributor,exw,2026,sourced,high,SE-11,"LCSC flash-sale offer, MOQ 1,000, expires 9 Dec 2026."
+IMU,IMU.STMICRO.GENEVA,STMicroelectronics,EU,ISM330DHCX (DigiKey),1,8.85,distributor,duty-paid,2026,sourced,high,PE-31,0 stock; 24-week lead time.
+IMU,IMU.STMICRO.GENEVA,STMicroelectronics,EU,ISM330DHCX (DigiKey),10,7.67,distributor,duty-paid,2026,sourced,high,PE-31,0 stock; 24-week lead time.
+IMU,IMU.STMICRO.GENEVA,STMicroelectronics,EU,ISM330DHCX (DigiKey),1000,6.12,distributor,duty-paid,2026,sourced,high,PE-31,0 stock; 24-week lead time.
+IMU,IMU.MURATA.JP,Murata,JP,SCH16T-K10 (DigiKey),1,47.04,distributor,duty-paid,2026,sourced,high,PE-28,17-week lead time.
+IMU,IMU.MURATA.JP,Murata,JP,SCH16T-K10 (DigiKey),10,41.94,distributor,duty-paid,2026,sourced,high,PE-28,17-week lead time.
+IMU,IMU.MURATA.JP,Murata,JP,SCH16T-K10 (DigiKey),1000,34.55,distributor,duty-paid,2026,sourced,high,PE-28,17-week lead time.
+IMU,IMU.ADI.US,Analog Devices,US,ADIS16470 (DigiKey),1,547.56,distributor,duty-paid,2026,sourced,high,PE-29,21-week lead time.
+IMU,IMU.ADI.US,Analog Devices,US,ADIS16470 (DigiKey),5,516.76,distributor,duty-paid,2026,sourced,high,PE-29,21-week lead time.
+IMU,IMU.ADI.US,Analog Devices,US,ADIS16470 (DigiKey),10,505.26,distributor,duty-paid,2026,sourced,high,PE-29,21-week lead time.
+IMU,,Honeywell,US,HG4930CA51 tactical MEMS IMU,1,12545.62,distributor,duty-paid,2026,sourced,low,SE-14,"Arrow; 40-week lead time; tactical class, not in the network."
+IMU,,Honeywell,US,HG4930BA51 tactical MEMS IMU,1,8459.69,distributor,unknown,2026,sourced,low,SE-14;PM-32,"DigiKey UK GBP 6,521.30 ex VAT x 1.29724."
+ENCODER,,MagnTek (NOVOSENSE),CN,MT6835GT-STD-R 21-bit magnetic encoder IC (LCSC C2932578),1,4.91,distributor,exw,2026,sourced,high,SE-12,"LCSC; 0 stock. The sensing IC only, not a finished encoder."
+ENCODER,,MagnTek (NOVOSENSE),CN,MT6835GT-STD-R 21-bit magnetic encoder IC (LCSC C2932578),10,4.32,distributor,exw,2026,sourced,high,SE-12,"LCSC; 0 stock. The sensing IC only, not a finished encoder."
+ENCODER,,MagnTek (NOVOSENSE),CN,MT6835GT-STD-R 21-bit magnetic encoder IC (LCSC C2932578),30,3.93,distributor,exw,2026,sourced,high,SE-12,"LCSC; 0 stock. The sensing IC only, not a finished encoder."
+ENCODER,,MagnTek (NOVOSENSE),CN,MT6835GT-STD-R 21-bit magnetic encoder IC (LCSC C2932578),100,3.56,distributor,exw,2026,sourced,high,SE-12,"LCSC; 0 stock. The sensing IC only, not a finished encoder."
+ENCODER,ENCODER.RLS.KOMENDA,RLS (Renishaw),EU,AksIM-2 off-axis absolute encoder,1,239.46,distributor,unknown,2026,sourced,low,SE-16;PE-58,MAB Robotics EUR 221.27 (snippet).
+ENCODER,,China market (CMBI),CN,"Humanoid joint encoder, now vs target",100,60.15,market,unknown,2026,sourced,low,MO-2,CMBI 'now' RMB 400 (China B2B). qty 100 is Claude's reading of B2B order size.
+ENCODER,,China market (CMBI),CN,"Humanoid joint encoder, now vs target",100000,15.04,market,unknown,2026,derived,estimate,MO-2,"CMBI mid-to-long-term target RMB 100: a cost-down over time at mass production, not a quantity break. qty 100,000 is Claude's mapping."
+IMG-SENSOR,,onsemi,US,AR0234CSSC00SUKA0-CR global shutter (DigiKey),1,35.96,distributor,duty-paid,2026,sourced,medium,PE-33,"3,496 in stock."
+IMG-SENSOR,,onsemi,US,AR0234CSSC00SUKA0-CR global shutter (DigiKey),10,31.92,distributor,duty-paid,2026,sourced,medium,PE-33,"3,496 in stock."
+IMG-SENSOR,,onsemi,US,AR0234CSSC00SUKA0-CR global shutter (DigiKey),25,30.61,distributor,duty-paid,2026,sourced,medium,PE-33,"3,496 in stock."
+IMG-SENSOR,,onsemi,US,AR0234CSSC00SUKA0-CR global shutter (DigiKey),50,30.27,distributor,duty-paid,2026,sourced,medium,PE-33,"3,496 in stock."
+IMG-SENSOR,IMG-SENSOR.SONY.NAGASAKI,Sony Semiconductor Solutions,JP,IMX290LQR-C (LCSC C5249315),1,10.88,distributor,exw,2026,sourced,high,SE-13,LCSC read 2 Dec 2026; 0 stock.
+IMG-SENSOR,IMG-SENSOR.SONY.NAGASAKI,Sony Semiconductor Solutions,JP,IMX290LQR-C (LCSC C5249315),10,10.54,distributor,exw,2026,sourced,high,SE-13,LCSC read 2 Dec 2026.
+IMG-SENSOR,IMG-SENSOR.SONY.NAGASAKI,Sony Semiconductor Solutions,JP,IMX290LQR-C (LCSC C5249315),90,7.69,distributor,exw,,sourced,low,PE-35,Older LCSC snippet (undated) 90+ break; no longer shown.
+FT-SENS,,China humanoid market (CCID),CN,"Humanoid six-axis F/T, market average",13200,3759.40,market,unknown,2025,derived,estimate,SE-21,"2025: ~13,200 units, ~RMB 330M = RMB 25,000 average. qty = market units in the year. Search excerpt."
+FT-SENS,FT-SENS.KELI.NINGBO,China leaders (TMTPost),CN,"Humanoid six-axis F/T, leaders' price",100,977.44,market,unknown,2026,sourced,low,MO-3,"RMB 5,000-8,000 midpoint (2026), down >60% from RMB 20,000-30,000 in 2025. qty 100 is Claude's reading."
+FT-SENS,,China humanoid market (CCID forecast),CN,"Humanoid six-axis F/T, market average",1200000,751.88,market,unknown,2030,derived,estimate,SE-20,"CCID 2030 forecast: 1.2M units worth ~RMB 6B = RMB 5,000 average. qty = forecast market units in the year."
+FT-SENS,,China market (CMBI),CN,"Optimus-class six-axis F/T, now vs target",100,751.88,market,unknown,2026,sourced,low,MO-2,"CMBI 'now' RMB 5,000."
+FT-SENS,,China market (CMBI),CN,"Optimus-class six-axis F/T, now vs target",100000,150.38,market,unknown,2026,derived,estimate,MO-2,"CMBI target RMB 1,000 (cost-down over time; qty 100,000 is Claude's mapping)."
+FT-SENS,,Foreign high-end brands in China (CCID),CN,"Six-axis F/T, foreign brand price in China",1,11278.20,market,unknown,2026,sourced,low,SE-21,"RMB 70,000-80,000 midpoint (search excerpt)."
+FT-SENS,FT-SENS.ATI.APEX,ATI Industrial Automation,US,Gamma SI-32-2.5,1,6500.00,distributor,unknown,2026,sourced,low,PM-26,Single unit.
+FT-SENS,FT-SENS.BOTA.ZURICH,Bota Systems,EU,SensONE,1,5430.00,distributor,unknown,2026,sourced,low,PM-26,Single unit.
+FT-SENS,FT-SENS.ROBOTIQ.LEVIS,Robotiq,ROW,FT 300-S,1,10643.00,distributor,unknown,2026,sourced,low,PM-26,"Single unit; an earlier snippet of the same page showed $1,950 (flagged)."
+FT-SENS,,Chengzhou Technology,CN,KWR82 six-axis F/T (US retail),1,2944.00,marketplace,unknown,2026,sourced,low,SE-25,"RobotShop sale price ($3,680 regular)."
+FT-SENS,,Chengzhou Technology,CN,KWR96A six-axis F/T (US retail),1,3999.00,marketplace,unknown,2026,sourced,low,SE-25,RobotShop sale price.
+TORQUE-SENS,,China market (CMBI),CN,"Optimus-class joint torque sensor, now vs target",100,150.38,market,unknown,2026,sourced,low,MO-2,"CMBI 'now' RMB 1,000 (China B2B); qty 100 is Claude's reading."
+TORQUE-SENS,,China market (CMBI),CN,"Optimus-class joint torque sensor, now vs target",100000,30.08,market,unknown,2026,derived,estimate,MO-2,"CMBI target RMB 200 (cost-down over time; qty 100,000 is Claude's mapping)."
+TORQUE-SENS,,Global market (Bosson),*,"Humanoid joint torque sensor, market average",287300,291.91,market,unknown,2024,sourced,low,SE-24,"2024 average over ~287,300 units produced (search snippet). qty = market units in the year."
+TACTILE,TACTILE.PAXINI.SHENZHEN,PaXini,CN,PX-6AX GEN3 tactile sensor,1,70.25,marketplace,unknown,2026,sourced,low,SE-19,"AIFit Lab, Elite series M2020, backordered (snippet). The $55.96 seen in another snippet is a connector, not a sensor (SE-18)."
+TACTILE,TACTILE.PAXINI.SHENZHEN,PaXini,CN,Basic tactile sensor (company claim),1000,29.92,list,unknown,2026,sourced,low,EL-67;EL-69,"RMB 199 at 6.65; qty 1,000 is Claude's reading of a mass-production claim."
+TACTILE,TACTILE.XELA.TOKYO,XELA Robotics,JP,uSkin fingertip,1,800.00,distributor,unknown,2026,sourced,low,PM-26,Single unit.
+TACTILE,TACTILE.GELSIGHT.WALTHAM,GelSight,US,GelSight Mini (visuotactile),1,500.00,distributor,unknown,2026,sourced,low,PM-26,Single unit.
+SENSOR-HEAD,SENSOR-HEAD.ROBOSENSE.SHENZHEN,RoboSense,CN,Active Camera AC1,1,1999.00,list,unknown,2026,sourced,medium,EL-125,RoboSense store.

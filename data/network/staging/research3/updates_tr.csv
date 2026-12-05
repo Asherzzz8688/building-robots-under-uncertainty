@@ -1,0 +1,428 @@
+node_id,field,old_value,new_value,data_kind,confidence,source_ref,note
+RED-HARM.HDS.AZUMINO,price_qty,,10000,simulated,synthetic,,"Price is an annual average selling price across the maker's buyers (revenue / units or a bank's market benchmark), i.e. contract volumes to robot OEMs; read as a >=10,000-unit price. The quantity is Claude's reading, not stated in the source."
+RED-HARM.HDS.AZUMINO,price_basis,,market,sourced,medium,MO-2,"HDS 2025 China ASP derived from CMBI revenue and unit data (MO-2): a market average, not a list price."
+RED-HARM.HDS.AZUMINO,price_terms,,unknown,sourced,low,MO-2,Terms not stated in the source.
+RED-HARM.HDS.AZUMINO,lead_time_weeks,21,14,sourced,low,TR-10;TR-9,"2026 sourcing guidance: harmonic drives tightly allocated, plan 12-16 weeks for first articles (midpoint 14). Replaces the 16-26-week placeholder (simulated). Volume orders may run longer: HDS reduction-gear backlog +42% y/y at end FY3/2026 (TR-9)."
+RED-HARM.HDS.AZUMINO,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+RED-HARM.HD-LLC.BEVERLY,price_qty,,10000,simulated,synthetic,,"Price is an annual average selling price across the maker's buyers (revenue / units or a bank's market benchmark), i.e. contract volumes to robot OEMs; read as a >=10,000-unit price. The quantity is Claude's reading, not stated in the source."
+RED-HARM.HD-LLC.BEVERLY,price_basis,,market,sourced,medium,MO-2,"Price is the HDS group 2025 China ASP (derived, MO-2) applied to the US plant: a market average. US small buyers pay ~$800-1,500 (part_values RED-HARM JP, BO-S5)."
+RED-HARM.HD-LLC.BEVERLY,price_terms,,unknown,sourced,low,MO-2,Terms not stated in the source.
+RED-HARM.HD-LLC.BEVERLY,lead_time_weeks,,14,sourced,low,TR-10,"2026 sourcing guidance: harmonic drives tightly allocated, plan 12-16 weeks for first articles (midpoint). Not HD LLC-specific."
+RED-HARM.HD-LLC.BEVERLY,capacity,,150000,simulated,synthetic,,"Site, units/yr. HDS group ~2.64M/yr (220k/month target, TM-29); HD LLC is the group's US arm (97,000 sq ft plant, 2020) and mostly finishes/assembles for the Americas; guessed ~6% of group output."
+RED-HARM.HD-LLC.BEVERLY,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+RED-HARM.HD-SE.LIMBURG,price_qty,,10000,simulated,synthetic,,"Price is an annual average selling price across the maker's buyers (revenue / units or a bank's market benchmark), i.e. contract volumes to robot OEMs; read as a >=10,000-unit price. The quantity is Claude's reading, not stated in the source."
+RED-HARM.HD-SE.LIMBURG,price_basis,,market,sourced,medium,MO-2,"Price is the HDS group 2025 China ASP (derived, MO-2) applied to the EU plant: a market average. EU small buyers pay ~$800-1,500 (BO-S5)."
+RED-HARM.HD-SE.LIMBURG,price_terms,,unknown,sourced,low,MO-2,Terms not stated in the source.
+RED-HARM.HD-SE.LIMBURG,lead_time_weeks,21,14,sourced,low,TR-10,"2026 sourcing guidance: harmonic drives tightly allocated, plan 12-16 weeks for first articles (midpoint). Replaces the 16-26-week placeholder."
+RED-HARM.HD-SE.LIMBURG,capacity,,200000,simulated,synthetic,,"Site, units/yr. HD SE is the group's European arm (Limburg); guessed ~8% of the ~2.64M/yr group capacity (TM-29), a bit above HD LLC because it also builds its own product lines for Europe."
+RED-HARM.HD-SE.LIMBURG,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+RED-HARM.LEADERDRIVE.SUZHOU,price_qty,,10000,simulated,synthetic,,"Price is an annual average selling price across the maker's buyers (revenue / units or a bank's market benchmark), i.e. contract volumes to robot OEMs; read as a >=10,000-unit price. The quantity is Claude's reading, not stated in the source."
+RED-HARM.LEADERDRIVE.SUZHOU,price_basis,,market,sourced,medium,MO-2;MO-29,"2025 ASP from revenue / units (MO-29, MO-2) and Bernstein 2024 ASP $165: market averages. ASP fell ~14.6% in 2025 while units rose 72% (TR-8)."
+RED-HARM.LEADERDRIVE.SUZHOU,price_terms,,unknown,sourced,low,MO-2;MO-29,Terms not stated in the source.
+RED-HARM.LEADERDRIVE.SUZHOU,capacity,840000,1000000,sourced,low,TR-8,"Aug 2026 (WRC) report: harmonic capacity reached 1M units, target 1.5M by end-2026 (TR-8). Conflicts with the May 2026 output rate of ~70k/month (840k/yr), which may be output rather than capacity."
+RED-HARM.LEADERDRIVE.SUZHOU,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+RED-HARM.LAIFUAL.SHAOXING,price_qty,,10000,simulated,synthetic,,"Price is an annual average selling price across the maker's buyers (revenue / units or a bank's market benchmark), i.e. contract volumes to robot OEMs; read as a >=10,000-unit price. The quantity is Claude's reading, not stated in the source."
+RED-HARM.LAIFUAL.SHAOXING,price_basis,,market,sourced,medium,MO-29;TR-7,2025 ASP RMB 573 from the prospectus (TR-7): a market average over all sizes. ASP fell from RMB 802 (2023) and 724 (2024).
+RED-HARM.LAIFUAL.SHAOXING,price_terms,,unknown,sourced,low,MO-29;TR-7,Terms not stated in the source.
+RED-HARM.LAIFUAL.SHAOXING,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+RED-HARM.SCHAEFFLER.HERZOGENAURACH,unit_price_usd,,700,simulated,synthetic,MO-35;BO-S5,"Formed strain-wave gear, scale production from 2027 (MO-35). Anchored on Western humanoid-grade harmonic $800-1,500 at small quantity (BO-S5) and Schaeffler's claim of >25% lower manufacturing cost: ~$900 x 0.75 ~ $700 for a contracted 1,000-unit lot. Not yet on sale."
+RED-HARM.SCHAEFFLER.HERZOGENAURACH,price_low_usd,,500,simulated,synthetic,MO-35;BO-S5,Low end of the guess; see unit_price note.
+RED-HARM.SCHAEFFLER.HERZOGENAURACH,price_high_usd,,1100,simulated,synthetic,MO-35;BO-S5,High end of the guess; see unit_price note.
+RED-HARM.SCHAEFFLER.HERZOGENAURACH,price_year,,2026,simulated,synthetic,,Year of the guess.
+RED-HARM.SCHAEFFLER.HERZOGENAURACH,price_qty,,1000,simulated,synthetic,,Quantity basis of the guessed price.
+RED-HARM.SCHAEFFLER.HERZOGENAURACH,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+RED-HARM.SCHAEFFLER.HERZOGENAURACH,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+RED-HARM.SCHAEFFLER.HERZOGENAURACH,lead_time_weeks,,30,simulated,synthetic,MO-35,Not available before scale production in 2027 (MO-35); ~30 weeks puts first deliveries in mid-2027.
+RED-HARM.SCHAEFFLER.HERZOGENAURACH,capacity,,200000,derived,estimate,MO-35,Schaeffler has supplied >2M formed strain-wave gears over 10 years (MO-35): 2M/10 = 200k/yr. Not humanoid-grade; the 2027 humanoid line could differ. Company-level.
+RED-HARM.SCHAEFFLER.HERZOGENAURACH,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+RED-HARM.MIRLE.RAYONG,unit_price_usd,,180,simulated,synthetic,MO-17;MO-29;MO-2,"Taiwanese-run JV with Kedali in Thailand, reportedly for Tesla (MO-17). Priced between Leaderdrive's ASP $145-168 (MO-29) and HDS China ASP $288 (MO-2), nearer the Chinese end because Kedali is a Chinese cost-base partner; volume (>=10k) basis like those ASPs."
+RED-HARM.MIRLE.RAYONG,price_low_usd,,150,simulated,synthetic,MO-17;MO-29;MO-2,Low end of the guess; see unit_price note.
+RED-HARM.MIRLE.RAYONG,price_high_usd,,250,simulated,synthetic,MO-17;MO-29;MO-2,High end of the guess; see unit_price note.
+RED-HARM.MIRLE.RAYONG,price_year,,2026,simulated,synthetic,,Year of the guess.
+RED-HARM.MIRLE.RAYONG,price_qty,,10000,simulated,synthetic,,Quantity basis of the guessed price.
+RED-HARM.MIRLE.RAYONG,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+RED-HARM.MIRLE.RAYONG,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+RED-HARM.MIRLE.RAYONG,lead_time_weeks,,12,simulated,synthetic,TR-10;MO-21,"New dedicated JV plant; anchored between Chinese catalog reducers (4-12 weeks, MO-21) and Western first-article 12-16 weeks (TR-10)."
+RED-HARM.MIRLE.RAYONG,capacity,,120000,simulated,synthetic,,"Site, units/yr. A new Tesla-oriented JV line; guessed 10k/month, about one-seventh of Leaderdrive's 2026 output rate."
+RED-HARM.MIRLE.RAYONG,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+RED-PLAN.NIDEC-SHIMPO.JP,unit_price_usd,,250,simulated,synthetic,PM-15;PM-14;TR-12;TR-13,"Japanese precision servo planetary (VRL/VRB class) for an AMR wheel drive. Anchored between Neugart PLE 80 economy $224.50 (PM-15) and Apex AB090 precision $575 (PM-14), nearer the economy end; Chinese PLF80/TG90 sell at $85-100 (TR-12, TR-13)."
+RED-PLAN.NIDEC-SHIMPO.JP,price_low_usd,,200,simulated,synthetic,PM-15;PM-14;TR-12;TR-13,Low end of the guess; see unit_price note.
+RED-PLAN.NIDEC-SHIMPO.JP,price_high_usd,,400,simulated,synthetic,PM-15;PM-14;TR-12;TR-13,High end of the guess; see unit_price note.
+RED-PLAN.NIDEC-SHIMPO.JP,price_year,,2026,simulated,synthetic,,Year of the guess.
+RED-PLAN.NIDEC-SHIMPO.JP,price_qty,,1,simulated,synthetic,,Quantity basis of the guessed price.
+RED-PLAN.NIDEC-SHIMPO.JP,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+RED-PLAN.NIDEC-SHIMPO.JP,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+RED-PLAN.NIDEC-SHIMPO.JP,capacity,,1000000,simulated,synthetic,,"Company, units/yr. Nidec-Shimpo is No. 1 in China's planetary market (~20%, MO-36) in a world market of ~US$1.45B; at ~US$250-300 average that is ~5M units/yr worldwide, so ~1M for the leader."
+RED-PLAN.NIDEC-SHIMPO.JP,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+RED-PLAN.NEUGART.KIPPENHEIM,price_qty,,1,sourced,low,PM-15,"Price is a PLE 80 economy planetary, new, at a reseller, 1 unit (PM-15). Note in suppliers.csv still says 'no price'; that note is stale."
+RED-PLAN.NEUGART.KIPPENHEIM,price_basis,,marketplace,sourced,low,PM-15,"Price is a PLE 80 economy planetary, new, at a reseller, 1 unit (PM-15). Note in suppliers.csv still says 'no price'; that note is stale."
+RED-PLAN.NEUGART.KIPPENHEIM,price_terms,,unknown,sourced,low,PM-15,Terms not stated in the listing.
+RED-PLAN.NEUGART.KIPPENHEIM,lead_time_weeks,21,4,simulated,synthetic,TM-20;TR-48,"Neugart says most US orders ship in as little as 2 days for select Economy Line volumes (TM-20) and has added 30% capacity (TR-48). Germany-built units for a production order of tens to hundreds: guessed 4 weeks. Replaces the 16-26-week humanoid-reducer placeholder, which does not fit catalog industrial gearheads."
+RED-PLAN.NEUGART.KIPPENHEIM,capacity,,300000,simulated,synthetic,TR-48,"Company (3 sites), units/yr. >700 staff at Kippenheim, 28,000 m2 production area (TR-48); guessed ~400 gearboxes per employee-year."
+RED-PLAN.NEUGART.KIPPENHEIM,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+RED-PLAN.WITTENSTEIN.IGERSHEIM,unit_price_usd,,450,simulated,synthetic,PM-15;PM-14,"Wittenstein alpha Value Line (NP class) for an AMR drive, 1 unit. Placed between Neugart PLE 80 economy $224.50 (PM-15) and Apex AB090 precision $575 (PM-14), nearer Apex because alpha is the premium German brand."
+RED-PLAN.WITTENSTEIN.IGERSHEIM,price_low_usd,,300,simulated,synthetic,PM-15;PM-14,Low end of the guess; see unit_price note.
+RED-PLAN.WITTENSTEIN.IGERSHEIM,price_high_usd,,800,simulated,synthetic,PM-15;PM-14,High end of the guess; see unit_price note.
+RED-PLAN.WITTENSTEIN.IGERSHEIM,price_year,,2026,simulated,synthetic,,Year of the guess.
+RED-PLAN.WITTENSTEIN.IGERSHEIM,price_qty,,1,simulated,synthetic,,Quantity basis of the guessed price.
+RED-PLAN.WITTENSTEIN.IGERSHEIM,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+RED-PLAN.WITTENSTEIN.IGERSHEIM,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+RED-PLAN.WITTENSTEIN.IGERSHEIM,lead_time_weeks,21,6,simulated,synthetic,TM-20;TM-21;TM-22,"Wittenstein markets 'Fast Lane' short delivery with no figure (time-assembly notes); SEW US-assembled P2.e units 'as short as six weeks' (TM-22); Neugart ships select economy volumes in 2 days (TM-20, TM-21). Replaces the humanoid-reducer placeholder."
+RED-PLAN.WITTENSTEIN.IGERSHEIM,capacity,,400000,simulated,synthetic,,"Company (Wittenstein alpha), units/yr. Global top-5 planetary maker (MO-37), larger than Neugart."
+RED-PLAN.WITTENSTEIN.IGERSHEIM,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+RED-PLAN.WITTENSTEIN.BARTLETT,unit_price_usd,,450,simulated,synthetic,PM-15;PM-14,Same as the Igersheim site (US assembly of the same product lines).
+RED-PLAN.WITTENSTEIN.BARTLETT,price_low_usd,,300,simulated,synthetic,PM-15;PM-14,Low end of the guess; see unit_price note.
+RED-PLAN.WITTENSTEIN.BARTLETT,price_high_usd,,800,simulated,synthetic,PM-15;PM-14,High end of the guess; see unit_price note.
+RED-PLAN.WITTENSTEIN.BARTLETT,price_year,,2026,simulated,synthetic,,Year of the guess.
+RED-PLAN.WITTENSTEIN.BARTLETT,price_qty,,1,simulated,synthetic,,Quantity basis of the guessed price.
+RED-PLAN.WITTENSTEIN.BARTLETT,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+RED-PLAN.WITTENSTEIN.BARTLETT,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+RED-PLAN.WITTENSTEIN.BARTLETT,lead_time_weeks,,6,simulated,synthetic,TM-22,"Same reasoning as Igersheim; US assembly of catalog ratios (SEW 'as short as six weeks', TM-22)."
+RED-PLAN.WITTENSTEIN.BARTLETT,capacity,,50000,simulated,synthetic,,"Site, units/yr. US assembly site of a German group; guessed ~1/8 of the alpha business."
+RED-PLAN.WITTENSTEIN.BARTLETT,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+RED-PLAN.APEX-DYNAMICS.TAICHUNG,price_qty,,1,sourced,low,PM-14,"Price is an AB090-S2-P2 precision planetary, new open-box at a reseller, 1 unit (PM-14)."
+RED-PLAN.APEX-DYNAMICS.TAICHUNG,price_basis,,marketplace,sourced,low,PM-14,"Price is an AB090-S2-P2 precision planetary, new open-box at a reseller, 1 unit (PM-14)."
+RED-PLAN.APEX-DYNAMICS.TAICHUNG,price_terms,,unknown,sourced,low,PM-14,Terms not stated in the listing.
+RED-PLAN.APEX-DYNAMICS.TAICHUNG,capacity,,500000,simulated,synthetic,,"Company, units/yr. ~7% of China's planetary market and global top 5 (MO-36); guessed half of Nidec-Shimpo's ~1M."
+RED-PLAN.APEX-DYNAMICS.TAICHUNG,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+RED-PLAN.KEFENG.CN,unit_price_usd,,100,simulated,synthetic,TR-13;TR-12,Chinese precision planetary for servo/AGV duty. Anchored on Chinese catalog prices at 1 unit: PLF80 $100 MOQ 1 (TR-13) and OMC TG90 $85.04 (TR-12).
+RED-PLAN.KEFENG.CN,price_low_usd,,80,simulated,synthetic,TR-13;TR-12,Low end of the guess; see unit_price note.
+RED-PLAN.KEFENG.CN,price_high_usd,,150,simulated,synthetic,TR-13;TR-12,High end of the guess; see unit_price note.
+RED-PLAN.KEFENG.CN,price_year,,2026,simulated,synthetic,,Year of the guess.
+RED-PLAN.KEFENG.CN,price_qty,,1,simulated,synthetic,,Quantity basis of the guessed price.
+RED-PLAN.KEFENG.CN,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+RED-PLAN.KEFENG.CN,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+RED-PLAN.KEFENG.CN,capacity,,300000,simulated,synthetic,,"Company, units/yr. ~12% of China's planetary market (MO-36); China market guessed ~2.5M units/yr."
+RED-PLAN.KEFENG.CN,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+RED-PLAN.ZHONGDA-LEADER.NINGBO,unit_price_usd,,100,simulated,synthetic,TR-13;TR-12,"Same anchors as Kefeng (TR-13, TR-12); Zhongda Leader is a listed Chinese reducer maker."
+RED-PLAN.ZHONGDA-LEADER.NINGBO,price_low_usd,,80,simulated,synthetic,TR-13;TR-12,Low end of the guess; see unit_price note.
+RED-PLAN.ZHONGDA-LEADER.NINGBO,price_high_usd,,150,simulated,synthetic,TR-13;TR-12,High end of the guess; see unit_price note.
+RED-PLAN.ZHONGDA-LEADER.NINGBO,price_year,,2026,simulated,synthetic,,Year of the guess.
+RED-PLAN.ZHONGDA-LEADER.NINGBO,price_qty,,1,simulated,synthetic,,Quantity basis of the guessed price.
+RED-PLAN.ZHONGDA-LEADER.NINGBO,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+RED-PLAN.ZHONGDA-LEADER.NINGBO,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+RED-PLAN.ZHONGDA-LEADER.NINGBO,capacity,,150000,simulated,synthetic,,"Company, units/yr. Listed planetary maker, smaller in planetary than Kefeng (its RV line is ~80k/yr)."
+RED-PLAN.ZHONGDA-LEADER.NINGBO,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+SCREW-PR.GSA.CH,price_qty,,100,simulated,synthetic,,"Bank estimate of the average selling price of a Western roller screw (MO-38); typical industrial/defense order lots are tens to hundreds, so read as a ~100-unit price."
+SCREW-PR.GSA.CH,price_basis,,estimate,sourced,low,MO-38,J.P. Morgan estimate reported by Fast Company (snippet).
+SCREW-PR.GSA.CH,price_terms,,unknown,sourced,low,MO-38,Not stated.
+SCREW-PR.GSA.CH,capacity,,300000,simulated,synthetic,TR-17;MO-2,"Company (GSA incl. Rollvis), screws/yr. Overseas leaders together exceed 100k screws/month (TR-17); GSA+Rollvis held ~56% of China's 2023 market (MO-2)."
+SCREW-PR.GSA.CH,spec_class,,inverted-humanoid-precision,simulated,synthetic,MO-2,"Rollvis/GSA make fully ground inverted and standard PRS; reported initial Optimus source (MO-2), so the humanoid-relevant class is precision inverted. Class from background knowledge."
+SCREW-PR.GSA.CH,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+SCREW-PR.EWELLIX.SE,price_qty,,1,simulated,synthetic,,"Trade-site estimate for a European Phi25 C0-grade screw sold into China (MO-19), read as a per-screw small-lot price."
+SCREW-PR.EWELLIX.SE,price_basis,,estimate,sourced,low,MO-19,Trade-site estimate via humanoid.guide (MO-19).
+SCREW-PR.EWELLIX.SE,price_terms,,unknown,sourced,low,MO-19,Not stated (China-market RMB price; may include duty).
+SCREW-PR.EWELLIX.SE,capacity,,200000,simulated,synthetic,,"Company, screws/yr. China top-5 roller-screw supplier in 2023 (MO-2), smaller than GSA/Rollvis."
+SCREW-PR.EWELLIX.SE,spec_class,,inverted-humanoid-precision,sourced,low,MO-2;MO-19;TR-49,"Makes inverted roller screws in-house (Schaeffler/Ewellix, MO-2); priced item is a C0-grade Phi25 screw (MO-19); SKF/Ewellix inverted PRS 18-48 mm (TR-49)."
+SCREW-PR.EWELLIX.SE,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+SCREW-PR.HIWIN.TAICHUNG,unit_price_usd,,900,simulated,synthetic,MO-20;TR-15;MO-38,"Taiwanese ground PRS planned for humanoid lower limbs (MO-20). Anchored between Chinese humanoid screws ($75-300 at volume, MO-2/MO-19), Chinese marketplace industrial PRS at 1 unit ($650-3,200, TR-15/TR-16) and Western $1,350-2,700 (MO-38); Hiwin prices ~40-60% of Japanese/European peers."
+SCREW-PR.HIWIN.TAICHUNG,price_low_usd,,600,simulated,synthetic,MO-20;TR-15;MO-38,Low end of the guess; see unit_price note.
+SCREW-PR.HIWIN.TAICHUNG,price_high_usd,,1350,simulated,synthetic,MO-20;TR-15;MO-38,High end of the guess; see unit_price note.
+SCREW-PR.HIWIN.TAICHUNG,price_year,,2026,simulated,synthetic,,Year of the guess.
+SCREW-PR.HIWIN.TAICHUNG,price_qty,,1,simulated,synthetic,,Quantity basis of the guessed price.
+SCREW-PR.HIWIN.TAICHUNG,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+SCREW-PR.HIWIN.TAICHUNG,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+SCREW-PR.HIWIN.TAICHUNG,capacity,,120000,simulated,synthetic,MO-20;TR-17,"Company, screws/yr. Roller-screw capacity +20% in 2026 and booked to Q1 2027 (MO-20); guessed 10k/month, the size of a leading Chinese line (TR-17)."
+SCREW-PR.HIWIN.TAICHUNG,spec_class,,inverted-humanoid-precision,sourced,low,MO-20,Roller screws planned for humanoid lower-limb modules (MO-20); Taiwanese ground grade.
+SCREW-PR.HIWIN.TAICHUNG,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+SCREW-PR.BEITE.KUNSHAN,price_qty,,10000,simulated,synthetic,,"Price is an annual average selling price across the maker's buyers (revenue / units or a bank's market benchmark), i.e. contract volumes to robot OEMs; read as a >=10,000-unit price. The quantity is Claude's reading, not stated in the source."
+SCREW-PR.BEITE.KUNSHAN,price_basis,,market,sourced,medium,MO-2,"CMBI 'now' price of an Optimus-class roller screw (RMB 2,000): a market benchmark at production scale."
+SCREW-PR.BEITE.KUNSHAN,price_terms,,unknown,sourced,low,MO-2,Terms not stated in the source.
+SCREW-PR.BEITE.KUNSHAN,lead_time_weeks,,8,simulated,synthetic,TR-15;TR-17,"New Chinese lines are capacity-bound into 2027; yields 60-70% (TR-17). For a pilot-to-1,000-unit order, guessed 8 weeks, the midpoint of a Chinese PRS maker's 15 workdays to 3 months (TR-15)."
+SCREW-PR.BEITE.KUNSHAN,spec_class,,inverted-humanoid-std,sourced,low,MO-2,Optimus qualification reported (MO-2): mass-production inverted PRS.
+SCREW-PR.BEITE.KUNSHAN,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+SCREW-PR.BEITE.TH,unit_price_usd,,300,simulated,synthetic,MO-2,"Same product and benchmark as Beite Kunshan (CMBI RMB 2,000, MO-2); Thai plant costs assumed similar."
+SCREW-PR.BEITE.TH,price_year,,2026,simulated,synthetic,,Year of the guess.
+SCREW-PR.BEITE.TH,price_qty,,10000,simulated,synthetic,,Quantity basis of the guessed price.
+SCREW-PR.BEITE.TH,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+SCREW-PR.BEITE.TH,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+SCREW-PR.BEITE.TH,lead_time_weeks,,60,simulated,synthetic,MO-2,Plant planned to start in 2027-28 (MO-2); ~60 weeks puts first output in early 2028.
+SCREW-PR.BEITE.TH,spec_class,,inverted-humanoid-std,simulated,synthetic,MO-2,Same products as the Kunshan site (assumed).
+SCREW-PR.BEITE.TH,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+SCREW-PR.WUZHOU-XINCHUN.XINCHANG,price_qty,,10000,simulated,synthetic,,"Price is an annual average selling price across the maker's buyers (revenue / units or a bank's market benchmark), i.e. contract volumes to robot OEMs; read as a >=10,000-unit price. The quantity is Claude's reading, not stated in the source."
+SCREW-PR.WUZHOU-XINCHUN.XINCHANG,price_basis,,market,sourced,medium,MO-19,"2025 average price RMB ~1,360 over ~87k screws shipped (MO-19): a market average."
+SCREW-PR.WUZHOU-XINCHUN.XINCHANG,price_terms,,unknown,sourced,low,MO-19,Terms not stated in the source.
+SCREW-PR.WUZHOU-XINCHUN.XINCHANG,lead_time_weeks,,8,simulated,synthetic,TR-15;TR-17,"Same reasoning as Beite Kunshan (TR-15 midpoint; capacity-bound lines, TR-17)."
+SCREW-PR.WUZHOU-XINCHUN.XINCHANG,spec_class,,inverted-humanoid-std,sourced,low,MO-19;TR-18,"Humanoid roller-screw line, 980k/yr plan (MO-19, TR-18); mass-production grade."
+SCREW-PR.WUZHOU-XINCHUN.XINCHANG,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+SCREW-PR.SHUANGLIN.NINGBO,price_qty,,10000,simulated,synthetic,,"Price is an annual average selling price across the maker's buyers (revenue / units or a bank's market benchmark), i.e. contract volumes to robot OEMs; read as a >=10,000-unit price. The quantity is Claude's reading, not stated in the source."
+SCREW-PR.SHUANGLIN.NINGBO,price_basis,,market,sourced,medium,MO-19,"Humanoid screw price RMB 499, Jan 2026 (MO-19), in line with MIR's H1-2026 China quotes of ~RMB 500 (MO-39): a market price at mass production."
+SCREW-PR.SHUANGLIN.NINGBO,price_terms,,unknown,sourced,low,MO-19,Terms not stated in the source.
+SCREW-PR.SHUANGLIN.NINGBO,lead_time_weeks,,8,simulated,synthetic,TR-15;TR-17,"Same reasoning as Beite Kunshan (TR-15 midpoint; capacity-bound lines, TR-17)."
+SCREW-PR.SHUANGLIN.NINGBO,spec_class,,inverted-humanoid-std,sourced,low,MO-19,Inverted roller screws for XPeng IRON (MO-19); precision grade below Western screws (gap up to ~10x).
+SCREW-PR.SHUANGLIN.NINGBO,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+SCREW-PR.SAGINAW-PRECISION.SAGINAW,price_qty,,100,simulated,synthetic,,"Western bank estimate (MO-38) read as a ~100-unit price, as for GSA."
+SCREW-PR.SAGINAW-PRECISION.SAGINAW,price_basis,,estimate,sourced,low,MO-38,J.P. Morgan estimate via Fast Company (snippet).
+SCREW-PR.SAGINAW-PRECISION.SAGINAW,price_terms,,unknown,sourced,low,MO-38,Not stated.
+SCREW-PR.SAGINAW-PRECISION.SAGINAW,lead_time_weeks,,16,simulated,synthetic,MO-40,New US division (launched Sep 2026); prototypes ~8 weeks (MO-40). Production screws guessed at twice that while the plant ramps.
+SCREW-PR.SAGINAW-PRECISION.SAGINAW,capacity,,10000,simulated,synthetic,MO-40;MO-41,"Site, screws/yr. The plant targets ~50k ball screws/yr by 2027 (MO-40/41); roller screws guessed at a fifth of that."
+SCREW-PR.SAGINAW-PRECISION.SAGINAW,spec_class,,industrial-standard,sourced,low,MO-40;MO-41,"Precision ball and roller screws for aerospace, defense and robotics (MO-40/41); no humanoid inverted product named."
+SCREW-PR.SAGINAW-PRECISION.SAGINAW,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+SCREW-BALL.THK.JP,unit_price_usd,,550,simulated,synthetic,TR-24;PM-30,"Japanese ground miniature ball screw (MDK class), 1 unit at a distributor. Anchored on NSK miniature C3 at RS: $529-725 (TR-24, PM-30)."
+SCREW-BALL.THK.JP,price_low_usd,,450,simulated,synthetic,TR-24;PM-30,Low end of the guess; see unit_price note.
+SCREW-BALL.THK.JP,price_high_usd,,700,simulated,synthetic,TR-24;PM-30,High end of the guess; see unit_price note.
+SCREW-BALL.THK.JP,price_year,,2026,simulated,synthetic,,Year of the guess.
+SCREW-BALL.THK.JP,price_qty,,1,simulated,synthetic,,Quantity basis of the guessed price.
+SCREW-BALL.THK.JP,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+SCREW-BALL.THK.JP,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+SCREW-BALL.THK.JP,capacity,,2000000,simulated,synthetic,MO-39,"Company, ball screws/yr (all sizes). Japanese/Korean brands sell ~RMB 2.2B/yr of rolling screws in China (MO-39); at ~RMB 800-1,000 each that is ~2.5M units; China ~1/3 of world; THK and NSK each guessed ~2M worldwide."
+SCREW-BALL.THK.JP,spec_class,,micro-ground,simulated,synthetic,,THK makes ground miniature screws (MDK/MTF); class from background knowledge. Its industrial screws are class 'industrial'.
+SCREW-BALL.THK.JP,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+SCREW-BALL.NSK.JP,price_low_usd,644.80,529.40,sourced,low,TR-24;PM-32,"NSK W0601MA-3PY-C3Z1 (6 mm, lead 1, C3) at RS UK GBP 408.10 x 1.29724 US$/GBP (PM-32) = $529.40; same RS source type as the existing range, so equal-quality data; unit price left unchanged."
+SCREW-BALL.NSK.JP,price_qty,,1,sourced,low,PM-30,RS Components single-unit price ex VAT (PM-30).
+SCREW-BALL.NSK.JP,price_basis,,distributor,sourced,low,PM-30,RS Components single-unit price ex VAT (PM-30).
+SCREW-BALL.NSK.JP,price_terms,,unknown,sourced,low,PM-30,Terms not stated in the listing.
+SCREW-BALL.NSK.JP,capacity,,2000000,simulated,synthetic,MO-39,"Company, ball screws/yr; see THK row (MO-39)."
+SCREW-BALL.NSK.JP,spec_class,,micro-ground,sourced,low,TR-24;PM-30,"Priced item is a C3 ground miniature screw (TR-24, PM-30)."
+SCREW-BALL.NSK.JP,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+SCREW-BALL.HIWIN.TAICHUNG,unit_price_usd,,250,simulated,synthetic,TR-24;TR-19;TR-22,"Taiwanese ground miniature screw. Anchored between NSK C3 $529 (TR-24) and Chinese ground minis $6-300 (TR-19, TR-22, TR-23); Hiwin typically prices ~40-50% of Japanese."
+SCREW-BALL.HIWIN.TAICHUNG,price_low_usd,,150,simulated,synthetic,TR-24;TR-19;TR-22,Low end of the guess; see unit_price note.
+SCREW-BALL.HIWIN.TAICHUNG,price_high_usd,,350,simulated,synthetic,TR-24;TR-19;TR-22,High end of the guess; see unit_price note.
+SCREW-BALL.HIWIN.TAICHUNG,price_year,,2026,simulated,synthetic,,Year of the guess.
+SCREW-BALL.HIWIN.TAICHUNG,price_qty,,1,simulated,synthetic,,Quantity basis of the guessed price.
+SCREW-BALL.HIWIN.TAICHUNG,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+SCREW-BALL.HIWIN.TAICHUNG,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+SCREW-BALL.HIWIN.TAICHUNG,capacity,,2000000,simulated,synthetic,MO-39,"Company, ball screws/yr. Taiwan brands sell <RMB 0.95B/yr in China (MO-39), Hiwin the largest; worldwide guessed ~2M."
+SCREW-BALL.HIWIN.TAICHUNG,spec_class,,micro-ground,sourced,low,MO-20;MO-42,"Supplies ball screws for humanoid hands (MO-20, MO-42)."
+SCREW-BALL.HIWIN.TAICHUNG,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+SCREW-BALL.PMI.TAICHUNG,unit_price_usd,,220,simulated,synthetic,TR-24;TR-22,"Taiwanese ground miniature screw, a little below Hiwin (smaller brand). Same anchors as Hiwin."
+SCREW-BALL.PMI.TAICHUNG,price_low_usd,,130,simulated,synthetic,TR-24;TR-22,Low end of the guess; see unit_price note.
+SCREW-BALL.PMI.TAICHUNG,price_high_usd,,320,simulated,synthetic,TR-24;TR-22,High end of the guess; see unit_price note.
+SCREW-BALL.PMI.TAICHUNG,price_year,,2026,simulated,synthetic,,Year of the guess.
+SCREW-BALL.PMI.TAICHUNG,price_qty,,1,simulated,synthetic,,Quantity basis of the guessed price.
+SCREW-BALL.PMI.TAICHUNG,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+SCREW-BALL.PMI.TAICHUNG,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+SCREW-BALL.PMI.TAICHUNG,lead_time_weeks,,20,simulated,synthetic,MO-20,Taiwan peer Hiwin is at ~26 weeks and booked to Q1 2027 (MO-20); PMI guessed slightly shorter.
+SCREW-BALL.PMI.TAICHUNG,capacity,,600000,simulated,synthetic,,"Company, ball screws/yr; Taiwan's No. 2 brand, guessed ~30% of Hiwin."
+SCREW-BALL.PMI.TAICHUNG,spec_class,,micro-ground,simulated,synthetic,,PMI makes ground miniature screws (background knowledge).
+SCREW-BALL.PMI.TAICHUNG,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+SCREW-BALL.WUZHOU-XINCHUN.XINCHANG,price_qty,,10000,simulated,synthetic,,"Price is an annual average selling price across the maker's buyers (revenue / units or a bank's market benchmark), i.e. contract volumes to robot OEMs; read as a >=10,000-unit price. The quantity is Claude's reading, not stated in the source."
+SCREW-BALL.WUZHOU-XINCHUN.XINCHANG,price_basis,,market,sourced,medium,MO-2,"CMBI 'now' price for a micro screw for hands, RMB 400 (MO-2): a market benchmark at production scale."
+SCREW-BALL.WUZHOU-XINCHUN.XINCHANG,price_terms,,unknown,sourced,low,MO-2,Terms not stated in the source.
+SCREW-BALL.WUZHOU-XINCHUN.XINCHANG,lead_time_weeks,,8,simulated,synthetic,TR-18;TR-22,"Chinese micro-screw lines ramping (2.1M/yr plan, TR-18); marketplace minis ship in 10-30 days (TR-22) but volume lines are capacity-bound; guessed 8 weeks."
+SCREW-BALL.WUZHOU-XINCHUN.XINCHANG,spec_class,,micro-ground,sourced,low,TR-18;MO-2,"Micro ball screws for humanoid hands, ground route (TR-18 counts grinders for them; MO-2)."
+SCREW-BALL.WUZHOU-XINCHUN.XINCHANG,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+SCREW-BALL.SHUANGLIN.NINGBO,price_qty,,10000,simulated,synthetic,,"Price is an annual average selling price across the maker's buyers (revenue / units or a bank's market benchmark), i.e. contract volumes to robot OEMs; read as a >=10,000-unit price. The quantity is Claude's reading, not stated in the source."
+SCREW-BALL.SHUANGLIN.NINGBO,price_basis,,market,sourced,medium,MO-2,"CMBI 'now' price for a micro screw for hands, RMB 400 (MO-2)."
+SCREW-BALL.SHUANGLIN.NINGBO,price_terms,,unknown,sourced,low,MO-2,Terms not stated in the source.
+SCREW-BALL.SHUANGLIN.NINGBO,lead_time_weeks,,8,simulated,synthetic,TR-22,Same reasoning as Wuzhou Xinchun.
+SCREW-BALL.SHUANGLIN.NINGBO,spec_class,,micro-ground,sourced,low,MO-2;MO-19,100k hand screws/yr (MO-2); owns grinder maker Kezhixin (MO-19).
+SCREW-BALL.SHUANGLIN.NINGBO,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+SCREW-BALL.SAGINAW-PRECISION.SAGINAW,unit_price_usd,,600,simulated,synthetic,MO-40;TR-24,US-made precision ball screw for aerospace/defense/robotics (MO-40); a larger industrial class than hand micro screws. Anchored above NSK's miniature $529-725 for US made-to-order work.
+SCREW-BALL.SAGINAW-PRECISION.SAGINAW,price_low_usd,,400,simulated,synthetic,MO-40;TR-24,Low end of the guess; see unit_price note.
+SCREW-BALL.SAGINAW-PRECISION.SAGINAW,price_high_usd,,1500,simulated,synthetic,MO-40;TR-24,High end of the guess; see unit_price note.
+SCREW-BALL.SAGINAW-PRECISION.SAGINAW,price_year,,2026,simulated,synthetic,,Year of the guess.
+SCREW-BALL.SAGINAW-PRECISION.SAGINAW,price_qty,,1,simulated,synthetic,,Quantity basis of the guessed price.
+SCREW-BALL.SAGINAW-PRECISION.SAGINAW,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+SCREW-BALL.SAGINAW-PRECISION.SAGINAW,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+SCREW-BALL.SAGINAW-PRECISION.SAGINAW,lead_time_weeks,,16,simulated,synthetic,MO-40,New plant ramping to 2027; prototypes ~8 weeks (MO-40); production guessed at twice that.
+SCREW-BALL.SAGINAW-PRECISION.SAGINAW,spec_class,,industrial,sourced,low,MO-40;MO-41,"Precision ball screws for aerospace, defense and robotics; not confirmed as micro hand screws (MO-40/41)."
+SCREW-BALL.SAGINAW-PRECISION.SAGINAW,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+SCREW-BALL.SCHAEFFLER.HERZOGENAURACH,unit_price_usd,,500,simulated,synthetic,TR-24;PM-30;MO-39,"European industrial ball screw (Schaeffler KGT class), 1 unit; anchored near NSK's distributor price (TR-24, PM-30). EU/US brands hold <4% of China's market (MO-39)."
+SCREW-BALL.SCHAEFFLER.HERZOGENAURACH,price_low_usd,,350,simulated,synthetic,TR-24;PM-30;MO-39,Low end of the guess; see unit_price note.
+SCREW-BALL.SCHAEFFLER.HERZOGENAURACH,price_high_usd,,800,simulated,synthetic,TR-24;PM-30;MO-39,High end of the guess; see unit_price note.
+SCREW-BALL.SCHAEFFLER.HERZOGENAURACH,price_year,,2026,simulated,synthetic,,Year of the guess.
+SCREW-BALL.SCHAEFFLER.HERZOGENAURACH,price_qty,,1,simulated,synthetic,,Quantity basis of the guessed price.
+SCREW-BALL.SCHAEFFLER.HERZOGENAURACH,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+SCREW-BALL.SCHAEFFLER.HERZOGENAURACH,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+SCREW-BALL.SCHAEFFLER.HERZOGENAURACH,capacity,,500000,simulated,synthetic,,"Company, ball screws/yr; a minor ball-screw player next to THK/NSK/Hiwin."
+SCREW-BALL.SCHAEFFLER.HERZOGENAURACH,spec_class,,industrial,simulated,synthetic,,Schaeffler's ball screws are industrial sizes; no micro hand-screw line found.
+SCREW-BALL.SCHAEFFLER.HERZOGENAURACH,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+BEARING.SKF-LEADERDRIVE.CN,price_qty,,10000,simulated,synthetic,,"Price is an annual average selling price across the maker's buyers (revenue / units or a bank's market benchmark), i.e. contract volumes to robot OEMs; read as a >=10,000-unit price. The quantity is Claude's reading, not stated in the source."
+BEARING.SKF-LEADERDRIVE.CN,price_basis,,market,sourced,medium,MO-2,"CMBI 'now' price of a crossed-roller bearing, RMB 200 (MO-2): a market benchmark at production scale."
+BEARING.SKF-LEADERDRIVE.CN,price_terms,,unknown,sourced,low,MO-2,Terms not stated in the source.
+BEARING.SKF-LEADERDRIVE.CN,capacity,,2000000,simulated,synthetic,MO-43;TR-8,"Site, bearings/yr. Takes over Leaderdrive's crossed-roller and flexible-bearing output (MO-43), which serves ~1M reducers/yr (TR-8) at ~2 bearings each."
+BEARING.SKF-LEADERDRIVE.CN,spec_class,,crossed-roller-slim,sourced,medium,MO-43,Crossed-roller and flexible (wave-generator) bearings for harmonic drives (MO-43).
+BEARING.SKF-LEADERDRIVE.CN,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+BEARING.KAYDON.SUMTER,unit_price_usd,,424.20,sourced,low,TR-29,"Kaydon Reali-Slim KAA10XL0 (1 in bore thin-section) at Motion, $424.20 each (list $468.04), quote required; a maker-level price applied to this site."
+BEARING.KAYDON.SUMTER,price_high_usd,,468.04,sourced,low,TR-29,Motion list price for KAA10XL0.
+BEARING.KAYDON.SUMTER,price_year,,2026,sourced,low,TR-29,Seen 2 Dec 2026.
+BEARING.KAYDON.SUMTER,price_qty,,1,sourced,low,TR-29,US distributor single-unit price (TR-29).
+BEARING.KAYDON.SUMTER,price_basis,,distributor,sourced,low,TR-29,US distributor single-unit price (TR-29).
+BEARING.KAYDON.SUMTER,price_terms,,unknown,sourced,low,TR-29,Terms not stated in the listing.
+BEARING.KAYDON.SUMTER,lead_time_weeks,,8,simulated,synthetic,TR-32,Kaydon keeps >350 sizes in stock with very short lead times (TR-32); robot-joint sizes in production quantities are guessed at 8-10 weeks made-to-order.
+BEARING.KAYDON.SUMTER,capacity,,500000,simulated,synthetic,,"Site, bearings/yr; one of Kaydon's US Reali-Slim plants; guessed."
+BEARING.KAYDON.SUMTER,spec_class,,thin-section-ball,sourced,medium,MO-45;TR-32,"Reali-Slim thin-section ball bearings (MO-45, TR-32)."
+BEARING.KAYDON.SUMTER,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+BEARING.KAYDON.MONTERREY,unit_price_usd,,424.20,sourced,low,TR-29,"Kaydon Reali-Slim KAA10XL0 (1 in bore thin-section) at Motion, $424.20 each (list $468.04), quote required; a maker-level price applied to this site."
+BEARING.KAYDON.MONTERREY,price_high_usd,,468.04,sourced,low,TR-29,Motion list price for KAA10XL0.
+BEARING.KAYDON.MONTERREY,price_year,,2026,sourced,low,TR-29,Seen 2 Dec 2026.
+BEARING.KAYDON.MONTERREY,price_qty,,1,sourced,low,TR-29,US distributor single-unit price (TR-29).
+BEARING.KAYDON.MONTERREY,price_basis,,distributor,sourced,low,TR-29,US distributor single-unit price (TR-29).
+BEARING.KAYDON.MONTERREY,price_terms,,unknown,sourced,low,TR-29,Terms not stated in the listing.
+BEARING.KAYDON.MONTERREY,lead_time_weeks,,10,simulated,synthetic,TR-32,Kaydon keeps >350 sizes in stock with very short lead times (TR-32); robot-joint sizes in production quantities are guessed at 8-10 weeks made-to-order.
+BEARING.KAYDON.MONTERREY,capacity,,300000,simulated,synthetic,,"Site, bearings/yr; plant existence not confirmed (older source); guessed smaller than Sumter."
+BEARING.KAYDON.MONTERREY,spec_class,,thin-section-ball,sourced,medium,MO-45;TR-32,"Reali-Slim thin-section ball bearings (MO-45, TR-32)."
+BEARING.KAYDON.MONTERREY,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+BEARING.THK.JP,unit_price_usd,,300,simulated,synthetic,PM-29;TR-28,"Japanese crossed-roller (RU/RB class), 1 unit at a distributor; anchored just below IKO's $361-366 (PM-29, TR-28)."
+BEARING.THK.JP,price_low_usd,,200,simulated,synthetic,PM-29;TR-28,Low end of the guess; see unit_price note.
+BEARING.THK.JP,price_high_usd,,520,simulated,synthetic,PM-29;TR-28,High end of the guess; see unit_price note.
+BEARING.THK.JP,price_year,,2026,simulated,synthetic,,Year of the guess.
+BEARING.THK.JP,price_qty,,1,simulated,synthetic,,Quantity basis of the guessed price.
+BEARING.THK.JP,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+BEARING.THK.JP,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+BEARING.THK.JP,capacity,,1000000,simulated,synthetic,,"Company, crossed-roller bearings/yr; guessed."
+BEARING.THK.JP,spec_class,,crossed-roller-std,simulated,synthetic,,THK crossed-roller line is mainly standard-section RU/RB (background knowledge).
+BEARING.THK.JP,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+BEARING.IKO.JP,price_qty,,1,sourced,low,PM-29,UK distributor single-unit price for CRBS 808T1 (PM-29). A US distributor shows CRBS508 at $361.28 (TR-28).
+BEARING.IKO.JP,price_basis,,distributor,sourced,low,PM-29,UK distributor single-unit price for CRBS 808T1 (PM-29). A US distributor shows CRBS508 at $361.28 (TR-28).
+BEARING.IKO.JP,price_terms,,unknown,sourced,low,PM-29,Terms not stated in the listing.
+BEARING.IKO.JP,capacity,,1000000,simulated,synthetic,,"Company, crossed-roller bearings/yr; guessed."
+BEARING.IKO.JP,spec_class,,crossed-roller-slim,sourced,low,PM-29,Priced item is the slim CRBS 808T1 (PM-29).
+BEARING.IKO.JP,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+BEARING.SCHAEFFLER.HERZOGENAURACH,unit_price_usd,,350,simulated,synthetic,PM-29;TR-28;TR-29,"European crossed-roller/thin-section (INA XSU/XU class), 1 unit; anchored on IKO $361-366 (PM-29, TR-28) and Kaydon $424 (TR-29)."
+BEARING.SCHAEFFLER.HERZOGENAURACH,price_low_usd,,250,simulated,synthetic,PM-29;TR-28;TR-29,Low end of the guess; see unit_price note.
+BEARING.SCHAEFFLER.HERZOGENAURACH,price_high_usd,,520,simulated,synthetic,PM-29;TR-28;TR-29,High end of the guess; see unit_price note.
+BEARING.SCHAEFFLER.HERZOGENAURACH,price_year,,2026,simulated,synthetic,,Year of the guess.
+BEARING.SCHAEFFLER.HERZOGENAURACH,price_qty,,1,simulated,synthetic,,Quantity basis of the guessed price.
+BEARING.SCHAEFFLER.HERZOGENAURACH,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+BEARING.SCHAEFFLER.HERZOGENAURACH,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+BEARING.SCHAEFFLER.HERZOGENAURACH,capacity,,2000000,simulated,synthetic,MO-2,"Company, crossed-roller and thin-section bearings/yr; Schaeffler makes humanoid bearings in-house (MO-2); guessed."
+BEARING.SCHAEFFLER.HERZOGENAURACH,spec_class,,crossed-roller-std,simulated,synthetic,,INA crossed-roller (XSU/XU) with mounting holes (background knowledge).
+BEARING.SCHAEFFLER.HERZOGENAURACH,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+BEARING.WUZHOU-XINCHUN.XINCHANG,price_qty,,10000,simulated,synthetic,,"Price is an annual average selling price across the maker's buyers (revenue / units or a bank's market benchmark), i.e. contract volumes to robot OEMs; read as a >=10,000-unit price. The quantity is Claude's reading, not stated in the source."
+BEARING.WUZHOU-XINCHUN.XINCHANG,price_basis,,market,sourced,medium,MO-2,CMBI crossed-roller RMB 200 (MO-2).
+BEARING.WUZHOU-XINCHUN.XINCHANG,price_terms,,unknown,sourced,low,MO-2,Terms not stated in the source.
+BEARING.WUZHOU-XINCHUN.XINCHANG,capacity,,100000,simulated,synthetic,MO-2,"Site, bearings/yr. Plans 70k 'sets'/yr of robot bearings (MO-2), unit unclear; read as ~1.4 bearings per set."
+BEARING.WUZHOU-XINCHUN.XINCHANG,spec_class,,crossed-roller-std,simulated,synthetic,,Robot bearings line; type not stated.
+BEARING.WUZHOU-XINCHUN.XINCHANG,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+BEARING.SUZHOU-BEARING.SUZHOU,price_qty,,10000,simulated,synthetic,,"Price is an annual average selling price across the maker's buyers (revenue / units or a bank's market benchmark), i.e. contract volumes to robot OEMs; read as a >=10,000-unit price. The quantity is Claude's reading, not stated in the source."
+BEARING.SUZHOU-BEARING.SUZHOU,price_basis,,market,sourced,medium,MO-2,CMBI crossed-roller RMB 200 (MO-2).
+BEARING.SUZHOU-BEARING.SUZHOU,price_terms,,unknown,sourced,low,MO-2,Terms not stated in the source.
+BEARING.SUZHOU-BEARING.SUZHOU,capacity,,500000,simulated,synthetic,,"Site, robot bearings/yr; a listed bearing maker, guessed."
+BEARING.SUZHOU-BEARING.SUZHOU,spec_class,,crossed-roller-std,simulated,synthetic,,Named in a snippet only; type not stated.
+BEARING.SUZHOU-BEARING.SUZHOU,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+WHEEL.COLSON.JONESBORO,unit_price_usd,,132.97,sourced,low,TR-37,"Colson 8 x 2 polyurethane-on-aluminium wheel 5.00008.939 WS (1,500 lb): $139.95 Global Industrial, $125.99 Zoro; midpoint. A caster wheel with a roller bearing; a drive version needs a keyed/plain bore hub, so treat as a proxy."
+WHEEL.COLSON.JONESBORO,price_low_usd,,125.99,sourced,low,TR-37,Zoro.
+WHEEL.COLSON.JONESBORO,price_high_usd,,139.95,sourced,low,TR-37,Global Industrial.
+WHEEL.COLSON.JONESBORO,price_year,,2026,sourced,low,TR-37,Seen 2 Dec 2026.
+WHEEL.COLSON.JONESBORO,price_qty,,1,sourced,low,TR-37,US distributor single-unit prices (TR-37).
+WHEEL.COLSON.JONESBORO,price_basis,,distributor,sourced,low,TR-37,US distributor single-unit prices (TR-37).
+WHEEL.COLSON.JONESBORO,price_terms,,unknown,sourced,low,TR-37,Terms not stated in the listing.
+WHEEL.COLSON.JONESBORO,lead_time_weeks,,4,simulated,synthetic,TR-42;TR-46,US caster maker; stock items ship same day from distributors (TR-42); made-to-order anchored on Hamilton's 4-6 weeks (TR-46).
+WHEEL.COLSON.JONESBORO,capacity,,600000,simulated,synthetic,TR-45;TR-44,"Site, wheels + casters/yr (shared with CASTER.COLSON.JONESBORO). 190 staff in 2020 (TR-45); Blickle makes ~15.8k units per employee (TR-44) but mostly light castors; Colson's heavy industrial mix guessed at ~3k per employee."
+WHEEL.HAMILTON-CASTER.HAMILTON,unit_price_usd,,150,simulated,synthetic,TR-37,"Hamilton heavy-duty 8 in polyurethane wheel; anchored ~10% above Colson's 8 x 2 PU/Al wheel ($126-140, TR-37); Hamilton is a premium heavy-duty brand."
+WHEEL.HAMILTON-CASTER.HAMILTON,price_low_usd,,120,simulated,synthetic,TR-37,Low end of the guess; see unit_price note.
+WHEEL.HAMILTON-CASTER.HAMILTON,price_high_usd,,200,simulated,synthetic,TR-37,High end of the guess; see unit_price note.
+WHEEL.HAMILTON-CASTER.HAMILTON,price_year,,2026,simulated,synthetic,,Year of the guess.
+WHEEL.HAMILTON-CASTER.HAMILTON,price_qty,,1,simulated,synthetic,,Quantity basis of the guessed price.
+WHEEL.HAMILTON-CASTER.HAMILTON,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+WHEEL.HAMILTON-CASTER.HAMILTON,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+WHEEL.HAMILTON-CASTER.HAMILTON,lead_time_weeks,,5,sourced,low,TR-46,"Made-to-order Hamilton casters and wheels 4-6 weeks (midpoint), unless Pronto Ship stock."
+WHEEL.HAMILTON-CASTER.HAMILTON,capacity,,150000,simulated,synthetic,,"Site, wheels + casters/yr (shared with CASTER row); a ~150-200-person heavy-duty maker (background knowledge), guessed ~1k units per employee."
+WHEEL.BLICKLE.ROSENFELD,unit_price_usd,,110,simulated,synthetic,TR-43,Blickle 200 mm polyurethane wheel (ALTH class). Blickle's 200 mm heavy castors are $292-392 swivel and EUR 131 (~$142) fixed (TR-43); the wheel alone guessed at ~80% of the fixed castor.
+WHEEL.BLICKLE.ROSENFELD,price_low_usd,,80,simulated,synthetic,TR-43,Low end of the guess; see unit_price note.
+WHEEL.BLICKLE.ROSENFELD,price_high_usd,,160,simulated,synthetic,TR-43,High end of the guess; see unit_price note.
+WHEEL.BLICKLE.ROSENFELD,price_year,,2026,simulated,synthetic,,Year of the guess.
+WHEEL.BLICKLE.ROSENFELD,price_qty,,1,simulated,synthetic,,Quantity basis of the guessed price.
+WHEEL.BLICKLE.ROSENFELD,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+WHEEL.BLICKLE.ROSENFELD,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+WHEEL.BLICKLE.ROSENFELD,lead_time_weeks,,3,simulated,synthetic,TR-44,"Blickle ships >8,000 stock products same day and 12,000 more in 1-3 days (TR-44); an AMR drive wheel in production lots may need a run: guessed 3 weeks."
+WHEEL.BLICKLE.ROSENFELD,capacity,,15000000,sourced,high,TR-44,Site: Rosenfeld makes over 15 million castors and wheels a year (shared with the CASTER row).
+WHEEL.TENTE.DE,unit_price_usd,,110,simulated,synthetic,TR-43,"Tente polyurethane drive/caster wheel (Novatech 200 mm class); priced like Blickle (same tier, same market)."
+WHEEL.TENTE.DE,price_low_usd,,80,simulated,synthetic,TR-43,Low end of the guess; see unit_price note.
+WHEEL.TENTE.DE,price_high_usd,,160,simulated,synthetic,TR-43,High end of the guess; see unit_price note.
+WHEEL.TENTE.DE,price_year,,2026,simulated,synthetic,,Year of the guess.
+WHEEL.TENTE.DE,price_qty,,1,simulated,synthetic,,Quantity basis of the guessed price.
+WHEEL.TENTE.DE,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+WHEEL.TENTE.DE,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+WHEEL.TENTE.DE,lead_time_weeks,,4,simulated,synthetic,,German caster maker with stock programs; guessed like Colson.
+WHEEL.TENTE.DE,capacity,,15000000,simulated,synthetic,TR-47;TR-44,"Company, castors and wheels/yr. >10M castors/yr already in 1968 (TR-47); 1,372 staff (2015) vs Blickle's 1,350 making >15M (TR-44)."
+WHEEL.ELESA.IT,unit_price_usd,,90,simulated,synthetic,TR-43,Elesa (Elesa+Ganter) industrial wheels are mostly light-to-medium duty; guessed ~20% under Blickle.
+WHEEL.ELESA.IT,price_low_usd,,60,simulated,synthetic,TR-43,Low end of the guess; see unit_price note.
+WHEEL.ELESA.IT,price_high_usd,,130,simulated,synthetic,TR-43,High end of the guess; see unit_price note.
+WHEEL.ELESA.IT,price_year,,2026,simulated,synthetic,,Year of the guess.
+WHEEL.ELESA.IT,price_qty,,1,simulated,synthetic,,Quantity basis of the guessed price.
+WHEEL.ELESA.IT,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+WHEEL.ELESA.IT,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+WHEEL.ELESA.IT,lead_time_weeks,,4,simulated,synthetic,,Catalog standard-parts maker with stock; guessed like Colson.
+WHEEL.ELESA.IT,capacity,,5000000,simulated,synthetic,,"Company, castors and wheels/yr; wheels are one line among many Elesa standard parts; guessed a third of Blickle."
+CASTER.COLSON.JONESBORO,price_qty,,1,sourced,low,PM-18,"Zoro single-unit price for the 4 in 600 lb 4 Series swivel (PM-18). PartsSource sells a Colson 8 in 600 lb caster at $113.17 vs Zoro $256.99 (TR-42), so Zoro prices run ~2x other distributors."
+CASTER.COLSON.JONESBORO,price_basis,,distributor,sourced,low,PM-18,"Zoro single-unit price for the 4 in 600 lb 4 Series swivel (PM-18). PartsSource sells a Colson 8 in 600 lb caster at $113.17 vs Zoro $256.99 (TR-42), so Zoro prices run ~2x other distributors."
+CASTER.COLSON.JONESBORO,price_terms,,delivered,sourced,low,PM-18,Zoro offers free shipping on orders over $50 (TR-43 snippet).
+CASTER.COLSON.JONESBORO,lead_time_weeks,,4,simulated,synthetic,TR-42;TR-46,Same as WHEEL.COLSON.JONESBORO.
+CASTER.COLSON.JONESBORO,capacity,,600000,simulated,synthetic,TR-45,"Site, shared with WHEEL.COLSON.JONESBORO; see that row."
+CASTER.HAMILTON-CASTER.HAMILTON,price_qty,,1,sourced,low,PM-16,"Access Casters single-unit sale price, 6 in swivel (PM-16)."
+CASTER.HAMILTON-CASTER.HAMILTON,price_basis,,distributor,sourced,low,PM-16,"Access Casters single-unit sale price, 6 in swivel (PM-16)."
+CASTER.HAMILTON-CASTER.HAMILTON,price_terms,,unknown,sourced,low,PM-16,Terms not stated in the listing.
+CASTER.HAMILTON-CASTER.HAMILTON,lead_time_weeks,,5,sourced,low,TR-46,"Made-to-order 4-6 weeks (midpoint), unless Pronto Ship stock."
+CASTER.HAMILTON-CASTER.HAMILTON,capacity,,150000,simulated,synthetic,,"Site, shared with WHEEL.HAMILTON-CASTER.HAMILTON."
+CASTER.BLICKLE.ROSENFELD,unit_price_usd,,90,simulated,synthetic,TR-43;TR-39;PM-18,"Blickle 100-125 mm heavy-duty PU swivel castor (~300-600 kg). Its 200 mm 1-2 t castors run $292-392 swivel, ~$142 fixed (TR-43); scaled down for the 4-5 in AMR class, between Uline's $26-27 generic (TR-39) and Colson's $221 retail (PM-18)."
+CASTER.BLICKLE.ROSENFELD,price_low_usd,,60,simulated,synthetic,TR-43;TR-39;PM-18,Low end of the guess; see unit_price note.
+CASTER.BLICKLE.ROSENFELD,price_high_usd,,150,simulated,synthetic,TR-43;TR-39;PM-18,High end of the guess; see unit_price note.
+CASTER.BLICKLE.ROSENFELD,price_year,,2026,simulated,synthetic,,Year of the guess.
+CASTER.BLICKLE.ROSENFELD,price_qty,,1,simulated,synthetic,,Quantity basis of the guessed price.
+CASTER.BLICKLE.ROSENFELD,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+CASTER.BLICKLE.ROSENFELD,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+CASTER.BLICKLE.ROSENFELD,lead_time_weeks,,1,simulated,synthetic,TR-44,Stock castors ship same day or in 1-3 days Europe-wide (TR-44); production lots guessed at 1 week.
+CASTER.BLICKLE.ROSENFELD,capacity,,15000000,sourced,high,TR-44,Site: >15M castors and wheels/yr (shared with the WHEEL row).
+CASTER.TENTE.DE,unit_price_usd,,80,simulated,synthetic,TR-43,Tente 100-125 mm PU swivel castor; a little below Blickle (Tente is strong in lighter institutional castors).
+CASTER.TENTE.DE,price_low_usd,,50,simulated,synthetic,TR-43,Low end of the guess; see unit_price note.
+CASTER.TENTE.DE,price_high_usd,,140,simulated,synthetic,TR-43,High end of the guess; see unit_price note.
+CASTER.TENTE.DE,price_year,,2026,simulated,synthetic,,Year of the guess.
+CASTER.TENTE.DE,price_qty,,1,simulated,synthetic,,Quantity basis of the guessed price.
+CASTER.TENTE.DE,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+CASTER.TENTE.DE,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+CASTER.TENTE.DE,lead_time_weeks,,3,simulated,synthetic,,Stock catalog castors; guessed.
+CASTER.TENTE.DE,capacity,,15000000,simulated,synthetic,TR-47,Company; see WHEEL.TENTE.DE.
+CASTER.ELESA.IT,unit_price_usd,,60,simulated,synthetic,TR-39,"Elesa industrial swivel castors, light-to-medium duty; below Tente."
+CASTER.ELESA.IT,price_low_usd,,35,simulated,synthetic,TR-39,Low end of the guess; see unit_price note.
+CASTER.ELESA.IT,price_high_usd,,100,simulated,synthetic,TR-39,High end of the guess; see unit_price note.
+CASTER.ELESA.IT,price_year,,2026,simulated,synthetic,,Year of the guess.
+CASTER.ELESA.IT,price_qty,,1,simulated,synthetic,,Quantity basis of the guessed price.
+CASTER.ELESA.IT,price_basis,,estimate,simulated,synthetic,,Claude's maker-level best guess.
+CASTER.ELESA.IT,price_terms,,unknown,simulated,synthetic,,No terms behind a guess.
+CASTER.ELESA.IT,lead_time_weeks,,3,simulated,synthetic,,Stock catalog castors; guessed.
+CASTER.ELESA.IT,capacity,,5000000,simulated,synthetic,,Company; see WHEEL.ELESA.IT.
+RED-HARM.FENGHUA.SUZHOU,unit_price_usd,,365,sourced,low,TR-5,"Zero-backlash hollow-shaft harmonic reducer for industrial robots, US$365 FOB, MOQ 1."
+RED-HARM.FENGHUA.SUZHOU,price_low_usd,,88,sourced,low,TR-5,Low end of its robot-joint listings (US$88-600; size not given).
+RED-HARM.FENGHUA.SUZHOU,price_high_usd,,600,sourced,low,TR-5,High end of its robot-joint listings.
+RED-HARM.FENGHUA.SUZHOU,price_year,,2026,sourced,low,TR-5,Read 2 Dec 2026.
+RED-HARM.FENGHUA.SUZHOU,price_qty,,1,sourced,low,TR-5,MOQ-1 listing price.
+RED-HARM.FENGHUA.SUZHOU,price_basis,,marketplace,sourced,low,TR-5,Made-in-China listing.
+RED-HARM.FENGHUA.SUZHOU,price_terms,,fob,sourced,low,TR-5,Listed as FOB price.
+RED-HARM.FENGHUA.SUZHOU,moq,,1,sourced,low,TR-5,MOQ 1 (hollow-shaft unit); 2 on most listings.
+RED-HARM.FENGHUA.SUZHOU,lead_time_weeks,,3.6,simulated,synthetic,TR-4,"Not on the page; set to the Suzhou peer's 15 workdays to 1 month (TR-4), midpoint."
+RED-HARM.FENGHUA.SUZHOU,capacity,,100000,simulated,synthetic,,"Company, units/yr; a mid-size Chinese maker outside the top 5 (top 5 hold >75% of China shipments, MO-2)."
+RED-HARM.FENGHUA.SUZHOU,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+RED-PLAN.QD-CHINESE-SCIENCE.QINGDAO,unit_price_usd,,100,sourced,low,TR-13,"PLF80 planetary gearbox, US$100 per unit, MOQ 1."
+RED-PLAN.QD-CHINESE-SCIENCE.QINGDAO,price_year,,2026,sourced,low,TR-13,Listing titled 2026.
+RED-PLAN.QD-CHINESE-SCIENCE.QINGDAO,price_qty,,1,sourced,low,TR-13,MOQ 1; no tiers shown.
+RED-PLAN.QD-CHINESE-SCIENCE.QINGDAO,price_basis,,marketplace,sourced,low,TR-13,Made-in-China listing.
+RED-PLAN.QD-CHINESE-SCIENCE.QINGDAO,price_terms,,fob,sourced,low,TR-13,Made-in-China prices are FOB.
+RED-PLAN.QD-CHINESE-SCIENCE.QINGDAO,moq,,1,sourced,low,TR-13,MOQ 1 unit.
+RED-PLAN.QD-CHINESE-SCIENCE.QINGDAO,lead_time_weeks,,3,sourced,low,TR-13,"Within 15 workdays, peak and off-season."
+RED-PLAN.QD-CHINESE-SCIENCE.QINGDAO,capacity,,50000,simulated,synthetic,,"Company, gearboxes/yr; small private maker, guessed."
+RED-PLAN.QD-CHINESE-SCIENCE.QINGDAO,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+SCREW-PR.KGG.SHANGHAI,unit_price_usd,,1900,sourced,low,TR-16,"RSI high-speed PRS for robotics (8 mm shaft, lead 2): US$800-3,000, midpoint. Range spans sizes; the smallest robotics screws sit at the low end."
+SCREW-PR.KGG.SHANGHAI,price_low_usd,,650,sourced,low,TR-16,"Lowest Kgg PRS listing (RSD differential, US$650-2,850)."
+SCREW-PR.KGG.SHANGHAI,price_high_usd,,3200,sourced,low,TR-15,RSC recirculating PRS top of range.
+SCREW-PR.KGG.SHANGHAI,price_year,,2026,sourced,low,TR-15,Listings titled 2026.
+SCREW-PR.KGG.SHANGHAI,price_qty,,1,sourced,low,TR-15,MOQ 1 piece.
+SCREW-PR.KGG.SHANGHAI,price_basis,,marketplace,sourced,low,TR-15,Made-in-China listing.
+SCREW-PR.KGG.SHANGHAI,price_terms,,fob,sourced,low,TR-15,Made-in-China prices are FOB.
+SCREW-PR.KGG.SHANGHAI,moq,,1,sourced,low,TR-15,MOQ 1 piece/set.
+SCREW-PR.KGG.SHANGHAI,lead_time_weeks,,8,sourced,low,TR-15,Within 15 workdays / one month / 1-3 months; midpoint of 3-13 weeks.
+SCREW-PR.KGG.SHANGHAI,capacity,,20000,simulated,synthetic,TR-17,"Company, roller screws/yr; small-lot industrial maker, below the leading Chinese humanoid lines (10-20k/month, TR-17)."
+SCREW-PR.KGG.SHANGHAI,spec_class,,industrial-standard,sourced,low,TR-15;TR-16,"Standard, recirculating and differential PRS for medical, launch and robotics duty; not the inverted humanoid type."
+SCREW-PR.KGG.SHANGHAI,offers,,turnkey,simulated,synthetic,,"Assembly-only (consigned) is not a real option for this part: its recipe input is gear/bearing steel only, which precision makers buy to their own grade and heat-treat specs; no maker was found that accepts buyer-supplied steel, and the steel is ~1-5% of the part's price (0.25-0.7 kg at a few US$/kg vs. US$30-2,000 per part), so the path saves nothing. Set to turnkey by reasoning, no source."
+CASTER.CARSUN.DONGGUAN,unit_price_usd,,15.51,sourced,low,TR-40,50-99 piece tier (FOB); full table in price_breaks_tr.csv.
+CASTER.CARSUN.DONGGUAN,price_low_usd,,15.00,sourced,low,TR-40,500+ tier.
+CASTER.CARSUN.DONGGUAN,price_high_usd,,21.2,sourced,low,TR-40,Sample (1 piece) price.
+CASTER.CARSUN.DONGGUAN,price_year,,2026,sourced,low,TR-40,Read 2 Dec 2026.
+CASTER.CARSUN.DONGGUAN,price_qty,,50,sourced,low,TR-40,Tier 50-99.
+CASTER.CARSUN.DONGGUAN,price_basis,,marketplace,sourced,low,TR-40,Made-in-China listing.
+CASTER.CARSUN.DONGGUAN,price_terms,,fob,sourced,low,TR-40,FOB.
+CASTER.CARSUN.DONGGUAN,moq,,4,sourced,low,TR-40,Custom orders from 4 units; small stock orders accepted.
+CASTER.CARSUN.DONGGUAN,lead_time_weeks,,4.3,sourced,low,TR-40,Mass production about 30 days; standard stock ships within 72 hours.
+CASTER.CARSUN.DONGGUAN,capacity,,1000000,simulated,synthetic,,"Company, casters/yr; mid-size Dongguan caster factory, guessed."
+CASTER.YISHANG.SHANGHAI,unit_price_usd,,236.5,sourced,low,TR-41,"5 in AGV PU caster, 1,300 kg: US$165-308, midpoint. A heavier class (dual 50 mm wheels, 10.3 kg) than a 600 lb caster."
+CASTER.YISHANG.SHANGHAI,price_low_usd,,165,sourced,low,TR-41,Range low.
+CASTER.YISHANG.SHANGHAI,price_high_usd,,308,sourced,low,TR-41,Range high.
+CASTER.YISHANG.SHANGHAI,price_year,,2026,sourced,low,TR-41,Listing titled 2026.
+CASTER.YISHANG.SHANGHAI,price_qty,,4,sourced,low,TR-41,MOQ 4 on the listing.
+CASTER.YISHANG.SHANGHAI,price_basis,,marketplace,sourced,low,TR-41,Made-in-China listing.
+CASTER.YISHANG.SHANGHAI,price_terms,,fob,sourced,low,TR-41,FOB.
+CASTER.YISHANG.SHANGHAI,moq,,4,sourced,low,TR-41,MOQ 4 (supplier profile says 1).
+CASTER.YISHANG.SHANGHAI,lead_time_weeks,,3.6,sourced,low,TR-41,15 workdays off-season to one month peak; midpoint.
+CASTER.YISHANG.SHANGHAI,capacity,,50000,simulated,synthetic,,"Company, AGV casters/yr; niche heavy-duty maker, guessed."

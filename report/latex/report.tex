@@ -1,0 +1,656 @@
+% Building robots under uncertainty: the final report, typeset with LaTeX (D-067, rewritten for outside readers in D-068).
+% Build:  python3 report/latex/make_pdf.py      (exports the figures, then runs Tectonic)
+% This paper is the report of record (D-068). The HTML edition (report/build_report.py, D-066) is frozen as an earlier
+% draft; its fig_* functions still draw every figure here, so a figure is changed there.
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+% ------------------------------------------------------------------ page and type
+\usepackage[letterpaper,top=0.78in,bottom=0.74in,left=0.72in,right=0.72in,
+            columnsep=0.27in,headheight=12pt,headsep=0.2in,footskip=0.34in]{geometry}
+\usepackage{amsmath}
+\usepackage{libertinus}          % Libertinus Serif, Sans and Math (XeTeX, through fontspec)
+\usepackage{microtype}
+\usepackage[table]{xcolor}
+\usepackage{graphicx,booktabs,tabularx,array,float,etoolbox}
+\usepackage{flafter}             % a float never appears above the text that introduces it
+\usepackage{enumitem,ragged2e}
+\usepackage[breakable,skins]{tcolorbox}
+\usepackage[font=small,labelfont=bf,labelsep=period,justification=justified,
+            singlelinecheck=false,skip=5pt]{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[nobreak]{cite}
+\usepackage[colorlinks,linkcolor=accentdark,citecolor=accentdark,urlcolor=accentdark,
+            pdftitle={Building robots under uncertainty},pdfauthor={Zelin Zhao}]{hyperref}
+
+\definecolor{accent}{HTML}{1B64BE}
+\definecolor{accentdark}{HTML}{164E94}
+\definecolor{tint}{HTML}{EDF3FB}
+\definecolor{ink}{HTML}{16181D}
+\definecolor{muted}{HTML}{5B6470}
+\definecolor{rulegray}{HTML}{C9CED6}
+
+\linespread{1.0}
+\setlength{\parindent}{1em}
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom                     % a short column keeps its spacing instead of stretching it
+\setlength{\emergencystretch}{1em}
+
+% tables: tabular (monospaced) figures so columns of numbers line up
+\AtBeginEnvironment{tabular}{\addfontfeatures{Numbers={Monospaced,Lining}}}
+\AtBeginEnvironment{tabularx}{\addfontfeatures{Numbers={Monospaced,Lining}}}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\aboverulesep}{0.3ex}
+\setlength{\belowrulesep}{0.5ex}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% ------------------------------------------------------------------ headings
+\titleformat{\section}{\normalfont\large\bfseries\raggedright\hyphenpenalty=10000}{\textcolor{accent}{\thesection}}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.9ex plus .5ex minus .3ex}{0.8ex plus .2ex}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\itshape}{\textcolor{accent}{\thesubsection}}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{1.4ex plus .4ex minus .2ex}{0.5ex plus .1ex}
+\newcommand{\lead}[1]{\textbf{#1}\hspace{0.3em}}   % run-in paragraph heading
+
+% ------------------------------------------------------------------ lists, captions, floats
+\setlist{nosep,leftmargin=1.1em,labelsep=0.5em}
+\setlist[itemize]{label={\textcolor{accent}{\small\textbullet}}}
+\setlist[enumerate]{label={\textcolor{accent}{\bfseries\arabic*}.},leftmargin=1.3em}
+\captionsetup[table]{position=top,skip=4pt}
+\newtcolorbox{limitsbox}{breakable,enhanced jigsaw,colback=tint,colframe=tint,boxrule=0pt,arc=0pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=3pt,after skip=6pt}
+\setlength{\textfloatsep}{11pt plus 3pt minus 3pt}
+\setlength{\floatsep}{10pt plus 3pt minus 2pt}
+\setlength{\dbltextfloatsep}{12pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\dbltopfraction}{0.85}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+% ------------------------------------------------------------------ running heads
+\pagestyle{fancy}
+\fancyhf{}
+\newcommand{\headtext}{Building robots under uncertainty}
+\fancyhead[L]{\footnotesize\addfontfeatures{LetterSpace=4}\textsc{\headtext}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{rulegray}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\footnotesize\thepage}}
+
+% ------------------------------------------------------------------ title block parts
+\newcommand{\kpi}[2]{%
+  \noindent\begin{minipage}[t]{0.55in}\raggedleft
+    {\fontsize{15}{16}\selectfont\bfseries\color{accent}#1}\end{minipage}\hspace{7pt}%
+  \begin{minipage}[t]{\dimexpr\linewidth-0.55in-7pt\relax}\footnotesize\raggedright #2\end{minipage}\par}
+
+\begin{document}
+
+\twocolumn[{%
+\noindent{\footnotesize\color{accent}\addfontfeatures{LetterSpace=8}\textsc{Optimization course project\quad\textperiodcentered\quad Final report}}\par
+\vspace{7pt}
+\noindent{\fontsize{25}{29}\selectfont\bfseries Building robots under uncertainty\par}
+\vspace{5pt}
+\noindent{\large\itshape Sourcing the parts of three robots with a deterministic and a stochastic optimization model\par}
+\vspace{9pt}
+\noindent Zelin Zhao\hfill{\small 5 December 2026}\par
+\vspace{5pt}
+\noindent{\color{rulegray}\rule{\textwidth}{0.5pt}}\par
+\vspace{8pt}
+\noindent\begin{minipage}[t]{0.605\textwidth}
+\small\setlength{\parindent}{0pt}
+{\bfseries\addfontfeatures{LetterSpace=6}\textsc{Abstract}}\par\vspace{3pt}
+A robot maker must decide which supplier makes each part of its robot, how many units to buy and how to ship them, while US tariffs change and transit and lead times vary. We study this decision for three robots with two models. Model~1 is a deterministic mixed-integer linear program (MILP), assembled from models taught in the course, that minimizes landed cost subject to a deadline, a budget and a US-content rule. Model~2 is a two-stage stochastic MILP on the same network that samples tariff changes, transit times and supplier delays, and charges for each day late; it is solved by sample average approximation with Benders decomposition. Priced on the same 5,000 sampled scenarios, Model~1's plans for orders of ten robots cost 0.7--13.6\% more than Model~2's, most where the deterministic plan pays for speed that the scenarios do not deliver. As 42\% of the input values are estimates, the results illustrate the method rather than predict real costs.
+
+\vspace{6pt}
+{\footnotesize\raggedright\textbf{Keywords:} supply-chain network design; mixed-integer linear programming; two-stage stochastic programming; sample average approximation; Benders decomposition; tariffs}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\textwidth}
+\vspace{-2pt}%
+\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\vspace{4pt}
+{\footnotesize\bfseries\addfontfeatures{LetterSpace=6}\textsc{Key results}}\par\vspace{5pt}
+\kpi{13.6\%}{extra expected cost of Model~1's humanoid plan over Model~2's, on the same 5,000 scenarios}\vspace{5pt}
+\kpi{17.1\%}{extra expected cost of the AMR plan built for the average scenario}\vspace{5pt}
+\kpi{36\%}{extra cost of the fastest humanoid plan over the cheapest one}\vspace{5pt}
+\kpi{42\%}{of the 6,023 input values are simulated best guesses}
+\vspace{3pt}
+\end{minipage}}
+\end{minipage}
+\par\vspace{9pt}
+\noindent{\color{rulegray}\rule{\textwidth}{0.5pt}}\par
+\vspace{10pt}
+}]
+\thispagestyle{first}
+
+% ================================================================== 1
+\section{Introduction}
+Physical robots are among the fastest-growing applications of artificial intelligence. Each is assembled from dozens of parts, so its cost and delivery date depend on a global supply chain. Industry estimates place 50--70\% of the humanoid supply chain in China; the same humanoid costs about \$46k to build from Chinese parts and about \$130k without them~\cite{robotaigeek,techtarget}. US tariffs on these parts change from quarter to quarter, and transit and lead times vary by weeks.
+
+We take the view of one buyer: a robot maker in the San Francisco Bay Area that assembles robots in its own plant and buys most parts from outside makers. For each order it must decide which maker supplies each part, how many units to buy, and how each shipment travels. We ask two questions:
+\begin{enumerate}
+\item Which plan minimizes cost while meeting the deadline, the budget and US trade rules?
+\item How does that plan change, and what is the change worth, once tariffs, transit times and supplier lead times are uncertain?
+\end{enumerate}
+Model~1 (Section~\ref{sec:m1}), a deterministic mixed-integer linear program (MILP) assembled from models taught in the course, answers the first. Model~2 (Section~\ref{sec:m2}), a two-stage stochastic MILP on the same network, answers the second. Appendix~\ref{app:glossary} defines technical terms.
+
+% ================================================================== 2
+\section{Problem setting}
+\label{sec:problem}
+\lead{Robots and network.}We study three robots that share few parts: a humanoid, a collaborative robot arm (cobot) and an autonomous mobile robot (AMR). The humanoid alone has 41 parts in five tiers, from chips and raw materials up to modules such as arms and legs. The network offers 409 candidate production sites in 38 countries and 157 transport lanes by sea, air or truck. The buyer's own plant builds the main modules and assembles the robot.
+
+\lead{Decisions, objective and constraints.}For an order of $N$ robots, a plan chooses one maker for each part, the quantity bought and its price tier (pilot or volume price), and a lane and transport mode for every shipment. A maker is either \emph{turnkey}, buying its own inputs, or \emph{consigned}, receiving inputs from the buyer and charging only for assembly. The plan minimizes total landed cost: parts, setup charges, freight, tariffs, customs fees, insurance and the cost of capital in transit. It must deliver by a deadline, stay within a budget, and respect minimum orders and supplier capacities. A new US rule also bars imports of foreign-made humanoids and mobile robots; a robot counts as US-made when at least 65\% of its value is domestic~\cite{fcc}.
+
+\begin{table*}[t]
+\caption{Course models used in Model~1, and how each was adapted}
+\label{tab:course}
+\footnotesize\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}P{1.85in}P{2.55in}L@{}}
+\toprule
+Course model & Role in Model 1 & Adaptation \\
+\midrule
+Min-cost flow (L19) + recipe (L3) & Units flow up the tiers to the robot & Many sources; inputs $\ge$ recipe, so spares may ship \\
+Binary logic, knapsack row (L8) & Use a maker; turnkey or consigned; one supplier per input; cost within budget & As taught \\
+Big-M linking (L10) & No shipment on an unchosen lane or from an unchosen maker & Smallest valid $M$; a second link stops duty-free spares to unused makers \\
+Fixed charges, price tiers (L10) & Setups, broker fees, volume discounts, minimum orders & One binary per tier: pilot and volume prices differ 3--12$\times$ \\
+MTZ subtour rows (L20) & Ready day of every part & Tour order becomes time, eq.~\eqref{eq:mtz} \\
+LP duality (L5--L7) & Value of one more robot & Read with binaries fixed: valid for the chosen plan only \\
+Phase I (L15) & Why a request is infeasible & Relax deadline, budget or US-content rule in turn \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\lead{Factors.}A factor is modelled only if it could change a decision or make a plan infeasible. Both models include tariffs~\cite{hts,smm301,wipfli232}, the US-content rule and import costs. Model~1 adds volume discounts and minimum orders; Model~2 further adds transit delays, supplier delays, tariff changes during an order and disruption events such as cancelled sailings. Appendix~\ref{app:factors} summarizes the 13 candidates left out.
+
+% ================================================================== 3
+\section{Model 1: a MILP from course models}
+\label{sec:m1}
+Model~1 is a single MILP, built only from models taught in the course and solved by branch and bound in Gurobi. It plans for \emph{nominal} conditions: today's tariffs, scheduled transit days and quoted lead times. Table~\ref{tab:course} lists the course models it combines (L is the lecture number), the role of each and how each was adapted; Figure~\ref{fig:anatomy} traces one part through them.
+
+\lead{Timing as a scheduling constraint.}The main adaptation concerns time. In the travelling-salesman model, the Miller--Tucker--Zemlin (MTZ) constraints order the stops of a tour; here they compute the day each part is ready. A consigned part is ready only after its slowest input has arrived and the maker has finished assembly:
+\begin{equation}
+\begin{alignedat}{2}
+&\text{tour:}\quad && u_j \ge u_i + 1 - M\,(1-x_{ij})\\
+&\text{ready day:}\quad && t_j \ge t_i + \tau_a + m_j - M_a\,(1-y_a)
+\end{alignedat}
+\label{eq:mtz}
+\end{equation}
+In the tour model, $u_i$ is the position of stop $i$ and $x_{ij} = 1$ if stop $j$ follows it. In Model~1, $t_j$ is the day part $j$ is ready, $t_i$ that of an input sent to its maker on lane $a$, $\tau_a$ the transit days, $m_j$ the making days, and $y_a = 1$ if the lane is used. The ``$+1$'' becomes $\tau_a + m_j$, and $M_a = H + \tau_a + m_j$, with $H$ the planning horizon, is the smallest valid value, which keeps the linear-programming (LP) relaxation tight. The robot's ready day must not exceed the deadline.
+
+\lead{Beyond the course.}The US-content rule is a linear share constraint on the robot's modules: domestic value must be at least 65\% of the total. Modules built in the buyer's plant count as domestic, so the rule did not bind in any case solved. We also solve to a zero optimality gap, because Gurobi's default gap accepted a humanoid plan \$39 dearer than the optimum and ready 53 days later; a second solve then selects the earliest-ready plan among those of equal cost.
+
+
+% ================================================================== 4
+\section{Model 2: a two-stage stochastic MILP}
+\label{sec:m2}
+\begin{table*}[t]
+\caption{The optimal plans of both models for orders of ten robots, and their cost}
+\label{tab:plans}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Humanoid} & \multicolumn{2}{c}{Cobot} & \multicolumn{2}{c}{AMR} \\
+\textit{Deadline; budget} & \multicolumn{2}{c}{\textit{day 144; \$800,000}} & \multicolumn{2}{c}{\textit{day 78; \$250,000}} & \multicolumn{2}{c}{\textit{day 100; \$250,000}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+ & Model 1 & Model 2 & Model 1 & Model 2 & Model 1 & Model 2 \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{The plan}} \\
+Outside makers & 9 & 9 & 7 & 8 & 12 & 9 \\
+\quad in China & 4 & 6 & 2 & 3 & 8 & 5 \\
+\quad elsewhere & DE, TW, VN, US$\times$2 & TW, US$\times$2 & TH, TW, US$\times$3 & TH, TW, US$\times$3 & TH, TW, US$\times$2 & TH, TW, US$\times$2 \\
+Makers shipping by air / sea / truck & 6 / 1 / 2 & 7 / 0 / 2 & 5 / 0 / 2 & 6 / 0 / 2 & 7 / 2 / 3 & 6 / 2 / 1 \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Model 1's own estimate under nominal conditions: today's tariffs, scheduled transit days, quoted lead times}} \\
+Cost & \$778,482 & & \$172,726 & & \$157,382 & \\
+Robots ready on day & 142.5 & & 61.5 & & 93.6 & \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Both plans priced on the same 5,000 sampled scenarios}} \\
+Expected cost & \$877,268 & \$772,404 & \$181,125 & \$179,818 & \$169,308 & \$160,847 \\
+\quad extra over Model 2 & +13.6\% & & +0.7\% & & +5.3\% & \\
+Scenarios late & 85.9\% & 100\% & 47.4\% & 50.5\% & 55.7\% & 14.1\% \\
+Mean days late & 34.0 & 25.0 & 8.8 & 7.3 & 18.1 & 2.3 \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\scriptsize\raggedright DE Germany, TH Thailand, TW Taiwan, VN Vietnam; $\times$2: two makers. Expected cost includes expediting, late cost and new duties. Mean days late is over all scenarios.\par}
+\end{table*}
+
+\lead{Why uncertainty matters.}Model~1's inputs vary. China--US ocean voyages take 32 to 46 days between the 10th and 90th percentiles, and carrier schedules list the fast end of that range (Figure~\ref{fig:ocean}). Averages do not fix this: a consigned part is ready only when its slowest input arrives, and the latest of several random arrivals is, on average, later than the latest of their averages.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.8\columnwidth]{figures/fig2-stages.pdf}
+\caption{\textbf{Model~2 commits to one plan on day~0, then reacts in each sampled scenario.} Each scenario draws a tariff state, transit days, supplier delays and disruption events; once it is known, the plan can only expedite or pay for days late.}
+\label{fig:stages}
+\end{figure}
+
+\lead{Two stages.}Model~2 keeps Model~1's network and costs but separates what is decided now from what happens later (Figure~\ref{fig:stages}). On day~0 it fixes the plan: makers, quantities, lanes, modes and price tiers. For each import it also decides whether to promise customs entry before a scheduled duty increase: a kept promise avoids the new duty, and a broken one pays it. In each sampled scenario the timeline then unfolds, and the plan can react only by expediting (faster port handling, a premium service or a faster mode) or by paying for days late. The plan's own cost is averaged exactly over the six tariff states; expediting and lateness are averaged over the sampled scenarios. The budget must hold in every tariff state.
+
+\lead{What is uncertain.}Each scenario draws:
+\begin{itemize}
+\item \textbf{a tariff state:} one of six, from \emph{quiet} (probability 8\%) through a base case (46\%) to \emph{escalation} (7\%), each with dated duty changes;
+\item \textbf{transit days} for every lane~\cite{fbx}, correlated across related lanes, with 24 possible disruption events;
+\item \textbf{supplier delays}~\cite{sourceday}, correlated across suppliers, with 22 possible supplier events;
+\item \textbf{expediting prices,} 20--50\% higher in disrupted scenarios.
+\end{itemize}
+
+\lead{A deadline priced, not imposed.}In some scenarios no plan meets the deadline, so Model~2 prices lateness instead of forbidding it. Of 14 real supply contracts we reviewed, 13 charge a flat rate per day or week of delay (for example~\cite{orgalime,gesner,far}). Scenario $\omega$ therefore pays
+\begin{equation}
+\min\bigl(\psi\,N\,\ell_\omega,\; C\bigr)
+\label{eq:late}
+\end{equation}
+for $\ell_\omega$ days late. Here $\psi$ is a cost per robot-day derived from rental rates (\$279 for the humanoid), and $C$ is a ceiling of 15\% of the order's sale value (\$150,000 for ten humanoids), the point at which typical contracts let the buyer cancel. The ceiling makes this cost non-convex, so a binary variable in the first-stage problem marks each scenario that pays $C$; with these binaries and the plan fixed, each scenario remains an LP.
+
+\lead{Solution method.}We chose sample average approximation (SAA) with branch-and-Benders-cut~\cite{luedtke,smipsurvey}; Appendix~\ref{app:m2} compares the alternatives. With the plan fixed, each scenario is a project-crashing LP, which buys back days at a price per day; its dual gives an exact Benders cut, added inside a single branch-and-bound tree. The model is solved on a sample of 100 scenarios and its plan is priced on 5,000 fresh ones; ten further samples bound the distance to the true optimum, targeted below 1\%.
+
+\lead{How plans are compared.}Every plan is priced on the same 5,000 fresh scenarios. Model~1's plan is one benchmark, but it differs from Model~2's in more than uncertainty: it plans on scheduled transit days, treats the deadline as hard and checks the budget at today's duties only. A second benchmark isolates uncertainty: Model~2 solved with every uncertain quantity at its mean. Its extra cost is the \emph{value of the stochastic solution} (VSS). Perfect foresight gives the \emph{expected value of perfect information} (EVPI). The scenarios come from the generator that Model~2 optimizes over, so Model~2 is expected to do best; the result is the size of the gap.
+
+% ================================================================== 5
+\section{Data}
+\label{sec:data}
+\lead{Why three labels.}The models need 6,023 input values. Public sources cover only part of them: catalogue prices, tariff schedules, freight indices and published lead times. Other values that shape a plan are rarely published, because suppliers negotiate them privately: setup charges, capacities, minimum orders for a small buyer, consigned-assembly terms, and the spread of delays. Omitting them would leave the models unusable; filling them in silently would hide how far the results rest on judgment. Every value is therefore labelled by how it was obtained (Figure~\ref{fig:provenance}):
+\begin{itemize}
+\item \textbf{Sourced (40\%):} taken from a public source, such as China--US ocean freight at \$7,462 per 40-foot container.
+\item \textbf{Derived (18\%):} computed from sourced values by a stated rule; a missing lead time for a tier-3 part takes the median of 79 sourced quotes.
+\item \textbf{Simulated best guess (42\%):} an estimate where no source gives the value or a close substitute, recorded with its basis; a \$12,000 setup charge for a battery pack estimates certification, safety-testing and fixture costs.
+\end{itemize}
+
+\lead{A limitation.}Best guesses account for 31\% of the humanoid plan's cost, 50\% of the cobot's and 75\% of the AMR's, mostly through setup charges and capacities. Most scenario data are also best guesses, anchored on sourced 2026 figures, and four Model~2 inputs rest on judgment alone: the rental basis of $\psi$, the sale prices behind $C$, the rise in expediting prices and the tariff-state probabilities. The results therefore show how the models behave on a realistic network, not what suppliers would charge.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/fig8-map.pdf}
+\caption{\textbf{Model~2 replaces four of the humanoid's makers, all with makers in China, and ships every import by air.} Outside makers of the two humanoid plans in Table~\ref{tab:plans}; the inset lists the parts whose maker changes. Lines join makers (dots) to the plant and do not trace routes. Land: Natural Earth.}
+\label{fig:map}
+\end{figure*}
+
+% ================================================================== 6
+\section{Results}
+\label{sec:results}
+\subsection{Experimental setup}
+We solve one order of ten robots for each robot. Each deadline lies halfway between the earliest possible ready day and that of the cheapest plan: 144 days for the humanoid, 78 for the cobot and 100 for the AMR. The budgets (\$800,000; \$250,000 for the other two) are round figures above the cheapest plan's cost. Model~2's SAA gaps are at most 0.24\%; Appendix~\ref{app:res2} adds a humanoid order of 100.
+
+
+\subsection{The optimal plans}
+Table~\ref{tab:plans} gives each model's optimal plan and its cost; Figure~\ref{fig:map} maps the two humanoid plans.
+
+\lead{Humanoid.}Model~1 buys from nine outside makers: four in China, one each in Germany, Taiwan and Vietnam, and two in the US. The rotary actuators travel from Shenzhen by sea, planned at 33.5 days; the other imports fly. Under nominal conditions the robots are ready on day 142.5, 1.5 days inside the deadline, at a cost of \$778,482. Model~2 keeps five of these makers and replaces four, each with a maker in China, and all its imports fly. No humanoid plan can avoid China: one force-sensor grade is made only there.
+
+\lead{Cobot and AMR.}The cobot plans are nearly identical: Model~2 moves ten circuit boards from PCBCart in Thailand, which keeps the other boards, to JLCPCB in Zhuhai, China. For the AMR, Model~1 uses two consigned circuit-board makers, each waiting for chips and power semiconductors from two Chinese makers. Model~2 buys all circuit boards turnkey from PCBCart, removing three Chinese makers, and changes the battery maker.
+
+\lead{Cost on the same scenarios.}Priced on the same 5,000 scenarios, Model~1's plans cost 13.6\%, 0.7\% and 5.3\% more than Model~2's (Table~\ref{tab:plans}). The humanoid shows why. Model~1 pays for makers that are on time under nominal conditions, but the scenarios rarely deliver that timing: its plan is late in 86\% of them, 34 days on average. Its sea leg alone is planned at 33.5 days against a median voyage of 37 (Figure~\ref{fig:ocean}). Its cost also rises with the tariff state, from \$778,482 at today's duties to \$914,236 under escalation, above the budget in four of the six states. Model~2's plan is cheaper in every state (\$697,618 to \$783,478 before any delay) but late in every scenario, 25 days on average. No plan that fits the budget in every state is on time even under nominal conditions, so Model~2 spends less and accepts a late cost capped at $C$.
+
+\subsection{Further findings}
+\begin{enumerate}
+\item \textbf{A shorter deadline raises cost.} With no budget, Model~1's cheapest humanoid plan costs \$640,732 and is ready on day 200 (Figure~\ref{fig:speed}). The 144-day deadline adds 21.5\%, and the fastest possible plan, ready on day 87.5, adds 36\%; for the cobot and the AMR the fastest plans add 5\% and 15\%.
+\item \textbf{Planning for average conditions is costly where a part waits on several suppliers.} The AMR's average-scenario plan costs 17.1\% more than Model~2's and is late in every scenario, 57.5 days on average: with every delay at its mean a plan with no slack looks on time, but a consigned part waits for its latest input. The VSS is 4.2\% for the humanoid and 0.7\% for the cobot, whose parts mostly arrive turnkey (Figure~\ref{fig:value}).
+\item \textbf{The price of a late day decides how much speed to buy.} Varying $\psi$ for the humanoid gives three regimes (Figure~\ref{fig:sweep}, in sample): below \$100 per robot-day the cheapest plan runs about 88 days late; above it, \$51,000 more up front cuts lateness to 26 days; from \$730, paying the ceiling is cheaper than speed and the cheapest plan returns.
+\item \textbf{Some lateness cannot be bought off.} However high $\psi$ is set, about 14 of 100 AMR scenarios and 35 of 100 cobot scenarios stay late, mostly because makers are chosen before the scenario is known. Perfect foresight would save only 1.8--2.9\% (EVPI).
+\end{enumerate}
+
+% ================================================================== 7
+\section{Limitations}
+\label{sec:limits}
+\begin{limitsbox}
+\begin{itemize}
+\item \textbf{Estimated inputs.} 42\% of the input values and most scenario data are simulated best guesses (Section~\ref{sec:data}). The largest effect, the AMR's 17.1\%, rests on the plan with the largest best-guess share of cost (75\%). Only $\psi$ and $C$ were varied.
+\item \textbf{No backup sourcing.} A plan cannot hold a second supplier in reserve, so some scenarios stay late at any price. The premium for buying elsewhere when a delay reaches its cap is not charged; we estimate it at 0.2--0.7\% of expected cost (Appendix~\ref{app:data}).
+\item \textbf{Solution accuracy.} The humanoid order of 100 has an SAA gap of 1.8\% (2.8\% at the 95\% upper end) against the 1\% target. Two supplementary cobot runs reached the time limit, and the humanoid and AMR gaps are comparisons rather than proofs (Appendix~\ref{app:res2}).
+\end{itemize}
+\end{limitsbox}
+
+% ================================================================== 8
+\section{Conclusion}
+Model~1, a deterministic MILP assembled from course models, finds the cheapest plan for nominal conditions and shows that speed is expensive: up to 36\% extra for the humanoid. Priced on the same sampled scenarios, its plans cost 0.7--13.6\% more than those of Model~2, most where it pays for speed that the scenarios do not deliver. Modelling the spread of delays alone is worth 0.7\% where parts arrive turnkey (the cobot) and 17.1\% where a part waits on several suppliers (the AMR). As many inputs are estimates, these figures describe the method rather than real costs.
+
+% ================================================================== back matter
+\clearpage
+\renewcommand{\headtext}{Building robots under uncertainty \textperiodcentered{} References and appendix}
+
+{\small\RaggedRight
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{robotaigeek} RobotAIGeek. \href{https://www.robotaigeek.com/ai-robotics/robotics-platforms-ecosystems/humanoid-robot-bom-teardown-china-cost-advantage-2026}{Humanoid robot BOM teardown: China's cost advantage}. 2026. \textcolor{muted}{robotaigeek.com}
+\bibitem{techtarget} TechTarget. \href{https://www.techtarget.com/news/Humanoid-bottlenecks-emerge-amid-US-China-tensions/833952/}{Humanoid bottlenecks emerge amid US--China tensions}. 2026. \textcolor{muted}{techtarget.com}
+\bibitem{fcc} Federal Communications Commission. DA 26-786, as summarized in the \href{https://theresarobotforthat.com/blog/humanoid-robot-import-ban/}{humanoid robot import guide}. 2026. \textcolor{muted}{theresarobotforthat.com}
+\bibitem{hts} U.S. International Trade Commission. \href{https://hts.usitc.gov/}{Harmonized Tariff Schedule of the United States}, 2026, Revision~23. \textcolor{muted}{hts.usitc.gov}
+\bibitem{smm301} SMM. \href{https://news.metal.com/en/newscontent/TLGAXDPWOTHFE4RJZXC5UV3U3KYOZPVKRHBEXPA-smm-analysis-us-proposes-section-301-overcapacity-tariffs-solar-modules-}{Analysis: US proposes Section 301 overcapacity tariffs}. 2026. \textcolor{muted}{news.metal.com}
+\bibitem{wipfli232} Wipfli. \href{https://www.wipfli.com/insights/articles/tariff-update-president-delays-new-section-232-tariffs-on-robotics-and-industrial-machinery}{Tariff update: President delays new Section 232 tariffs on robotics and industrial machinery}. 2026. \textcolor{muted}{wipfli.com}
+\bibitem{fbx} Freightos. \href{https://www.freightos.com/enterprise/terminal/freightos-baltic-index-global-container-pricing-index/}{Freightos Baltic Index: global container pricing index}. \textcolor{muted}{freightos.com}
+\bibitem{sourceday} SourceDay. \href{https://sourceday.com/supplier-reliability-index/}{Supplier Reliability Index}. \textcolor{muted}{sourceday.com}
+\bibitem{orgalime} Orgalime. \href{https://www.jotun.com/br-en/our-commitment/supplier-information/policies-and-procedures/orgalim-s-2012}{S2012 general conditions of supply}, as published by Jotun. \textcolor{muted}{jotun.com}
+\bibitem{gesner} \href{https://caselaw.nationalarchives.gov.uk/ewhc/comm/2010/2643}{\emph{Gesner v Bombardier}}, High Court of England and Wales, Commercial Court, 2010. \textcolor{muted}{caselaw.nationalarchives.gov.uk}
+\bibitem{far} \href{https://www.acquisition.gov/far/52.211-11}{Federal Acquisition Regulation 52.211-11}, liquidated damages. \textcolor{muted}{acquisition.gov}
+\bibitem{luedtke} J.~Luedtke. \href{https://indico.math.cnrs.fr/event/13971/contributions/13921/attachments/6038/10501/luedtke-icsp-2025.pdf}{Talk at the International Conference on Stochastic Programming}, ICSP 2025. \textcolor{muted}{indico.math.cnrs.fr}
+\bibitem{smipsurvey} Romeijnders, Zhang and Sen. \href{https://optimization-online.org/wp-content/uploads/2025/11/SMIP_Survey.pdf}{A survey of stochastic mixed-integer programming}. Optimization Online, 2025. \textcolor{muted}{optimization-online.org}
+\end{thebibliography}
+}
+
+% ================================================================== appendix
+\appendix
+\counterwithin{table}{section}
+\counterwithin{figure}{section}
+\counterwithin{equation}{section}
+\titleformat{\section}{\normalfont\large\bfseries\raggedright\hyphenpenalty=10000}{\textcolor{accent}{Appendix \thesection}}{0.5em}{}
+\raggedbottom
+\small
+
+\section{Glossary}
+\label{app:glossary}
+\begingroup\RaggedRight
+\begin{description}[style=standard,leftmargin=1em,labelindent=0pt,labelsep=0.4em,font=\normalfont\bfseries,itemsep=1.5pt,parsep=0pt]
+\item[MILP] Mixed-integer linear program: a linear model in which some variables must be whole numbers, here mostly yes/no choices.
+\item[Landed cost] The full cost of a part delivered to the plant: price, setup, freight, duties, fees, insurance and capital tied up in transit.
+\item[Turnkey / consigned] A turnkey maker buys its own inputs; a consigned maker receives inputs from the buyer and is paid only for assembly.
+\item[Scenario] One sampled future: a tariff state, transit days for every lane, a delay for every supplier, and any disruption events.
+\item[Tariff state] One of six paths of US tariff policy over the order, each with dated duty changes and a probability.
+\item[First / second stage] What is decided now, before the scenario is known / what is decided in each scenario once it is known.
+\item[Recourse] What the second stage can still do once a scenario is known: here, expedite or pay for days late.
+\item[Extensive form (EF)] Every sampled scenario written into one large MILP.
+\item[Benders decomposition] Solve the first stage alone, and add a cut from a scenario's LP dual whenever the plan underestimates that scenario's cost.
+\item[SAA] Sample average approximation: solve on samples of scenarios, then price the best plan on fresh scenarios to bound its distance from the optimum.
+\item[$\psi$, $C$] Cost per robot-day late; ceiling on one scenario's late cost.
+\item[EV, EEV, VSS] The plan built for the average scenario; its expected cost on fresh scenarios; how much more it costs than Model~2's plan.
+\item[WS, EVPI] Expected cost with perfect foresight of each scenario; what that foresight would save.
+\item[Robust ($\Gamma$)] A plan that is on time if at most $\Gamma$ lanes or suppliers hit their bad case.
+\item[P10 \ldots\ P99] Percentiles: P90 is the value that 90\% of outcomes fall below.
+\item[MTZ rows] Miller--Tucker--Zemlin constraints: in the travelling-salesman model they number the stops so a tour has no loops; Model~1 uses them for ready days.
+\item[Section 301, 232] US tariff laws: 301 duties answer unfair trade practices (mostly by China); 232 duties are set on national-security grounds.
+\item[Project crashing] The scheduling LP that buys back days on a project's tasks at a price per day.
+\end{description}
+\endgroup
+
+\section{Factor screening}
+\label{app:factors}
+Test: a factor enters only if it differs between the options the model chooses among and can change a choice or make a plan infeasible. Of 22 factors, 3 were required (tariffs, the US-content rule, import costs). Of the other 19, Model~1 added 2 (volume discounts, minimum orders) and Model~2 added 4 (transit delays, supplier delays, tariff changes during an order, disruption events). Nine are recorded for future work, led by Mexico's duties on Chinese inputs and the US ban on goods made with forced labor (the Uyghur Forced Labor Prevention Act, UFLPA). Four are excluded: trade zones and duty drawback (they do not lower Section~232 or 301 duties), income tax and transfer pricing, carbon reporting, and political and intellectual-property risk.
+
+\section{Model 1 in outline}
+\label{app:m1}
+\begin{equation}
+\begin{split}
+\min Z ={}& \underbrace{\textstyle\sum_{i,t} p_{it}\, q_{it}}_{\text{making, by tier}} + \underbrace{\textstyle\sum_i F_i z_i}_{\text{setups}}\\
+&+ \underbrace{\textstyle\sum_a c_a\, x_a}_{\text{per unit shipped}} + \underbrace{\textstyle\sum_k F_k \delta_k}_{\text{per customs entry}}
+\end{split}
+\end{equation}
+Here $c_a$ is freight, duty, insurance and carrying cost per unit on lane $a$. Two simplifications apply: the US-content rule is checked per module and never binds in the cases solved, and steps in the buyer's own plant cannot overlap in time.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.78\columnwidth]{figures/fig1-anatomy.pdf}
+\caption{\textbf{Model~1 is assembled from course models, one per step of the supply chain.} Each orange label names the course model behind that step and its lecture (L).}
+\label{fig:anatomy}
+\end{figure}
+
+\begin{table}[H]
+\caption{The constraints of Model~1}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}P{0.52in}LP{1.0in}@{}}
+\toprule
+Rows & What they say & Course model \\
+\midrule
+Flow & Robots made $= N$; units bought $=$ units shipped; each maker receives at least its recipe & Min-cost flow (L19), product-resource (L3) \\
+Linking & A lane carries units only if chosen; a maker makes units only if used, and at least a token amount if used & Big-M (L10) \\
+Logic & Turnkey or consigned, never both; one supplier per input; an import opens its customs entry & Binary logic (L8) \\
+Time & A turnkey part is ready at its quote; a consigned part after its slowest input plus make time; the robot by the deadline & MTZ (L20) \\
+Money & Total within budget; fees at least their minimum; one price tier per maker, minimum order $=$ tier floor & Knapsack (L8), fixed charges (L10) \\
+US content & Domestic value $\ge 65\%$ of total value (humanoid, AMR) & Beyond the course \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Model 2 in outline}
+\label{app:m2}
+\begin{equation}
+\min_{x \in X}\; \sum_{\xi} P_\xi\, Z_\xi(x) + \sum_{\omega} p_\omega \bigl( C\, z^{c}_\omega + Q_\omega(x) \bigr)
+\end{equation}
+$Z_\xi$ is the plan's cost in tariff state $\xi$, with that state's duties and bond. $Q_\omega$ is scenario $\omega$'s LP: ready times as in Model~1, but with that scenario's transit days and supplier delays, and days that can be bought back by expediting; it adds expediting, $\psi N\ell_\omega$ and the cost of any missed duty promise. $z^{c}_\omega = 1$ means scenario $\omega$ pays the ceiling instead of its late days. SAA bounds the plan's distance from the optimum by
+\begin{equation}
+\text{LB} = \frac{1}{M}\sum_{m=1}^{M} v_m, \qquad \text{UB} = \frac{1}{S'}\sum_{\omega'=1}^{S'} \text{cost}(\hat x, \omega'),
+\end{equation}
+with $M = 10$ samples of $S = 100$ scenarios and $S' = 5{,}000$ fresh scenarios. $v_m$ is the optimum of sample $m$, or its proven bound when the solve was stopped early. $\hat x$ is the best of the $M$ plans, chosen on one fresh set of scenarios and priced on another.
+
+\begin{table}[H]
+\caption{How Model~2 differs from Model~1}
+\label{tab:diff}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}P{0.78in}P{0.98in}L@{}}
+\toprule
+ & Model 1 & Model 2 \\
+\midrule
+Future & Nominal conditions, today's duties & Tariff states, transit days, supplier delays, events \\
+Deadline & Hard constraint & Priced per day late, up to a ceiling \\
+Budget & At today's duties & In every tariff state \\
+Decided per scenario & Nothing & Ready days, expediting, days late \\
+Size & 3,100--5,100 variables & 11,800--18,500 (Benders master) to 152,000 (extensive form) \\
+Solve time & Under half a second & 16--224\,s, plus 6--42\,min of SAA checks (100 robots: 594\,s and 84\,min) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Algorithm families considered for Model~2: 14 in all, grouped}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}P{1.15in}L@{}}
+\toprule
+Method & Verdict \\
+\midrule
+Extensive form: all scenarios in one MILP (the course method) & Kept as the check; used when Benders cuts grow numerically too large (cobot, humanoid 100) \\
+\textbf{SAA + branch-and-Benders-cut} & \textbf{Chosen.} With the plan fixed, each scenario is an LP, so its dual gives an exact cut \\
+Progressive hedging & A heuristic for integer first stages; gaps near 10\% in published tests \\
+Robust optimization & Ignores the tariff probabilities; allowing one slip puts every lane at its worst \\
+Chance constraints, distributionally robust & Need about 344,000 samples, or a reference sample we do not have \\
+Metaheuristics, learned and LLM methods & 10--17\% from the optimum, or 43\% formulation accuracy, on published benchmarks \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent An earlier version of the late cost rose each day: day $k$ cost $\psi\cdot 1.65^{k-1}$. It priced the humanoid plan at \$191.1M $\pm$ \$10.8M and gave SAA gaps of 33--56\%; it was replaced by the linear cost with a ceiling, eq.~\eqref{eq:late}.
+
+\section{Data}
+\label{app:data}
+\noindent\textbf{How the data were assembled.} An AI research assistant (Claude) compiled the data from 1,038 sources, each recorded with the value it supports. Where sources disagree, the better-documented value is kept; scripts flag outlying prices and inconsistent tables.
+
+
+\begin{figure}[H]
+\centering\includegraphics[width=\columnwidth]{figures/fig3-provenance.pdf}
+\caption{\textbf{Tariffs and prices are mostly sourced; best guesses fill what suppliers do not publish.} Share of each kind of input value by label; the right column is the share that is a simulated best guess. The eleven kinds shown hold 3,272 of the 6,023 values; Table~\ref{tab:e1} adds the rest.}
+\label{fig:provenance}
+\end{figure}
+\begin{table}[H]
+\caption{Input values by kind and label}
+\label{tab:e1}
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Kind of value & Sourced & Derived & Simulated & \% guess \\
+\midrule
+Tariff and fee rates & 78 & 6 & 3 & 3\% \\
+Lane costs & 52 & 238 & 31 & 10\% \\
+Unit prices & 615 & 153 & 149 & 16\% \\
+Lane times & 37 & 191 & 157 & 41\% \\
+Supplier lead times & 152 & 26 & 209 & 54\% \\
+Minimum orders & 91 & 11 & 130 & 56\% \\
+Recipe quantities & 55 & 17 & 121 & 63\% \\
+Consigned make terms & 10 & 25 & 145 & 81\% \\
+Capacity & 41 & 14 & 278 & 83\% \\
+Setup charges & 2 & 4 & 214 & 97\% \\
+Own-plant hours & 0 & 0 & 17 & 100\% \\
+\midrule
+Other fields & 1,301 & 384 & 1,066 & 39\% \\
+\midrule
+\textbf{All values} & \textbf{2,434} & \textbf{1,069} & \textbf{2,520} & \textbf{42\%} \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\scriptsize\raggedright Other fields: locations, weights, grades and quote terms.\par}
+\end{table}
+
+\begin{table}[H]
+\caption{Tariff states: extra duty points over today's, with start day}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}P{0.95in}rP{0.75in}L@{}}
+\toprule
+State & Chance & China motion parts & China chips \\
+\midrule
+W0 quiet & 8\% & 0 & 0 \\
+W1 China deal & 16\% & 0 & 0 \\
+W2 base & 46\% & $+7.5$ from day 112 & $+10$ from day 112, $+25$ more from day 202 \\
+W3 base + robotics 232 & 15\% & $+7.5$, then $+25$ from day 210 & as W2 \\
+W4 truce lapses & 8\% & $+27.5$ & $+90$ \\
+W5 escalation & 7\% & $+27.5$, then $+50$ from day 180 & $+90$, then $+25$ from day 272 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent The Section~301 rates and their day 112 are sourced; the other rates, their days and the chances are simulated best guesses.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\columnwidth]{figures/fig4-ocean.pdf}
+\caption{\textbf{Model~1 plans on a fast crossing: 79\% of China--US voyages take longer.} Days in transit, China to US by sea; the grey band holds the middle 80\% of voyages and the whisker reaches the 99th percentile. Carrier schedules list the fast end of real voyages, so a plan built on them is late more often than it appears.}
+\label{fig:ocean}
+\end{figure}
+
+\noindent\textbf{Delay caps.} Each supplier's delay is capped at 1.5 times its quoted lead time, within a floor and a maximum by part family (for example, electronics at most 180 days, or 270 with a disruption event). Each lane is capped at its median plus 60 days by sea or 14 by air, never below its P99. A part whose delay reaches its cap is assumed to be bought elsewhere, at a premium of 5--100\% by part family. The model does not charge this premium; on the final plans it would average \$2,122 (humanoid), \$1,235 (cobot) and \$344 (AMR) per order, 0.2--0.7\% of expected cost.
+
+\section{Model 1 results (orders of 10)}
+\label{app:res1}
+\begin{figure}[H]
+\centering\includegraphics[width=\columnwidth]{figures/fig5-speed.pdf}
+\caption{\textbf{Model~1: a shorter deadline raises cost, most for the humanoid.} Extra cost of the cheapest plan ready by each day over the cheapest plan overall, orders of ten. Each step marks a deadline at which a cheaper plan becomes feasible.}
+\label{fig:speed}
+\end{figure}
+
+\begin{table}[H]
+\caption{Model~1 plans for orders of 10 robots}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+ & Humanoid & Cobot & AMR \\
+\midrule
+Cheapest plan & \$640,732 & \$168,921 & \$149,767 \\
+\quad ready on day & 200 & 103.5 & 141.5 \\
+Fastest plan & \$870,302 & \$177,740 & \$171,720 \\
+\quad ready on day & 87.5 & 52.5 & 57.5 \\
+Tight deadline (days) & 144 & 78 & 100 \\
+\quad its cheapest plan & \$778,482 & \$172,726 & \$157,382 \\
+\quad ready on day & 142.5 & 61.5 & 93.6 \\
+30-day deadline: days short & 57.5 & 22.5 & 27.5 \\
+Budget at 80\%: short by & \$128,147 & \$33,784 & \$29,954 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+\noindent The 30-day row is an infeasible request: Phase~I reports by how many days the fastest plan misses a 30-day deadline. Budget at 80\% means 80\% of the cheapest plan's cost. Cost per robot at 1 / 10 / 100 / 1,000 / 10,000 robots: humanoid \$158,556 / \$64,073 / \$43,181 / \$32,235 / \$30,927; cobot \$40,658 / \$16,892 / \$11,853 / \$8,595 / \$8,142; AMR \$77,492 / \$14,977 / \$8,065 / \$6,732 / \$5,903.
+
+\section{Model 2 results}
+\label{app:res2}
+\begin{table*}[t]
+\centering\begin{minipage}{0.74\textwidth}
+\caption{Model~2 plans and baselines: expected cost on 5,000 fresh scenarios, unless marked in sample}
+\label{tab:g1}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & Humanoid & Cobot & AMR & Humanoid \\
+Order (robots); deadline (days) & 10; 144 & 10; 78 & 10; 100 & 100; 270 \\
+\midrule
+Model~2 plan & \$772,404 & \$179,818 & \$160,847 & \$5,210,167 \\
+\quad $\pm$ 95\% half-width & 1,148 & 323 & 152 & 11,043 \\
+\quad scenarios late & 100\% & 50.5\% & 14.1\% & 28.0\% \\
+\quad mean days late & 25.0 & 7.3 & 2.3 & 7.0 \\
+Average-scenario plan (EEV) & \$804,598 & \$181,125 & \$188,401 & \$5,805,861 \\
+VSS & \$32,194 & \$1,307 & \$27,555 & \$595,693 \\
+\quad as a share & 4.2\% & 0.7\% & 17.1\% & 11.4\% \\
+Model~1 plan & \$877,268 & \$181,125 & \$169,308 & \$5,436,986 \\
+\quad as a share above Model~2 & 13.6\% & 0.7\% & 5.3\% & 4.3\% \\
+Foresight (WS, in sample) & \$759,269 & \$174,819 & \$159,010 & \$4,997,844 \\
+EVPI & \$22,455 & \$4,958 & \$2,870 & \$174,254 \\
+\quad as a share & 2.9\% & 2.8\% & 1.8\% & 3.4\% \\
+Robust, $\Gamma = 0$ & none in budget & \$181,151 & \$169,308 & \$5,391,251 \\
+Robust, $\Gamma = 1$ & --- & none on time & none on time & none on time \\
+Solved by & Benders & EF & Benders & EF, $S = 50$ \\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{table*}
+\noindent In Table~\ref{tab:g1}, EF = extensive form; the 95\% half-widths of the Model~1 plans' costs are \$1,648, \$343 and \$449 for the orders of 10; the humanoid order of 100 was solved at $S = 50$ scenarios to a 1\% solver gap, and Model~1 prices its own plan for that order at \$4,895,795, ready on day 265.5. SAA bounds (lower bound, upper bound, gap at the 95\% upper end): humanoid 10: \$776,314 $\pm$ 4,431, \$772,003 $\pm$ 1,142, 0.17\%; cobot: \$180,416 $\pm$ 583, \$179,941 $\pm$ 321, 0.24\%; AMR: \$161,751 $\pm$ 835, \$160,783 $\pm$ 153, 0.01\%; humanoid 100: \$5,162,464 $\pm$ 40,081, \$5,257,980 $\pm$ 11,031, 2.8\% (point gap 1.8\%). For the orders of 10 the upper bound falls below the lower bound by sampling noise, so the upper end of the gap is what certifies the plan. The upper bound prices the best of the ten sample plans on a second set of 5,000 scenarios, so it differs slightly from the Model~2 row of the table, which prices the plan of the main sample. EVPI is measured on the 100 sampled scenarios, as the sample optimum minus the foresight cost, so it is not the difference of two rows of the table. The robust rows are a comparison model whose deadline is a hard constraint that must hold when at most $\Gamma$ lanes or suppliers are at their bad case; with $\Gamma = 1$ no plan is on time.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\columnwidth]{figures/fig6-value.pdf}
+\caption{\textbf{Both deterministic plans cost more than Model~2's plan in every case.} Extra expected cost of Model~1's plan and of the plan built for the average scenario over Model~2's plan, all priced on the same 5,000 scenarios. The grey bars are the value of the stochastic solution (VSS); for the cobot the two comparison plans coincide.}
+\label{fig:value}
+\end{figure}
+
+\begin{figure}[H]
+\centering\includegraphics[width=\columnwidth]{figures/fig7-sweep.pdf}
+\caption{\textbf{A higher late cost first buys speed; above the ceiling, lateness is cheaper again.} Humanoid order of 10, deadline 144 days: mean days late over the 100 sampled scenarios, by cost per robot-day late. Every plan from \$730 to \$750,000 per robot-day is the cheapest plan again, with every scenario at the ceiling.}
+\label{fig:sweep}
+\end{figure}
+\noindent Across the same sweep the cobot and AMR plans change their up-front cost by at most 1.2\%. Two cobot runs, at \$493 and \$986 per robot-day, reached the time limit; both returned the plan of their proven neighbours. In some fresh scenarios the humanoid and AMR plans broke duty promises that the sample problems treat as binding, so their SAA gaps are comparisons rather than proofs; the humanoid order of 100 misses the 1\% target because its sample problems stopped at a 1\% solver gap. Of the scenarios that stay late at any price (14 of 100 for the AMR, 35 of 100 for the cobot), only 5 and 10 hold a delay that no plan within budget avoids.
+
+\begin{table}[H]
+\caption{The late-cost ceiling: expected cost on fresh scenarios and mean days late, orders of 10}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Humanoid} & \multicolumn{2}{c}{Cobot} & \multicolumn{2}{c}{AMR} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Ceiling & Cost & Days & Cost & Days & Cost & Days \\
+\midrule
+5\% of value & \$706,876 & 98.8 & \$178,251 & 7.9 & \$160,538 & 2.5 \\
+10\% & \$756,876 & 98.8 & \$179,388 & 7.4 & \$160,846 & 2.3 \\
+15\% (base) & \$772,404 & 25.0 & \$179,818 & 7.3 & \$160,847 & 2.3 \\
+20\% & \$775,785 & 24.9 & \$179,918 & 7.3 & \$160,847 & 2.3 \\
+None & \$778,498 & 24.8 & \$179,918 & 7.3 & \$160,847 & 2.3 \\
+15\%, rising 65\%/day & \$806,876 & 98.8 & \$193,364 & 8.0 & \$164,072 & 2.6 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\section{Faults found by questioning results}
+\label{app:faults}
+We treated any result that looked too good, or too bad, as a possible error before reporting it.
+\begin{itemize}
+\item Spares shipped duty-free to unused makers (Model~1): fixed by a two-sided link between lanes and makers.
+\item The default solver gap returned a humanoid plan that cost \$39 more than the optimum and was ready 53 days later: Model~1 now runs at gap 0.
+\item The first late penalty grew 65\% a day and priced a \$1M order's lateness in the hundreds of millions: replaced by the linear cost with a ceiling.
+\item Benders disagreed with the extensive form when cuts grew past about $10^{9}$ in scale: runs above $4 \times 10^{8}$ now use the extensive form.
+\item The SAA upper bound was chosen and priced on the same scenarios (the winner's curse): it is now priced on independent scenarios.
+\item Flows left at solver tolerance under closed makers were charged \$972,000 of setups: they are now dropped.
+\item A binary at 0.999999 loosened a timeline row in 13 of 100 cobot scenarios: each scenario is now priced at the rounded plan.
+\item Sample problems stopped at a 1\% gap were averaged into the lower bound as if optimal: they now add their proven bound, which lowered the humanoid-100 lower bound from \$5,207,803 to \$5,162,464.
+\end{itemize}
+
+\section{Decisions that shaped the model}
+\label{app:decisions}
+All 68 decisions are logged with their reasons in the project's decision log; Table~\ref{tab:decisions} lists those that shaped the models most.
+
+\begin{table}[H]
+\caption{Decisions that shaped the models most}
+\label{tab:decisions}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}P{1.05in}L@{}}
+\toprule
+Decision & What it says \\
+\midrule
+One buyer & A single Bay Area robot maker places each order \\
+Two models & Model~1 uses course models only and stays as built; Model~2 is the advanced model \\
+Turnkey or consigned & Each maker may be used either way, never both \\
+Labels on every value & Sourced, derived or simulated, with a written reason for any value not sourced \\
+US content at module level & The 65\% rule is checked on modules, for the humanoid and AMR \\
+SAA with Benders & Chosen among 14 algorithm families; the extensive form is kept as the check \\
+Make times fixed & Only transit days, supplier delays and tariffs vary between scenarios \\
+Linear late cost with a ceiling & Replaced a compounding penalty that no real contract uses \\
+Delay caps & Every sampled delay is capped, at most at the worst real case found \\
+Humanoid order of 100 & Extensive form at $S = 50$, stopped at a 1\% gap \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Code}
+\label{app:code}
+The code will be published on GitHub. It is written in Python and uses Gurobi 13 through gurobipy; its folders keep the working names \texttt{pass1} and \texttt{pass2} for Models~1 and~2. \texttt{network/pass1} builds and solves Model~1 and checks every plan by an independent recomputation. \texttt{network/pass2} holds the scenario sampler, the extensive form, branch-and-Benders-cut, SAA, the baselines, the sweeps and their checks; the code has 406 automated tests. Every run writes its request, plan, per-scenario results and a readable summary to \texttt{results/}. This paper is typeset from \texttt{report/latex/report.tex}; its figures are drawn by \texttt{report/build\_report.py}.
+
+\end{document}

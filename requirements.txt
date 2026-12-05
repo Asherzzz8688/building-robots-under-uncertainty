@@ -1,0 +1,10 @@
+# Python 3.11. Gurobi needs a licence (the academic licence has no size limit).
+gurobipy==13.0.3
+numpy==2.3.2
+pandas==2.3.2
+matplotlib==3.11.2
+pytest==9.2.0
+# Only for the data workbook and the paper's figures and page checks
+openpyxl==3.1.5
+playwright==1.55.0
+pypdf==6.19.0

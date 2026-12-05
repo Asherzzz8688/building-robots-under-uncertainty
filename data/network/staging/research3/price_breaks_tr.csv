@@ -1,0 +1,33 @@
+part_id,node_id,company,region,product,qty,unit_price_usd,price_basis,price_terms,year,data_kind,confidence,source_ref,note
+RED-HARM,,Tinsmith (Alibaba seller),CN,"Harmonic reducer, ratio 50 (size not stated)",1,330,marketplace,unknown,2026,sourced,low,TR-1,Search snippet; listing undated. 500+/1 = 0.86.
+RED-HARM,,Tinsmith (Alibaba seller),CN,"Harmonic reducer, ratio 50 (size not stated)",50,309,marketplace,unknown,2026,sourced,low,TR-1,Search snippet; listing undated. 500+/1 = 0.86.
+RED-HARM,,Tinsmith (Alibaba seller),CN,"Harmonic reducer, ratio 50 (size not stated)",100,294,marketplace,unknown,2026,sourced,low,TR-1,Search snippet; listing undated. 500+/1 = 0.86.
+RED-HARM,,Tinsmith (Alibaba seller),CN,"Harmonic reducer, ratio 50 (size not stated)",500,284,marketplace,unknown,2026,sourced,low,TR-1,Search snippet; listing undated. 500+/1 = 0.86.
+RED-HARM,,Unnamed Alibaba seller,CN,"Harmonic reducer 25 mm, ratio 80",1,360,marketplace,unknown,2026,sourced,low,TR-2,Search snippet. 100+/1 = 0.86.
+RED-HARM,,Unnamed Alibaba seller,CN,"Harmonic reducer 25 mm, ratio 80",50,330,marketplace,unknown,2026,sourced,low,TR-2,Search snippet. 100+/1 = 0.86.
+RED-HARM,,Unnamed Alibaba seller,CN,"Harmonic reducer 25 mm, ratio 80",100,310,marketplace,unknown,2026,sourced,low,TR-2,Search snippet. 100+/1 = 0.86.
+RED-HARM,,TQG (Alibaba seller),CN,TQG CSG17 elbow-joint harmonic reducer,2,435,marketplace,unknown,2026,sourced,low,TR-3;CH-1,"Tiers confirmed on the listing (read in the user's Chrome, 2 Dec 2026); MOQ 2. 50+/2 = 0.70."
+RED-HARM,,TQG (Alibaba seller),CN,TQG CSG17 elbow-joint harmonic reducer,10,391,marketplace,unknown,2026,sourced,low,TR-3;CH-1,"Tiers confirmed on the listing (read in the user's Chrome, 2 Dec 2026); MOQ 2. 50+/2 = 0.70."
+RED-HARM,,TQG (Alibaba seller),CN,TQG CSG17 elbow-joint harmonic reducer,30,348,marketplace,unknown,2026,sourced,low,TR-3;CH-1,"Tiers confirmed on the listing (read in the user's Chrome, 2 Dec 2026); MOQ 2. 50+/2 = 0.70."
+RED-HARM,,TQG (Alibaba seller),CN,TQG CSG17 elbow-joint harmonic reducer,50,304,marketplace,unknown,2026,sourced,low,TR-3;CH-1,"Tiers confirmed on the listing (read in the user's Chrome, 2 Dec 2026); MOQ 2. 50+/2 = 0.70."
+RED-PLAN,,OMC StepperOnline,CN,"TG90-G3 90 mm planetary, 3:1, 10 arcmin",1,85.04,distributor,unknown,2026,sourced,low,TR-12,Search snippet (page 403); intermediate tiers not captured. 100+/1 = 0.82.
+RED-PLAN,,OMC StepperOnline,CN,"TG90-G3 90 mm planetary, 3:1, 10 arcmin",100,69.75,distributor,unknown,2026,sourced,low,TR-12,Search snippet (page 403); intermediate tiers not captured. 100+/1 = 0.82.
+SCREW-BALL,,Unnamed Alibaba seller,CN,"LZC0401 4 mm lead 1 ground ball screw (title C5, text C7)",1,300,marketplace,unknown,2026,sourced,low,TR-19,Search snippet. 10+/1 = 0.93.
+SCREW-BALL,,Unnamed Alibaba seller,CN,"LZC0401 4 mm lead 1 ground ball screw (title C5, text C7)",10,280,marketplace,unknown,2026,sourced,low,TR-19,Search snippet. 10+/1 = 0.93.
+SCREW-BALL,,Unnamed Alibaba seller,CN,SFU0801-0808 8 mm ball screw set,1,48,marketplace,unknown,2026,sourced,low,TR-20,Search snippet; per set. 40+/1 = 0.92.
+SCREW-BALL,,Unnamed Alibaba seller,CN,SFU0801-0808 8 mm ball screw set,40,44,marketplace,unknown,2026,sourced,low,TR-20,Search snippet; per set. 40+/1 = 0.92.
+BEARING,,Unnamed Alibaba seller,CN,XRBC3010 thin-section crossed-roller bearing,2,53,marketplace,unknown,2026,sourced,low,TR-25,Search snippet; middle tier (5-9) not captured. 10+/2 = 0.95.
+BEARING,,Unnamed Alibaba seller,CN,XRBC3010 thin-section crossed-roller bearing,10,50.5,marketplace,unknown,2026,sourced,low,TR-25,Search snippet; middle tier (5-9) not captured. 10+/2 = 0.95.
+BEARING,,LYJW (Alibaba seller),CN,CRBTF305AT crossed-roller bearing,10,70,marketplace,unknown,2026,sourced,low,TR-26,Search snippet; per set. 20+/10 = 0.97.
+BEARING,,LYJW (Alibaba seller),CN,CRBTF305AT crossed-roller bearing,20,68,marketplace,unknown,2026,sourced,low,TR-26,Search snippet; per set. 20+/10 = 0.97.
+BEARING,,Unnamed Alibaba seller,CN,CRBE09025B crossed-roller bearing,1,10,marketplace,unknown,2026,sourced,low,TR-27,Search snippet. Implausibly low for a 90 mm-bore crossed roller (teaser price likely); ratio 0.90 still usable.
+BEARING,,Unnamed Alibaba seller,CN,CRBE09025B crossed-roller bearing,100,9,marketplace,unknown,2026,sourced,low,TR-27,Search snippet. Implausibly low for a 90 mm-bore crossed roller (teaser price likely); ratio 0.90 still usable.
+WHEEL,,Unnamed Alibaba seller,CN,180/200 mm polyurethane AGV drive wheel (customizable),100,18,marketplace,unknown,2026,sourced,low,TR-35,Search snippet; listing URL not captured. 1000+/100 = 0.83.
+WHEEL,,Unnamed Alibaba seller,CN,180/200 mm polyurethane AGV drive wheel (customizable),500,17,marketplace,unknown,2026,sourced,low,TR-35,Search snippet; listing URL not captured. 1000+/100 = 0.83.
+WHEEL,,Unnamed Alibaba seller,CN,180/200 mm polyurethane AGV drive wheel (customizable),1000,15,marketplace,unknown,2026,sourced,low,TR-35,Search snippet; listing URL not captured. 1000+/100 = 0.83.
+CASTER,CASTER.CARSUN.DONGGUAN,Dongguan Carsun Caster,CN,"5 in Al-core PU swivel caster with brake, 450 kg (4-5T01SB5-471G)",1,21.2,marketplace,fob,2026,sourced,low,TR-40,qty 1 is the sample price. 500+/1 = 0.71.
+CASTER,CASTER.CARSUN.DONGGUAN,Dongguan Carsun Caster,CN,"5 in Al-core PU swivel caster with brake, 450 kg (4-5T01SB5-471G)",50,15.51,marketplace,fob,2026,sourced,low,TR-40,qty 1 is the sample price. 500+/1 = 0.71.
+CASTER,CASTER.CARSUN.DONGGUAN,Dongguan Carsun Caster,CN,"5 in Al-core PU swivel caster with brake, 450 kg (4-5T01SB5-471G)",100,15.3,marketplace,fob,2026,sourced,low,TR-40,qty 1 is the sample price. 500+/1 = 0.71.
+CASTER,CASTER.CARSUN.DONGGUAN,Dongguan Carsun Caster,CN,"5 in Al-core PU swivel caster with brake, 450 kg (4-5T01SB5-471G)",500,15.0,marketplace,fob,2026,sourced,low,TR-40,qty 1 is the sample price. 500+/1 = 0.71.
+CASTER,,Uline,US,"H-6612S 4 x 2 in PU swivel caster, 600 lb",2,27,distributor,unknown,2026,sourced,medium,TR-39,Minimum order 2. 4+/2 = 0.96.
+CASTER,,Uline,US,"H-6612S 4 x 2 in PU swivel caster, 600 lb",4,26,distributor,unknown,2026,sourced,medium,TR-39,Minimum order 2. 4+/2 = 0.96.

@@ -1,0 +1,562 @@
+{
+  "status": "optimal",
+  "method": "ef",
+  "objective": 50391648.88111678,
+  "first_cost": 170953.27166457946,
+  "recourse": 50220695.60945221,
+  "bound": 50391648.88111678,
+  "gap": 0.0,
+  "seconds": 3.333432912826538,
+  "cuts": {},
+  "size": {
+    "vars": 35649,
+    "binaries": 1597,
+    "constraints": 67945,
+    "worlds": 25
+  },
+  "makers": [
+    {
+      "choice": "AMR-BASE.OWN.BAY-AREA|C",
+      "part": "AMR-BASE",
+      "site": "AMR-BASE.OWN.BAY-AREA",
+      "path": "C",
+      "q": 10.0,
+      "tier": 0
+    },
+    {
+      "choice": "AMR-CTRL.OWN.BAY-AREA|C",
+      "part": "AMR-CTRL",
+      "site": "AMR-CTRL.OWN.BAY-AREA",
+      "path": "C",
+      "q": 10.0,
+      "tier": 0
+    },
+    {
+      "choice": "AMR-MAST.OWN.BAY-AREA|C",
+      "part": "AMR-MAST",
+      "site": "AMR-MAST.OWN.BAY-AREA",
+      "path": "C",
+      "q": 10.0,
+      "tier": 0
+    },
+    {
+      "choice": "AMR-POWER.OWN.BAY-AREA|C",
+      "part": "AMR-POWER",
+      "site": "AMR-POWER.OWN.BAY-AREA",
+      "path": "C",
+      "q": 10.0,
+      "tier": 0
+    },
+    {
+      "choice": "BATT-PACK.BAK.CN|T",
+      "part": "BATT-PACK",
+      "site": "BATT-PACK.BAK.CN",
+      "path": "T",
+      "q": 23.0,
+      "tier": 0
+    },
+    {
+      "choice": "CASTER.CARSUN.DONGGUAN|T",
+      "part": "CASTER",
+      "site": "CASTER.CARSUN.DONGGUAN",
+      "path": "T",
+      "q": 40.0,
+      "tier": 0
+    },
+    {
+      "choice": "CHIP.GIGADEVICE.BEIJING|T",
+      "part": "CHIP",
+      "site": "CHIP.GIGADEVICE.BEIJING",
+      "path": "T",
+      "q": 60.0,
+      "tier": 2
+    },
+    {
+      "choice": "COMPUTE.SEEED.SHENZHEN|T",
+      "part": "COMPUTE",
+      "site": "COMPUTE.SEEED.SHENZHEN",
+      "path": "T",
+      "q": 10.0,
+      "tier": 1
+    },
+    {
+      "choice": "DRIVE-UNIT.ZLTECH.SHENZHEN|T",
+      "part": "DRIVE-UNIT",
+      "site": "DRIVE-UNIT.ZLTECH.SHENZHEN",
+      "path": "T",
+      "q": 20.0,
+      "tier": 0
+    },
+    {
+      "choice": "FRAME.PRINCE.APODACA|T",
+      "part": "FRAME",
+      "site": "FRAME.PRINCE.APODACA",
+      "path": "T",
+      "q": 1955.0,
+      "tier": 1
+    },
+    {
+      "choice": "HARNESS.CLOOM.MEDLEY|T",
+      "part": "HARNESS",
+      "site": "HARNESS.CLOOM.MEDLEY",
+      "path": "T",
+      "q": 40.0,
+      "tier": 2
+    },
+    {
+      "choice": "PCBA.PCBWAY.SHENZHEN|C",
+      "part": "PCBA",
+      "site": "PCBA.PCBWAY.SHENZHEN",
+      "path": "C",
+      "q": 20.0,
+      "tier": 0
+    },
+    {
+      "choice": "POWER-SEMI.INFINEON.DRESDEN|T",
+      "part": "POWER-SEMI",
+      "site": "POWER-SEMI.INFINEON.DRESDEN",
+      "path": "T",
+      "q": 40.0,
+      "tier": 1
+    },
+    {
+      "choice": "ROBOT-AMR.OWN.BAY-AREA|C",
+      "part": "ROBOT-AMR",
+      "site": "ROBOT-AMR.OWN.BAY-AREA",
+      "path": "C",
+      "q": 10.0,
+      "tier": 0
+    },
+    {
+      "choice": "SENSOR-HEAD.ROBOSENSE.SHENZHEN|T",
+      "part": "SENSOR-HEAD",
+      "site": "SENSOR-HEAD.ROBOSENSE.SHENZHEN",
+      "path": "T",
+      "q": 10.0,
+      "tier": 0
+    }
+  ],
+  "lanes": [
+    {
+      "option": "AMR-BASE.OWN.BAY-AREA|C>ROBOT-AMR.OWN.BAY-AREA|C:internal",
+      "src": "AMR-BASE.OWN.BAY-AREA|C",
+      "dst": "ROBOT-AMR.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 10.0,
+      "entry": null
+    },
+    {
+      "option": "AMR-CTRL.OWN.BAY-AREA|C>ROBOT-AMR.OWN.BAY-AREA|C:internal",
+      "src": "AMR-CTRL.OWN.BAY-AREA|C",
+      "dst": "ROBOT-AMR.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 10.0,
+      "entry": null
+    },
+    {
+      "option": "AMR-MAST.OWN.BAY-AREA|C>ROBOT-AMR.OWN.BAY-AREA|C:internal",
+      "src": "AMR-MAST.OWN.BAY-AREA|C",
+      "dst": "ROBOT-AMR.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 10.0,
+      "entry": null
+    },
+    {
+      "option": "AMR-POWER.OWN.BAY-AREA|C>ROBOT-AMR.OWN.BAY-AREA|C:internal",
+      "src": "AMR-POWER.OWN.BAY-AREA|C",
+      "dst": "ROBOT-AMR.OWN.BAY-AREA|C",
+      "mode": "internal",
+      "x": 10.0,
+      "entry": null
+    },
+    {
+      "option": "BATT-PACK.BAK.CN|T>AMR-POWER.OWN.BAY-AREA|C:air",
+      "src": "BATT-PACK.BAK.CN|T",
+      "dst": "AMR-POWER.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 23.0,
+      "entry": "BATT-PACK.BAK.CN>OWN:air"
+    },
+    {
+      "option": "CASTER.CARSUN.DONGGUAN|T>AMR-BASE.OWN.BAY-AREA|C:air",
+      "src": "CASTER.CARSUN.DONGGUAN|T",
+      "dst": "AMR-BASE.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 40.0,
+      "entry": "CASTER.CARSUN.DONGGUAN>OWN:air"
+    },
+    {
+      "option": "CHIP.GIGADEVICE.BEIJING|T>PCBA.PCBWAY.SHENZHEN|C:truck",
+      "src": "CHIP.GIGADEVICE.BEIJING|T",
+      "dst": "PCBA.PCBWAY.SHENZHEN|C",
+      "mode": "truck",
+      "x": 60.0,
+      "entry": null
+    },
+    {
+      "option": "COMPUTE.SEEED.SHENZHEN|T>AMR-CTRL.OWN.BAY-AREA|C:air",
+      "src": "COMPUTE.SEEED.SHENZHEN|T",
+      "dst": "AMR-CTRL.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 10.0,
+      "entry": "COMPUTE.SEEED.SHENZHEN>OWN:air"
+    },
+    {
+      "option": "DRIVE-UNIT.ZLTECH.SHENZHEN|T>AMR-BASE.OWN.BAY-AREA|C:air",
+      "src": "DRIVE-UNIT.ZLTECH.SHENZHEN|T",
+      "dst": "AMR-BASE.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 20.0,
+      "entry": "DRIVE-UNIT.ZLTECH.SHENZHEN>OWN:air"
+    },
+    {
+      "option": "FRAME.PRINCE.APODACA|T>AMR-BASE.OWN.BAY-AREA|C:rail",
+      "src": "FRAME.PRINCE.APODACA|T",
+      "dst": "AMR-BASE.OWN.BAY-AREA|C",
+      "mode": "rail",
+      "x": 1875.0,
+      "entry": "FRAME.PRINCE.APODACA>OWN:rail"
+    },
+    {
+      "option": "FRAME.PRINCE.APODACA|T>AMR-MAST.OWN.BAY-AREA|C:rail",
+      "src": "FRAME.PRINCE.APODACA|T",
+      "dst": "AMR-MAST.OWN.BAY-AREA|C",
+      "mode": "rail",
+      "x": 50.0,
+      "entry": "FRAME.PRINCE.APODACA>OWN:rail"
+    },
+    {
+      "option": "FRAME.PRINCE.APODACA|T>AMR-POWER.OWN.BAY-AREA|C:rail",
+      "src": "FRAME.PRINCE.APODACA|T",
+      "dst": "AMR-POWER.OWN.BAY-AREA|C",
+      "mode": "rail",
+      "x": 30.0,
+      "entry": "FRAME.PRINCE.APODACA>OWN:rail"
+    },
+    {
+      "option": "HARNESS.CLOOM.MEDLEY|T>AMR-BASE.OWN.BAY-AREA|C:truck",
+      "src": "HARNESS.CLOOM.MEDLEY|T",
+      "dst": "AMR-BASE.OWN.BAY-AREA|C",
+      "mode": "truck",
+      "x": 40.0,
+      "entry": null
+    },
+    {
+      "option": "PCBA.PCBWAY.SHENZHEN|C>AMR-CTRL.OWN.BAY-AREA|C:air",
+      "src": "PCBA.PCBWAY.SHENZHEN|C",
+      "dst": "AMR-CTRL.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 10.0,
+      "entry": "PCBA.PCBWAY.SHENZHEN>OWN:air"
+    },
+    {
+      "option": "PCBA.PCBWAY.SHENZHEN|C>AMR-POWER.OWN.BAY-AREA|C:air",
+      "src": "PCBA.PCBWAY.SHENZHEN|C",
+      "dst": "AMR-POWER.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 10.0,
+      "entry": "PCBA.PCBWAY.SHENZHEN>OWN:air"
+    },
+    {
+      "option": "POWER-SEMI.INFINEON.DRESDEN|T>PCBA.PCBWAY.SHENZHEN|C:air",
+      "src": "POWER-SEMI.INFINEON.DRESDEN|T",
+      "dst": "PCBA.PCBWAY.SHENZHEN|C",
+      "mode": "air",
+      "x": 40.0,
+      "entry": null
+    },
+    {
+      "option": "SENSOR-HEAD.ROBOSENSE.SHENZHEN|T>AMR-MAST.OWN.BAY-AREA|C:air",
+      "src": "SENSOR-HEAD.ROBOSENSE.SHENZHEN|T",
+      "dst": "AMR-MAST.OWN.BAY-AREA|C",
+      "mode": "air",
+      "x": 10.0,
+      "entry": "SENSOR-HEAD.ROBOSENSE.SHENZHEN>OWN:air"
+    }
+  ],
+  "promises": [
+    {
+      "entry": "BATT-PACK.BAK.CN>OWN:air",
+      "duty": "EC-CN-FL",
+      "start_by_state": {
+        "W2": 112.0,
+        "W3": 112.0,
+        "W4": 112.0,
+        "W5": 112.0
+      }
+    },
+    {
+      "entry": "CASTER.CARSUN.DONGGUAN>OWN:air",
+      "duty": "EC-CN-FL",
+      "start_by_state": {
+        "W2": 112.0,
+        "W3": 112.0,
+        "W4": 112.0,
+        "W5": 112.0
+      }
+    },
+    {
+      "entry": "COMPUTE.SEEED.SHENZHEN>OWN:air",
+      "duty": "EC-CN-A",
+      "start_by_state": {
+        "W2": 112.0,
+        "W3": 112.0,
+        "W4": 112.0,
+        "W5": 112.0
+      }
+    },
+    {
+      "entry": "DRIVE-UNIT.ZLTECH.SHENZHEN>OWN:air",
+      "duty": "EC-CN-FL",
+      "start_by_state": {
+        "W2": 112.0,
+        "W3": 112.0,
+        "W4": 112.0,
+        "W5": 112.0
+      }
+    },
+    {
+      "entry": "DRIVE-UNIT.ZLTECH.SHENZHEN>OWN:air",
+      "duty": "R232-CN",
+      "start_by_state": {
+        "W3": 210.0,
+        "W5": 180.0
+      }
+    },
+    {
+      "entry": "SENSOR-HEAD.ROBOSENSE.SHENZHEN>OWN:air",
+      "duty": "EC-CN-FL",
+      "start_by_state": {
+        "W2": 112.0,
+        "W3": 112.0,
+        "W4": 112.0,
+        "W5": 112.0
+      }
+    }
+  ],
+  "bond": [
+    {
+      "entry": "BATT-PACK.BAK.CN>OWN:air",
+      "state": "W0",
+      "usd": 89.76724570382703
+    },
+    {
+      "entry": "BATT-PACK.BAK.CN>OWN:air",
+      "state": "W1",
+      "usd": 89.76724570382703
+    },
+    {
+      "entry": "BATT-PACK.BAK.CN>OWN:air",
+      "state": "W2",
+      "usd": 89.76724570382703
+    },
+    {
+      "entry": "BATT-PACK.BAK.CN>OWN:air",
+      "state": "W3",
+      "usd": 89.76724570382703
+    },
+    {
+      "entry": "BATT-PACK.BAK.CN>OWN:air",
+      "state": "W4",
+      "usd": 89.76724570382697
+    },
+    {
+      "entry": "BATT-PACK.BAK.CN>OWN:air",
+      "state": "W5",
+      "usd": 89.76724570382697
+    },
+    {
+      "entry": "CASTER.CARSUN.DONGGUAN>OWN:air",
+      "state": "W0",
+      "usd": 50.0
+    },
+    {
+      "entry": "CASTER.CARSUN.DONGGUAN>OWN:air",
+      "state": "W1",
+      "usd": 50.0
+    },
+    {
+      "entry": "CASTER.CARSUN.DONGGUAN>OWN:air",
+      "state": "W2",
+      "usd": 50.0
+    },
+    {
+      "entry": "CASTER.CARSUN.DONGGUAN>OWN:air",
+      "state": "W3",
+      "usd": 50.0
+    },
+    {
+      "entry": "CASTER.CARSUN.DONGGUAN>OWN:air",
+      "state": "W4",
+      "usd": 50.0
+    },
+    {
+      "entry": "CASTER.CARSUN.DONGGUAN>OWN:air",
+      "state": "W5",
+      "usd": 50.0
+    },
+    {
+      "entry": "COMPUTE.SEEED.SHENZHEN>OWN:air",
+      "state": "W0",
+      "usd": 122.5556249999999
+    },
+    {
+      "entry": "COMPUTE.SEEED.SHENZHEN>OWN:air",
+      "state": "W1",
+      "usd": 122.5556249999999
+    },
+    {
+      "entry": "COMPUTE.SEEED.SHENZHEN>OWN:air",
+      "state": "W2",
+      "usd": 122.55562499999982
+    },
+    {
+      "entry": "COMPUTE.SEEED.SHENZHEN>OWN:air",
+      "state": "W3",
+      "usd": 122.55562499999982
+    },
+    {
+      "entry": "COMPUTE.SEEED.SHENZHEN>OWN:air",
+      "state": "W4",
+      "usd": 122.55562499999982
+    },
+    {
+      "entry": "COMPUTE.SEEED.SHENZHEN>OWN:air",
+      "state": "W5",
+      "usd": 122.55562499999982
+    },
+    {
+      "entry": "DRIVE-UNIT.ZLTECH.SHENZHEN>OWN:air",
+      "state": "W0",
+      "usd": 53.62499999999997
+    },
+    {
+      "entry": "DRIVE-UNIT.ZLTECH.SHENZHEN>OWN:air",
+      "state": "W1",
+      "usd": 53.62499999999997
+    },
+    {
+      "entry": "DRIVE-UNIT.ZLTECH.SHENZHEN>OWN:air",
+      "state": "W2",
+      "usd": 53.62499999999996
+    },
+    {
+      "entry": "DRIVE-UNIT.ZLTECH.SHENZHEN>OWN:air",
+      "state": "W3",
+      "usd": 53.62499999999996
+    },
+    {
+      "entry": "DRIVE-UNIT.ZLTECH.SHENZHEN>OWN:air",
+      "state": "W4",
+      "usd": 53.62499999999996
+    },
+    {
+      "entry": "DRIVE-UNIT.ZLTECH.SHENZHEN>OWN:air",
+      "state": "W5",
+      "usd": 53.62499999999996
+    },
+    {
+      "entry": "FRAME.PRINCE.APODACA>OWN:rail",
+      "state": "W0",
+      "usd": 175.95
+    },
+    {
+      "entry": "FRAME.PRINCE.APODACA>OWN:rail",
+      "state": "W1",
+      "usd": 175.95
+    },
+    {
+      "entry": "FRAME.PRINCE.APODACA>OWN:rail",
+      "state": "W2",
+      "usd": 175.95
+    },
+    {
+      "entry": "FRAME.PRINCE.APODACA>OWN:rail",
+      "state": "W3",
+      "usd": 175.95
+    },
+    {
+      "entry": "FRAME.PRINCE.APODACA>OWN:rail",
+      "state": "W4",
+      "usd": 175.95
+    },
+    {
+      "entry": "FRAME.PRINCE.APODACA>OWN:rail",
+      "state": "W5",
+      "usd": 175.95
+    },
+    {
+      "entry": "PCBA.PCBWAY.SHENZHEN>OWN:air",
+      "state": "W0",
+      "usd": 50.0
+    },
+    {
+      "entry": "PCBA.PCBWAY.SHENZHEN>OWN:air",
+      "state": "W1",
+      "usd": 50.0
+    },
+    {
+      "entry": "PCBA.PCBWAY.SHENZHEN>OWN:air",
+      "state": "W2",
+      "usd": 50.0
+    },
+    {
+      "entry": "PCBA.PCBWAY.SHENZHEN>OWN:air",
+      "state": "W3",
+      "usd": 50.0
+    },
+    {
+      "entry": "PCBA.PCBWAY.SHENZHEN>OWN:air",
+      "state": "W4",
+      "usd": 50.0
+    },
+    {
+      "entry": "PCBA.PCBWAY.SHENZHEN>OWN:air",
+      "state": "W5",
+      "usd": 50.0
+    },
+    {
+      "entry": "SENSOR-HEAD.ROBOSENSE.SHENZHEN>OWN:air",
+      "state": "W0",
+      "usd": 206.1468749999999
+    },
+    {
+      "entry": "SENSOR-HEAD.ROBOSENSE.SHENZHEN>OWN:air",
+      "state": "W1",
+      "usd": 206.1468749999999
+    },
+    {
+      "entry": "SENSOR-HEAD.ROBOSENSE.SHENZHEN>OWN:air",
+      "state": "W2",
+      "usd": 206.1468749999999
+    },
+    {
+      "entry": "SENSOR-HEAD.ROBOSENSE.SHENZHEN>OWN:air",
+      "state": "W3",
+      "usd": 206.1468749999999
+    },
+    {
+      "entry": "SENSOR-HEAD.ROBOSENSE.SHENZHEN>OWN:air",
+      "state": "W4",
+      "usd": 206.1468749999999
+    },
+    {
+      "entry": "SENSOR-HEAD.ROBOSENSE.SHENZHEN>OWN:air",
+      "state": "W5",
+      "usd": 206.1468749999999
+    }
+  ],
+  "Z_by_state": {
+    "W0": 170826.3908645797,
+    "W1": 170826.3908645797,
+    "W2": 170935.77086457945,
+    "W3": 170935.77086457945,
+    "W4": 171227.450864579,
+    "W5": 171227.450864579
+  },
+  "labels": {
+    "new_duty": "simulated",
+    "expedite": "simulated",
+    "lateness": "simulated"
+  }
+}

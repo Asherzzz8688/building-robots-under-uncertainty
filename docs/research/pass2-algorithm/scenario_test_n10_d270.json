@@ -1,0 +1,308 @@
+[
+ {
+  "robot": "HUM",
+  "budget": 800000,
+  "base_cost": 640731.728153502,
+  "base_ready": 200.0,
+  "solve_s": 0.381044864654541,
+  "scen": {
+   "T10": {
+    "fixed_cost": 679573.0952049359,
+    "fixed_ready": 200.0,
+    "fixed_late": 0.0,
+    "fixed_over_budget": false,
+    "best_cost": 677595.7827326508,
+    "best_ready": 185.5,
+    "regret": 1977.3124722851207,
+    "same_plan": false,
+    "n_choices_changed": 10
+   },
+   "T25": {
+    "fixed_cost": 737835.145782087,
+    "fixed_ready": 200.0,
+    "fixed_late": 0.0,
+    "fixed_over_budget": false,
+    "best_cost": 727744.8092195268,
+    "best_ready": 185.5,
+    "regret": 10090.336562560173,
+    "same_plan": false,
+    "n_choices_changed": 8
+   },
+   "OCN": {
+    "fixed_cost": 641425.5911672007,
+    "fixed_ready": 200.0,
+    "fixed_late": 0.0,
+    "fixed_over_budget": false,
+    "best_cost": 640826.7897425431,
+    "best_ready": 200.0,
+    "regret": 598.8014246575767,
+    "same_plan": false,
+    "n_choices_changed": 4
+   },
+   "CN30": {
+    "fixed_cost": 640731.728153502,
+    "fixed_ready": 230.0,
+    "fixed_late": 0.0,
+    "fixed_over_budget": false,
+    "best_cost": 640731.728153502,
+    "best_ready": 200.0,
+    "regret": 0.0,
+    "same_plan": false,
+    "n_choices_changed": 2
+   },
+   "T25+OCN": {
+    "fixed_cost": 738529.0087957857,
+    "fixed_ready": 200.0,
+    "fixed_late": 0.0,
+    "fixed_over_budget": false,
+    "best_cost": 727839.870808568,
+    "best_ready": 185.5,
+    "regret": 10689.13798721775,
+    "same_plan": false,
+    "n_choices_changed": 8
+   }
+  },
+  "candidates": {
+   "pass1": {
+    "mean_cost": 679804.3828761689,
+    "worst_cost": 738529.0087957857,
+    "max_late": 0.0,
+    "n_late": 0
+   },
+   "T10": {
+    "mean_cost": 677827.0704038837,
+    "worst_cost": 728438.6722332255,
+    "max_late": 0.0,
+    "n_late": 0
+   },
+   "T25": {
+    "mean_cost": 677827.0704038837,
+    "worst_cost": 728438.6722332255,
+    "max_late": 0.0,
+    "n_late": 0
+   },
+   "OCN": {
+    "mean_cost": 679668.1567939773,
+    "worst_cost": 737930.2073711281,
+    "max_late": 0.0,
+    "n_late": 0
+   },
+   "CN30": {
+    "mean_cost": 679804.3828761689,
+    "worst_cost": 738529.0087957857,
+    "max_late": 0.0,
+    "n_late": 0
+   },
+   "T25+OCN": {
+    "mean_cost": 677690.8443216919,
+    "worst_cost": 727839.870808568,
+    "max_late": 0.0,
+    "n_late": 0
+   }
+  }
+ },
+ {
+  "robot": "COB",
+  "budget": 250000,
+  "base_cost": 168920.89522192758,
+  "base_ready": 103.5,
+  "solve_s": 0.16599798202514648,
+  "scen": {
+   "T10": {
+    "fixed_cost": 176983.25021692755,
+    "fixed_ready": 103.5,
+    "fixed_late": 0.0,
+    "fixed_over_budget": false,
+    "best_cost": 176983.25021692755,
+    "best_ready": 103.5,
+    "regret": 0.0,
+    "same_plan": true,
+    "n_choices_changed": 0
+   },
+   "T25": {
+    "fixed_cost": 189076.7827094276,
+    "fixed_ready": 103.5,
+    "fixed_late": 0.0,
+    "fixed_over_budget": false,
+    "best_cost": 189076.7827094276,
+    "best_ready": 103.5,
+    "regret": 0.0,
+    "same_plan": true,
+    "n_choices_changed": 0
+   },
+   "OCN": {
+    "fixed_cost": 168920.89522192758,
+    "fixed_ready": 103.5,
+    "fixed_late": 0.0,
+    "fixed_over_budget": false,
+    "best_cost": 168920.89522192758,
+    "best_ready": 103.5,
+    "regret": 0.0,
+    "same_plan": true,
+    "n_choices_changed": 0
+   },
+   "CN30": {
+    "fixed_cost": 168920.89522192758,
+    "fixed_ready": 133.5,
+    "fixed_late": 0.0,
+    "fixed_over_budget": false,
+    "best_cost": 168920.89522192758,
+    "best_ready": 133.5,
+    "regret": 0.0,
+    "same_plan": true,
+    "n_choices_changed": 0
+   },
+   "T25+OCN": {
+    "fixed_cost": 189076.7827094276,
+    "fixed_ready": 103.5,
+    "fixed_late": 0.0,
+    "fixed_over_budget": false,
+    "best_cost": 189076.7827094276,
+    "best_ready": 103.5,
+    "regret": 0.0,
+    "same_plan": true,
+    "n_choices_changed": 0
+   }
+  },
+  "candidates": {
+   "pass1": {
+    "mean_cost": 176983.25021692758,
+    "worst_cost": 189076.7827094276,
+    "max_late": 0.0,
+    "n_late": 0
+   },
+   "T10": {
+    "mean_cost": 176983.25021692758,
+    "worst_cost": 189076.7827094276,
+    "max_late": 0.0,
+    "n_late": 0
+   },
+   "T25": {
+    "mean_cost": 176983.25021692758,
+    "worst_cost": 189076.7827094276,
+    "max_late": 0.0,
+    "n_late": 0
+   },
+   "OCN": {
+    "mean_cost": 176983.25021692758,
+    "worst_cost": 189076.7827094276,
+    "max_late": 0.0,
+    "n_late": 0
+   },
+   "CN30": {
+    "mean_cost": 176983.25021692758,
+    "worst_cost": 189076.7827094276,
+    "max_late": 0.0,
+    "n_late": 0
+   },
+   "T25+OCN": {
+    "mean_cost": 176983.25021692758,
+    "worst_cost": 189076.7827094276,
+    "max_late": 0.0,
+    "n_late": 0
+   }
+  }
+ },
+ {
+  "robot": "AMR",
+  "budget": 250000,
+  "base_cost": 149766.85786896793,
+  "base_ready": 141.5,
+  "solve_s": 0.2465059757232666,
+  "scen": {
+   "T10": {
+    "fixed_cost": 156265.2463369223,
+    "fixed_ready": 141.5,
+    "fixed_late": 0.0,
+    "fixed_over_budget": false,
+    "best_cost": 156265.2463369223,
+    "best_ready": 141.5,
+    "regret": 0.0,
+    "same_plan": false,
+    "n_choices_changed": 2
+   },
+   "T25": {
+    "fixed_cost": 166012.82903885396,
+    "fixed_ready": 141.5,
+    "fixed_late": 0.0,
+    "fixed_over_budget": false,
+    "best_cost": 166009.33706118277,
+    "best_ready": 141.5,
+    "regret": 3.491977671190398,
+    "same_plan": false,
+    "n_choices_changed": 3
+   },
+   "OCN": {
+    "fixed_cost": 149863.2105230775,
+    "fixed_ready": 141.5,
+    "fixed_late": 0.0,
+    "fixed_over_budget": false,
+    "best_cost": 149863.2105230775,
+    "best_ready": 141.5,
+    "regret": 0.0,
+    "same_plan": false,
+    "n_choices_changed": 2
+   },
+   "CN30": {
+    "fixed_cost": 149766.85786896793,
+    "fixed_ready": 141.5,
+    "fixed_late": 0.0,
+    "fixed_over_budget": false,
+    "best_cost": 149766.85786896793,
+    "best_ready": 141.5,
+    "regret": 0.0,
+    "same_plan": false,
+    "n_choices_changed": 2
+   },
+   "T25+OCN": {
+    "fixed_cost": 166109.18169296352,
+    "fixed_ready": 141.5,
+    "fixed_late": 0.0,
+    "fixed_over_budget": false,
+    "best_cost": 166105.68971529233,
+    "best_ready": 141.5,
+    "regret": 3.491977671190398,
+    "same_plan": false,
+    "n_choices_changed": 3
+   }
+  },
+  "candidates": {
+   "pass1": {
+    "mean_cost": 156297.3638882922,
+    "worst_cost": 166109.18169296352,
+    "max_late": 0.0,
+    "n_late": 0
+   },
+   "T10": {
+    "mean_cost": 156297.3638882922,
+    "worst_cost": 166109.18169296352,
+    "max_late": 0.0,
+    "n_late": 0
+   },
+   "T25": {
+    "mean_cost": 156297.621910621,
+    "worst_cost": 166105.68971529233,
+    "max_late": 0.0,
+    "n_late": 0
+   },
+   "OCN": {
+    "mean_cost": 156297.3638882922,
+    "worst_cost": 166109.18169296352,
+    "max_late": 0.0,
+    "n_late": 0
+   },
+   "CN30": {
+    "mean_cost": 156297.3638882922,
+    "worst_cost": 166109.18169296352,
+    "max_late": 0.0,
+    "n_late": 0
+   },
+   "T25+OCN": {
+    "mean_cost": 156297.621910621,
+    "worst_cost": 166105.68971529233,
+    "max_late": 0.0,
+    "n_late": 0
+   }
+  }
+ }
+]

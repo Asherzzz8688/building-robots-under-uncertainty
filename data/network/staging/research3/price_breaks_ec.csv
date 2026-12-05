@@ -1,0 +1,144 @@
+part_id,node_id,company,region,product,qty,unit_price_usd,price_basis,price_terms,year,data_kind,confidence,source_ref,note
+SOC,SOC.NVIDIA.SANTA-CLARA,Seeed Studio (distributor),CN,Jetson T5000 module 128GB,1,5599,distributor,unknown,2026,sourced,low,EC-4,"-001 SKU, excl. VAT, updated 11 Nov 2026. Applies to all three NVIDIA SOC rows."
+SOC,SOC.NVIDIA.SANTA-CLARA,NVIDIA,US,Jetson T5000 module 128GB,1000,4999,list,unknown,2026,sourced,high,PE-40,1KU budgetary price. 1KU / qty-1 = 0.893.
+SOC,SOC.NVIDIA.SANTA-CLARA,Seeed Studio (distributor),CN,Jetson T4000 module,1,3399,distributor,unknown,2026,sourced,low,EC-5,"-001 SKU, excl. VAT."
+SOC,SOC.NVIDIA.SANTA-CLARA,NVIDIA,US,Jetson T4000 module,1000,2999,list,unknown,2026,sourced,high,PE-40,1KU / qty-1 = 0.882.
+SOC,SOC.NVIDIA-ORIN.SANTA-CLARA,Seeed Studio (distributor),CN,Jetson Orin NX 16GB module,1,1099,distributor,unknown,2026,sourced,low,EC-6,"-001 SKU, excl. VAT."
+SOC,SOC.NVIDIA-ORIN.SANTA-CLARA,DigiKey (Seeed SKU 102110782),US,Jetson Orin NX 16GB module,500,999.46,distributor,unknown,2026,sourced,high,EC-7,Only break shown; not stocked; 4-week lead time.
+SOC,SOC.NVIDIA-ORIN.SANTA-CLARA,NVIDIA,US,Jetson Orin NX 16GB module,1000,999,list,unknown,2026,sourced,high,PE-40,1KU / qty-1 = 0.909.
+SOC,SOC.NVIDIA-ORIN.SANTA-CLARA,DigiKey (Seeed SKU 102110798),US,Jetson Orin Nano 8GB module,500,506.66,distributor,unknown,2026,sourced,high,EC-7,Distributor 500 price is 27% above NVIDIA 1KU: small buyers do not get the 1KU price.
+SOC,SOC.NVIDIA-ORIN.SANTA-CLARA,NVIDIA,US,Jetson Orin Nano 8GB module,1000,399,list,unknown,2026,sourced,high,PE-40,
+SOC,SOC.ROCKCHIP.FUZHOU,Rockchip (via LCSC),CN,RK3588S SoC chip,1,61.9472,distributor,unknown,2026,sourced,low,EC-2,"Undated snapshot; another shows $64.40 / $61.84. Chip only (module needs DRAM, PMIC, board)."
+SOC,SOC.ROCKCHIP.FUZHOU,Rockchip (via LCSC),CN,RK3588S SoC chip,30,58.7824,distributor,unknown,2026,sourced,low,EC-2,"Undated snapshot; another shows $64.40 / $61.84. Chip only (module needs DRAM, PMIC, board)."
+SOC,SOC.ROCKCHIP.FUZHOU,Rockchip (via LCSC),CN,RK3568 SoC chip,1,16.5439,distributor,unknown,2026,sourced,low,EC-2,Undated snapshot. Lower-end sibling; 100 / 1 = 0.82.
+SOC,SOC.ROCKCHIP.FUZHOU,Rockchip (via LCSC),CN,RK3568 SoC chip,10,15.8389,distributor,unknown,2026,sourced,low,EC-2,Undated snapshot. Lower-end sibling; 100 / 1 = 0.82.
+SOC,SOC.ROCKCHIP.FUZHOU,Rockchip (via LCSC),CN,RK3568 SoC chip,100,13.5543,distributor,unknown,2026,sourced,low,EC-2,Undated snapshot. Lower-end sibling; 100 / 1 = 0.82.
+PCBA,PCBA.JLCPCB.ZHUHAI,JLCPCB,CN,"Reference board, assembly only (500 joints, 40 part types)",10,11.78,estimate,unknown,2026,derived,estimate,PE-1,Rate card: $104.83 fixed per order + $1.30 per board. Parts and PCB extra.
+PCBA,PCBA.JLCPCB.ZHUHAI,JLCPCB,CN,"Reference board, assembly only (500 joints, 40 part types)",100,2.35,estimate,unknown,2026,derived,estimate,PE-1,Rate card: $104.83 fixed per order + $1.30 per board. Parts and PCB extra.
+PCBA,PCBA.JLCPCB.ZHUHAI,JLCPCB,CN,"Reference board, assembly only (500 joints, 40 part types)",1000,1.4,estimate,unknown,2026,derived,estimate,PE-1,Rate card: $104.83 fixed per order + $1.30 per board. Parts and PCB extra.
+PCBA,PCBA.JLCPCB.ZHUHAI,JLCPCB,CN,"Reference board, assembly only (500 joints, 40 part types)",10000,1.31,estimate,unknown,2026,derived,estimate,PE-1,Rate card: $104.83 fixed per order + $1.30 per board. Parts and PCB extra.
+PCBA,,PCBSync,CN,"Worked example, assembly + setup only (120 SMD, 15 THT, 2 BGA, double-sided)",5,46.74,quote,unknown,2026,sourced,medium,EC-27,"Illustrative example on a vendor guide; components excluded. 1,000 / 5 = 0.098; 5,000 / 1,000 = 0.97."
+PCBA,,PCBSync,CN,"Worked example, assembly + setup only (120 SMD, 15 THT, 2 BGA, double-sided)",25,13.7,quote,unknown,2026,sourced,medium,EC-27,"Illustrative example on a vendor guide; components excluded. 1,000 / 5 = 0.098; 5,000 / 1,000 = 0.97."
+PCBA,,PCBSync,CN,"Worked example, assembly + setup only (120 SMD, 15 THT, 2 BGA, double-sided)",100,6.95,quote,unknown,2026,sourced,medium,EC-27,"Illustrative example on a vendor guide; components excluded. 1,000 / 5 = 0.098; 5,000 / 1,000 = 0.97."
+PCBA,,PCBSync,CN,"Worked example, assembly + setup only (120 SMD, 15 THT, 2 BGA, double-sided)",500,5.06,quote,unknown,2026,sourced,medium,EC-27,"Illustrative example on a vendor guide; components excluded. 1,000 / 5 = 0.098; 5,000 / 1,000 = 0.97."
+PCBA,,PCBSync,CN,"Worked example, assembly + setup only (120 SMD, 15 THT, 2 BGA, double-sided)",1000,4.6,quote,unknown,2026,sourced,medium,EC-27,"Illustrative example on a vendor guide; components excluded. 1,000 / 5 = 0.098; 5,000 / 1,000 = 0.97."
+PCBA,,PCBSync,CN,"Worked example, assembly + setup only (120 SMD, 15 THT, 2 BGA, double-sided)",5000,4.44,quote,unknown,2026,sourced,medium,EC-27,"Illustrative example on a vendor guide; components excluded. 1,000 / 5 = 0.098; 5,000 / 1,000 = 0.97."
+PCBA,,PCBCart,CN,Assembly cost per unit by quantity band (midpoints),1,125,market,unknown,2026,sourced,medium,EC-28,"Midpoints of published bands: 1-10 $50-200; 10-100 $20-100; 100-1,000 $10-50; 1,000-10,000 $5-30; 10,000+ $2-20."
+PCBA,,PCBCart,CN,Assembly cost per unit by quantity band (midpoints),10,60,market,unknown,2026,sourced,medium,EC-28,"Midpoints of published bands: 1-10 $50-200; 10-100 $20-100; 100-1,000 $10-50; 1,000-10,000 $5-30; 10,000+ $2-20."
+PCBA,,PCBCart,CN,Assembly cost per unit by quantity band (midpoints),100,30,market,unknown,2026,sourced,medium,EC-28,"Midpoints of published bands: 1-10 $50-200; 10-100 $20-100; 100-1,000 $10-50; 1,000-10,000 $5-30; 10,000+ $2-20."
+PCBA,,PCBCart,CN,Assembly cost per unit by quantity band (midpoints),1000,17.5,market,unknown,2026,sourced,medium,EC-28,"Midpoints of published bands: 1-10 $50-200; 10-100 $20-100; 100-1,000 $10-50; 1,000-10,000 $5-30; 10,000+ $2-20."
+PCBA,,PCBCart,CN,Assembly cost per unit by quantity band (midpoints),10000,11,market,unknown,2026,sourced,medium,EC-28,"Midpoints of published bands: 1-10 $50-200; 10-100 $20-100; 100-1,000 $10-50; 1,000-10,000 $5-30; 10,000+ $2-20."
+PCBA,,Altium cost model + PCBCart premiums,CN,"Reference board turnkey (124 placements, 4 layers)",10,95.96,estimate,unknown,2026,derived,estimate,PE-7;PE-9;PE-1,"Round-1 regional values (10-50) and Altium 1,000-unit China turnkey subtotal (sourced). 1,000 / 10 = 0.55."
+PCBA,,Altium cost model + PCBCart premiums,CN,"Reference board turnkey (124 placements, 4 layers)",25,72.92,estimate,unknown,2026,derived,estimate,PE-7;PE-9;PE-1,"Round-1 regional values (10-50) and Altium 1,000-unit China turnkey subtotal (sourced). 1,000 / 10 = 0.55."
+PCBA,,Altium cost model + PCBCart premiums,CN,"Reference board turnkey (124 placements, 4 layers)",50,64.03,estimate,unknown,2026,derived,estimate,PE-7;PE-9;PE-1,"Round-1 regional values (10-50) and Altium 1,000-unit China turnkey subtotal (sourced). 1,000 / 10 = 0.55."
+PCBA,,Altium cost model + PCBCart premiums,CN,"Reference board turnkey (124 placements, 4 layers)",1000,52.93,estimate,unknown,2026,derived,estimate,PE-7;PE-9;PE-1,"Round-1 regional values (10-50) and Altium 1,000-unit China turnkey subtotal (sourced). 1,000 / 10 = 0.55."
+PCBA,,Altium cost model,CN,"Reference board turnkey (124 placements, 4 layers)",10000,46.98,estimate,unknown,2026,simulated,synthetic,PE-7,"Extrapolated: components x 0.85 (reel breaks), PCB x 0.8, assembly x 0.9 from the 1,000 value."
+PCBA,,Altium cost model + Atlas setup,US,"Reference board turnkey (124 placements, 4 layers)",10,150.82,estimate,unknown,2026,derived,estimate,PE-7;PE-8;PE-9,"Round-1 regional values and Altium 1,000-unit US subtotal (sourced). 1,000 / 10 = 0.51."
+PCBA,,Altium cost model + Atlas setup,US,"Reference board turnkey (124 placements, 4 layers)",25,106.54,estimate,unknown,2026,derived,estimate,PE-7;PE-8;PE-9,"Round-1 regional values and Altium 1,000-unit US subtotal (sourced). 1,000 / 10 = 0.51."
+PCBA,,Altium cost model + Atlas setup,US,"Reference board turnkey (124 placements, 4 layers)",50,91.74,estimate,unknown,2026,derived,estimate,PE-7;PE-8;PE-9,"Round-1 regional values and Altium 1,000-unit US subtotal (sourced). 1,000 / 10 = 0.51."
+PCBA,,Altium cost model + Atlas setup,US,"Reference board turnkey (124 placements, 4 layers)",1000,77.34,estimate,unknown,2026,derived,estimate,PE-7;PE-8;PE-9,"Round-1 regional values and Altium 1,000-unit US subtotal (sourced). 1,000 / 10 = 0.51."
+PCBA,,Altium cost model,US,"Reference board turnkey (124 placements, 4 layers)",10000,66.42,estimate,unknown,2026,simulated,synthetic,PE-7,Extrapolated as for CN.
+PCBA,,Altium cost model + PCBCart premiums,CN,Reference board assembly only (124 placements),10,31.33,estimate,unknown,2026,derived,estimate,PE-7;PE-9,"Round-1 make_price values and the 1,000-unit per-placement cost. 1,000 / 10 = 0.19."
+PCBA,,Altium cost model + PCBCart premiums,CN,Reference board assembly only (124 placements),25,12.34,estimate,unknown,2026,derived,estimate,PE-7;PE-9,"Round-1 make_price values and the 1,000-unit per-placement cost. 1,000 / 10 = 0.19."
+PCBA,,Altium cost model + PCBCart premiums,CN,Reference board assembly only (124 placements),50,7.45,estimate,unknown,2026,derived,estimate,PE-7;PE-9,"Round-1 make_price values and the 1,000-unit per-placement cost. 1,000 / 10 = 0.19."
+PCBA,,Altium cost model + PCBCart premiums,CN,Reference board assembly only (124 placements),1000,5.95,estimate,unknown,2026,derived,estimate,PE-7;PE-9,"Round-1 make_price values and the 1,000-unit per-placement cost. 1,000 / 10 = 0.19."
+PCBA,,Altium cost model + Atlas setup,US,Reference board assembly only (124 placements),10,82.12,estimate,unknown,2026,derived,estimate,PE-7;PE-8;PE-9,"1,000 / 10 = 0.28."
+PCBA,,Altium cost model + Atlas setup,US,Reference board assembly only (124 placements),25,41.53,estimate,unknown,2026,derived,estimate,PE-7;PE-8;PE-9,"1,000 / 10 = 0.28."
+PCBA,,Altium cost model + Atlas setup,US,Reference board assembly only (124 placements),50,30.38,estimate,unknown,2026,derived,estimate,PE-7;PE-8;PE-9,"1,000 / 10 = 0.28."
+PCBA,,Altium cost model + Atlas setup,US,Reference board assembly only (124 placements),1000,22.94,estimate,unknown,2026,derived,estimate,PE-7;PE-8;PE-9,"1,000 / 10 = 0.28."
+CHIP,CHIP.ST.CROLLES,STMicroelectronics (via DigiKey),US,STM32G474RET6 MCU,1,10.7,distributor,unknown,2026,sourced,high,PE-22,"0 in stock, 52-week lead time. 500 / 1 = 0.61."
+CHIP,CHIP.ST.CROLLES,STMicroelectronics (via DigiKey),US,STM32G474RET6 MCU,10,8.31,distributor,unknown,2026,sourced,high,PE-22,"0 in stock, 52-week lead time. 500 / 1 = 0.61."
+CHIP,CHIP.ST.CROLLES,STMicroelectronics (via DigiKey),US,STM32G474RET6 MCU,100,7.05,distributor,unknown,2026,sourced,high,PE-22,"0 in stock, 52-week lead time. 500 / 1 = 0.61."
+CHIP,CHIP.ST.CROLLES,STMicroelectronics (via DigiKey),US,STM32G474RET6 MCU,500,6.55,distributor,unknown,2026,sourced,high,PE-22,"0 in stock, 52-week lead time. 500 / 1 = 0.61."
+CHIP,CHIP.ST.CROLLES,STMicroelectronics (via LCSC),CN,STM32G474RET6 MCU,1,12.6595,distributor,unknown,2026,sourced,medium,CH-4,"LCSC, read in the user's Chrome, 2 Dec 2026; 998 in stock. 100 / 1 = 0.75. Now 18% above DigiKey at 1 unit; the earlier undated snapshot (EC-1, about half this) was stale."
+CHIP,CHIP.ST.CROLLES,STMicroelectronics (via LCSC),CN,STM32G474RET6 MCU,10,11.1362,distributor,unknown,2026,sourced,medium,CH-4,"LCSC, read in the user's Chrome, 2 Dec 2026; 998 in stock. 100 / 1 = 0.75. Now 18% above DigiKey at 1 unit; the earlier undated snapshot (EC-1, about half this) was stale."
+CHIP,CHIP.ST.CROLLES,STMicroelectronics (via LCSC),CN,STM32G474RET6 MCU,30,10.5837,distributor,unknown,2026,sourced,medium,CH-4,"LCSC, read in the user's Chrome, 2 Dec 2026; 998 in stock. 100 / 1 = 0.75. Now 18% above DigiKey at 1 unit; the earlier undated snapshot (EC-1, about half this) was stale."
+CHIP,CHIP.ST.CROLLES,STMicroelectronics (via LCSC),CN,STM32G474RET6 MCU,100,9.4872,distributor,unknown,2026,sourced,medium,CH-4,"LCSC, read in the user's Chrome, 2 Dec 2026; 998 in stock. 100 / 1 = 0.75. Now 18% above DigiKey at 1 unit; the earlier undated snapshot (EC-1, about half this) was stale."
+CHIP,CHIP.TI.SHERMAN,Texas Instruments (via DigiKey),US,MSPM0G3507 MCU,1,3.05,distributor,unknown,2026,sourced,high,PE-23,"1,000 / 1 = 0.54."
+CHIP,CHIP.TI.SHERMAN,Texas Instruments (via DigiKey),US,MSPM0G3507 MCU,10,2.28,distributor,unknown,2026,sourced,high,PE-23,"1,000 / 1 = 0.54."
+CHIP,CHIP.TI.SHERMAN,Texas Instruments (via DigiKey),US,MSPM0G3507 MCU,100,1.87,distributor,unknown,2026,sourced,high,PE-23,"1,000 / 1 = 0.54."
+CHIP,CHIP.TI.SHERMAN,Texas Instruments (via DigiKey),US,MSPM0G3507 MCU,500,1.71,distributor,unknown,2026,sourced,high,PE-23,"1,000 / 1 = 0.54."
+CHIP,CHIP.TI.SHERMAN,Texas Instruments (via DigiKey),US,MSPM0G3507 MCU,1000,1.66,distributor,unknown,2026,sourced,high,PE-23,"1,000 / 1 = 0.54."
+CHIP,CHIP.GIGADEVICE.BEIJING,GigaDevice (via LCSC),CN,GD32F303RCT6 MCU,1,1.3676,distributor,unknown,2026,sourced,medium,CH-6,"LCSC, read in the user's Chrome, 2 Dec 2026; 1,572 in stock. 960 / 1 = 0.59. Replaces an undated snapshot (EC-12) about 15-25% lower."
+CHIP,CHIP.GIGADEVICE.BEIJING,GigaDevice (via LCSC),CN,GD32F303RCT6 MCU,10,1.186,distributor,unknown,2026,sourced,medium,CH-6,"LCSC, read in the user's Chrome, 2 Dec 2026; 1,572 in stock. 960 / 1 = 0.59. Replaces an undated snapshot (EC-12) about 15-25% lower."
+CHIP,CHIP.GIGADEVICE.BEIJING,GigaDevice (via LCSC),CN,GD32F303RCT6 MCU,30,1.0158,distributor,unknown,2026,sourced,medium,CH-6,"LCSC, read in the user's Chrome, 2 Dec 2026; 1,572 in stock. 960 / 1 = 0.59. Replaces an undated snapshot (EC-12) about 15-25% lower."
+CHIP,CHIP.GIGADEVICE.BEIJING,GigaDevice (via LCSC),CN,GD32F303RCT6 MCU,160,0.887,distributor,unknown,2026,sourced,medium,CH-6,"LCSC, read in the user's Chrome, 2 Dec 2026; 1,572 in stock. 960 / 1 = 0.59. Replaces an undated snapshot (EC-12) about 15-25% lower."
+CHIP,CHIP.GIGADEVICE.BEIJING,GigaDevice (via LCSC),CN,GD32F303RCT6 MCU,480,0.8358,distributor,unknown,2026,sourced,medium,CH-6,"LCSC, read in the user's Chrome, 2 Dec 2026; 1,572 in stock. 960 / 1 = 0.59. Replaces an undated snapshot (EC-12) about 15-25% lower."
+CHIP,CHIP.GIGADEVICE.BEIJING,GigaDevice (via LCSC),CN,GD32F303RCT6 MCU,960,0.8094,distributor,unknown,2026,sourced,medium,CH-6,"LCSC, read in the user's Chrome, 2 Dec 2026; 1,572 in stock. 960 / 1 = 0.59. Replaces an undated snapshot (EC-12) about 15-25% lower."
+POWER-SEMI,POWER-SEMI.ST.CATANIA,STMicroelectronics (eStore),EU,STL110N10F7 100 V MOSFET,1,3.07,list,unknown,2026,sourced,high,PE-15,500 / 1 = 0.36.
+POWER-SEMI,POWER-SEMI.ST.CATANIA,STMicroelectronics (eStore),EU,STL110N10F7 100 V MOSFET,10,1.52,list,unknown,2026,sourced,high,PE-15,500 / 1 = 0.36.
+POWER-SEMI,POWER-SEMI.ST.CATANIA,STMicroelectronics (eStore),EU,STL110N10F7 100 V MOSFET,100,1.37,list,unknown,2026,sourced,high,PE-15,500 / 1 = 0.36.
+POWER-SEMI,POWER-SEMI.ST.CATANIA,STMicroelectronics (eStore),EU,STL110N10F7 100 V MOSFET,500,1.11,list,unknown,2026,sourced,high,PE-15,500 / 1 = 0.36.
+POWER-SEMI,POWER-SEMI.INFINEON.DRESDEN,Infineon (via DigiKey),EU,IPT015N10N5 100 V 300 A MOSFET,1,6.67,distributor,unknown,2026,sourced,high,PE-16,"2,000 / 1 = 0.37."
+POWER-SEMI,POWER-SEMI.INFINEON.DRESDEN,Infineon (via DigiKey),EU,IPT015N10N5 100 V 300 A MOSFET,10,4.48,distributor,unknown,2026,sourced,high,PE-16,"2,000 / 1 = 0.37."
+POWER-SEMI,POWER-SEMI.INFINEON.DRESDEN,Infineon (via DigiKey),EU,IPT015N10N5 100 V 300 A MOSFET,500,3.01,distributor,unknown,2026,sourced,high,PE-16,"2,000 / 1 = 0.37."
+POWER-SEMI,POWER-SEMI.INFINEON.DRESDEN,Infineon (via DigiKey),EU,IPT015N10N5 100 V 300 A MOSFET,2000,2.46,distributor,unknown,2026,sourced,high,PE-16,"2,000 / 1 = 0.37."
+POWER-SEMI,POWER-SEMI.ONSEMI.ROZNOV,onsemi (via DigiKey),EU,FDMS86101 100 V MOSFET,1,3.38,distributor,unknown,2026,sourced,high,PE-17,"3,000 / 1 = 0.29."
+POWER-SEMI,POWER-SEMI.ONSEMI.ROZNOV,onsemi (via DigiKey),EU,FDMS86101 100 V MOSFET,10,2.2,distributor,unknown,2026,sourced,high,PE-17,"3,000 / 1 = 0.29."
+POWER-SEMI,POWER-SEMI.ONSEMI.ROZNOV,onsemi (via DigiKey),EU,FDMS86101 100 V MOSFET,500,1.23,distributor,unknown,2026,sourced,high,PE-17,"3,000 / 1 = 0.29."
+POWER-SEMI,POWER-SEMI.ONSEMI.ROZNOV,onsemi (via DigiKey),EU,FDMS86101 100 V MOSFET,3000,0.98,distributor,unknown,2026,sourced,high,PE-17,"3,000 / 1 = 0.29."
+POWER-SEMI,POWER-SEMI.NEXPERIA.HAMBURG,Nexperia (via DigiKey),EU,PSMN3R9-100YSFX 100 V MOSFET,1,3.22,distributor,unknown,2026,sourced,high,PE-18,"4,500 / 1 = 0.29."
+POWER-SEMI,POWER-SEMI.NEXPERIA.HAMBURG,Nexperia (via DigiKey),EU,PSMN3R9-100YSFX 100 V MOSFET,10,2.09,distributor,unknown,2026,sourced,high,PE-18,"4,500 / 1 = 0.29."
+POWER-SEMI,POWER-SEMI.NEXPERIA.HAMBURG,Nexperia (via DigiKey),EU,PSMN3R9-100YSFX 100 V MOSFET,500,1.17,distributor,unknown,2026,sourced,high,PE-18,"4,500 / 1 = 0.29."
+POWER-SEMI,POWER-SEMI.NEXPERIA.HAMBURG,Nexperia (via DigiKey),EU,PSMN3R9-100YSFX 100 V MOSFET,4500,0.93,distributor,unknown,2026,sourced,high,PE-18,"4,500 / 1 = 0.29."
+POWER-SEMI,POWER-SEMI.WOLFSPEED.MOHAWK-VALLEY,Wolfspeed (via DigiKey),US,C3M0065090D 900 V SiC MOSFET,1,21.33,distributor,unknown,2026,sourced,high,PE-19,510 / 1 = 0.53.
+POWER-SEMI,POWER-SEMI.WOLFSPEED.MOHAWK-VALLEY,Wolfspeed (via DigiKey),US,C3M0065090D 900 V SiC MOSFET,30,13.4,distributor,unknown,2026,sourced,high,PE-19,510 / 1 = 0.53.
+POWER-SEMI,POWER-SEMI.WOLFSPEED.MOHAWK-VALLEY,Wolfspeed (via DigiKey),US,C3M0065090D 900 V SiC MOSFET,510,11.25,distributor,unknown,2026,sourced,high,PE-19,510 / 1 = 0.53.
+POWER-SEMI,,EPC (via DigiKey),US,EPC2302 100 V GaN FET,10,5.83,distributor,unknown,2026,sourced,high,PE-20,"EPC is not a network site. 3,000 / 10 = 0.63."
+POWER-SEMI,,EPC (via DigiKey),US,EPC2302 100 V GaN FET,500,4.21,distributor,unknown,2026,sourced,high,PE-20,"EPC is not a network site. 3,000 / 10 = 0.63."
+POWER-SEMI,,EPC (via DigiKey),US,EPC2302 100 V GaN FET,3000,3.67,distributor,unknown,2026,sourced,high,PE-20,"EPC is not a network site. 3,000 / 10 = 0.63."
+POWER-SEMI,POWER-SEMI.ROHM.CHIKUGO,Rohm (via DigiKey),JP,SCT3080KLHRC11 1200 V SiC MOSFET,1,28.77,distributor,unknown,2026,sourced,high,EC-14,120 / 1 = 0.57.
+POWER-SEMI,POWER-SEMI.ROHM.CHIKUGO,Rohm (via DigiKey),JP,SCT3080KLHRC11 1200 V SiC MOSFET,30,18.554,distributor,unknown,2026,sourced,high,EC-14,120 / 1 = 0.57.
+POWER-SEMI,POWER-SEMI.ROHM.CHIKUGO,Rohm (via DigiKey),JP,SCT3080KLHRC11 1200 V SiC MOSFET,60,17.34133,distributor,unknown,2026,sourced,high,EC-14,120 / 1 = 0.57.
+POWER-SEMI,POWER-SEMI.ROHM.CHIKUGO,Rohm (via DigiKey),JP,SCT3080KLHRC11 1200 V SiC MOSFET,120,16.45375,distributor,unknown,2026,sourced,high,EC-14,120 / 1 = 0.57.
+POWER-SEMI,POWER-SEMI.NCE-POWER.WUXI,NCE Power (via JLCPCB/LCSC),CN,NCEP0178AK 100 V MOSFET (TO-252),1,0.6057,distributor,unknown,2026,sourced,low,EC-11,"Undated snapshot. 1,000 / 1 = 0.46."
+POWER-SEMI,POWER-SEMI.NCE-POWER.WUXI,NCE Power (via JLCPCB/LCSC),CN,NCEP0178AK 100 V MOSFET (TO-252),10,0.4657,distributor,unknown,2026,sourced,low,EC-11,"Undated snapshot. 1,000 / 1 = 0.46."
+POWER-SEMI,POWER-SEMI.NCE-POWER.WUXI,NCE Power (via JLCPCB/LCSC),CN,NCEP0178AK 100 V MOSFET (TO-252),30,0.4048,distributor,unknown,2026,sourced,low,EC-11,"Undated snapshot. 1,000 / 1 = 0.46."
+POWER-SEMI,POWER-SEMI.NCE-POWER.WUXI,NCE Power (via JLCPCB/LCSC),CN,NCEP0178AK 100 V MOSFET (TO-252),100,0.3303,distributor,unknown,2026,sourced,low,EC-11,"Undated snapshot. 1,000 / 1 = 0.46."
+POWER-SEMI,POWER-SEMI.NCE-POWER.WUXI,NCE Power (via JLCPCB/LCSC),CN,NCEP0178AK 100 V MOSFET (TO-252),500,0.2983,distributor,unknown,2026,sourced,low,EC-11,"Undated snapshot. 1,000 / 1 = 0.46."
+POWER-SEMI,POWER-SEMI.NCE-POWER.WUXI,NCE Power (via JLCPCB/LCSC),CN,NCEP0178AK 100 V MOSFET (TO-252),1000,0.277,distributor,unknown,2026,sourced,low,EC-11,"Undated snapshot. 1,000 / 1 = 0.46."
+POWER-SEMI,POWER-SEMI.NCE-POWER.WUXI,NCE Power (via LCSC),CN,NCEP0178AF 100 V MOSFET (TO-220F),1,0.6694,distributor,unknown,2026,sourced,low,EC-11,"Undated snapshot. 1,000 / 1 = 0.59."
+POWER-SEMI,POWER-SEMI.NCE-POWER.WUXI,NCE Power (via LCSC),CN,NCEP0178AF 100 V MOSFET (TO-220F),10,0.5554,distributor,unknown,2026,sourced,low,EC-11,"Undated snapshot. 1,000 / 1 = 0.59."
+POWER-SEMI,POWER-SEMI.NCE-POWER.WUXI,NCE Power (via LCSC),CN,NCEP0178AF 100 V MOSFET (TO-220F),50,0.4999,distributor,unknown,2026,sourced,low,EC-11,"Undated snapshot. 1,000 / 1 = 0.59."
+POWER-SEMI,POWER-SEMI.NCE-POWER.WUXI,NCE Power (via LCSC),CN,NCEP0178AF 100 V MOSFET (TO-220F),100,0.4429,distributor,unknown,2026,sourced,low,EC-11,"Undated snapshot. 1,000 / 1 = 0.59."
+POWER-SEMI,POWER-SEMI.NCE-POWER.WUXI,NCE Power (via LCSC),CN,NCEP0178AF 100 V MOSFET (TO-220F),500,0.4092,distributor,unknown,2026,sourced,low,EC-11,"Undated snapshot. 1,000 / 1 = 0.59."
+POWER-SEMI,POWER-SEMI.NCE-POWER.WUXI,NCE Power (via LCSC),CN,NCEP0178AF 100 V MOSFET (TO-220F),1000,0.3932,distributor,unknown,2026,sourced,low,EC-11,"Undated snapshot. 1,000 / 1 = 0.59."
+POWER-SEMI,POWER-SEMI.NEXPERIA.HAMBURG,Nexperia (via LCSC),CN,PSMN6R9-100YSFX 100 V MOSFET,1,2.2983,distributor,unknown,2026,sourced,low,EC-13,"Undated snapshot. 1,500 / 1 = 0.64."
+POWER-SEMI,POWER-SEMI.NEXPERIA.HAMBURG,Nexperia (via LCSC),CN,PSMN6R9-100YSFX 100 V MOSFET,100,1.6083,distributor,unknown,2026,sourced,low,EC-13,"Undated snapshot. 1,500 / 1 = 0.64."
+POWER-SEMI,POWER-SEMI.NEXPERIA.HAMBURG,Nexperia (via LCSC),CN,PSMN6R9-100YSFX 100 V MOSFET,1500,1.4818,distributor,unknown,2026,sourced,low,EC-13,"Undated snapshot. 1,500 / 1 = 0.64."
+POWER-SEMI,POWER-SEMI.NEXPERIA-CHINA.DONGGUAN,Nexperia (via LCSC),CN,PSMN6R9-100YSFQ 100 V MOSFET,1,0.6619,distributor,unknown,2026,sourced,medium,EC-13;CH-5,"LCSC reference price, read in the user's Chrome, 2 Dec 2026; out of stock. Origin (Nexperia China or not) not confirmed. 1,500 / 1 = 0.53."
+POWER-SEMI,POWER-SEMI.NEXPERIA-CHINA.DONGGUAN,Nexperia (via LCSC),CN,PSMN6R9-100YSFQ 100 V MOSFET,100,0.411,distributor,unknown,2026,sourced,medium,EC-13;CH-5,"LCSC reference price, read in the user's Chrome, 2 Dec 2026; out of stock. Origin (Nexperia China or not) not confirmed. 1,500 / 1 = 0.53."
+POWER-SEMI,POWER-SEMI.NEXPERIA-CHINA.DONGGUAN,Nexperia (via LCSC),CN,PSMN6R9-100YSFQ 100 V MOSFET,1500,0.3541,distributor,unknown,2026,sourced,medium,EC-13;CH-5,"LCSC reference price, read in the user's Chrome, 2 Dec 2026; out of stock. Origin (Nexperia China or not) not confirmed. 1,500 / 1 = 0.53."
+DRIVER,DRIVER.ODRIVE.SAN-FRANCISCO,ODrive Robotics,US,ODrive S1 joint motor controller,1,149,list,unknown,2026,sourced,low,EC-15,Maker store (snippet). 100 / 1 = 0.96.
+DRIVER,DRIVER.ODRIVE.SAN-FRANCISCO,ODrive Robotics,US,ODrive S1 joint motor controller,10,147,list,unknown,2026,sourced,low,EC-15,Maker store (snippet). 100 / 1 = 0.96.
+DRIVER,DRIVER.ODRIVE.SAN-FRANCISCO,ODrive Robotics,US,ODrive S1 joint motor controller,40,145,list,unknown,2026,sourced,low,EC-15,Maker store (snippet). 100 / 1 = 0.96.
+DRIVER,DRIVER.ODRIVE.SAN-FRANCISCO,ODrive Robotics,US,ODrive S1 joint motor controller,100,143,list,unknown,2026,sourced,low,EC-15,Maker store (snippet). 100 / 1 = 0.96.
+DRIVER,DRIVER.ODRIVE.SAN-FRANCISCO,ODrive Robotics,US,ODrive S1 joint motor controller,400,141,list,unknown,2025,sourced,low,EC-16,"Unofficial spreadsheet, c. Jul 2025. 1,000 / 1 = 0.93."
+DRIVER,DRIVER.ODRIVE.SAN-FRANCISCO,ODrive Robotics,US,ODrive S1 joint motor controller,1000,139,list,unknown,2025,sourced,low,EC-16,"Unofficial spreadsheet, c. Jul 2025. 1,000 / 1 = 0.93."
+DRIVER,DRIVER.ODRIVE.SAN-FRANCISCO,ODrive Robotics,US,ODrive Pro motor controller,1,229,list,unknown,2026,sourced,low,EC-15,
+DRIVER,DRIVER.ODRIVE.SAN-FRANCISCO,ODrive Robotics,US,ODrive Pro motor controller,10,219,list,unknown,2026,sourced,low,EC-15,
+DRIVER,DRIVER.ODRIVE.SAN-FRANCISCO,ODrive Robotics,US,ODrive Pro motor controller,40,214,list,unknown,2026,sourced,low,EC-15,
+DRIVER,DRIVER.ODRIVE.SAN-FRANCISCO,ODrive Robotics,US,ODrive Pro motor controller,100,209,list,unknown,2026,sourced,low,EC-15,
+DRIVER,DRIVER.ODRIVE.SAN-FRANCISCO,ODrive Robotics,US,ODrive Pro motor controller,1000,199,list,unknown,2025,sourced,low,EC-16,"Unofficial spreadsheet. 1,000 / 1 = 0.87."
+DRIVER,,mjbots,US,moteus r4.11 joint controller,1,79,list,unknown,2024,sourced,low,PE-54,2024 blog mirror. 100 / 1 = 0.90. mjbots is not a network site.
+DRIVER,,mjbots,US,moteus r4.11 joint controller,10,75,list,unknown,2024,sourced,low,PE-54,2024 blog mirror. 100 / 1 = 0.90. mjbots is not a network site.
+DRIVER,,mjbots,US,moteus r4.11 joint controller,100,71,list,unknown,2024,sourced,low,PE-54,2024 blog mirror. 100 / 1 = 0.90. mjbots is not a network site.
+DRIVER,,Kinco (via Anaheim Automation),US,Kinco AC servo drive KNC-SRV-FD322S,1,202,distributor,unknown,2026,sourced,low,EC-21,Undated. 10 / 1 = 0.98.
+DRIVER,,Kinco (via Anaheim Automation),US,Kinco AC servo drive KNC-SRV-FD322S,10,198.15,distributor,unknown,2026,sourced,low,EC-21,Undated. 10 / 1 = 0.98.
+BMS,,Texas Instruments (via DigiKey),US,BQ76952PFBR AFE chip (inside BMS.TI rows),1,5.92,distributor,unknown,2026,sourced,high,EC-8,"AFE chip only; the BMS.TI rows add a $30 board estimate. 1,000 / 1 = 0.58."
+BMS,,Texas Instruments (via DigiKey),US,BQ76952PFBR AFE chip (inside BMS.TI rows),10,4.536,distributor,unknown,2026,sourced,high,EC-8,"AFE chip only; the BMS.TI rows add a $30 board estimate. 1,000 / 1 = 0.58."
+BMS,,Texas Instruments (via DigiKey),US,BQ76952PFBR AFE chip (inside BMS.TI rows),25,4.1888,distributor,unknown,2026,sourced,high,EC-8,"AFE chip only; the BMS.TI rows add a $30 board estimate. 1,000 / 1 = 0.58."
+BMS,,Texas Instruments (via DigiKey),US,BQ76952PFBR AFE chip (inside BMS.TI rows),100,3.8071,distributor,unknown,2026,sourced,high,EC-8,"AFE chip only; the BMS.TI rows add a $30 board estimate. 1,000 / 1 = 0.58."
+BMS,,Texas Instruments (via DigiKey),US,BQ76952PFBR AFE chip (inside BMS.TI rows),250,3.65976,distributor,unknown,2026,sourced,high,EC-8,"AFE chip only; the BMS.TI rows add a $30 board estimate. 1,000 / 1 = 0.58."
+BMS,,Texas Instruments (via DigiKey),US,BQ76952PFBR AFE chip (inside BMS.TI rows),1000,3.4252,distributor,unknown,2026,sourced,high,EC-8,"AFE chip only; the BMS.TI rows add a $30 board estimate. 1,000 / 1 = 0.58."
+BMS,,Texas Instruments (via DigiKey),US,BQ76952PFBR AFE chip (inside BMS.TI rows),2000,3.35091,distributor,unknown,2026,sourced,high,EC-8,"AFE chip only; the BMS.TI rows add a $30 board estimate. 1,000 / 1 = 0.58."
+BMS,,Texas Instruments (via DigiKey),US,BQ76952PFBR AFE chip (inside BMS.TI rows),3000,3.31371,distributor,unknown,2026,sourced,high,EC-8,"AFE chip only; the BMS.TI rows add a $30 board estimate. 1,000 / 1 = 0.58."
+BMS,,Daly-brand listing (Alibaba seller not verified),CN,Smart BMS LiFePO4 3S-16S (complete board),1,120,marketplace,unknown,2026,sourced,low,EC-22,"Undated; current rating not stated. 100 / 1 = 0.92; 10,000 / 1 = 0.43."
+BMS,,Daly-brand listing (Alibaba seller not verified),CN,Smart BMS LiFePO4 3S-16S (complete board),100,110,marketplace,unknown,2026,sourced,low,EC-22,"Undated; current rating not stated. 100 / 1 = 0.92; 10,000 / 1 = 0.43."
+BMS,,Daly-brand listing (Alibaba seller not verified),CN,Smart BMS LiFePO4 3S-16S (complete board),10000,51,marketplace,unknown,2026,sourced,low,EC-22,"Undated; current rating not stated. 100 / 1 = 0.92; 10,000 / 1 = 0.43."
+BMS,,Docan (Alibaba),CN,48V 150A 16S smart BMS (complete board),1,148.99,marketplace,unknown,2026,sourced,low,EC-23,Undated. 500 / 1 = 0.87.
+BMS,,Docan (Alibaba),CN,48V 150A 16S smart BMS (complete board),100,140,marketplace,unknown,2026,sourced,low,EC-23,Undated. 500 / 1 = 0.87.
+BMS,,Docan (Alibaba),CN,48V 150A 16S smart BMS (complete board),500,130,marketplace,unknown,2026,sourced,low,EC-23,Undated. 500 / 1 = 0.87.
+POWER-SEMI,POWER-SEMI.NEXPERIA-CHINA.DONGGUAN,Nexperia (via LCSC),CN,PSMN6R9-100YSFQ 100 V MOSFET,10,0.5357,distributor,unknown,2026,sourced,medium,CH-5,"LCSC reference price, read in the user's Chrome, 2 Dec 2026; out of stock."
+POWER-SEMI,POWER-SEMI.NEXPERIA-CHINA.DONGGUAN,Nexperia (via LCSC),CN,PSMN6R9-100YSFQ 100 V MOSFET,30,0.4726,distributor,unknown,2026,sourced,medium,CH-5,"LCSC reference price, read in the user's Chrome, 2 Dec 2026; out of stock."
+POWER-SEMI,POWER-SEMI.NEXPERIA-CHINA.DONGGUAN,Nexperia (via LCSC),CN,PSMN6R9-100YSFQ 100 V MOSFET,500,0.3726,distributor,unknown,2026,sourced,medium,CH-5,"LCSC reference price, read in the user's Chrome, 2 Dec 2026; out of stock."

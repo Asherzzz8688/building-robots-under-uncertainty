@@ -1,0 +1,194 @@
+robot,parent,child,old_qty,new_qty,data_kind,confidence,source_ref,note
+HUM,ROBOT-HUM,HUM-HEAD,1,1,sourced,medium,BO-S1;MO-2,"One head module (Morgan Stanley module table, BO-S1)."
+HUM,ROBOT-HUM,HUM-TORSO,1,1,sourced,medium,BO-S1,One torso (waist + pelvis) module (BO-S1).
+HUM,ROBOT-HUM,HUM-ARM,2,2,sourced,medium,BO-S1;OP-18,Two arms (BO-S1 module rows cover both sides).
+HUM,ROBOT-HUM,HUM-LEG,2,2,sourced,medium,BO-S1;OP-17,Two legs.
+HUM,ROBOT-HUM,HAND,2,2,sourced,high,MO-2;BO-S1;BO-S23,"CMBI itemized Optimus-class BOM (MO-2, p.2 Fig. 1): 2 dexterous hands."
+HUM,HUM-HEAD,SENSOR-HEAD,1,1,sourced,medium,BO-S1;MO-2,The head is the vision housing; one sensor assembly (CMBI lists one perception system).
+HUM,HUM-HEAD,FRAME,1,1,simulated,synthetic,OP-11;BO-S14,"Head shell kg. Unitree G1 head link weighs 1.04 kg in all (URDF, OP-11); scaled to 63 kg about 1.4 kg incl. sensors, so ~1 kg of shell is a fair guess. Frame over all modules = 1 + 10 + 2x2 + 2x3 = 21 kg, inside CRU's 17-25 kg aluminium per humanoid (BO-S14)."
+HUM,HUM-TORSO,ACT-ROT,2,2,derived,estimate,MO-2;OP-16;OP-17;OP-18,"Waist: 28 body actuators (OP-16) - 2 legs x 6 (OP-17) - 2 arms x 7 (3 shoulder + 1 elbow + 3 wrist DoF, OP-18) = 2, both rotary. Totals 14 rotary + 14 linear match CMBI itemized Optimus-class BOM (MO-2, p.2 Fig. 1)."
+HUM,HUM-TORSO,BATT-PACK,2.3,2.3,sourced,high,BO-S19;BO-S20;OP-14,"2.3 kWh, 52 V (Tesla AI Day 2022, OP-14; Figure 03 also 2.3 kWh, BO-S20). CMBI lists 1 battery per robot."
+HUM,HUM-TORSO,COMPUTE,1,1,sourced,medium,MO-2;BO-S3,"CMBI itemized Optimus-class BOM (MO-2, p.2 Fig. 1): 1 domain controller incl. chip."
+HUM,HUM-TORSO,HARNESS,3,3,simulated,synthetic,BO-S14,"kg of trunk harness. Check: 28 motors x 0.15 kg Cu + harness Cu (3 kg x 0.6) = ~6 kg Cu per robot, inside CRU's 4-8 kg (BO-S14)."
+HUM,HUM-TORSO,FRAME,10,10,simulated,synthetic,BO-S14;OP-11,Torso structure kg. Mass check: torso derived at 31.3 kg (parts_op) vs children battery 13.8 + compute 1.5 + 2 waist actuators 4 + harness 3 + frame 10 = 32.3 kg (within 3%).
+HUM,HUM-ARM,ACT-ROT,4,3,derived,estimate,MO-2;OP-17;OP-18,"Was 4. Per arm 3 rotary (shoulder x3). Derived: 14 rotary (CMBI) - 2 waist - 2 legs x 3 rotary hip units (OP-17) = 6 for both arms. Old split put 4 rotary per arm and only 2 per leg, which conflicts with the leg reconstruction."
+HUM,HUM-ARM,ACT-LIN,3,4,derived,estimate,MO-2;OP-17;OP-18,Was 3. Per arm 4 linear (elbow 1 + wrist/forearm 3). Derived: 14 linear (CMBI) - 2 legs x 3 (OP-17) = 8 for both arms; 7 actuators per arm matches 7 DoF (OP-18). Tesla has not published a joint map.
+HUM,HUM-ARM,FT-SENS,1,1,sourced,medium,MO-2;BO-S5;BO-S7,"CMBI itemized Optimus-class BOM (MO-2, p.2 Fig. 1): 4 six-axis F/T sensors per robot (wrists and ankles) = 1 per arm."
+HUM,HUM-ARM,FRAME,2,2,simulated,synthetic,BO-S14;OP-11,Arm structure kg (part of CRU's 17-25 kg). Arm derived at 4.6 kg (parts_op); see the suspicious ACT-ROT/ACT-LIN weights in op.md.
+HUM,HUM-LEG,ACT-ROT,2,3,sourced,low,OP-17;MO-2,"Was 2. Analyst reconstruction of Optimus: 6 actuators per leg = ""three rotary hip units, one linear knee, two linear ankle actuators"" (humanoid.guide, OP-17; not a Tesla disclosure)."
+HUM,HUM-LEG,ACT-LIN,4,3,sourced,low,OP-17;MO-2,"Was 4. Per leg: 1 linear knee + 2 linear ankle (OP-17). Sum over robot: legs 6 + arms 8 = 14 linear, matching CMBI."
+HUM,HUM-LEG,FT-SENS,1,1,sourced,medium,MO-2;BO-S5;BO-S7,"CMBI itemized Optimus-class BOM (MO-2, p.2 Fig. 1): 4 six-axis F/T per robot = 1 per ankle."
+HUM,HUM-LEG,FRAME,3,3,simulated,synthetic,BO-S14,Leg structure kg (part of CRU's 17-25 kg).
+HUM,HAND,MOTOR-CL,6,6,sourced,medium,BO-S23;BO-S25;BO-S26;MO-2,"HAND is the Inspire RH56 class: 6 actuated DoF over 12 joints, 1 coreless motor per actuated DoF. Conflict explained, not a contradiction: CMBI's 17 per hand (34 per robot, MO-2 p.2) is the Optimus V3-class 22-DoF hand, and ""~20 per hand"" (BO-S26) is that class; ""~20 per robot"" (BO-S12) fits 6-10 per hand. Keep 6 while HAND prices are RH56-class; switch to 17 if the hand class changes (O-012)."
+HUM,HAND,SCREW-BALL,6,6,derived,estimate,MO-2,CMBI: 34 micro ball screws for 34 coreless motors = 1 per hand motor; x 6 motors = 6.
+HUM,HAND,TACTILE,5,5,sourced,medium,MO-2;BO-S2,"CMBI itemized Optimus-class BOM (MO-2, p.2 Fig. 1): 10 tactile sensors per robot = 5 per hand (BofA ~10, BO-S2)."
+HUM,HAND,PCBA,1,1,simulated,synthetic,,One hand controller board. Per-motor drivers are now a separate proposed line (HAND->DRIVER).
+HUM,HAND,STRUCT,0.3,0.3,simulated,synthetic,MO-2,"Hand structure kg. Children sum ~0.93 kg vs a 0.6 kg hand (parts_op); the tier-3 weights (MOTOR-CL 0.05, SCREW-BALL 0.03 kg) look high for 6-10 mm parts."
+HUM,SENSOR-HEAD,CAMERA,6,5,sourced,medium,MO-2,"Was 6 (Claude's estimate). CMBI itemized Optimus-class BOM (MO-2, p.2 Fig. 1): 5 cameras. CMBI also lists 1 lidar; not added because Optimus and Figure are vision-only (bom.md)."
+HUM,SENSOR-HEAD,IMU,1,1,sourced,medium,MO-2,"CMBI itemized Optimus-class BOM (MO-2, p.2 Fig. 1): 1 IMU."
+HUM,SENSOR-HEAD,PCBA,1,1,simulated,synthetic,,Camera interface board; Claude's guess.
+HUM,FRAME,STRUCT,1,1,simulated,synthetic,,"Modeling identity, not a measurement: a kg of frame is a kg of structural parts; scrap is counted one level down (STRUCT->AL-ALLOY 1.25)."
+HUM,ACT-ROT,MOTOR-FL,1,1,sourced,high,MO-2;BO-S7;BO-S11,"CMBI itemized Optimus-class BOM (MO-2, p.2 Fig. 1): 14 frameless motors for 14 rotary joints."
+HUM,ACT-ROT,RED-HARM,1,1,sourced,high,MO-2;BO-S5;BO-S6,"CMBI itemized Optimus-class BOM (MO-2, p.2 Fig. 1): 14 harmonic reducers for 14 rotary joints."
+HUM,ACT-ROT,TORQUE-SENS,1,1,sourced,medium,MO-2;BO-S10,"CMBI itemized Optimus-class BOM (MO-2, p.2 Fig. 1): 14 torque sensors for 14 rotary joints."
+HUM,ACT-ROT,ENCODER,2,2,sourced,medium,MO-2;BO-S5,"CMBI itemized Optimus-class BOM (MO-2, p.2 Fig. 1): 28 encoders for 14 rotary joints (dual encoders). Was an estimate; now sourced."
+HUM,ACT-ROT,BEARING,3,3,sourced,medium,MO-2;MO-44,"CMBI itemized Optimus-class BOM (MO-2, p.2 Fig. 1): per rotary joint 1 crossed-roller + 2 angular-contact bearings (14 + 28). Conflict with "">120 bearings per humanoid"" (SKF, MO-44) explained: that count adds the flexible wave-generator bearing inside each harmonic reducer (bought with RED-HARM) and ~20% miniature hand bearings (not modeled). Body joints: 14x3 + 14x2 = 70."
+HUM,ACT-ROT,DRIVER,1,1,sourced,medium,MO-2;BO-S8,"CMBI itemized Optimus-class BOM (MO-2, p.2 Fig. 1): 14 drivers for 14 rotary joints."
+HUM,BATT-PACK,CELL-NMC,1,1,derived,estimate,BO-S19,"Modeling identity, not a measurement: per kWh of pack, 1 kWh of cells (pack energy is the sum of its cells). Chemistry for Optimus still unconfirmed."
+HUM,BATT-PACK,BMS,0.435,0.435,derived,estimate,BO-S19;BO-S20,One BMS per 2.3 kWh pack = 1/2.3 = 0.435 per kWh.
+HUM,COMPUTE,SOC,1,1,sourced,medium,MO-2;BO-S21,One SoC module per compute unit (CMBI: domain controller incl. chip; NVIDIA Jetson module).
+HUM,COMPUTE,PCBA,1,1,simulated,synthetic,BO-S21,"Carrier board, one per SoC module; Claude's guess."
+HUM,HARNESS,CABLE,1,1,simulated,synthetic,,"Modeling identity, not a measurement: a kg of harness is a kg of cable and connectors."
+HUM,ACT-LIN,MOTOR-FL,1,1,sourced,high,MO-2;BO-S7;BO-S10,"CMBI itemized Optimus-class BOM (MO-2, p.2 Fig. 1): 14 frameless motors for 14 linear joints."
+HUM,ACT-LIN,SCREW-PR,1,1,sourced,high,MO-2;BO-S10;BO-S24,"CMBI itemized Optimus-class BOM (MO-2, p.2 Fig. 1): 14 inverted planetary roller screws for 14 linear joints."
+HUM,ACT-LIN,TORQUE-SENS,1,1,sourced,medium,MO-2;BO-S10,"CMBI itemized Optimus-class BOM (MO-2, p.2 Fig. 1): 14 force/torque sensors for 14 linear joints."
+HUM,ACT-LIN,ENCODER,1,1,sourced,medium,MO-2,"CMBI itemized Optimus-class BOM (MO-2, p.2 Fig. 1): 14 encoders for 14 linear joints. Was an estimate; now sourced."
+HUM,ACT-LIN,BEARING,2,2,sourced,medium,MO-2,"CMBI itemized Optimus-class BOM (MO-2, p.2 Fig. 1): per linear joint 1 deep-groove + 1 four-point-contact bearing. Was an estimate; now sourced."
+HUM,ACT-LIN,DRIVER,1,1,sourced,medium,MO-2;BO-S8,"CMBI itemized Optimus-class BOM (MO-2, p.2 Fig. 1): 14 drivers for 14 linear joints."
+HUM,FT-SENS,CHIP,1,1,simulated,synthetic,,One signal-conditioning chip; Claude's guess.
+HUM,FT-SENS,AL-ALLOY,0.2,0.2,simulated,synthetic,,"Sensor body kg (FT-SENS 0.3 kg, mostly aluminium/steel); Claude's guess."
+HUM,MOTOR-CL,MAGNET,0.01,0.01,simulated,synthetic,BO-S13,"Grams of NdFeB in a 6-10 mm coreless motor; Claude's guess (BO-S13: ~3.5 kg NdFeB per humanoid over 40+ magnet motors, mostly in body motors)."
+HUM,MOTOR-CL,CU-WIRE,0.01,0.01,simulated,synthetic,,Grams of winding copper; Claude's guess.
+HUM,SCREW-BALL,GEAR-STEEL,0.04,0.04,simulated,synthetic,,Screw 0.03 kg + scrap; Claude's guess.
+HUM,PCBA,CHIP,3,3,simulated,synthetic,,Chips per board; Claude's guess.
+HUM,PCBA,POWER-SEMI,2,2,simulated,synthetic,,Power devices per board; Claude's guess.
+HUM,STRUCT,AL-ALLOY,1.25,1.25,simulated,synthetic,,"kg alloy per kg finished part: 20% scrap, typical of castings; heavily machined parts can need 2-5x. Claude's guess."
+HUM,CAMERA,IMG-SENSOR,2,2,simulated,synthetic,,"Imagers per camera module: 2 for a stereo/depth module; single RGB modules have 1, RealSense-class depth modules 3. Claude's guess."
+HUM,CAMERA,CHIP,1,1,simulated,synthetic,,One ISP/bridge chip; Claude's guess.
+HUM,IMU,CHIP,1,1,simulated,synthetic,,One MEMS IMU die package; Claude's guess.
+HUM,MOTOR-FL,MAGNET,0.12,0.12,derived,estimate,BO-S13,"~3.5 kg NdFeB per Optimus-class humanoid (BO-S13) over 28 body motors, less ~0.3 kg in hand motors = ~0.12 kg per frameless motor. Same average applied to cobot joints (similar size)."
+HUM,MOTOR-FL,CU-WIRE,0.15,0.15,simulated,synthetic,BO-S14,"Copper per frameless motor; with harness copper totals ~6 kg per humanoid, inside CRU's 4-8 kg (BO-S14). Split is Claude's."
+HUM,MOTOR-FL,ESTEEL,0.35,0.35,simulated,synthetic,,Stator laminations kg incl. scrap; Claude's guess.
+HUM,RED-HARM,GEAR-STEEL,0.6,0.6,simulated,synthetic,,Reducer 0.5 kg + 20% scrap; Claude's guess.
+HUM,TORQUE-SENS,CHIP,1,1,simulated,synthetic,,One signal-conditioning chip; Claude's guess.
+HUM,ENCODER,CHIP,1,1,simulated,synthetic,,One encoder ASIC; Claude's guess.
+HUM,BEARING,GEAR-STEEL,0.25,0.25,simulated,synthetic,,Bearing 0.2 kg + scrap; Claude's guess.
+HUM,DRIVER,POWER-SEMI,6,6,simulated,synthetic,,Six switches in a three-phase inverter bridge (standard topology).
+HUM,DRIVER,CHIP,1,1,simulated,synthetic,,One MCU per driver; Claude's guess.
+HUM,CELL-NMC,LI,0.65,0.65,simulated,synthetic,,"kg LCE per kWh for NMC811-type cells (~0.11 kg Li metal/kWh x 5.3 = ~0.6); Claude's figure, no source read."
+HUM,CELL-NMC,GRAPHITE,1.0,1.0,simulated,synthetic,,"kg anode graphite per kWh; Claude's figure, no source read."
+HUM,CELL-NMC,NI-CO,0.8,0.8,simulated,synthetic,,"~0.7 kg Ni + 0.09 kg Co per kWh (NMC811); Claude's figure, no source read."
+HUM,BMS,CHIP,1,1,simulated,synthetic,,One BMS front-end/MCU; Claude's guess.
+HUM,BMS,POWER-SEMI,4,4,simulated,synthetic,,Charge/discharge FETs; Claude's guess.
+HUM,SOC,CHIP,1,1,sourced,medium,BO-S21,One SoC die package per module (NVIDIA Jetson). Memory chips on the module not counted.
+HUM,CABLE,CU,0.6,0.6,simulated,synthetic,,Copper share of cable mass; Claude's guess.
+HUM,SCREW-PR,GEAR-STEEL,0.7,0.7,simulated,synthetic,,Roller screw ~0.6 kg + scrap; Claude's guess.
+HUM,CHIP,SI,0.002,0.002,simulated,synthetic,,Silicon per packaged die incl. wafer losses; Claude's guess.
+HUM,AL-ALLOY,AL,1.0,1.0,simulated,synthetic,,kg primary aluminium per kg alloy (alloying elements ~offset by melt loss); Claude's guess.
+HUM,MAGNET,REO,0.35,0.35,derived,estimate,BO-S13,Sintered NdFeB ~30% rare-earth metal (BO-S13) / ~0.86 metal per kg oxide = 0.35 kg REO per kg magnet. May be high for cerium grades (R-019).
+HUM,MAGNET,FE,0.7,0.7,sourced,medium,BO-S13,"~69% iron (BO-S13), rounded to 0.7."
+HUM,CU-WIRE,CU,1.0,1.0,simulated,synthetic,,Magnet wire is nearly all copper; Claude's guess.
+HUM,GEAR-STEEL,FE,1.05,1.05,simulated,synthetic,,5% steelmaking/forging loss; Claude's guess.
+HUM,POWER-SEMI,SI,0.0005,0.0005,simulated,synthetic,,Silicon per discrete die; Claude's guess.
+HUM,IMG-SENSOR,SI,0.002,0.002,simulated,synthetic,,Silicon per image-sensor die incl. losses; Claude's guess.
+HUM,ESTEEL,FE,1.05,1.05,simulated,synthetic,,5% loss; Claude's guess.
+COB,ROBOT-COB,COB-ARM,1,1,sourced,high,BO-S30;BO-S31;OP-13,"One arm per cobot (UR5e, CRX-10iA datasheets)."
+COB,ROBOT-COB,COB-WRIST,1,1,sourced,high,BO-S30,UR e-Series: built-in F/T sensor and tool I/O at the flange; one per arm.
+COB,ROBOT-COB,COB-CTRL,1,1,sourced,high,BO-S30;OP-13,"One control box (UR CB5, 12 kg)."
+COB,ROBOT-COB,COB-PENDANT,1,1,sourced,high,BO-S30;OP-13,"One teach pendant (UR e-Series, 1.6 kg incl. 1 m cable)."
+COB,COB-ARM,ACT-ROT,6,6,sourced,high,BO-S30;BO-S31,"6 joints (UR5e, CRX-10iA)."
+COB,COB-ARM,FRAME,7,7,simulated,synthetic,OP-12;OP-13;BO-S28,"Links, base, covers kg. Mass check: UR5e arm 20.6 kg - flange 0.37 - 6 joints x 2 kg (ACT-ROT weight) - harness 2 = 6.2 kg; 7 kept (within 4% of arm mass)."
+COB,COB-ARM,HARNESS,2,2,simulated,synthetic,,Through-joint cabling kg; Claude's guess.
+COB,COB-WRIST,FT-SENS,1,1,sourced,high,BO-S30,UR e-Series built-in flange F/T sensor.
+COB,COB-WRIST,PCBA,1,1,simulated,synthetic,BO-S30,"Tool I/O board (UR tool connector: digital and analog I/O, 12/24 V); Claude's guess of one board."
+COB,COB-WRIST,STRUCT,0.4,0.1,simulated,synthetic,OP-12,"Was 0.4. The UR5e wrist-3 (flange) link weighs 0.365 kg in all (UR ROS description, OP-12), so the flange structure cannot be 0.4 kg; 0.1 kg is Claude's guess (the built-in sensor body is most of the flange)."
+COB,COB-CTRL,COMPUTE,1,1,simulated,synthetic,BO-S28,"One controller PC per control box (UR, FANUC architecture); no count source read. Class note (O-012): an x86 industrial PC, not a Jetson module."
+COB,COB-CTRL,PCBA,2,2,simulated,synthetic,,Safety and power I/O boards; Claude's guess.
+COB,COB-CTRL,STRUCT,4,4,simulated,synthetic,OP-13,"Enclosure kg. Box is 12 kg (OP-13): COMPUTE 1.5 + 2 PCBA 0.2 + STRUCT 4 = 5.7 kg; the other ~6 kg (1,500 W power supply, safety relays, cabling) has no part ID."
+COB,COB-PENDANT,COMPUTE,1,0,simulated,synthetic,OP-13;BO-S30,Was 1. The pendant is a touchscreen terminal; the robot controller runs in the control box. The old line made every cobot buy a second Jetson-class SoC (COMPUTE->SOC). Replaced by the proposed new line COB-PENDANT->PCBA 1.
+COB,COB-PENDANT,STRUCT,0.5,0.5,simulated,synthetic,OP-13,Housing kg. Pendant is 1.6 kg incl. 1 m cable (OP-13); display and cable are the rest.
+COB,ACT-ROT,MOTOR-FL,1,1,sourced,high,BO-S29;BO-S6;OP-20,"One frameless motor per joint, built into the joint (Kollmorgen supplies UR, OP-20). Joint brake still counted as bought with the motor."
+COB,ACT-ROT,RED-HARM,1,1,sourced,high,BO-S27,Harmonic reducers on all cobot axes.
+COB,ACT-ROT,ENCODER,2,2,sourced,low,OP-19;MO-2,UR joint alarms refer to primary and secondary encoder feedback (OP-19): motor side + output side. Same as CMBI's 2 per rotary joint.
+COB,ACT-ROT,BEARING,1,3,derived,estimate,MO-2,Was 1 (output bearing only). A cobot joint has the same build as CMBI's humanoid rotary joint (frameless motor + harmonic reducer + 2 encoders + driver): 1 crossed-roller + 2 angular-contact bearings. Not verified on a UR teardown (service manual not read).
+COB,ACT-ROT,DRIVER,1,1,sourced,medium,BO-S29;BO-S8,One driver in each joint.
+COB,FRAME,STRUCT,1,1,simulated,synthetic,,"Modeling identity, not a measurement: a kg of frame is a kg of structural parts."
+COB,HARNESS,CABLE,1,1,simulated,synthetic,,"Modeling identity, not a measurement: a kg of harness is a kg of cable and connectors."
+COB,FT-SENS,CHIP,1,1,simulated,synthetic,,One signal-conditioning chip; Claude's guess.
+COB,FT-SENS,AL-ALLOY,0.2,0.2,simulated,synthetic,,"Sensor body kg (FT-SENS 0.3 kg, mostly aluminium/steel); Claude's guess."
+COB,PCBA,CHIP,3,3,simulated,synthetic,,Chips per board; Claude's guess.
+COB,PCBA,POWER-SEMI,2,2,simulated,synthetic,,Power devices per board; Claude's guess.
+COB,STRUCT,AL-ALLOY,1.25,1.25,simulated,synthetic,,"kg alloy per kg finished part: 20% scrap, typical of castings; heavily machined parts can need 2-5x. Claude's guess."
+COB,COMPUTE,SOC,1,1,simulated,synthetic,BO-S21,"One processor module per compute unit; for a cobot controller this is an x86 board, not the Jetson class the SOC part prices (O-012)."
+COB,COMPUTE,PCBA,1,1,simulated,synthetic,,"Carrier/main board, one per processor module; Claude's guess."
+COB,MOTOR-FL,MAGNET,0.12,0.12,derived,estimate,BO-S13,"~3.5 kg NdFeB per Optimus-class humanoid (BO-S13) over 28 body motors, less ~0.3 kg in hand motors = ~0.12 kg per frameless motor. Same average applied to cobot joints (similar size)."
+COB,MOTOR-FL,CU-WIRE,0.15,0.15,simulated,synthetic,BO-S14,"Copper per frameless motor; with harness copper totals ~6 kg per humanoid, inside CRU's 4-8 kg (BO-S14). Split is Claude's."
+COB,MOTOR-FL,ESTEEL,0.35,0.35,simulated,synthetic,,Stator laminations kg incl. scrap; Claude's guess.
+COB,RED-HARM,GEAR-STEEL,0.6,0.6,simulated,synthetic,,Reducer 0.5 kg + 20% scrap; Claude's guess.
+COB,ENCODER,CHIP,1,1,simulated,synthetic,,One encoder ASIC; Claude's guess.
+COB,BEARING,GEAR-STEEL,0.25,0.25,simulated,synthetic,,Bearing 0.2 kg + scrap; Claude's guess.
+COB,DRIVER,POWER-SEMI,6,6,simulated,synthetic,,Six switches in a three-phase inverter bridge (standard topology).
+COB,DRIVER,CHIP,1,1,simulated,synthetic,,One MCU per driver; Claude's guess.
+COB,CABLE,CU,0.6,0.6,simulated,synthetic,,Copper share of cable mass; Claude's guess.
+COB,CHIP,SI,0.002,0.002,simulated,synthetic,,Silicon per packaged die incl. wafer losses; Claude's guess.
+COB,AL-ALLOY,AL,1.0,1.0,simulated,synthetic,,kg primary aluminium per kg alloy (alloying elements ~offset by melt loss); Claude's guess.
+COB,POWER-SEMI,SI,0.0005,0.0005,simulated,synthetic,,Silicon per discrete die; Claude's guess.
+COB,SOC,CHIP,1,1,sourced,medium,BO-S21,One SoC die package per module (NVIDIA Jetson). Memory chips on the module not counted.
+COB,MAGNET,REO,0.35,0.35,derived,estimate,BO-S13,Sintered NdFeB ~30% rare-earth metal (BO-S13) / ~0.86 metal per kg oxide = 0.35 kg REO per kg magnet. May be high for cerium grades (R-019).
+COB,MAGNET,FE,0.7,0.7,sourced,medium,BO-S13,"~69% iron (BO-S13), rounded to 0.7."
+COB,CU-WIRE,CU,1.0,1.0,simulated,synthetic,,Magnet wire is nearly all copper; Claude's guess.
+COB,ESTEEL,FE,1.05,1.05,simulated,synthetic,,5% loss; Claude's guess.
+COB,GEAR-STEEL,FE,1.05,1.05,simulated,synthetic,,5% steelmaking/forging loss; Claude's guess.
+AMR,ROBOT-AMR,AMR-BASE,1,1,sourced,high,BO-S34,One base (OTTO 600).
+AMR,ROBOT-AMR,AMR-MAST,1,1,sourced,medium,BO-S34;BO-S36,"One sensor suite; in the base on low-deck AMRs (OTTO 600, MiR250), in a mast on picking AMRs (Locus)."
+AMR,ROBOT-AMR,AMR-POWER,1,1,sourced,high,BO-S32;BO-S34,One battery module.
+AMR,ROBOT-AMR,AMR-CTRL,1,1,sourced,high,BO-S34,"One controller. Top module (lift, conveyor) left out: varies by customer."
+AMR,AMR-BASE,DRIVE-UNIT,2,2,derived,estimate,BO-S33;BO-S34;BO-S35,"Differential drive (OTTO docs) = 2 driven wheels, one drive unit each."
+AMR,AMR-BASE,CASTER,4,4,simulated,synthetic,,No datasheet lists casters; 4 corner casters is the usual layout for a centre-drive differential AMR.
+AMR,AMR-BASE,FRAME,150,187.5,simulated,synthetic,BO-S34,"Was 150. Mass balance: OTTO 600 vehicle 250 kg (BO-S34) - power 10.5 - sensors 7 - controller 3 (parts_op) = base 229.5 kg; minus 2 drive units 30, 4 casters 8, harness 4 = 187.5 kg of chassis structure. The old 150 left 37.5 kg unassigned."
+AMR,AMR-BASE,HARNESS,4,4,simulated,synthetic,,Base harness kg; Claude's guess.
+AMR,AMR-MAST,SENSOR-HEAD,1,1,sourced,medium,BO-S32;BO-S34,"One sensor assembly: 2 safety scanners, 2 3D cameras, IMU (MiR250 page re-read 2 Dec 2026; OTTO 600)."
+AMR,AMR-MAST,FRAME,5,5,simulated,synthetic,,Sensor brackets and mounts kg; Claude's guess.
+AMR,AMR-POWER,BATT-PACK,1.08,1.08,sourced,high,BO-S34,LFP 51.2 V x 21 Ah = 1.075 kWh (OTTO 600; unit conversion).
+AMR,AMR-POWER,PCBA,1,1,simulated,synthetic,,Charger / contact board; Claude's guess.
+AMR,AMR-POWER,FRAME,3,3,simulated,synthetic,,Battery tray and enclosure kg; Claude's guess.
+AMR,AMR-CTRL,COMPUTE,1,1,sourced,high,BO-S34,OTTO 600: fanless embedded computer.
+AMR,AMR-CTRL,PCBA,1,1,simulated,synthetic,BO-S34,Safety controller board (OTTO lists ISO 3691-4 / R15.08 compliance); Claude's guess of one board.
+AMR,DRIVE-UNIT,MOTOR-DRV,1,1,simulated,synthetic,,One motor per drive unit (standard motor + gearbox + encoder + brake + wheel unit). Brake counted as bought with the motor.
+AMR,DRIVE-UNIT,RED-PLAN,1,1,simulated,synthetic,,One gearbox per drive wheel; Claude's guess (hub motors would need none).
+AMR,DRIVE-UNIT,ENCODER,1,1,simulated,synthetic,,One motor encoder per drive unit; Claude's guess.
+AMR,DRIVE-UNIT,WHEEL,1,1,simulated,synthetic,,One drive wheel per drive unit (definition of the unit).
+AMR,DRIVE-UNIT,DRIVER,1,1,simulated,synthetic,,One motor driver per drive unit; Claude's guess.
+AMR,FRAME,STRUCT,1,1,simulated,synthetic,,"Modeling identity, not a measurement: a kg of frame is a kg of structural parts."
+AMR,HARNESS,CABLE,1,1,simulated,synthetic,,"Modeling identity, not a measurement: a kg of harness is a kg of cable and connectors."
+AMR,SENSOR-HEAD,LIDAR,2,2,sourced,high,BO-S32;BO-S34,MiR250: 2 SICK nanoScan3 (re-read 2 Dec 2026); OTTO 600: 2.
+AMR,SENSOR-HEAD,CAMERA,2,2,sourced,high,BO-S32;BO-S34,MiR250: 2 3D cameras (re-read 2 Dec 2026); OTTO 600: 2. The 8 proximity sensors (MiR250) have no part ID.
+AMR,SENSOR-HEAD,IMU,1,1,sourced,high,BO-S34,OTTO 600: 6-axis IMU.
+AMR,SENSOR-HEAD,PCBA,1,1,simulated,synthetic,,Sensor interface board; Claude's guess.
+AMR,BATT-PACK,CELL-LFP,1,1,derived,estimate,BO-S34,"Modeling identity, not a measurement: per kWh of pack, 1 kWh of cells. OTTO uses LFP."
+AMR,BATT-PACK,BMS,0.926,0.926,derived,estimate,BO-S34,One BMS per 1.08 kWh pack = 1/1.08 = 0.926 per kWh.
+AMR,PCBA,CHIP,3,3,simulated,synthetic,,Chips per board; Claude's guess.
+AMR,PCBA,POWER-SEMI,2,2,simulated,synthetic,,Power devices per board; Claude's guess.
+AMR,COMPUTE,SOC,1,1,simulated,synthetic,BO-S34,One processor module per compute unit; OTTO's fanless embedded computer class not stated (O-012).
+AMR,COMPUTE,PCBA,1,1,simulated,synthetic,,"Carrier/main board, one per processor module; Claude's guess."
+AMR,MOTOR-DRV,MAGNET,0.25,0.25,simulated,synthetic,,"kg NdFeB in a ~400-1,000 W wheel motor; Claude's guess."
+AMR,MOTOR-DRV,CU-WIRE,0.6,0.6,simulated,synthetic,,kg winding copper; Claude's guess.
+AMR,MOTOR-DRV,ESTEEL,2.0,2.0,simulated,synthetic,,kg laminations; Claude's guess.
+AMR,RED-PLAN,GEAR-STEEL,1.5,1.5,simulated,synthetic,,Gearbox ~1.2 kg steel + scrap; Claude's guess.
+AMR,ENCODER,CHIP,1,1,simulated,synthetic,,One encoder ASIC; Claude's guess.
+AMR,DRIVER,POWER-SEMI,6,6,simulated,synthetic,,Six switches in a three-phase inverter bridge (standard topology).
+AMR,DRIVER,CHIP,1,1,simulated,synthetic,,One MCU per driver; Claude's guess.
+AMR,STRUCT,AL-ALLOY,0.4,0.4,simulated,synthetic,,"kg alloy per kg finished part: 20% scrap, typical of castings; heavily machined parts can need 2-5x. Claude's guess."
+AMR,STRUCT,FE,0.75,0.75,simulated,synthetic,,AMR chassis assumed mostly steel; kg steel per kg of part incl. scrap. Claude's guess.
+AMR,CABLE,CU,0.6,0.6,simulated,synthetic,,Copper share of cable mass; Claude's guess.
+AMR,LIDAR,CHIP,2,2,simulated,synthetic,,Safety-scanner processing + safety MCU (dual-channel); Claude's guess.
+AMR,CAMERA,IMG-SENSOR,2,2,simulated,synthetic,,"Imagers per camera module: 2 for a stereo/depth module; single RGB modules have 1, RealSense-class depth modules 3. Claude's guess."
+AMR,CAMERA,CHIP,1,1,simulated,synthetic,,One ISP/bridge chip; Claude's guess.
+AMR,IMU,CHIP,1,1,simulated,synthetic,,One MEMS IMU die package; Claude's guess.
+AMR,CELL-LFP,LI,0.55,0.55,simulated,synthetic,,"kg LCE per kWh for LFP (~0.1 kg Li metal/kWh x 5.3); Claude's figure, no source read."
+AMR,CELL-LFP,GRAPHITE,1.1,1.1,simulated,synthetic,,"kg anode graphite per kWh; Claude's figure, no source read."
+AMR,BMS,CHIP,1,1,simulated,synthetic,,One BMS front-end/MCU; Claude's guess.
+AMR,BMS,POWER-SEMI,4,4,simulated,synthetic,,Charge/discharge FETs; Claude's guess.
+AMR,CHIP,SI,0.002,0.002,simulated,synthetic,,Silicon per packaged die incl. wafer losses; Claude's guess.
+AMR,POWER-SEMI,SI,0.0005,0.0005,simulated,synthetic,,Silicon per discrete die; Claude's guess.
+AMR,SOC,CHIP,1,1,sourced,medium,BO-S21,One SoC die package per module (NVIDIA Jetson). Memory chips on the module not counted.
+AMR,MAGNET,REO,0.35,0.35,derived,estimate,BO-S13,Sintered NdFeB ~30% rare-earth metal (BO-S13) / ~0.86 metal per kg oxide = 0.35 kg REO per kg magnet. May be high for cerium grades (R-019).
+AMR,MAGNET,FE,0.7,0.7,sourced,medium,BO-S13,"~69% iron (BO-S13), rounded to 0.7."
+AMR,CU-WIRE,CU,1.0,1.0,simulated,synthetic,,Magnet wire is nearly all copper; Claude's guess.
+AMR,ESTEEL,FE,1.05,1.05,simulated,synthetic,,5% loss; Claude's guess.
+AMR,GEAR-STEEL,FE,1.05,1.05,simulated,synthetic,,5% steelmaking/forging loss; Claude's guess.
+AMR,AL-ALLOY,AL,1.0,1.0,simulated,synthetic,,kg primary aluminium per kg alloy (alloying elements ~offset by melt loss); Claude's guess.
+AMR,IMG-SENSOR,SI,0.002,0.002,simulated,synthetic,,Silicon per image-sensor die incl. losses; Claude's guess.
+HUM,HAND,DRIVER,,6,derived,estimate,MO-2,NEW LINE (proposed). CMBI: 34 drivers for 34 hand motors = 1 per hand motor (p.2); x 6 motors. R-019 flagged that hands hold drivers the recipe lacks.
+HUM,HAND,ENCODER,,6,derived,estimate,MO-2,"NEW LINE (proposed). CMBI: 34 encoders for 34 hand motors = 1 per hand motor; x 6. Micro magnetic encoders, smaller than the joint-encoder class (O-012)."
+COB,COB-PENDANT,PCBA,,1,simulated,synthetic,OP-13,"NEW LINE (proposed), replaces COB-PENDANT->COMPUTE: the pendant's display/touch board. Display panel itself still not modeled."

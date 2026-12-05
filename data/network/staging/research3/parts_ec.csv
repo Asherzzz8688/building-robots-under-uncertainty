@@ -1,0 +1,6 @@
+part_id,field,old_value,new_value,data_kind,confidence,source_ref,note
+COMPUTE,kg_per_unit,1.5,1.86,sourced,low,EC-43,Jetson AGX Thor Developer Kit 1.856 kg (Waveshare); MyBotShop lists 2.00 kg incl. accessories. Humanoid-class compute used as-is in pilots. An Orin NX box is lighter (not read).
+SOC,kg_per_unit,0.15,0.28,sourced,low,EC-42;EC-10,"Jetson T5000 module about 0.28 kg without packaging (NVIDIA SKU document); Robu lists 350 g, MyBotShop 0.31 kg. Orin NX modules are much lighter."
+DRIVER,kg_per_unit,0.1,0.018,derived,estimate,EC-44;EC-45;EC-46,"Median of joint-board-class drives: moteus r4.11 14.2 g, Elmo Gold Twitter 18 g, ODrive S1 35 g. AMR wheel drives (dc-servo-drive) are heavier, not read."
+CHIP,kg_per_unit,0.005,0.0005,simulated,synthetic,,"A packaged MCU (LQFP-64) weighs about 0.3-0.4 g; BGA SoC packages 5-10 g, but MCUs dominate the count. Guess 0.5 g."
+POWER-SEMI,kg_per_unit,0.005,0.0003,simulated,synthetic,,"5 x 6 mm power packages (LFPAK56, PowerFLAT) weigh about 0.1-0.2 g, TOLL about 0.5 g; TO-247 SiC about 6 g is not the robot class. Guess 0.3 g."

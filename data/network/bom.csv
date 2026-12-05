@@ -1,0 +1,194 @@
+robot,parent,child,qty,notes,confidence,source_ref
+HUM,ROBOT-HUM,HUM-HEAD,1,,medium,BO-S1
+HUM,ROBOT-HUM,HUM-TORSO,1,,medium,BO-S1
+HUM,ROBOT-HUM,HUM-ARM,2,,medium,BO-S1
+HUM,ROBOT-HUM,HUM-LEG,2,,medium,BO-S1
+HUM,ROBOT-HUM,HAND,2,,high,BO-S1;BO-S23
+HUM,HUM-HEAD,SENSOR-HEAD,1,,medium,BO-S1
+HUM,HUM-HEAD,FRAME,1,Head shell; frame total ~21 kg split across modules (Claude's split),estimate,BO-S7
+HUM,HUM-TORSO,ACT-ROT,2,Waist joints. Total of 14 rotary actuators is sourced; split by module is Claude's,estimate,BO-S7
+HUM,HUM-TORSO,BATT-PACK,2.3,"2.3 kWh, 52 V (Optimus, Figure 03)",high,BO-S19;BO-S20
+HUM,HUM-TORSO,COMPUTE,1,,medium,BO-S3;BO-S21
+HUM,HUM-TORSO,HARNESS,3,Harness mass is Claude's estimate,estimate,BO-S7
+HUM,HUM-TORSO,FRAME,10,Aluminium frame 17-25 kg in total (CRU); torso share is Claude's,estimate,BO-S14
+HUM,HUM-ARM,ACT-ROT,3,"Shoulder x2, upper-arm rotation, wrist. Split by module is Claude's",estimate,BO-S7
+HUM,HUM-ARM,ACT-LIN,4,Elbow and wrist. Total of 14 linear actuators is sourced; split is Claude's,estimate,BO-S7
+HUM,HUM-ARM,FT-SENS,1,Wrist 6-axis F/T (2-4 per robot),medium,BO-S5;BO-S7
+HUM,HUM-ARM,FRAME,2,,estimate,BO-S14
+HUM,HUM-LEG,ACT-ROT,3,Hip rotation and roll. Split is Claude's,estimate,BO-S7
+HUM,HUM-LEG,ACT-LIN,3,"Hip pitch, knee, ankle x2. Split is Claude's",estimate,BO-S10
+HUM,HUM-LEG,FT-SENS,1,Ankle 6-axis F/T,medium,BO-S5;BO-S7
+HUM,HUM-LEG,FRAME,3,,estimate,BO-S14
+HUM,HAND,MOTOR-CL,6,6 actuated DoF per hand (Inspire RH56 class); counts vary 6-25,medium,BO-S25;BO-S26
+HUM,HAND,SCREW-BALL,6,One micro screw per linear finger drive (0-12 per robot in research; Claude picked 6 per hand),estimate,BO-S10
+HUM,HAND,TACTILE,5,~10 tactile sensors per robot,medium,BO-S2
+HUM,HAND,PCBA,1,Hand controller board,estimate,
+HUM,HAND,STRUCT,0.3,Hand structure mass,estimate,
+HUM,SENSOR-HEAD,CAMERA,5,2-8 cameras across designs; research suggests 6,estimate,BO-S20;BO-S15
+HUM,SENSOR-HEAD,IMU,1,,medium,BO-S28
+HUM,SENSOR-HEAD,PCBA,1,Camera interface board,estimate,
+HUM,FRAME,STRUCT,1,"Frame is assembled from structural parts, kg for kg",estimate,
+HUM,ACT-ROT,MOTOR-FL,1,1 frameless motor per body actuator (28 per robot),high,BO-S7;BO-S11
+HUM,ACT-ROT,RED-HARM,1,~14 harmonic reducers per robot,high,BO-S6;BO-S5
+HUM,ACT-ROT,TORQUE-SENS,1,,medium,BO-S10;BO-S11
+HUM,ACT-ROT,ENCODER,2,Dual encoders per rotary joint,estimate,BO-S5
+HUM,ACT-ROT,BEARING,3,~72 bearings per robot spread over 28 actuators,estimate,BO-S7;BO-S18
+HUM,ACT-ROT,DRIVER,1,,medium,BO-S8
+HUM,BATT-PACK,CELL-NMC,1,Per kWh of pack. Humanoids use high-energy cells; chemistry unconfirmed,estimate,BO-S19
+HUM,BATT-PACK,BMS,0.435,"One BMS per 2.3 kWh pack, expressed per kWh",estimate,
+HUM,COMPUTE,SOC,1,,medium,BO-S21
+HUM,COMPUTE,PCBA,1,Carrier board,estimate,
+HUM,HARNESS,CABLE,1,,estimate,
+HUM,ACT-LIN,MOTOR-FL,1,,high,BO-S7;BO-S10
+HUM,ACT-LIN,SCREW-PR,1,~14 planetary roller screws per robot,high,BO-S10;BO-S24
+HUM,ACT-LIN,TORQUE-SENS,1,Force sensor on each linear actuator,medium,BO-S10
+HUM,ACT-LIN,ENCODER,1,,estimate,BO-S5
+HUM,ACT-LIN,BEARING,2,,estimate,BO-S7
+HUM,ACT-LIN,DRIVER,1,,medium,BO-S8
+HUM,FT-SENS,CHIP,1,,estimate,
+HUM,FT-SENS,AL-ALLOY,0.2,,estimate,
+HUM,MOTOR-CL,MAGNET,0.01,,estimate,BO-S13
+HUM,MOTOR-CL,CU-WIRE,0.01,,estimate,
+HUM,SCREW-BALL,GEAR-STEEL,0.04,,estimate,
+HUM,PCBA,CHIP,3,,estimate,
+HUM,PCBA,POWER-SEMI,2,,estimate,
+HUM,STRUCT,AL-ALLOY,1.25,Includes machining scrap,estimate,
+HUM,CAMERA,IMG-SENSOR,2,Stereo / depth module,estimate,
+HUM,CAMERA,CHIP,1,,estimate,
+HUM,IMU,CHIP,1,,estimate,
+HUM,MOTOR-FL,MAGNET,0.12,~3.5 kg NdFeB per humanoid over 40+ motors,estimate,BO-S13
+HUM,MOTOR-FL,CU-WIRE,0.15,Copper 4-8 kg per humanoid incl. wiring,estimate,BO-S14
+HUM,MOTOR-FL,ESTEEL,0.35,Stator laminations,estimate,
+HUM,RED-HARM,GEAR-STEEL,0.6,,estimate,
+HUM,TORQUE-SENS,CHIP,1,Signal-conditioning chip,estimate,
+HUM,ENCODER,CHIP,1,,estimate,
+HUM,BEARING,GEAR-STEEL,0.25,,estimate,
+HUM,DRIVER,POWER-SEMI,6,Three-phase inverter bridge,estimate,
+HUM,DRIVER,CHIP,1,MCU,estimate,
+HUM,CELL-NMC,LI,0.65,"kg LCE per kWh, typical NMC811 (Claude's figure)",estimate,
+HUM,CELL-NMC,GRAPHITE,1.0,kg per kWh (Claude's figure),estimate,
+HUM,CELL-NMC,NI-CO,0.8,~0.7 kg Ni + 0.09 kg Co per kWh (Claude's figure),estimate,
+HUM,BMS,CHIP,1,,estimate,
+HUM,BMS,POWER-SEMI,4,,estimate,
+HUM,SOC,CHIP,1,,high,BO-S21
+HUM,CABLE,CU,0.6,Copper share of cable mass,estimate,
+HUM,SCREW-PR,GEAR-STEEL,0.7,,estimate,
+HUM,CHIP,SI,0.002,Silicon per packaged die incl. wafer losses,estimate,
+HUM,AL-ALLOY,AL,1.0,,estimate,
+HUM,MAGNET,REO,0.35,Sintered NdFeB is ~30% rare earths (metal); oxide-to-metal loss added,estimate,BO-S13
+HUM,MAGNET,FE,0.7,~69% iron,medium,BO-S13
+HUM,CU-WIRE,CU,1.0,,estimate,
+HUM,GEAR-STEEL,FE,1.05,,estimate,
+HUM,POWER-SEMI,SI,0.0005,,estimate,
+HUM,IMG-SENSOR,SI,0.002,,estimate,
+HUM,ESTEEL,FE,1.05,,estimate,
+COB,ROBOT-COB,COB-ARM,1,,high,BO-S30;BO-S31
+COB,ROBOT-COB,COB-WRIST,1,,high,BO-S30
+COB,ROBOT-COB,COB-CTRL,1,,high,BO-S30
+COB,ROBOT-COB,COB-PENDANT,1,,high,BO-S30
+COB,COB-ARM,ACT-ROT,6,6 joints,high,BO-S30;BO-S31
+COB,COB-ARM,FRAME,7,Cast-aluminium links ~1.4 kg each plus base,estimate,BO-S28
+COB,COB-ARM,HARNESS,2,Through-joint cabling,estimate,
+COB,COB-WRIST,FT-SENS,1,Built-in flange F/T sensor (UR e-Series),high,BO-S30
+COB,COB-WRIST,PCBA,1,Tool I/O board,estimate,BO-S30
+COB,COB-WRIST,STRUCT,0.1,,estimate,
+COB,COB-CTRL,COMPUTE,1,,medium,BO-S28
+COB,COB-CTRL,PCBA,2,Safety and power I/O boards,estimate,
+COB,COB-CTRL,STRUCT,4,Enclosure; control box is ~12 kg in total,estimate,BO-S30
+COB,COB-PENDANT,COMPUTE,0,12-inch touchscreen pendant; display not modeled,estimate,BO-S30
+COB,COB-PENDANT,STRUCT,0.5,,estimate,
+COB,ACT-ROT,MOTOR-FL,1,"Joint brake (1 per joint, ~2% of module cost) counted as bought with the motor: no brake maker was researched",high,BO-S29;BO-S6
+COB,ACT-ROT,RED-HARM,1,Harmonic reducers on all cobot axes,high,BO-S27
+COB,ACT-ROT,ENCODER,2,Motor side and output side,estimate,BO-S5
+COB,ACT-ROT,BEARING,3,Crossed-roller at joint output,estimate,
+COB,ACT-ROT,DRIVER,1,,medium,BO-S29;BO-S8
+COB,FRAME,STRUCT,1,"Frame is assembled from structural parts, kg for kg",estimate,
+COB,HARNESS,CABLE,1,,estimate,
+COB,FT-SENS,CHIP,1,,estimate,
+COB,FT-SENS,AL-ALLOY,0.2,,estimate,
+COB,PCBA,CHIP,3,,estimate,
+COB,PCBA,POWER-SEMI,2,,estimate,
+COB,STRUCT,AL-ALLOY,1.25,Includes machining scrap,estimate,
+COB,COMPUTE,SOC,1,,medium,BO-S21
+COB,COMPUTE,PCBA,1,Carrier board,estimate,
+COB,MOTOR-FL,MAGNET,0.12,~3.5 kg NdFeB per humanoid over 40+ motors,estimate,BO-S13
+COB,MOTOR-FL,CU-WIRE,0.15,Copper 4-8 kg per humanoid incl. wiring,estimate,BO-S14
+COB,MOTOR-FL,ESTEEL,0.35,Stator laminations,estimate,
+COB,RED-HARM,GEAR-STEEL,0.6,,estimate,
+COB,ENCODER,CHIP,1,,estimate,
+COB,BEARING,GEAR-STEEL,0.25,,estimate,
+COB,DRIVER,POWER-SEMI,6,Three-phase inverter bridge,estimate,
+COB,DRIVER,CHIP,1,MCU,estimate,
+COB,CABLE,CU,0.6,Copper share of cable mass,estimate,
+COB,CHIP,SI,0.002,Silicon per packaged die incl. wafer losses,estimate,
+COB,AL-ALLOY,AL,1.0,,estimate,
+COB,POWER-SEMI,SI,0.0005,,estimate,
+COB,SOC,CHIP,1,,high,BO-S21
+COB,MAGNET,REO,0.35,Sintered NdFeB is ~30% rare earths (metal); oxide-to-metal loss added,estimate,BO-S13
+COB,MAGNET,FE,0.7,~69% iron,medium,BO-S13
+COB,CU-WIRE,CU,1.0,,estimate,
+COB,ESTEEL,FE,1.05,,estimate,
+COB,GEAR-STEEL,FE,1.05,,estimate,
+AMR,ROBOT-AMR,AMR-BASE,1,,high,BO-S34
+AMR,ROBOT-AMR,AMR-MAST,1,,medium,BO-S28;BO-S36
+AMR,ROBOT-AMR,AMR-POWER,1,,high,BO-S32
+AMR,ROBOT-AMR,AMR-CTRL,1,"Top module (lift, conveyor) left out: it varies by customer",high,BO-S34
+AMR,AMR-BASE,DRIVE-UNIT,2,Differential drive: 2 driven wheels (derived),medium,BO-S33;BO-S34;BO-S35
+AMR,AMR-BASE,CASTER,4,Caster count not in any datasheet,estimate,
+AMR,AMR-BASE,FRAME,187.5,OTTO 600 mass is 250 kg; chassis share is Claude's,estimate,BO-S34
+AMR,AMR-BASE,HARNESS,4,,estimate,
+AMR,AMR-MAST,SENSOR-HEAD,1,,medium,BO-S34
+AMR,AMR-MAST,FRAME,5,,estimate,
+AMR,AMR-POWER,BATT-PACK,1.08,LFP 51.2 V 21 Ah (OTTO 600),high,BO-S34
+AMR,AMR-POWER,PCBA,1,Charger / contact board,estimate,
+AMR,AMR-POWER,FRAME,3,,estimate,
+AMR,AMR-CTRL,COMPUTE,1,Fanless embedded computer,high,BO-S34
+AMR,AMR-CTRL,PCBA,1,Safety controller,estimate,BO-S34
+AMR,DRIVE-UNIT,MOTOR-DRV,1,One motor per drive unit (derived). Wheel brake counted as bought with the motor: no brake maker was researched,medium,
+AMR,DRIVE-UNIT,RED-PLAN,1,,estimate,
+AMR,DRIVE-UNIT,ENCODER,1,,estimate,
+AMR,DRIVE-UNIT,WHEEL,1,,medium,
+AMR,DRIVE-UNIT,DRIVER,1,,estimate,
+AMR,FRAME,STRUCT,1,"Frame is assembled from structural parts, kg for kg",estimate,
+AMR,HARNESS,CABLE,1,,estimate,
+AMR,SENSOR-HEAD,LIDAR,2,Safety-rated 2D scanners. The 8 proximity sensors (MiR250) count as bought within the sensor assembly: no maker was researched,high,BO-S32;BO-S34
+AMR,SENSOR-HEAD,CAMERA,2,,high,BO-S32;BO-S34
+AMR,SENSOR-HEAD,IMU,1,,high,BO-S34
+AMR,SENSOR-HEAD,PCBA,1,,estimate,
+AMR,BATT-PACK,CELL-LFP,1,Per kWh of pack; OTTO uses LFP,high,BO-S34
+AMR,BATT-PACK,BMS,0.926,"One BMS per 1.08 kWh pack, expressed per kWh",estimate,
+AMR,PCBA,CHIP,3,,estimate,
+AMR,PCBA,POWER-SEMI,2,,estimate,
+AMR,COMPUTE,SOC,1,,medium,BO-S21
+AMR,COMPUTE,PCBA,1,Carrier board,estimate,
+AMR,MOTOR-DRV,MAGNET,0.25,,estimate,
+AMR,MOTOR-DRV,CU-WIRE,0.6,,estimate,
+AMR,MOTOR-DRV,ESTEEL,2.0,,estimate,
+AMR,RED-PLAN,GEAR-STEEL,1.5,,estimate,
+AMR,ENCODER,CHIP,1,,estimate,
+AMR,DRIVER,POWER-SEMI,6,Three-phase inverter bridge,estimate,
+AMR,DRIVER,CHIP,1,MCU,estimate,
+AMR,STRUCT,AL-ALLOY,0.4,AMR chassis assumed mixed steel and aluminium,estimate,
+AMR,STRUCT,FE,0.75,,estimate,
+AMR,CABLE,CU,0.6,Copper share of cable mass,estimate,
+AMR,LIDAR,CHIP,2,,estimate,
+AMR,CAMERA,IMG-SENSOR,2,Stereo / depth module,estimate,
+AMR,CAMERA,CHIP,1,,estimate,
+AMR,IMU,CHIP,1,,estimate,
+AMR,CELL-LFP,LI,0.55,kg LCE per kWh (Claude's figure),estimate,
+AMR,CELL-LFP,GRAPHITE,1.1,,estimate,
+AMR,BMS,CHIP,1,,estimate,
+AMR,BMS,POWER-SEMI,4,,estimate,
+AMR,CHIP,SI,0.002,Silicon per packaged die incl. wafer losses,estimate,
+AMR,POWER-SEMI,SI,0.0005,,estimate,
+AMR,SOC,CHIP,1,,high,BO-S21
+AMR,MAGNET,REO,0.35,Sintered NdFeB is ~30% rare earths (metal); oxide-to-metal loss added,estimate,BO-S13
+AMR,MAGNET,FE,0.7,~69% iron,medium,BO-S13
+AMR,CU-WIRE,CU,1.0,,estimate,
+AMR,ESTEEL,FE,1.05,,estimate,
+AMR,GEAR-STEEL,FE,1.05,,estimate,
+AMR,AL-ALLOY,AL,1.0,,estimate,
+AMR,IMG-SENSOR,SI,0.002,,estimate,
+HUM,HAND,DRIVER,6,Added by research round 2. NEW LINE (proposed). CMBI: 34 drivers for 34 hand motors = 1 per hand motor (p.2); x 6 motors. R-019 flagged that hands hold drivers the recipe lacks.,estimate,MO-2
+HUM,HAND,ENCODER,6,"Added by research round 2. NEW LINE (proposed). CMBI: 34 encoders for 34 hand motors = 1 per hand motor; x 6. Micro magnetic encoders, smaller than the joint-encoder class (O-012).",estimate,MO-2
+COB,COB-PENDANT,PCBA,1,"Added by research round 2. NEW LINE (proposed), replaces COB-PENDANT->COMPUTE: the pendant's display/touch board. Display panel itself still not modeled.",synthetic,OP-13

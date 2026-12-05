@@ -1,0 +1,20 @@
+{
+  "status": "optimal",
+  "size": {
+    "vars": 3336,
+    "binaries": 1532,
+    "constraints": 6359
+  },
+  "lp_bound": 113127.87810951055,
+  "optimum": 172725.516727116,
+  "gap": 0.0,
+  "nodes": 3,
+  "seconds": 0.03908729553222656,
+  "bigm_min": 85.0,
+  "bigm_max": 163.5,
+  "recompute_ok": true,
+  "problems": [],
+  "mpf_cap_difference": 0.0,
+  "horizon": 78.0,
+  "idle_fixed_charges_removed": 0
+}

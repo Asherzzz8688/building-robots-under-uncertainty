@@ -1,0 +1,24 @@
+[
+  {
+    "kind": "vss_large",
+    "part": "",
+    "choice": "",
+    "message": "the average-world plan costs 6234640.6% more than the stochastic plan (above 7.9%, A-010's largest spread): check that the gap comes from real tails and not from a modeling artifact (D-023)",
+    "numbers": {
+      "EEV": 10855904735.236227,
+      "RP": 174119.5896398354,
+      "EV": 158580.05067630523
+    },
+    "status": "unreviewed"
+  },
+  {
+    "kind": "promise_broken",
+    "part": "",
+    "choice": "",
+    "message": "79 promise(s) to clear customs before a new duty were broken in the out-of-sample worlds",
+    "numbers": {
+      "broken": 79
+    },
+    "status": "unreviewed"
+  }
+]

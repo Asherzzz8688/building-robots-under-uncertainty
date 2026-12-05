@@ -1,0 +1,8 @@
+part_id,field,old_value,new_value,data_kind,confidence,source_ref,note
+BATT-PACK,kg_per_unit,6,4.76,sourced,low,EL-128,"kg per kWh of pack. EVE's humanoid pack at 210 Wh/kg (WRC 2026, file note): 1 / 0.210 = 4.76 kg/kWh, so a 2.3 kWh humanoid pack ~ 11 kg. The AMR's LFP pack is heavier per kWh: ~9 kg/kWh at ~110 Wh/kg (guess; LFP cells alone are ~5.9 kg/kWh), ~10 kg for 1.08 kWh."
+CELL-NMC,kg_per_unit,4,4.32,simulated,synthetic,PP-12,kg per kWh. Molicel P45B (the cyl-power class humanoids use): ~70 g per 16.2 Wh cell = 4.32 kg/kWh. Cell mass from Claude's recollection of the datasheet; not re-read this round. Energy-type 21700 (~69 g / 18 Wh) = 3.8 kg/kWh.
+CELL-LFP,kg_per_unit,6,5.89,simulated,synthetic,PP-16,kg per kWh. EVE LF105: ~1.98 kg per 0.336 kWh = 5.89 kg/kWh. Mass from Claude's recollection of the datasheet; not re-read this round.
+FRAME,kg_per_unit,1,1,derived,estimate,SP-38,"Unit is kg, so 1 kg per unit by definition. Per robot: HUM ~16 kg (bom.csv module rows) to 21 kg incl. STRUCT; COB 7 kg; AMR 158 kg (chassis 150 + mast 5 + power 3), the heavy freight item."
+STRUCT,kg_per_unit,1,1,derived,estimate,SP-38,"Unit is kg, so 1 kg per unit by definition. Per robot: HUM ~21 kg incl. frame; COB ~12 kg incl. 4 kg control-box enclosure."
+HARNESS,kg_per_unit,1,1,derived,estimate,SP-38,"Unit is kg, so 1 kg per unit by definition. Per robot: HUM 3 kg, COB 2 kg, AMR 4 kg (bom.csv, Claude's estimates)."
+CABLE,kg_per_unit,1,1,derived,estimate,SP-38,"Unit is kg, so 1 kg per unit by definition. Per robot: same mass as HARNESS (1:1 in bom.csv)."

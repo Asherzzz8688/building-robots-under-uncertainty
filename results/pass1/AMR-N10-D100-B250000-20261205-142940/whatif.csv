@@ -1,0 +1,56 @@
+item,value,note
+one more robot ($),4944.42,"valid while the chosen makers and price tiers stay as chosen; reduced costs ignore timing and fixed charges, and are given for options into makers the plan uses; an unused consigned maker's inputs are counted at their reference values"
+one more AMR-BASE into the robot ($),1197.94,"valid while the chosen makers and price tiers stay as chosen; reduced costs ignore timing and fixed charges, and are given for options into makers the plan uses; an unused consigned maker's inputs are counted at their reference values"
+one more AMR-CTRL into the robot ($),112.972,"valid while the chosen makers and price tiers stay as chosen; reduced costs ignore timing and fixed charges, and are given for options into makers the plan uses; an unused consigned maker's inputs are counted at their reference values"
+one more AMR-MAST into the robot ($),2897.03,"valid while the chosen makers and price tiers stay as chosen; reduced costs ignore timing and fixed charges, and are given for options into makers the plan uses; an unused consigned maker's inputs are counted at their reference values"
+one more AMR-POWER into the robot ($),91.7618,"valid while the chosen makers and price tiers stay as chosen; reduced costs ignore timing and fixed charges, and are given for options into makers the plan uses; an unused consigned maker's inputs are counted at their reference values"
+reduced cost: SENSOR-HEAD.ORBBEC.BAC-NINH|T>AMR-MAST.OWN.BAY-AREA|C:air ($/unit),-761.518,how much cheaper a unit on this unused option must get
+reduced cost: SENSOR-HEAD.ORBBEC.BAC-NINH|T>AMR-MAST.OWN.BAY-AREA|C:ocean ($/unit),-750.213,how much cheaper a unit on this unused option must get
+reduced cost: SENSOR-HEAD.ORBBEC.SHUNDE|T>AMR-MAST.OWN.BAY-AREA|C:air ($/unit),-309.184,how much cheaper a unit on this unused option must get
+reduced cost: SENSOR-HEAD.ORBBEC.SHUNDE|T>AMR-MAST.OWN.BAY-AREA|C:ocean ($/unit),-306.516,how much cheaper a unit on this unused option must get
+reduced cost: BATT-PACK.EVE.HUIZHOU|T>AMR-POWER.OWN.BAY-AREA|C:ocean ($/unit),-41.6281,how much cheaper a unit on this unused option must get
+reduced cost: CASTER.CARSUN.DONGGUAN|T>AMR-BASE.OWN.BAY-AREA|C:ocean ($/unit),-18.1359,how much cheaper a unit on this unused option must get
+reduced cost: CHIP.SMIC.SHANGHAI|T>PCBA.PCBCART.SAMUT-PRAKAN|C:truck ($/unit),-0.180319,how much cheaper a unit on this unused option must get
+reduced cost: CHIP.SMIC.SHANGHAI|T>PCBA.PCBWAY.SHENZHEN|C:truck ($/unit),-0.180042,how much cheaper a unit on this unused option must get
+reduced cost: CHIP.SMIC.SHANGHAI|T>PCBA.PCBCART.SAMUT-PRAKAN|C:air ($/unit),-0.178911,how much cheaper a unit on this unused option must get
+reduced cost: CHIP.SMIC.SHANGHAI|T>PCBA.PCBCART.SAMUT-PRAKAN|C:ocean ($/unit),-0.176203,how much cheaper a unit on this unused option must get
+reduced cost: POWER-SEMI.NCE-POWER.WUXI|T>PCBA.PCBCART.SAMUT-PRAKAN|C:air ($/unit),0.00077474,how much cheaper a unit on this unused option must get
+reduced cost: CHIP.GIGADEVICE.BEIJING|T>PCBA.PCBCART.SAMUT-PRAKAN|C:air ($/unit),0.00142952,how much cheaper a unit on this unused option must get
+reduced cost: POWER-SEMI.NCE-POWER.WUXI|T>PCBA.PCBCART.SAMUT-PRAKAN|C:ocean ($/unit),0.00162558,how much cheaper a unit on this unused option must get
+reduced cost: CHIP.GIGADEVICE.BEIJING|T>PCBA.PCBCART.SAMUT-PRAKAN|C:ocean ($/unit),0.00436875,how much cheaper a unit on this unused option must get
+reduced cost: POWER-SEMI.NEXPERIA-CHINA.DONGGUAN|T>PCBA.PCBWAY.SHENZHEN|C:truck ($/unit),0.00626633,how much cheaper a unit on this unused option must get
+reduced cost: POWER-SEMI.NEXPERIA-CHINA.DONGGUAN|T>PCBA.PCBCART.SAMUT-PRAKAN|C:truck ($/unit),0.00670299,how much cheaper a unit on this unused option must get
+reduced cost: POWER-SEMI.NEXPERIA-CHINA.DONGGUAN|T>PCBA.PCBCART.SAMUT-PRAKAN|C:air ($/unit),0.0075109,how much cheaper a unit on this unused option must get
+reduced cost: POWER-SEMI.NEXPERIA-CHINA.DONGGUAN|T>PCBA.PCBCART.SAMUT-PRAKAN|C:ocean ($/unit),0.00872654,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.PCBWAY.SHENZHEN|C>COMPUTE.AAEON.TW|C:ocean ($/unit),0.0798008,how much cheaper a unit on this unused option must get
+reduced cost: CHIP.TI.SHERMAN|T>PCBA.PCBCART.SAMUT-PRAKAN|C:air ($/unit),0.866378,how much cheaper a unit on this unused option must get
+reduced cost: CHIP.TI.SHERMAN|T>PCBA.PCBWAY.SHENZHEN|C:air ($/unit),0.872285,how much cheaper a unit on this unused option must get
+reduced cost: CHIP.TI.SHERMAN|T>PCBA.PCBWAY.SHENZHEN|C:ocean ($/unit),0.888443,how much cheaper a unit on this unused option must get
+reduced cost: CHIP.TI.SHERMAN|T>PCBA.PCBCART.SAMUT-PRAKAN|C:ocean ($/unit),0.889148,how much cheaper a unit on this unused option must get
+reduced cost: POWER-SEMI.ST.CATANIA|T>PCBA.PCBCART.SAMUT-PRAKAN|C:air ($/unit),0.974654,how much cheaper a unit on this unused option must get
+reduced cost: POWER-SEMI.ST.CATANIA|T>PCBA.PCBWAY.SHENZHEN|C:air ($/unit),0.976413,how much cheaper a unit on this unused option must get
+reduced cost: POWER-SEMI.ST.CATANIA|T>PCBA.PCBCART.SAMUT-PRAKAN|C:ocean ($/unit),0.995291,how much cheaper a unit on this unused option must get
+reduced cost: POWER-SEMI.ST.CATANIA|T>PCBA.PCBWAY.SHENZHEN|C:ocean ($/unit),1.00324,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.PCBCART.SAMUT-PRAKAN|C>AMR-POWER.OWN.BAY-AREA|C:ocean ($/unit),1.22715,how much cheaper a unit on this unused option must get
+reduced cost: PCBA.PCBCART.SAMUT-PRAKAN|C>AMR-CTRL.OWN.BAY-AREA|C:ocean ($/unit),1.22715,how much cheaper a unit on this unused option must get
+reduced cost: POWER-SEMI.NEXPERIA.HAMBURG|T>PCBA.PCBCART.SAMUT-PRAKAN|C:air ($/unit),1.69988,how much cheaper a unit on this unused option must get
+reduced cost: POWER-SEMI.NEXPERIA.HAMBURG|T>PCBA.PCBWAY.SHENZHEN|C:air ($/unit),1.70164,how much cheaper a unit on this unused option must get
+reduced cost: POWER-SEMI.NEXPERIA.HAMBURG|T>PCBA.PCBCART.SAMUT-PRAKAN|C:ocean ($/unit),1.73221,how much cheaper a unit on this unused option must get
+reduced cost: POWER-SEMI.NEXPERIA.HAMBURG|T>PCBA.PCBWAY.SHENZHEN|C:ocean ($/unit),1.74341,how much cheaper a unit on this unused option must get
+reduced cost: POWER-SEMI.ONSEMI.ROZNOV|T>PCBA.PCBCART.SAMUT-PRAKAN|C:air ($/unit),1.81068,how much cheaper a unit on this unused option must get
+reduced cost: POWER-SEMI.ONSEMI.ROZNOV|T>PCBA.PCBWAY.SHENZHEN|C:air ($/unit),1.81244,how much cheaper a unit on this unused option must get
+reduced cost: POWER-SEMI.ONSEMI.ROZNOV|T>PCBA.PCBCART.SAMUT-PRAKAN|C:ocean ($/unit),1.84479,how much cheaper a unit on this unused option must get
+reduced cost: POWER-SEMI.ONSEMI.ROZNOV|T>PCBA.PCBWAY.SHENZHEN|C:ocean ($/unit),1.85649,how much cheaper a unit on this unused option must get
+reduced cost: POWER-SEMI.INFINEON.KULIM|T>PCBA.PCBCART.SAMUT-PRAKAN|C:truck ($/unit),2.60938,how much cheaper a unit on this unused option must get
+reduced cost: POWER-SEMI.INFINEON.KULIM|T>PCBA.PCBWAY.SHENZHEN|C:truck ($/unit),2.62366,how much cheaper a unit on this unused option must get
+reduced cost: POWER-SEMI.INFINEON.KULIM|T>PCBA.PCBWAY.SHENZHEN|C:air ($/unit),2.62554,how much cheaper a unit on this unused option must get
+reduced cost: POWER-SEMI.INFINEON.KULIM|T>PCBA.PCBWAY.SHENZHEN|C:ocean ($/unit),2.64156,how much cheaper a unit on this unused option must get
+reduced cost: CHIP.GLOBALFOUNDRIES.SINGAPORE|T>PCBA.PCBCART.SAMUT-PRAKAN|C:truck ($/unit),3.11725,how much cheaper a unit on this unused option must get
+reduced cost: CHIP.TSMC.HSINCHU|T>PCBA.PCBCART.SAMUT-PRAKAN|C:air ($/unit),3.137,how much cheaper a unit on this unused option must get
+reduced cost: CHIP.SAMSUNG.HWASEONG|T>PCBA.PCBCART.SAMUT-PRAKAN|C:air ($/unit),3.13742,how much cheaper a unit on this unused option must get
+reduced cost: CHIP.JASM.KIKUYO|T>PCBA.PCBCART.SAMUT-PRAKAN|C:air ($/unit),3.13765,how much cheaper a unit on this unused option must get
+reduced cost: CHIP.GLOBALFOUNDRIES.SINGAPORE|T>PCBA.PCBWAY.SHENZHEN|C:truck ($/unit),3.13917,how much cheaper a unit on this unused option must get
+reduced cost: CHIP.TSMC.HSINCHU|T>PCBA.PCBWAY.SHENZHEN|C:air ($/unit),3.14175,how much cheaper a unit on this unused option must get
+reduced cost: CHIP.SAMSUNG.HWASEONG|T>PCBA.PCBWAY.SHENZHEN|C:air ($/unit),3.14175,how much cheaper a unit on this unused option must get
+reduced cost: CHIP.JASM.KIKUYO|T>PCBA.PCBWAY.SHENZHEN|C:air ($/unit),3.14175,how much cheaper a unit on this unused option must get
+reduced cost: CHIP.GLOBALFOUNDRIES.SINGAPORE|T>PCBA.PCBWAY.SHENZHEN|C:air ($/unit),3.14193,how much cheaper a unit on this unused option must get
