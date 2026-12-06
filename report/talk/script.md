@@ -15,7 +15,7 @@ The page shows bullets, figures and buttons; the sentences are here.
 
 **Say:**
 This project plans how to buy the parts of three robots when the conditions of the year ahead are not known.
-I built two optimization models of the same decision.
+We built two optimization models of the same decision.
 Model 1 is deterministic: it finds the cheapest plan for nominal conditions.
 Model 2 is a two-stage stochastic program: it prices a plan over many sampled scenarios.
 The main result is that, on the same 5,000 scenarios, Model 1's plans cost 0.7% to 13.6% more than Model 2's.
@@ -61,7 +61,7 @@ Model 2 separates the decision into two stages.
 On day 0 the plan is fixed, and its budget must hold in all six tariff states.
 Then a scenario unfolds: a tariff state, transit days, supplier delays and disruption events.
 After that, only two reactions are allowed. The plant can pay to expedite a shipment, or accept a late cost of $2,794 per day for ten humanoids, up to a ceiling of $150,000.
-To solve it, I choose the plan on 100 sampled scenarios with branch-and-Benders-cut, then price that plan on 5,000 fresh scenarios. For orders of ten, the plan is within 0.24% of the best plan.
+To solve it, we choose the plan on 100 sampled scenarios with branch-and-Benders-cut, then price that plan on 5,000 fresh scenarios. For orders of ten, the plan is within 0.24% of the best plan.
 
 ## 5 Data (0:30)
 

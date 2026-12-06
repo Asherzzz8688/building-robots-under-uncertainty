@@ -4,6 +4,8 @@ Sourcing and shipping plans for the parts of three robots (a humanoid, a collabo
 assembled in the San Francisco Bay Area. A course project in optimization: two models, the data behind them,
 and a paper that reports the plans they choose.
 
+Authors: Zelin Zhao, Hanao Zheng, Hong Hang, Zexi Xie and Chenglin Yang.
+
 - **Model 1** is a deterministic mixed-integer linear program. It picks the makers, quantities, lanes, modes
   and price tiers that deliver an order at the lowest cost by a deadline and within a budget, under today's
   tariffs, scheduled transit days and quoted lead times.

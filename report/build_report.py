@@ -562,7 +562,7 @@ BODY = f"""
 <header class="titleblock">
   <h1>Building robots under uncertainty</h1>
   <p class="dek">A robot-parts supply chain optimized twice: first with course models, then for an uncertain future</p>
-  <p class="meta">Zelin Zhao · Optimization course project · 5 December 2026</p>
+  <p class="meta">Zelin Zhao, Hanao Zheng, Hong Hang, Zexi Xie, Chenglin Yang · Optimization course project · 5 December 2026</p>
   <div class="summary">
     <p><b>Summary.</b> A Bay Area robot maker needs N robots by a deadline and within a budget, and must choose a maker for every part and a lane and transport mode for every shipment. Pass 1 solves this as one mixed-integer linear program (MILP) built from course models. Pass 2 plans for sampled futures of tariffs, transit days and supplier delays with a two-stage stochastic program. Where several suppliers can hold up one part, a plan built for the average world costs 4–17% more than one built for that spread; for a simple chain it costs almost nothing extra.</p>
     <dl class="kpis">

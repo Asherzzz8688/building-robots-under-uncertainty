@@ -117,6 +117,7 @@ Research behind these decisions is in [research-log.md](research-log.md). Entrie
 | D-069 | 2026-12-05 | For the presentation: a scrolling web page (`report/talk/`, published as a private artifact) in place of slides; the code, data, results and paper in a private GitHub repository; the data tables in one Excel workbook (`data/robot-parts-network-data.xlsx`) | Decided (you): a scrolling page with motion instead of a PowerPoint, the GitHub upload, the data file; the rest is Claude's |
 | D-070 | 2026-12-05 | The presentation page is rebuilt as a website: one continuous page in the paper's order with plain section titles, no full-height slides or dividing lines, a robotics theme (dark, with a light mode), and a line-drawn humanoid as the opening figure | Decided (you): a website and not slides, plain titles, model types as bullets without lecture numbers, a robotic and futuristic yet academic theme; the design is Claude's ("I'll trust your taste") |
 | D-071 | 2026-12-05 | The web page is refitted for presenting: every part fits one computer screen with a balanced figure and a few bullets, figures gain buttons to click through while speaking (plan views, a part picker on the robot drawing, tariff plans, late-cost ranges), and the spoken words move to a speaker script (`report/talk/script.md`) | Decided (you): one screen per part, less text, bullets or visuals or interactions, and a script; the layout and the choice of interactions are Claude's |
+| D-072 | 2026-12-05 | The project has five authors: Zelin Zhao, Hanao Zheng, Hong Hang, Zexi Xie and Chenglin Yang, named on the paper, the web page, the earlier HTML edition and the README | Decided (you): add the four names; the order (Zelin Zhao first, then the order you gave) is Claude's |
 
 ---
 
@@ -1734,3 +1735,13 @@ A-012 went through every place pass 2 uses a number for something uncertain.
 - **New check in the build script:** `parts()` reads Model 1's makers, lead times and transit modes from the saved humanoid run and Model 2's replacements from the paper's own table, and asserts that five makers are kept, four change, and the head camera is 126 days plus 5.5 days by air.
 - **Checked:** every screen in the browser at 1440 × 810 and 1280 × 720 (no screen taller than the window), all buttons clicked, light mode on the part picker and Limitations, phone width for sideways overflow (none). No console errors. Every figure in the script was compared with the page. Not checked on a projector or in Safari.
 - **Cost if wrong:** none for the models; no result changed. The longer-text website is in the repository's history (commit `4ab7bfd`).
+
+## D-072 · Five authors on the project
+**Status:** Decided (you), 2026-12-05; the order of names is Claude's · 2026-12-05
+
+- **Your instruction:** add Hanao Zheng, Hong Hang, Zexi Xie and Chenglin Yang to the project.
+- **Where the names now appear:** the paper's author line and PDF author field (`report/latex/report.tex`, PDF rebuilt: 9 pages, body still fits on 4, no overfull lines); the web page's opening and footer (`report/talk/template.html`, rebuilt and republished); the earlier HTML edition's author line (`report/build_report.py`, `report/report.html`, `report/page/index.html`, a text change only, the edition stays frozen otherwise); an Authors line in `README.md`.
+- **The speaker script** says "we" in place of "I" in its two first-person sentences.
+- **Claude's call:** Zelin Zhao stays first, then the four names in the order you gave. Spellings are as you typed them.
+- **Not changed:** the GitHub repository's collaborators and the commit author. Adding people to the repository is an account setting.
+- **Cost if wrong:** none for the models. A different order or spelling is a one-line change in each file.
