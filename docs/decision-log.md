@@ -2037,3 +2037,21 @@ A-012 went through every place pass 2 uses a number for something uncertain.
 - **Writing check of the two paper changes (same day, not yet pushed):** "Berkeley accounts" becomes "UC Berkeley accounts" on page 1, in Appendix K and in the README, so a reader outside the university knows which accounts are meant. In Appendix K two sentences in a row began "The code is"; the passage now reads "...public in the GitHub repository linked on page 1, and the code is released under the MIT License. The data files are also in the data folder linked there, which only UC Berkeley accounts can open; the repository holds the same data for other readers." Both facts are kept, and a reader who cannot open the folder is told where the data is. The main text still ends on page 4, with 0 overfull lines.
 - **Not changed:** the models, the results and the talk page.
 - **Cost if wrong:** a licence can be changed for future versions; copies already taken under MIT keep it.
+
+## D-089 · A more informative Key results box
+**Date:** 2026-12-06 · **Status:** Decided (you asked; the choice of results is Claude's)
+
+**What you asked:** make the Key results box beside the abstract more informative.
+
+**Why:** the box gave two humanoid figures, the cost of speed, and the 42% best-guess share, which the abstract already states. It said nothing about the other two robots, the tariffs and budget, or the cost of a late day.
+
+**Done:** four results, each from the main text:
+- **13.6%:** more expected cost for Model 1's humanoid plan than Model 2's on 5,000 scenarios (cobot 0.7%, AMR 5.3%). Section 6.3, Table 2.
+- **86%:** of scenarios find Model 1's humanoid plan late, though it meets its deadline on paper. Section 6.3.
+- **4 of 6:** tariff states put Model 1's humanoid plan over its budget; Model 2's fits in all six. Section 6.3, Table H.2.
+- **$730:** per robot-day late: from here on, Model 2's humanoid plan buys no speed and pays the late-cost ceiling. Section 6.4.
+
+Dropped from the box: 36% (the cost of speed; still in Section 6.1 and the conclusion) and 42% (still in the abstract and Section 5). Each item is held to three lines, so the box stays no taller than the abstract and the main text still ends on page 4.
+
+**Not changed:** the abstract's text, the models and the results.
+**Cost if wrong:** layout and emphasis only; the earlier box is in the repository's history.
