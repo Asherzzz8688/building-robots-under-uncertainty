@@ -121,6 +121,9 @@ Research behind these decisions is in [research-log.md](research-log.md). Entrie
 | D-073 | 2026-12-05 | The talk is 7 minutes: the speaker script is rewritten to about 890 spoken words with a running clock per screen; the page is unchanged | Decided (you): about 7 minutes; what was shortened is Claude's |
 | D-074 | 2026-12-05 | The Problem screen separates decisions from inputs: the figure's rows are "Decisions" and "Inputs", and it states that lead times, transit days and duty rates are known values in Model 1 and uncertain in Model 2 | Decided (you): "can change later" was confusing, since change is Model 2's subject; the rewording is Claude's |
 | D-075 | 2026-12-05 | The finding on planning for the average scenario (the value of the stochastic solution: 0.7% to 17.1%) is removed from the paper, the web page and the speaker script; the runs stay in `results/` | Decided (you): "This finding is too confusing. Delete it"; the replacement key result and conclusion card are Claude's |
+| D-076 | 2026-12-05 | The paper's appendix states both models in full (sets, parameters, variables, objective, every constraint), each constraint explained, numbered as in the code (C1–C20, C13′, C16′, C21–C22, S1–S6) | Decided (you): "can I have the full goal to optimize and constraints, and have them explain in the appendix"; layout and wording are Claude's |
+| D-077 | 2026-12-05 | Timing is explained as an assembly tree, not a tour, in the paper's body and appendix; Model 2 presents the model before the real-world uncertainty, in the paper and on the web page | Decided (you): "the construction of a robot is somewhat different to the net traveling problem"; "acknowledge our modeling before our acknowledgement of the real-world situation" |
+| D-078 | 2026-12-05 | Web screens 3 and 4.1 show each model's formula with every part labelled; the ready-day example and the two-stage diagram leave the page to make room | Decided (you): "can we have the model formula, please? With parts labeled"; dropping the two diagrams is Claude's |
 
 ---
 
@@ -1790,3 +1793,35 @@ A-012 went through every place pass 2 uses a number for something uncertain.
 - **Kept:** the runs and their numbers in `results/pass2/` (the comparisons files still hold EV, EEV and VSS), the formulation's §7 definition, and the earlier HTML edition (`report/page/`, frozen since D-066), which still shows the finding.
 - **Checked:** the paper's first and fourth pages by eye; the web page at 1440 × 810 and 1280 × 720 (no screen taller than the window, no sideways overflow), no console errors.
 - **Cost if wrong:** none for the models. The finding is in the repository's history (commit `0fcdab7`) and can be restored.
+
+## D-076 · The appendix states both models in full, every constraint explained
+**Status:** Decided (you), 2026-12-05; layout and wording are Claude's · 2026-12-05
+
+- **Your instruction:** "For the appendix, can I have the full goal to optimize and constraints, and have them explain in the appendix?"
+- **What changed** (`report/latex/report.tex`): Appendix C "Model 1 in outline" became "Model 1: full formulation": a short setting (choices, turnkey and consigned, options), a table of sets, a table of parameters, the decision variables, the objective with each term labelled, the cost per unit shipped (eq. C.2), and every constraint grouped as flow and recipe, linking and logic, timing, budget and import fees, US content, price tiers, each group followed by plain sentences. The tie-break rule and the anatomy figure stay. The old summary table of constraints is replaced by the rows themselves.
+- Appendix D "Model 2 in outline" became "Model 2: full formulation": scenarios and their weights, first- and second-stage variables, the objective, the plan's cost per tariff state, the scenario LP Q_ω with labelled terms, first-stage rows (C13′, C16′, C21, C22), second-stage rows (S1–S6) with the expediting segments explained, and why the structure suits Benders (an LP per scenario, the ceiling switch in the first stage, every scenario feasible). The SAA bounds, the comparison table, the algorithms table and the note on the earlier late cost stay.
+- **Numbering follows the code and the formulation docs** (`docs/pass1-formulation.md`, `docs/pass2-formulation.md`): C11 is not built (raw materials are turnkey choices with a quote, covered by C9), and the appendix says so. The late days are written as one variable ℓ_ω; the code's split into one-day pieces gives the same cost under the linear late cost.
+- **Body:** Sections 3 and 4 point to the appendices.
+- **Checked:** PDF 10 pages, body on 4, 0 overfull lines; appendix pages read by eye.
+- **Cost if wrong:** none for the models; text only.
+
+## D-077 · Timing is an assembly tree, not a tour; Model 2 shows the model before the uncertainty
+**Status:** Decided (you), 2026-12-05 · 2026-12-05
+
+- **Your instructions:** "the construction of a robot is somewhat different to the net traveling problem we had seen in the lecture ... different parts that can travel simultaneously, and then two parts are made up into one. We need to explain the logic ... Both in the report's main content and the appendix"; "we should acknowledge our modeling before our acknowledgement of the real-world situation, such as tariffs and delayed traveling time".
+- **Paper body, Section 3:** the paragraph "Timing as a scheduling constraint" became "Timing: an assembly tree, not a tour". It says no vehicle visits stops; parts are made and shipped in parallel and joined; a maker waits for its slowest input; the robot's ready day is the critical path through the tree. Only the MTZ device is borrowed (a big-M precedence row per lane), and the rows together give t_j ≥ max(t_i + τ_a) + m_j. Table 1's row now reads "MTZ ordering rows: order of stops becomes precedence in time"; the glossary says Model 1 has no tour.
+- **Paper appendix:** the timing rows (C9, C10, C12) are explained the same way, and no subtour can arise because the recipe has no cycles.
+- **Order in Model 2:** in the paper, Section 4 now runs Two stages, A deadline priced, What is uncertain (with the ocean-voyage fact from the former "Why uncertainty matters"), Solution method, How plans are compared. On the web page, 4.1 is now "Model 2: two stages" and 4.2 "Model 2: sources of uncertainty"; the solution-method steps move to 4.2, after the scenarios they sample. The speaker script follows (940 words, 7:00).
+- **Claude's reading:** "modeling before the real-world situation" is taken to mean the Model 2 section and screens; the Introduction and Problem still name the uncertainty first, as the motivation.
+- **Cost if wrong:** text and order only.
+
+## D-078 · Web screens 3 and 4.1 show each model's formula, with every part labelled
+**Status:** Decided (you), 2026-12-05; the layout is Claude's · 2026-12-05
+
+- **Your instruction:** "when we're introducing models 1 and 2, can we have the model formula, please? With parts labeled, what's for what?"
+- **Screen 3 (Model 1):** the objective with each term labelled under a brace (parts by price tier, setups, freight, duty and insurance, customs entries), then seven labelled rows: demand and recipe, lane needs a chosen maker, one supplier per input, price tiers, ready day, deadline and budget, US content; a key to the symbols. The bullet on MTZ now reads "Ready days on an assembly tree".
+- **Screen 4.1 (Model 2):** the objective with braces (plan's cost over six tariff states, over sampled scenarios, expediting, late cost capped), then Stage 1 rows (Model 1's rows without timing; budget in every state) and Stage 2 rows (ready day less days bought back, expedite used lanes only, days late); a key to the symbols.
+- **Removed to keep each screen within one window:** the worked ready-day example (actuators day 84, arms day 124.5) on screen 3 and the two-stage diagram on screen 4.1, with their scripts. Both are in the repository's history.
+- **Checked:** every screen fits at 1440 × 810 and 1280 × 720; no sideways page overflow on a phone (the formulas scroll inside their box); no KaTeX errors. Artifact republished (version 1796527159-a89a).
+- **Cost if wrong:** none for the models; either diagram can be restored on a screen of its own.
+

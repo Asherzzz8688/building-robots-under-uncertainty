@@ -39,28 +39,26 @@ Model 1 takes them as known values. Model 2 treats them as uncertain.
 ## 3 Model 1: deterministic model · 0:35 (clock 1:45)
 
 **Say:**
-Model 1 is a mixed-integer linear program, assembled from models taught in the course: a minimum-cost network flow, binary selection of one maker per part, and big-M constraints for setup charges and price tiers.
-The scheduling constraint adapts the ordering constraints of the travelling salesman problem, so that each part gets a ready day.
-In the example, the actuators are ready on day 84, spend 33.5 days at sea, and the arms are ready on day 124.5.
+Model 1 is a mixed-integer linear program. The formula on the right labels each part.
+It minimizes landed cost: parts at their price tier, setups, freight, duty and insurance, and customs fees.
+Its constraints are course models: a minimum-cost flow with recipes, one maker per input, big-M links and price tiers.
+A robot is not built along a tour: its parts travel in parallel and are then joined. So each part gets a ready day and waits for its slowest input.
 
-## 4.1 Model 2: sources of uncertainty · 0:30 (clock 2:15)
+## 4.1 Model 2: two stages · 0:30 (clock 2:15)
+
+**Say:**
+Model 2 has two stages.
+Stage one, on day 0, fixes the plan with Model 1's rows, and its budget must hold in all six tariff states.
+Stage two runs in each scenario: ready days use that scenario's transit days, less any days bought back by expediting.
+The objective adds the expected cost of expediting and of late days: $2,794 per day for ten humanoids, up to $150,000.
+
+## 4.2 Model 2: sources of uncertainty · 0:30 (clock 2:45)
 
 **Do:** nothing; the animation runs by itself for about eight seconds. Speak over it.
 
 **Say:**
-Model 1 plans on a sea crossing of 33.5 days.
-Here are one hundred crossings drawn from the transit-time distribution.
-Only 21 arrive within 33.5 days, and the median is 37.
-Lead times and tariffs behave the same way: quoted lead times are met in 52% to 100% of cases, and today's duties are the lowest of six tariff states.
-So nominal conditions are the favourable end of what can happen.
-
-## 4.2 Model 2: two stages · 0:30 (clock 2:45)
-
-**Say:**
-Model 2 has two stages.
-On day 0 the plan is fixed, and its budget must hold in all six tariff states.
-Then a scenario unfolds.
-After that there are only two reactions: pay to expedite, or pay $2,794 per late day, up to $150,000.
+The scenarios come from real data. Model 1 plans on a sea crossing of 33.5 days; of one hundred crossings from the distribution, only 21 are that fast.
+Quoted lead times are met in 52% to 100% of cases, and today's duties are the lowest of six tariff states.
 We choose the plan on 100 sampled scenarios by branch-and-Benders-cut, and price it on 5,000 fresh ones.
 
 ## 5 Data · 0:15 (clock 3:00)

@@ -137,7 +137,6 @@ figcaption::before{content:"Figure " counter(fig) ".  ";color:var(--ink);font-we
 .panel svg{display:block;width:100%;height:auto;overflow:visible;max-height:calc(100svh - 14.5rem)}
 .panel.map svg{overflow:hidden;max-height:calc(100svh - 17rem)}
 .row.wide .panel.map svg{max-height:calc(100svh - 19.5rem)}
-#v-ready{max-height:9rem}
 .panel.map .key,.panel.map .tabs{padding:0 clamp(.8rem,1.5vw,1.4rem)}
 .panel.map .tabs{padding-top:clamp(.8rem,1.5vw,1.2rem)}
 .panel.map .key{padding-bottom:clamp(.8rem,1.5vw,1.2rem)}
@@ -178,6 +177,13 @@ table.data th.r,table.data td.r{text-align:right;padding-right:0}
 table.data tr:last-child td{border-bottom:0}
 .eq{font-size:1.12rem;overflow-x:auto;padding:.1rem 0}
 .eq .katex-display{margin:.2em 0;text-align:left}.eq .katex-display>.katex{text-align:left}
+.panel h3{font-size:1rem;margin:0}
+.obj{font-size:1.02rem}
+.form{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.4rem 1.1rem;align-items:baseline;font-size:.98rem;margin:0}
+.form dt{font-family:var(--sans);font-size:.84rem;color:var(--ink2);margin:0}
+.form dd{margin:0;overflow-x:auto}
+.form .st{grid-column:1/-1;font-family:var(--sans);font-size:.84rem;font-weight:600;color:var(--ink);margin-top:.3rem}
+.panel p.sym{font-size:.82rem}
 .panel p{font-family:var(--sans);font-size:.92rem;line-height:1.45;color:var(--ink2)}
 footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(--ink3)}
 
@@ -335,25 +341,64 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
         <li><b>Minimum-cost network flow</b> with recipes: makers, assembly, robot.</li>
         <li><b>Binary selection:</b> one maker per part, the required grade, the US-content rule.</li>
         <li><b>Big-M and fixed charges:</b> setup charges, minimum orders, price tiers.</li>
-        <li><b>Miller–Tucker–Zemlin ordering constraints</b> of the travelling salesman problem, adapted to ready days.</li>
+        <li><b>Ready days on an assembly tree:</b> parts travel in parallel, so a part waits for its slowest input. Precedence rows in the big-M form of Miller–Tucker–Zemlin; no tour.</li>
         <li><b>LP duality:</b> the value of one more robot.</li>
         <li><b>Phase I:</b> why a request is infeasible.</li>
       </ul>
     </div>
     <figure class="rv scroll">
       <div class="panel">
-        <p>From the order of a tour to the day a part is ready</p>
-        <div class="eq"><span class="tex" data-tex="\begin{aligned}\text{tour:}\quad & u_j \ge u_i + 1 - M\,(1-x_{ij})\\[4pt] \text{ready day:}\quad & t_j \ge t_i + \tau_a + m_j - M_a\,(1-y_a)\end{aligned}">tour: u_j ≥ u_i + 1 − M(1 − x_ij); ready day: t_j ≥ t_i + τ_a + m_j − M_a(1 − y_a)</span></div>
-        <p>If lane <i>a</i> carries part <i>i</i> into part <i>j</i>, then <i>j</i> is ready no earlier than <i>i</i>'s ready day, plus the lane's transit days, plus <i>j</i>'s own make time.</p>
-        <svg id="v-ready" role="img" aria-label="Worked example from the humanoid plan: rotary actuators ready on day 84, 33.5 days at sea, 7 days to build the arms, arms ready on day 124.5"></svg>
+        <h3>Minimize the total landed cost</h3>
+        <div class="eq obj"><span class="tex" data-tex="\min Z = \underbrace{\textstyle\sum_{i,t} \kappa_{it}\, q_{it}}_{\text{parts, by price tier}} + \underbrace{\textstyle\sum_i F_i\, z_i}_{\text{setups}} + \underbrace{\textstyle\sum_a \lambda_a\, x_a}_{\text{freight, duty, insurance}} + \underbrace{\textstyle\sum_k F_k\, \delta_k}_{\text{customs entries}}">min Z = parts by price tier + setups + freight, duty and insurance + customs entries</span></div>
+        <dl class="form">
+          <dt class="st">subject to</dt>
+          <dt>Demand and recipe</dt><dd><span class="tex" data-inline data-tex="q_r = N,\qquad \textstyle\sum_{a\,\in\,\mathrm{in}(j,c)} x_a \ \ge\ b_{pc}\, q_j">q_r = N; inputs into j ≥ recipe × q_j</span></dd>
+          <dt>Lane needs a chosen maker</dt><dd><span class="tex" data-inline data-tex="x_a \le \bar U_i\, y_a,\qquad y_a \le z_i">x_a ≤ U y_a; y_a ≤ z_i</span></dd>
+          <dt>One supplier per input</dt><dd><span class="tex" data-inline data-tex="\textstyle\sum_{a\,\in\,\mathrm{in}(j,c)} y_a \le 1">sum of y_a into j for input c ≤ 1</span></dd>
+          <dt>Price tiers</dt><dd><span class="tex" data-inline data-tex="L_{it}\,\sigma_{it} \le q_{it} \le \bar L_{it}\,\sigma_{it},\qquad \textstyle\sum_t \sigma_{it} = z_i">L σ ≤ q_it ≤ L̄ σ; one tier per maker</span></dd>
+          <dt>Ready day</dt><dd><span class="tex" data-inline data-tex="t_j \ge t_i + \tau_a + m_j - M_a\,(1-y_a)\quad \text{for every input lane } a">t_j ≥ t_i + τ_a + m_j − M_a(1 − y_a) for every input lane a</span></dd>
+          <dt>Deadline, budget</dt><dd><span class="tex" data-inline data-tex="t_r \le D,\qquad Z \le B">t_r ≤ D; Z ≤ B</span></dd>
+          <dt>US content</dt><dd><span class="tex" data-inline data-tex="\text{US-made value} \ \ge\ 65\%\ \text{of module value}">US-made value ≥ 65% of module value</span></dd>
+        </dl>
+        <p class="sym"><i>q</i> units bought, <i>x</i> units shipped on lane <i>a</i>; <i>z</i> = 1 if a maker is used, <i>y</i> = 1 if a lane is used; <i>t</i> ready day; <i>r</i> the robot.</p>
       </div>
-      <figcaption>The scheduling constraint, with a worked example from the humanoid plan.</figcaption>
+      <figcaption>Model 1 in full. The ready-day row is written once for every lane into a maker, so a part waits for its slowest input.</figcaption>
     </figure>
   </div>
 </div></section>
 
 <section class="part" id="model-2"><div class="wrap">
-  <header class="sh rv"><span class="no">4.1</span><h2>Model 2: sources of uncertainty</h2></header>
+  <header class="sh rv"><span class="no">4.1</span><h2>Model 2: two stages</h2></header>
+  <div class="row">
+    <div class="say rv">
+      <ul class="pts">
+        <li><b>Day 0:</b> fix the plan. The budget must hold in all six tariff states.</li>
+        <li><b>Then a scenario unfolds:</b> a tariff state, transit days, supplier delays, disruption events.</li>
+        <li><b>Two reactions only:</b> expedite, or pay $2,794 per late day, up to $150,000 (ten humanoids).</li>
+      </ul>
+    </div>
+    <figure class="rv scroll">
+      <div class="panel">
+        <h3>Minimize the expected cost</h3>
+        <div class="eq obj"><span class="tex" data-tex="\min\ \underbrace{\textstyle\sum_{\xi} P_\xi\, Z_\xi}_{\text{plan's cost, over 6 tariff states}} + \underbrace{\textstyle\sum_{\omega} p_\omega}_{\text{over sampled scenarios}} \Bigl( \underbrace{\textstyle\sum_a \chi_{a\omega}\, e_{a\omega}}_{\text{expediting}} + \underbrace{\min(\psi N \ell_\omega,\ C)}_{\text{late cost, capped}} \Bigr)">min expected plan cost over tariff states + average over scenarios of expediting + capped late cost</span></div>
+        <dl class="form">
+          <dt class="st">Stage 1, on day 0: the plan</dt>
+          <dt>Makers, lanes, tiers</dt><dd>Model 1's rows, without the timing</dd>
+          <dt>Budget in every state</dt><dd><span class="tex" data-inline data-tex="Z_\xi \le B \quad \text{for each tariff state } \xi">Z_ξ ≤ B for each tariff state ξ</span></dd>
+          <dt class="st">Stage 2, in each scenario ω: the reaction</dt>
+          <dt>Ready day</dt><dd><span class="tex" data-inline data-tex="t_{j\omega} \ge t_{i\omega} + \tau_{a\omega} - e_{a\omega} + m_j - M_a\,(1-y_a)">t_jω ≥ t_iω + τ_aω − e_aω + m_j − M_a(1 − y_a)</span></dd>
+          <dt>Expedite used lanes only</dt><dd><span class="tex" data-inline data-tex="0 \le e_{a\omega} \le \bar e_{a\omega}\, y_a">0 ≤ e_aω ≤ ē_aω y_a</span></dd>
+          <dt>Days late</dt><dd><span class="tex" data-inline data-tex="\ell_\omega \ge t_{r\omega} - D,\quad \ell_\omega \ge 0">ℓ_ω ≥ t_rω − D</span></dd>
+        </dl>
+        <p class="sym"><i>e</i> days bought back by expediting; <i>ℓ</i> days late; <i>ψ</i> cost per robot-day late ($279), <i>N</i> robots, <i>C</i> the ceiling ($150,000).</p>
+      </div>
+      <figcaption>Model 2 in full. The plan is fixed first; each scenario then sets transit days and delays, and the plan can only expedite or pay for days late.</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section class="part"><div class="wrap">
+  <header class="sh rv"><span class="no">4.2</span><h2>Model 2: sources of uncertainty</h2></header>
   <div class="row">
     <div class="say rv">
       <ul class="pts">
@@ -361,26 +406,6 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
         <li><b>Sea crossing from China:</b> planned at 33.5 days. Only 21 of 100 are that fast; the median is 37 days.</li>
         <li><b>Quoted lead times</b> are met in 52% to 100% of cases.</li>
         <li><b>Six tariff states</b> for the year ahead; today's duties are the lowest.</li>
-      </ul>
-    </div>
-    <figure class="rv scroll">
-      <div class="panel">
-        <svg id="v-race" role="img" aria-label="One hundred sea crossings from China to the US west coast arrive between day 29 and day 60; 21 arrive within the 33.5 days Model 1 plans on"></svg>
-        <div class="key"><button id="replay" type="button">Replay</button><span>One second is about four days at sea.</span></div>
-      </div>
-      <figcaption>One hundred sea crossings from China to the US west coast, spaced evenly through the transit-time distribution that Model 2 samples from.</figcaption>
-    </figure>
-  </div>
-</div></section>
-
-<section class="part"><div class="wrap">
-  <header class="sh rv"><span class="no">4.2</span><h2>Model 2: two stages</h2></header>
-  <div class="row">
-    <div class="say rv">
-      <ul class="pts">
-        <li><b>Day 0:</b> fix the plan. The budget must hold in all six tariff states.</li>
-        <li><b>Then a scenario unfolds:</b> a tariff state, transit days, supplier delays, disruption events.</li>
-        <li><b>Two reactions only:</b> expedite, or pay $2,794 per late day, up to $150,000 (ten humanoids).</li>
       </ul>
       <h3>Solution method</h3>
       <ol class="steps">
@@ -391,9 +416,10 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
     </div>
     <figure class="rv scroll">
       <div class="panel">
-        <svg id="v-stages" role="img" aria-label="Diagram: the plan is fixed on day 0; in each sampled scenario the order is ready before the deadline or after it; a late order is expedited or pays a late cost up to a ceiling"></svg>
+        <svg id="v-race" role="img" aria-label="One hundred sea crossings from China to the US west coast arrive between day 29 and day 60; 21 arrive within the 33.5 days Model 1 plans on"></svg>
+        <div class="key"><button id="replay" type="button">Replay</button><span>One second is about four days at sea.</span></div>
       </div>
-      <figcaption>The plan is fixed first. Each scenario then decides whether the order is on time.</figcaption>
+      <figcaption>One hundred sea crossings from China to the US west coast, spaced evenly through the transit-time distribution that Model 2 samples from.</figcaption>
     </figure>
   </div>
 </div></section>
@@ -783,30 +809,6 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
   T(svg, 363, 266, "Model 2: uncertain", {class: "bd", fill: C.m2});
 })();
 
-// ---------------------------------------------------------------- Model 1: the ready-day constraint, worked
-(() => {
-  const svg = view("v-ready", 760, 150);
-  const xs = [70, 400, 690], y = 62;
-  S("line", {x1: xs[0], x2: xs[2], y1: y, y2: y, stroke: C.rule, "stroke-width": 3}, svg);
-  const done = S("line", {x1: xs[0], x2: xs[0], y1: y, y2: y, stroke: C.m1, "stroke-width": 3}, svg);
-  T(svg, (xs[0] + xs[1]) / 2, y - 14, "sea, 33.5 days", {"text-anchor": "middle", class: "t2"});
-  T(svg, (xs[1] + xs[2]) / 2, y - 14, "build the arms, 7 days", {"text-anchor": "middle", class: "t2"});
-  const names = ["actuators ready", "arrive at the plant", "arms ready"], days = [84, 117.5, 124.5];
-  const labels = xs.map((x, i) => {
-    S("circle", {cx: x, cy: y, r: 7, fill: C.panel, stroke: C.ink, "stroke-width": 2}, svg);
-    T(svg, x, y + 30, names[i], {"text-anchor": "middle", class: "sm t2"});
-    return T(svg, x, y + 56, "day " + (i ? "…" : "84"), {"text-anchor": "middle", class: "bd", style: "font-size:20px"});
-  });
-  const dot = S("circle", {cx: xs[0], cy: y, r: 7, fill: C.m1}, svg);
-  T(svg, 380, 142, "124.5  =  84  +  33.5  +  7", {"text-anchor": "middle", class: "t2 sm"});
-  stage("v-ready", () => tween(3200, k => {
-    const day = 84 + 40.5 * k, x = day <= 117.5 ? xs[0] + (xs[1] - xs[0]) * (day - 84) / 33.5 : xs[1] + (xs[2] - xs[1]) * (day - 117.5) / 7;
-    dot.setAttribute("cx", x); done.setAttribute("x2", x);
-    labels[1].textContent = "day " + (day >= 117.5 ? "117.5" : day.toFixed(0));
-    labels[2].textContent = "day " + (day >= 124.5 ? "124.5" : day < 117.5 ? "…" : day.toFixed(0));
-  }));
-})();
-
 // ---------------------------------------------------------------- the humanoid plans on one Pacific map
 (() => {
   const P = DATA.plans, f = P.frame, svg = view("v-map", f[2], f[3], f[0], f[1]);
@@ -989,36 +991,6 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
   }));
 })();
 
-// ---------------------------------------------------------------- Model 2's two stages
-(() => {
-  const svg = view("v-stages", 760, 350), dl = 590, ends = [545, 572, 648, 556, 700, 578, 618, 672, 538, 728];
-  S("rect", {x: 6, y: 96, width: 266, height: 164, rx: 3, fill: C.raise, stroke: C.m2, "stroke-width": 2.5}, svg);
-  T(svg, 22, 126, "Day 0: commit the plan", {class: "bd", style: "font-size:16px"});
-  ["makers and quantities", "lanes, modes, price tiers", "in budget in every tariff state", "entry promised before a duty rises"]
-    .forEach((s, i) => T(svg, 22, 156 + i * 24, s, {style: "font-size:15px"}));
-  T(svg, 296, 24, "Then one scenario unfolds: a tariff state, transit days,", {class: "t2"});
-  T(svg, 296, 44, "supplier delays, disruption events", {class: "t2"});
-  S("line", {x1: dl, x2: dl, y1: 58, y2: 306, stroke: C.ink, "stroke-width": 1.6, "stroke-dasharray": "5 4"}, svg);
-  T(svg, dl, 324, "deadline", {"text-anchor": "middle", class: "bd sm"});
-  const items = ends.map((ex, i) => {
-    const ey = 72 + i * 25, late = ex > dl;
-    const p = S("path", {d: `M272,178 C410,178 400,${ey} ${Math.min(ex, dl)},${ey}`, fill: "none", stroke: C.m2, "stroke-width": 1.8, opacity: 0.85}, svg);
-    const Lp = p.getTotalLength() + 1; p.setAttribute("stroke-dasharray", Lp); p.setAttribute("stroke-dashoffset", reduce ? 0 : Lp);
-    const tail = late ? S("line", {x1: dl, x2: dl, y1: ey, y2: ey, stroke: C.ink, "stroke-width": 5, "stroke-linecap": "round", opacity: 0.28}, svg) : null;
-    const dot = S("circle", {cx: ex, cy: ey, r: 6.5, fill: late ? C.panel : C.ink, stroke: C.ink, "stroke-width": 2.2, class: "dot" + (reduce ? "" : " off")}, svg);
-    if (late && reduce) tail.setAttribute("x2", ex);
-    return {p, Lp, tail, dot, ex};
-  });
-  S("circle", {cx: 296, cy: 340, r: 6, fill: C.ink}, svg); T(svg, 310, 345, "on time", {class: "sm"});
-  S("circle", {cx: 392, cy: 340, r: 6, fill: C.panel, stroke: C.ink, "stroke-width": 2.2}, svg);
-  T(svg, 406, 345, "late: expedite, or pay per day up to the ceiling", {class: "sm"});
-  stage("v-stages", () => tween(3400, k => items.forEach((it, i) => {
-    const a = clamp((k - i * 0.07) / 0.3);
-    it.p.setAttribute("stroke-dashoffset", it.Lp * (1 - ease(a)));
-    if (a >= 1) { it.dot.classList.remove("off"); if (it.tail) it.tail.setAttribute("x2", it.ex); }
-  })));
-})();
-
 // ---------------------------------------------------------------- where the data come from
 (() => {
   const R = DATA.provenance, rh = 26, svg = view("v-prov", 760, 30 + R.length * rh + 14), x0 = 212, x1 = 668;
@@ -1153,7 +1125,7 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
 
 // ---------------------------------------------------------------- equations
 document.querySelectorAll(".tex").forEach(e => {
-  try { if (window.katex) katex.render(e.dataset.tex, e, {displayMode: true, throwOnError: false}); } catch (_) { /* the plain text stays */ }
+  try { if (window.katex) katex.render(e.dataset.tex, e, {displayMode: !e.hasAttribute("data-inline"), throwOnError: false}); } catch (_) { /* the plain text stays */ }
 });
 
 // ---------------------------------------------------------------- blocks rise, and each figure plays, on entering the window
