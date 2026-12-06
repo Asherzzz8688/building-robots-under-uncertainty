@@ -765,7 +765,7 @@ Four extraction passes turned R-013 to R-018 into linked tables (each pass worke
 **How:**
 - Eight research subagents ran in parallel on one brief (`data/network/staging/research3/BRIEF.md`). Each had about 60 searches and fetches.
 - The shared web-search limit ran out partway, so several tracks filled more gaps with labeled guesses.
-- Pages that blocked automated reads were then read in your Chrome (R-034).
+- Pages that blocked automated reads were then read in your Chrome (R-054).
 - `network/merge_research.py` merged everything; `network/label_data.py` labeled every value; `network/check_prices.py` checked the prices (R-035).
 - Notes are in `research/pass1-data2/`.
 
@@ -860,7 +860,7 @@ Four extraction passes turned R-013 to R-018 into linked tables (each pass worke
   - Under the China proposal, structural parts could reach 97.5% combined duty.
 - **Gaps:** LCL tariffs, air minimums, JP/KR/TW air rates, EU→US schedules.
 
-### R-034 · Chrome pass on blocked pages (notes: research/pass1-data2/chrome-pass.md)
+### R-054 · Chrome pass on blocked pages (notes: research/pass1-data2/chrome-pass.md)
 - **Read** (read only, in your Chrome): 9 pages: Alibaba, Analog Devices, Arrow, LCSC, element14.
 - **Corrected:** the LCSC STM32G474 and GD32F303 snapshots were stale and low; the SICK nanoScan3 tiers are now the real table.
 - **Confirmed:** TQG reducer tiers, Nexperia MOSFET tiers, the Livox Mid-360 price.
@@ -1966,3 +1966,18 @@ Mean days late is averaged over all scenarios, on-time ones included.
 **Confidence:** High for 1, 3 and 5 (read from files, asserted in the build). High for 2 as a description of the sampling rule; the rule itself is a simulated best guess. Item 4 describes simulated data.
 
 **What it means for the project:** nothing changes in the models or the paper. Finding 1 is worth remembering when explaining the humanoid result: the plan has 1.5 days of slack on its head-camera chain and 11 days on its sea leg. Which delays produce the 86% of late scenarios was not broken down; that would need the scenario-by-scenario recompute of Model 1's plan.
+
+## R-054 · 2026-12-05 · Research: how a report is published as a website, and how robotics sites look
+**Question:** the presentation page read like slides (D-069). What do good web-native reports and robotics sites do that the page should borrow?
+
+**Looked at** (read only, in the browser):
+1. **Distill, "Communicating with Interactive Articles"** (distill.pub/2020/communicating-with-interactive-articles). One reading column with plain section names (Introduction, Challenges, Looking Forward), a contents list, numbered figures with captions, figures wider than the text.
+2. **AI 2027** (ai-2027.com). A long report as one page: narrative on the left, a panel on the right that stays in view and changes as the reader scrolls. Plain dated headings.
+3. **Figure** (figure.ai) and **1X** (1x.tech). Robotics makers' sites: neutral greys, one wide sans-serif, large quiet images of the machine, almost no ornament.
+4. **Hello Robo** (hellorobo.co, and its rebrand write-up on Codrops, July 2025). A design studio for robotics and aviation clients: dark surface, thin grid lines, sharp corners, one accent colour; its stated aim was a "more engineered" look.
+5. Two search rounds on web-native research reports and supply-chain visual essays found vendor showcases (Shorthand, Ceros, Maglr) and MIT's Supply Chain Design Lab, but no report on a sourcing model published as a web page.
+
+**Taken from them (D-070):** one continuous page in the paper's order with plain section names and numbered, captioned figures (1); prose that stays in view beside its figure (2); restraint, with the machine itself as the main image (3); a dark surface with thin drawing-sheet marks and a grid (4).
+
+**Confidence:** High that these are fair examples; they are examples chosen by Claude, not a survey.
+

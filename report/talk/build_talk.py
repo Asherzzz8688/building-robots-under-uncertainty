@@ -1,4 +1,4 @@
-"""Build the scrolling presentation: report/talk/index.html from report/talk/template.html.
+"""Build the report's web page: report/talk/index.html from report/talk/template.html.
 
 Run:  python3 report/talk/build_talk.py
 

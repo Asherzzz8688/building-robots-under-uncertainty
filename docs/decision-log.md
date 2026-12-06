@@ -115,6 +115,7 @@ Research behind these decisions is in [research-log.md](research-log.md). Entrie
 | D-067 | 2026-12-05 | A LaTeX edition of the report, typeset by Tectonic as a two-column paper (`report/latex/`): same text, numbers and figures as D-066's PDF, with numbered sections, equations and references; which PDF to keep is yours | Decided (you): try LaTeX, Tectonic via Homebrew; the layout calls are Claude's |
 | D-068 | 2026-12-05 | The LaTeX paper is rewritten as an academic paper for a reader who did not do the work, and becomes the report of record: pass 1 and pass 2 are called Model 1 and Model 2, the data section explains its three labels and states the limitation, the results open with both models' optimal plans and their cost (Table 2) and a route map of the two humanoid plans (Figure 2), and the findings follow as side notes. The HTML edition (D-066) is frozen | Decided (you): the names, the tone, the data and results structure, the route map and its scope; the rest is Claude's |
 | D-069 | 2026-12-05 | For the presentation: a scrolling web page (`report/talk/`, published as a private artifact) in place of slides; the code, data, results and paper in a private GitHub repository; the data tables in one Excel workbook (`data/robot-parts-network-data.xlsx`) | Decided (you): a scrolling page with motion instead of a PowerPoint, the GitHub upload, the data file; the rest is Claude's |
+| D-070 | 2026-12-05 | The presentation page is rebuilt as a website: one continuous page in the paper's order with plain section titles, no full-height slides or dividing lines, a robotics theme (dark, with a light mode), and a line-drawn humanoid as the opening figure | Decided (you): a website and not slides, plain titles, model types as bullets without lecture numbers, a robotic and futuristic yet academic theme; the design is Claude's ("I'll trust your taste") |
 
 ---
 
@@ -1691,3 +1692,24 @@ A-012 went through every place pass 2 uses a number for something uncertain.
   - **Before making it public:** add the Libertinus licence text (OFL.txt) to `report/latex/fonts/` (open since D-067), and note that `docs/course-models.md` summarises the course's lecture notes.
 - **The workbook:** `data/robot-parts-network-data.xlsx`, written by `data/make_workbook.py`: a Contents sheet, then one sheet per table (6 network, 10 Model 1 inputs, 12 Model 2 scenario tables, 5 label and check tables). Every sheet's size and sampled cells were compared with its CSV: no difference. The CSV files stay the tables of record.
 - **Cost if wrong:** none for the models; no result changed. If the repository should be public, that is one setting, after the licence file is added.
+
+## D-070 · The presentation page becomes a website in the paper's order, with a robotics theme
+**Status:** Decided (you), 2026-12-05; the design calls are Claude's, at your word ("I'll trust your taste") · 2026-12-05
+
+- **Your instructions:** "Think of it as a website. People scroll down, and each part comes up. It's not a presentation." "There shouldn't be any lines between each slide." Titles such as "Who makes each part, how many, and how does it travel" should give way to wording that says what the part is about ("the first part can be 'Intro'"). For Model 1, "we don't need to specifically lay out what kind of lecture for each thing we used. We can put things in bullet points on which kind of models we used instead." "I really want to have a robotic theme... a futuristic theme, but while keeping it academic." Look at online references first.
+- **What replaced what** (supersedes the page layout of D-069; the artifact link, the build script and the checked figures are unchanged):
+  - Seventeen full-height steps, their dividing lines, the rail of ticks, the full-screen button and the arrow-key stepping are gone. The page is one continuous article with a top bar of section links, a progress line, and a light or dark switch.
+  - Sections follow the paper: 1 Introduction, 2 Problem, 3 Model 1: deterministic model, 4 Model 2: two-stage stochastic model, 5 Data, 6 Results, 7 Further findings, 8 Limitations, 9 Conclusion. Sub-headings are plain labels ("Sources of uncertainty", "Schedule of Model 1's plan", "Cost of speed"). The sentences that were headings moved into the prose.
+  - Model 1 lists its model types as six bullets with no lecture numbers: minimum-cost network flow with recipes; binary selection and logical constraints; big-M constraints and fixed charges; the Miller–Tucker–Zemlin ordering constraints adapted to ready days; LP duality with the binaries fixed; Phase I for infeasible requests (the paper's Table 1).
+  - Each block rises into place as it enters the window, and each figure plays once. Prose stays in view while its figure scrolls past.
+  - Figures are numbered and captioned, as in a paper (14 figures).
+- **Claude's calls:**
+  - Theme: gunmetal surfaces (`#141a22`), drawing-sheet corner marks on figure panels, a faint grid behind the opening, Saira for headings and chart text, Source Serif 4 for prose. Dark by default because you asked for a futuristic look; a "Light mode" button for bright rooms and projectors.
+  - Opening figure: a line-drawn humanoid, front view, that draws itself and labels the nine purchased parts. It replaces the world map, which moved to the Introduction.
+  - One map for the humanoid plans with three views (Model 1, Model 2, Both) in place of two maps; the four changed makers are an ordinary table under it.
+  - One tariff-state chart with both plans, in place of two.
+  - The sea-crossing figure and the tariff states now sit in Model 2's section as "Sources of uncertainty", since they are the reason for the second model.
+  - Chart colours come from the page's colour variables, so every chart follows the light and dark modes. Dark-mode orange `#e27d3a` and blue `#4b97e6` pass the colour-vision and contrast checks on the panel colour; light mode keeps `#c4581b` and `#1b64be`.
+- **References looked at** (R-054): Distill's interactive articles and the AI 2027 report for the form of a report as a web page; Figure, 1X and Hello Robo for how robotics companies look.
+- **Checked:** every section in the browser at 1440 × 810 in dark mode; the opening, Data, the plan map, the schedule and the tariff chart in light mode; phone width for sideways overflow (none). No console errors. Not checked on a projector or in Safari.
+- **Cost if wrong:** none for the models; no figure on the page changed. The earlier slide-like page is in the repository's history (commit `8ea6c05`).
