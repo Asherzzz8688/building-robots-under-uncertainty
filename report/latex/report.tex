@@ -29,6 +29,9 @@
 \definecolor{ink}{HTML}{16181D}
 \definecolor{muted}{HTML}{5B6470}
 \definecolor{rulegray}{HTML}{C9CED6}
+\definecolor{mone}{HTML}{C4581B}       % Model 1 in the figures; Model 2 is accent
+\newsavebox\abstractbox
+\newlength\abstractht
 
 \linespread{1.0}
 \setlength{\parindent}{1em}
@@ -105,29 +108,40 @@
 \vspace{5pt}
 \noindent{\color{rulegray}\rule{\textwidth}{0.5pt}}\par
 \vspace{5pt}
-\noindent\begin{minipage}[t]{0.605\textwidth}
+% the abstract is measured first, so the key-results box can be made exactly as tall
+\sbox\abstractbox{\begin{minipage}[t]{0.605\textwidth}\vspace{0pt}
 \small\setlength{\parindent}{0pt}
 {\bfseries\addfontfeatures{LetterSpace=6}\textsc{Abstract}}\par\vspace{3pt}
 A robot manufacturer must decide which supplier makes each part of its robot, how many units to buy and how to ship them, while US tariffs change and transit times and supplier lead times vary. We study this decision for three robots with two models. Model~1 is a deterministic mixed-integer linear program (MILP), assembled from models taught in the course, that minimizes landed cost subject to a deadline, a budget and a US-content rule. Model~2 is a two-stage stochastic MILP on the same network that samples tariff changes, transit times and supplier delays, and charges for each day late in place of a hard deadline; it is solved by sample average approximation and Benders decomposition. Priced on the same 5,000 sampled scenarios, Model~1's plans for orders of ten robots cost 0.7--13.6\% more than Model~2's, most where the deterministic plan pays for speed that the scenarios do not deliver. The gap reflects every difference between the two models, not uncertainty alone. As 42\% of the input values are best guesses, the results illustrate the method rather than predict real costs.
 
 \vspace{6pt}
 {\footnotesize\raggedright\textbf{Keywords:} supply-chain network design; mixed-integer linear programming; two-stage stochastic programming; sample average approximation; Benders decomposition; tariffs}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.36\textwidth}
-\vspace{-2pt}%
-\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
-\vspace{4pt}
-{\footnotesize\bfseries\addfontfeatures{LetterSpace=6}\textsc{Key results}}\par\vspace{5pt}
-\kpi{13.6\%}{higher expected cost for Model~1's humanoid plan than Model~2's on 5,000 scenarios (cobot 0.7\%, AMR 5.3\%)}\vspace{5pt}
-\kpi{86\%}{of scenarios find Model~1's humanoid plan late, though it meets its deadline when quoted times hold}\vspace{5pt}
-\kpi{4 of 6}{possible tariff states put Model~1's humanoid plan over its budget; Model~2's fits in all~six}\vspace{5pt}
-\kpi{\$730}{late cost per robot-day, the lowest tested at which Model~2's humanoid plan pays the ceiling, not for speed}
-\vspace{3pt}
+\end{minipage}}%
+\setlength\abstractht{\dimexpr\ht\abstractbox+\dp\abstractbox\relax}%
+\noindent\usebox\abstractbox\hfill
+\begin{minipage}[t]{0.36\textwidth}\vspace{0pt}%
+\setlength{\fboxsep}{5pt}%
+\colorbox{tint}{\begin{minipage}[t][\dimexpr\abstractht-2\fboxsep\relax][t]{\dimexpr\linewidth-2\fboxsep\relax}\vspace{0pt}
+{\footnotesize\bfseries\addfontfeatures{LetterSpace=6}\textsc{Key results}}\par\vspace{4pt}
+{\footnotesize\textbf{Humanoid: four of nine suppliers change}\par}\vspace{2pt}
+{\scriptsize\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.12}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+Part & \textcolor{mone}{\textbf{Model~1}} & \textcolor{accent}{\textbf{Model~2}} \\[1pt]
+Head camera & Vietnam, air & Shenzhen, air \\
+Rotary actuators & Shenzhen, \textbf{sea} & Nanchang, air \\
+Linear actuators & Germany, air & Ningbo, air \\
+Battery & Huizhou, air & Shenzhen, air \\
+\end{tabular*}\par\vspace{2pt}
+\textcolor{muted}{The other five are the same in both. Each new supplier is in China, and Model~2 flies every import. Cobot: 1 of 6 parts changes; AMR: 3 of 8 (Table~\ref{tab:diff3}).}\par}
+\vfill
+\kpi{13.6\%}{higher expected cost for Model~1's humanoid plan than Model~2's on 5,000 scenarios (cobot 0.7\%, AMR 5.3\%)}
+\vfill
+\kpi{4 of 6}{possible tariff states put Model~1's humanoid plan over its budget; Model~2's fits in all~six}
 \end{minipage}}
 \end{minipage}
-\par\vspace{6pt}
+\par\vspace{5pt}
 \noindent{\color{rulegray}\rule{\textwidth}{0.5pt}}\par
-\vspace{6pt}
+\vspace{3pt}
 }]
 \thispagestyle{first}
 

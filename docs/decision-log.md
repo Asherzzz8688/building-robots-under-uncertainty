@@ -2062,3 +2062,16 @@ Dropped from the box: 36% (the cost of speed; still in Section 6.1 and the concl
 
 **Not changed:** the abstract's text, the models and the results.
 **Cost if wrong:** layout and emphasis only; the earlier box is in the repository's history.
+
+## D-090 · Key results lead with the routes; the box aligned with the abstract
+**Date:** 2026-12-06 · **Status:** Decided (you asked; the layout is Claude's)
+
+**What you asked:** the key results should report what the project set out to find, the routes. Keep 13.6% and 4 of 6, drop 86%, and line the box up with the abstract. The box ended above the keywords, leaving a gap.
+
+**Done:**
+- **Routes first:** the box opens with "Humanoid: four of nine suppliers change" and a small table of those four parts: each model's supplier country and mode. Model 1 is in the figures' orange and Model 2 in their blue. The table shows the one sea leg in bold (rotary actuators from Shenzhen). A note below says that the other five suppliers are the same in both, that each new supplier is in China and that Model 2 flies every import. It also gives the cobot (1 of 6 parts changes) and the AMR (3 of 8), pointing to Table H.1.
+- **Kept:** 13.6% (cobot 0.7%, AMR 5.3%) and 4 of 6 tariff states.
+- **Dropped:** 86% (you asked) and $730, which no longer fit once the route table was in. The late-cost result stays in Section 6.4.
+- **Alignment:** the abstract is measured first, and the box is made exactly as tall. Its top meets the abstract's heading and its bottom the keywords' last line; the three results are spaced evenly within it. To keep the main text at four pages, the space around the rule under the block went from 6 pt to 5 and 3 pt.
+- **Not changed:** the abstract's text, the models and the results.
+- **Cost if wrong:** layout and emphasis only; the earlier box is in the repository's history.
