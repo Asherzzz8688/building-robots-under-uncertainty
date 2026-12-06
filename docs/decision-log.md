@@ -118,6 +118,7 @@ Research behind these decisions is in [research-log.md](research-log.md). Entrie
 | D-070 | 2026-12-05 | The presentation page is rebuilt as a website: one continuous page in the paper's order with plain section titles, no full-height slides or dividing lines, a robotics theme (dark, with a light mode), and a line-drawn humanoid as the opening figure | Decided (you): a website and not slides, plain titles, model types as bullets without lecture numbers, a robotic and futuristic yet academic theme; the design is Claude's ("I'll trust your taste") |
 | D-071 | 2026-12-05 | The web page is refitted for presenting: every part fits one computer screen with a balanced figure and a few bullets, figures gain buttons to click through while speaking (plan views, a part picker on the robot drawing, tariff plans, late-cost ranges), and the spoken words move to a speaker script (`report/talk/script.md`) | Decided (you): one screen per part, less text, bullets or visuals or interactions, and a script; the layout and the choice of interactions are Claude's |
 | D-072 | 2026-12-05 | The project has five authors: Zelin Zhao, Hanao Zheng, Hong Hang, Zexi Xie and Chenglin Yang, named on the paper, the web page, the earlier HTML edition and the README | Decided (you): add the four names; the order (Zelin Zhao first, then the order you gave) is Claude's |
+| D-073 | 2026-12-05 | The talk is 7 minutes: the speaker script is rewritten to about 890 spoken words with a running clock per screen; the page is unchanged | Decided (you): about 7 minutes; what was shortened is Claude's |
 
 ---
 
@@ -1745,3 +1746,16 @@ A-012 went through every place pass 2 uses a number for something uncertain.
 - **Claude's call:** Zelin Zhao stays first, then the four names in the order you gave. Spellings are as you typed them.
 - **Not changed:** the GitHub repository's collaborators and the commit author. Adding people to the repository is an account setting.
 - **Cost if wrong:** none for the models. A different order or spelling is a one-line change in each file.
+
+## D-073 · The talk is 7 minutes; the speaker script is rewritten to that length
+**Status:** Decided (you), 2026-12-05; what was shortened is Claude's · 2026-12-05
+
+- **Your instruction:** "The presentation is going to be around 7 minutes long."
+- **What changed** (supersedes the length in D-071, which assumed about 11 minutes): `report/talk/script.md` went from about 1,460 to 892 spoken words, about 6 minutes 20 seconds at 140 words a minute, leaving about 40 seconds to scroll, click and let figures draw. Each screen's heading gives its time and the running clock; the times add up to 7:00.
+- **Claude's calls:**
+  - All 17 screens stay in the talk, so nothing on the page is skipped in silence. Two get one sentence each: 6.3 (schedule: ready on day 142.5, 1.5 days before the deadline) and 7.1 (cost of speed: +21.5% and +36%). Data gets two sentences.
+  - The most time goes to Model 1, the two Model 2 screens, the plan map, the tariff chart and the 5,000-scenario comparison, since these carry the main result.
+  - On 6.2 only one part is clicked (rotary actuators); on 7.3 the three range buttons are kept, one sentence each.
+  - If the speaker runs late: drop the sentences on 6.3 and 7.1 first, then Data.
+- **Not changed:** the page and every figure on it. The 11-minute script is in the repository's history (commit `c617ef4`).
+- **Cost if wrong:** none for the models. A different length is a rewrite of one file.
