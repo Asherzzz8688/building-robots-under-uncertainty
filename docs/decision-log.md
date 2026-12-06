@@ -128,6 +128,7 @@ Research behind these decisions is in [research-log.md](research-log.md). Entrie
 | D-080 | 2026-12-05 | The web page is rebuilt for a listening audience: each screen shows a plain title, one sentence and its figure; all explanation moves to the speaker script; one plain vocabulary throughout; checked by a reader who knows nothing about the project | Decided (you): "please don't be too text-heavy ... Just tell me what to say in the script"; the wording and the reader test are Claude's |
 | D-081 | 2026-12-05 | The web page shows ideas as pictures and blocks instead of words: an assembly tree with a known/uncertain switch, technique and change blocks with pop-ups, switchable spreads, hover sources, per-model scorecard, a blueprint that swaps suppliers, a schedule with a delay slider | Decided (you): "reduce words, but change it to visualizing representations"; the designs, the Gantt over a separate tree for 6.3, and the data draws are Claude's |
 | D-082 | 2026-12-05 | The paper is revised from a reader test (R-055): one name per thing (supplier), every term defined at first use, Table 2 and the map moved to the Results, the main comparison explained in two steps, self-contained limitations, appendix tables introduced; a second reader's findings applied (R-056); body kept at four pages | Decided (you): "apply it and keep style: professional, academic, and reading-friendly"; the wording, the cuts and what moved to the appendix are Claude's |
+| D-083 | 2026-12-06 | The talk page's decision screen shows all three robots' assembly trees, and a new screen 2.1 shows the real-world factors: one part's landed cost (duties, customs fees, shipping) and the 22 factors screened, as blocks with pop-ups | Decided (you): "where are the three types of robot? ... Add them"; "add another section under decision, like 2.1, ... real-world factor acknowledgement"; the designs and the choice of part are Claude's |
 
 ---
 
@@ -1932,3 +1933,20 @@ A-012 went through every place pass 2 uses a number for something uncertain.
   - The design documents and the code keep "maker" as a working word, like the folder names `pass1` and `pass2`.
   - The frozen HTML edition is not rebuilt; its two figure functions now carry the new labels.
 - **Cost if wrong:** wording and layout only; no model, data or result changed. The earlier text is in the repository's history.
+
+## D-083 · All three robots on the decision screen; a real-world factors screen (2.1)
+**Date:** 2026-12-06 · **Status:** Decided (you asked for both; the designs are Claude's) · **Republished:** artifact version 1796581528-0c69
+
+**What you asked:** screen 2 showed only the humanoid ("where are the three types of robot? I think we just left that out"), and the talk had no place that acknowledges the real-world factors, tariffs above all ("add another section under decision, like 2.1").
+
+**Done:**
+- **Screen 2:** a robot switch (Humanoid, Collaborative arm, Mobile robot) above the known/uncertain switch. Each robot's tree is drawn from Model 1's plan for its order of ten: humanoid day 144 and $800,000 (9 purchased parts), cobot day 78 and $250,000 (6), mobile robot day 100 and $250,000 (8). The plant steps, candidate counts, routes and the 10th-90th percentile spreads come from the solver, not from hand-typed values. A part a supplier builds from parts we also buy (the cobot's and AMR's compute, the AMR's circuit boards) reads "built in", and pointing at a row names those inputs and their suppliers. Each robot has its own layout so lines stay apart.
+- **New screen 2.1, Real-world factors:** sentence "Tariffs, customs fees and supplier terms are in every cost."
+  - **One part, landed** (default): the humanoid's 14 rotary actuators from Leadshine, Shenzhen, by sea, per robot. The price is $10,080. Section 301 duties add $2,520 (China, 25%) and $1,260 (forced labor, 12.5%), which is 37.5% of the price. Customs fees add $279 and shipping, insurance and capital in transit $207, for $14,346 landed. Pointing at a bar breaks it down.
+  - **All 22 factors:** five blocks are in both models (tariffs, the US-content rule, import costs, volume discounts, minimum orders), four in Model 2 (transit delays, supplier delays, tariff changes, disruption events). Nine are recorded for later (two named) and four are left out. Each block opens a pop-up. New pop-ups cover today's duties, the US-content rule, import costs, minimum orders and disruption events (47 events, seven shown with window and chance). The others reuse the existing pop-ups for quantity discounts, spreads and tariff outlooks.
+- **Data:** a new script, `report/talk/draw_talk_trees.py`, writes `results/pass2/talk-trees.json`; it takes about 15 seconds. It solves Model 1 for the three orders, draws the 5,000 fresh futures with the saved runs' seed, and asserts each ready day (142.5, 61.5, 93.6). `build_talk.py` asserts that the humanoid's spreads equal those in `talk-draws.json` and that the rotary actuators' numbers match the pass-1 run's `landed_cost.csv`: 140 units, $3,780 of duty and $14,346 landed per robot.
+- **Script:** screen 2 gains the robot clicks, and 2.1 has 25 seconds. To stay at 7:00, sentences were cut from the title, the introduction, Model 2's Benders line, 6.4 and 7.1. The talk now runs to about 1,000 spoken words. The term table adds "landed cost" at 2.1.
+- **Why the rotary actuators:** they are Model 1's largest import by value and its one sea route. They are also the part that changes supplier in Model 2 (6.2), so the same part runs through the talk.
+- **Not changed:** the paper, the models and the results.
+- **Cost if wrong:** presentation only; the earlier page is in the repository's history.
+

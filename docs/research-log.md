@@ -2041,3 +2041,20 @@ Mean days late is averaged over all scenarios, on-time ones included.
 **Confidence:** High on items 2 to 10: each is a fact of the text or the code. One reader; the same model family as the first.
 
 **What it means for the project:** wording and labels only; no model, data or result changed. The fixes are recorded under D-082 ("Second reader"), with what was left as is.
+
+## A-021 · 2026-12-06 · Analysis: the three robots' trees and one part's landed cost for the talk page (D-083)
+**Question:** what does Model 1's plan look like as an assembly tree for the cobot and the mobile robot, and what does one imported part cost once it reaches the plant?
+
+**Method:** `report/talk/draw_talk_trees.py` solves Model 1 for the three orders of ten (the paper's deadlines and budgets) and walks each plan through the 5,000 fresh futures of the saved Model 2 runs (same seed). For each part that arrives at the plant it records the supplier, mode, quoted days and their percentiles. The landed cost combines the pass-1 run's `landed_cost.csv` with the model's duty rates for that route.
+
+**Findings:**
+1. **Humanoid:** identical to A-020: nine parts, every spread matching `talk-draws.json`.
+2. **Cobot (day 78):** six parts at the plant, all by air or truck, and ready on day 61.5. With no rushing, the 10th-90th percentile is day 61.9 to 106.4. Its compute is built by AAEON (Taipei) from NVIDIA modules and PCBCart boards that the plan buys.
+3. **Mobile robot (day 100):** eight parts, ready on day 93.6 (10th-90th percentile 93.9 to 171.6). The drive units and the welded frame (Yijin, Shenzhen) come by sea. The circuit boards are built in Thailand from GigaDevice and NCE Power chips.
+4. **Rotary actuators, humanoid, per robot:** 14 units at $720, $10,080. Section 301 duties add 37.5% ($3,780): 25% on goods from China plus the forced-labor duty of 12.5%. Customs fees add $279: processing $34.92, harbor $12.60, broker $27.50, bond $103.95 and the container to the plant $100. Freight, insurance and capital in transit add $207. Landed at the plant: $14,346.
+5. **Candidate supplier sites per part:** 2 to 12 across the three robots (12 for circuit boards).
+
+**Confidence:** High: read from the same code, data and seeds as the paper's runs, with the ready days and the humanoid's spreads asserted.
+
+**What it means for the project:** nothing changes in the models or the paper; the talk page gains the cobot and AMR trees and screen 2.1.
+

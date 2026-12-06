@@ -250,6 +250,70 @@ def draws():
     return dist, cost, plan, cands
 
 
+ROBOT_NAME = {"HUM": "Humanoid", "COB": "Collaborative arm", "AMR": "Mobile robot"}
+TREE_PART = {"HUM": PART_NAME,
+             "COB": {"ACT-ROT": "Rotary actuators", "HARNESS": "Wiring harness", "STRUCT": "Structure parts",
+                     "FT-SENS": "Force sensor", "PCBA": "Circuit boards", "COMPUTE": "Compute"},
+             "AMR": {"DRIVE-UNIT": "Drive units", "CASTER": "Casters", "HARNESS": "Wiring harness", "FRAME": "Frame",
+                     "SENSOR-HEAD": "Sensor unit", "BATT-PACK": "Battery", "PCBA": "Circuit boards", "COMPUTE": "Compute"}}
+TREE_STEP = {"FRAME": "Frame", "HUM-HEAD": "Head", "HUM-TORSO": "Torso", "HUM-ARM": "Arms", "HUM-LEG": "Legs",
+             "COB-ARM": "Arm", "COB-WRIST": "Wrist", "COB-CTRL": "Control box", "COB-PENDANT": "Pendant",
+             "AMR-BASE": "Base", "AMR-MAST": "Mast", "AMR-POWER": "Power", "AMR-CTRL": "Controls"}
+TREE_SITE = dict(SITE, **{"ACT-ROT.CUBEMARS.NANCHANG": "CubeMars, Nanchang", "FT-SENS.KUNWEI.CHANGZHOU": "Kunwei, Changzhou",
+                          "PCBA.PCBCART.SAMUT-PRAKAN": "PCBCart, Thailand", "COMPUTE.AAEON.TW": "AAEON, Taipei",
+                          "DRIVE-UNIT.ZLTECH.SHENZHEN": "ZLTECH, Shenzhen", "CASTER.CARSUN.DONGGUAN": "Carsun, Dongguan",
+                          "FRAME.YIJIN.SHENZHEN": "Yijin, Shenzhen", "PCBA.PCBWAY.SHENZHEN": "PCBWay, Shenzhen",
+                          "SOC.NVIDIA-ORIN.SANTA-CLARA": "NVIDIA, Santa Clara", "CHIP.GIGADEVICE.BEIJING": "GigaDevice, Beijing",
+                          "POWER-SEMI.NCE-POWER.WUXI": "NCE Power, Wuxi"})
+SUB_NAME = {"SOC": "SoC modules", "PCBA": "circuit boards", "CHIP": "chips", "POWER-SEMI": "power chips"}
+
+
+def trees():
+    """Each robot's assembly tree with Model 1's choices (results/pass2/talk-trees.json, from draw_talk_trees.py, D-083)."""
+    d = json.loads((ROOT / "results/pass2/talk-trees.json").read_text())
+    out = {}
+    for r, v in d.items():
+        names = TREE_PART[r]
+        parts_ = [dict(code=p["code"], name=names[p["code"]], site=TREE_SITE[p["site"]["id"]], mode=p["mode"],
+                       days=p["days"], lead=p["made"], lead_q=p["made_q"], days_q=p["days_q"], into=p["into"],
+                       cands=p["cands"], built=[[SUB_NAME[c], TREE_SITE[s]] for c, s in p.get("from", [])])
+                  for p in v["parts"]]
+        assert {p["code"] for p in parts_} == set(names), r
+        steps = {k: dict(name=TREE_STEP[k], inputs=i) for k, i in v["steps"].items() if k != v["robot_part"]}
+        out[r] = dict(name=ROBOT_NAME[r], deadline=v["deadline"], budget=v["budget"], ready=v["ready"],
+                      ready_q=v["ready_q"], root=v["robot_part"], top=v["steps"][v["robot_part"]], steps=steps, parts=parts_)
+    # the humanoid's tree is the one the rest of the page uses (talk-draws.json): same supplier, same spreads
+    hum = {p["code"]: p for p in out["HUM"]["parts"]}
+    for p in json.loads((ROOT / "results/pass2/talk-draws.json").read_text())["m1"]["bought"].items():
+        assert hum[p[0]]["lead_q"] == p[1]["lead_q"] and hum[p[0]]["days_q"] == p[1]["days_q"], p[0]
+    return out
+
+
+def landed():
+    """The humanoid's rotary actuators (Leadshine, Shenzhen, by sea) in Model 1's plan: landed cost per robot, line by line.
+    Price, fees, freight, insurance and capital from the pass-1 run's landed_cost.csv; duties from the model's rates."""
+    run = "results/pass1/HUM-N10-D144-B800000-20261205-142939"
+    lc = rows(f"{run}/landed_cost.csv")
+    mine = lambda comp, key: sum(float(r["usd"]) for r in lc if r["component"] == comp and key in r["detail"])
+    t = json.loads((ROOT / "results/pass2/talk-trees.json").read_text())["HUM"]["landed"]
+    price = mine("making", "ACT-ROT.LEADSHINE")
+    units = price / t["vhat"]
+    duty = {k: v * price for k, v in t["programs"].items()}
+    fees = dict(processing=mine("mpf", "ACT-ROT.LEADSHINE"), harbor=mine("hmf", "ACT-ROT"),
+                broker=mine("broker", "ACT-ROT.LEADSHINE"), bond=mine("bond", "ACT-ROT.LEADSHINE"),
+                drayage=mine("drayage", "ACT-ROT.LEADSHINE"))
+    move = dict(freight=mine("freight", "ACT-ROT"), insurance=mine("insurance", "ACT-ROT"),
+                capital=mine("carrying", "ACT-ROT"))
+    n = 10
+    out = dict(units=round(units / n, 1), unit_price=t["vhat"], price=price / n, theta=t["theta"],
+               duty={k: round(v / n, 2) for k, v in duty.items()}, fees={k: round(v / n, 2) for k, v in fees.items()},
+               move={k: round(v / n, 2) for k, v in move.items()}, days=t["days"])
+    total = out["price"] + sum(out["duty"].values()) + sum(out["fees"].values()) + sum(out["move"].values())
+    out["total"] = round(total, 2)
+    assert round(units) == 140 and round(sum(out["duty"].values())) == 3780 and round(total) == 14346, (units, total)
+    return out
+
+
 def speed_steps():
     """The humanoid's cheapest plan by deadline (results/pass1/milestone1-cases/cases.json): for each point of the
     cost-of-speed curve, the parts whose supplier differs from the next slower point."""
@@ -332,7 +396,7 @@ def main():
         land=land_path(), sites=sites, plant=list(xy(*br.MAP_PLANT)), world=[0, round((85 - 72) * S, 1),
                                                                              round(360 * KX, 1), round(114 * S, 1)],
         plans=plans(), gantt=gantt(), joins=JOINS, parts=parts(), tariffs=tariffs(), steps=speed_steps(),
-        dist=dist, cost=cost, plan=plan, cands=cands, provnotes=PROV_NOTES, lanes=lanes(),
+        dist=dist, cost=cost, plan=plan, cands=cands, trees=trees(), landed=landed(), provnotes=PROV_NOTES, lanes=lanes(),
         # data/network/provenance.csv, non-blank values (sourced, derived, simulated), as in the paper's Figure E.1
         provenance=[["All 6,023 values", 2434, 1069, 2520], ["Tariff and fee rates", 78, 6, 3],
                     ["Route costs", 52, 238, 31], ["Unit prices", 615, 153, 149], ["Route times", 37, 191, 157],

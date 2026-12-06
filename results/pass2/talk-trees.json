@@ -1,0 +1,791 @@
+{
+ "HUM": {
+  "robot": "HUM",
+  "n": 10,
+  "deadline": 144.0,
+  "budget": 800000.0,
+  "ready": 142.5,
+  "ready_q": [
+   144.6,
+   170.5,
+   224.1
+  ],
+  "steps": {
+   "HUM-HEAD": [
+    "FRAME",
+    "SENSOR-HEAD"
+   ],
+   "ROBOT-HUM": [
+    "HAND",
+    "HUM-ARM",
+    "HUM-HEAD",
+    "HUM-LEG",
+    "HUM-TORSO"
+   ],
+   "FRAME": [
+    "STRUCT"
+   ],
+   "HUM-TORSO": [
+    "ACT-ROT",
+    "BATT-PACK",
+    "COMPUTE",
+    "FRAME",
+    "HARNESS"
+   ],
+   "HUM-ARM": [
+    "ACT-LIN",
+    "ACT-ROT",
+    "FRAME",
+    "FT-SENS"
+   ],
+   "HUM-LEG": [
+    "ACT-LIN",
+    "ACT-ROT",
+    "FRAME",
+    "FT-SENS"
+   ]
+  },
+  "parts": [
+   {
+    "code": "ACT-ROT",
+    "site": {
+     "id": "ACT-ROT.LEADSHINE.SHENZHEN",
+     "company": "Leadshine",
+     "country": "CN"
+    },
+    "path": "T",
+    "mode": "ocean",
+    "days": 33.5,
+    "into": [
+     "HUM-ARM",
+     "HUM-LEG",
+     "HUM-TORSO"
+    ],
+    "made": 84.0,
+    "made_q": [
+     84.0,
+     94.8,
+     117.2
+    ],
+    "days_q": [
+     33.8,
+     41.6,
+     52.7
+    ],
+    "cands": 8
+   },
+   {
+    "code": "FT-SENS",
+    "site": {
+     "id": "FT-SENS.KELI.NINGBO",
+     "company": "Keli Sensing",
+     "country": "CN"
+    },
+    "path": "T",
+    "mode": "air",
+    "days": 5.5,
+    "into": [
+     "HUM-ARM",
+     "HUM-LEG"
+    ],
+    "made": 28.0,
+    "made_q": [
+     28.0,
+     28.0,
+     43.0
+    ],
+    "days_q": [
+     4.7,
+     6.3,
+     8.5
+    ],
+    "cands": 2
+   },
+   {
+    "code": "HARNESS",
+    "site": {
+     "id": "HARNESS.CLOOM.MEDLEY",
+     "company": "Cloom Tech",
+     "country": "US"
+    },
+    "path": "T",
+    "mode": "truck",
+    "days": 5.0,
+    "into": [
+     "HUM-TORSO"
+    ],
+    "made": 31.5,
+    "made_q": [
+     31.5,
+     31.5,
+     46.8
+    ],
+    "days_q": [
+     4.5,
+     5.1,
+     6.4
+    ],
+    "cands": 6
+   },
+   {
+    "code": "BATT-PACK",
+    "site": {
+     "id": "BATT-PACK.EVE.HUIZHOU",
+     "company": "EVE Energy",
+     "country": "CN"
+    },
+    "path": "T",
+    "mode": "air",
+    "days": 5.5,
+    "into": [
+     "HUM-TORSO"
+    ],
+    "made": 42.0,
+    "made_q": [
+     42.0,
+     42.0,
+     57.0
+    ],
+    "days_q": [
+     4.7,
+     6.3,
+     8.5
+    ],
+    "cands": 8
+   },
+   {
+    "code": "ACT-LIN",
+    "site": {
+     "id": "ACT-LIN.SCHAEFFLER.HERZOGENAURACH",
+     "company": "Schaeffler (incl. Ewellix)",
+     "country": "DE"
+    },
+    "path": "T",
+    "mode": "air",
+    "days": 5.0,
+    "into": [
+     "HUM-ARM",
+     "HUM-LEG"
+    ],
+    "made": 112.0,
+    "made_q": [
+     112.0,
+     112.0,
+     182.7
+    ],
+    "days_q": [
+     4.1,
+     5.2,
+     7.3
+    ],
+    "cands": 7
+   },
+   {
+    "code": "STRUCT",
+    "site": {
+     "id": "STRUCT.FICTIV.SAN-FRANCISCO",
+     "company": "Fictiv (MISUMI)",
+     "country": "US"
+    },
+    "path": "T",
+    "mode": "truck",
+    "days": 5.0,
+    "into": [
+     "FRAME"
+    ],
+    "made": 9.8,
+    "made_q": [
+     9.8,
+     9.8,
+     23.0
+    ],
+    "days_q": [
+     4.5,
+     5.1,
+     6.4
+    ],
+    "cands": 9
+   },
+   {
+    "code": "HAND",
+    "site": {
+     "id": "HAND.HITBOT.SHENZHEN",
+     "company": "Hitbot (Huiling Technology)",
+     "country": "CN"
+    },
+    "path": "T",
+    "mode": "air",
+    "days": 5.5,
+    "into": [
+     "ROBOT-HUM"
+    ],
+    "made": 42.0,
+    "made_q": [
+     42.0,
+     42.0,
+     59.5
+    ],
+    "days_q": [
+     4.7,
+     6.3,
+     8.5
+    ],
+    "cands": 5
+   },
+   {
+    "code": "COMPUTE",
+    "site": {
+     "id": "COMPUTE.ADVANTECH.TW",
+     "company": "Advantech",
+     "country": "TW"
+    },
+    "path": "T",
+    "mode": "air",
+    "days": 5.5,
+    "into": [
+     "HUM-TORSO"
+    ],
+    "made": 70.0,
+    "made_q": [
+     70.0,
+     75.8,
+     135.1
+    ],
+    "days_q": [
+     4.6,
+     5.8,
+     8.0
+    ],
+    "cands": 2
+   },
+   {
+    "code": "SENSOR-HEAD",
+    "site": {
+     "id": "SENSOR-HEAD.ORBBEC.BAC-NINH",
+     "company": "Orbbec",
+     "country": "VN"
+    },
+    "path": "T",
+    "mode": "air",
+    "days": 5.5,
+    "into": [
+     "HUM-HEAD"
+    ],
+    "made": 126.0,
+    "made_q": [
+     126.0,
+     126.0,
+     174.1
+    ],
+    "days_q": [
+     4.5,
+     5.7,
+     7.7
+    ],
+    "cands": 6
+   }
+  ],
+  "robot_part": "ROBOT-HUM",
+  "landed": {
+   "option": "ACT-ROT.LEADSHINE.SHENZHEN|T>HUM-TORSO.OWN.BAY-AREA|C:ocean",
+   "units": 20.0,
+   "vhat": 720.0,
+   "theta": 0.375,
+   "programs": {
+    "S301-CN": 0.25,
+    "S301-FL": 0.125
+   },
+   "kg": 1.7,
+   "days": 33.5
+  }
+ },
+ "COB": {
+  "robot": "COB",
+  "n": 10,
+  "deadline": 78.0,
+  "budget": 250000.0,
+  "ready": 61.5,
+  "ready_q": [
+   61.9,
+   80.1,
+   106.4
+  ],
+  "steps": {
+   "COB-CTRL": [
+    "COMPUTE",
+    "PCBA",
+    "STRUCT"
+   ],
+   "COB-ARM": [
+    "ACT-ROT",
+    "FRAME",
+    "HARNESS"
+   ],
+   "COB-WRIST": [
+    "FT-SENS",
+    "PCBA",
+    "STRUCT"
+   ],
+   "ROBOT-COB": [
+    "COB-ARM",
+    "COB-CTRL",
+    "COB-PENDANT",
+    "COB-WRIST"
+   ],
+   "FRAME": [
+    "STRUCT"
+   ],
+   "COB-PENDANT": [
+    "PCBA",
+    "STRUCT"
+   ]
+  },
+  "parts": [
+   {
+    "code": "STRUCT",
+    "site": {
+     "id": "STRUCT.FICTIV.SAN-FRANCISCO",
+     "company": "Fictiv (MISUMI)",
+     "country": "US"
+    },
+    "path": "T",
+    "mode": "truck",
+    "days": 5.0,
+    "into": [
+     "COB-CTRL",
+     "COB-PENDANT",
+     "COB-WRIST",
+     "FRAME"
+    ],
+    "made": 9.8,
+    "made_q": [
+     9.8,
+     9.8,
+     23.8
+    ],
+    "days_q": [
+     4.5,
+     5.1,
+     6.4
+    ],
+    "cands": 9
+   },
+   {
+    "code": "PCBA",
+    "site": {
+     "id": "PCBA.PCBCART.SAMUT-PRAKAN",
+     "company": "PCBCart (Sota Electronics Co., Ltd.)",
+     "country": "TH"
+    },
+    "path": "T",
+    "mode": "air",
+    "days": 5.5,
+    "into": [
+     "COB-CTRL",
+     "COB-PENDANT",
+     "COB-WRIST"
+    ],
+    "made": 21.0,
+    "made_q": [
+     21.0,
+     21.0,
+     66.0
+    ],
+    "days_q": [
+     4.7,
+     6.3,
+     8.6
+    ],
+    "cands": 12
+   },
+   {
+    "code": "HARNESS",
+    "site": {
+     "id": "HARNESS.CLOOM.MEDLEY",
+     "company": "Cloom Tech",
+     "country": "US"
+    },
+    "path": "T",
+    "mode": "truck",
+    "days": 5.0,
+    "into": [
+     "COB-ARM"
+    ],
+    "made": 31.5,
+    "made_q": [
+     31.5,
+     31.5,
+     47.8
+    ],
+    "days_q": [
+     4.5,
+     5.1,
+     6.4
+    ],
+    "cands": 6
+   },
+   {
+    "code": "COMPUTE",
+    "site": {
+     "id": "COMPUTE.AAEON.TW",
+     "company": "AAEON",
+     "country": "TW"
+    },
+    "path": "C",
+    "mode": "air",
+    "days": 5.5,
+    "into": [
+     "COB-CTRL"
+    ],
+    "made": 44.0,
+    "made_q": [
+     43.4,
+     58.4,
+     87.9
+    ],
+    "days_q": [
+     4.8,
+     6.4,
+     8.8
+    ],
+    "from": [
+     [
+      "PCBA",
+      "PCBA.PCBCART.SAMUT-PRAKAN"
+     ],
+     [
+      "SOC",
+      "SOC.NVIDIA-ORIN.SANTA-CLARA"
+     ]
+    ],
+    "cands": 2
+   },
+   {
+    "code": "ACT-ROT",
+    "site": {
+     "id": "ACT-ROT.CUBEMARS.NANCHANG",
+     "company": "CubeMars (Sanrui Intelligent, T-MOTOR group)",
+     "country": "CN"
+    },
+    "path": "T",
+    "mode": "air",
+    "days": 5.5,
+    "into": [
+     "COB-ARM"
+    ],
+    "made": 7.0,
+    "made_q": [
+     7.0,
+     7.0,
+     23.5
+    ],
+    "days_q": [
+     4.7,
+     6.2,
+     8.4
+    ],
+    "cands": 8
+   },
+   {
+    "code": "FT-SENS",
+    "site": {
+     "id": "FT-SENS.KUNWEI.CHANGZHOU",
+     "company": "Kunwei",
+     "country": "CN"
+    },
+    "path": "T",
+    "mode": "air",
+    "days": 5.5,
+    "into": [
+     "COB-WRIST"
+    ],
+    "made": 28.0,
+    "made_q": [
+     28.0,
+     28.0,
+     42.0
+    ],
+    "days_q": [
+     4.7,
+     6.3,
+     8.5
+    ],
+    "cands": 6
+   }
+  ],
+  "robot_part": "ROBOT-COB"
+ },
+ "AMR": {
+  "robot": "AMR",
+  "n": 10,
+  "deadline": 100.0,
+  "budget": 250000.0,
+  "ready": 93.6,
+  "ready_q": [
+   93.9,
+   110.3,
+   171.6
+  ],
+  "steps": {
+   "AMR-BASE": [
+    "CASTER",
+    "DRIVE-UNIT",
+    "FRAME",
+    "HARNESS"
+   ],
+   "ROBOT-AMR": [
+    "AMR-BASE",
+    "AMR-CTRL",
+    "AMR-MAST",
+    "AMR-POWER"
+   ],
+   "AMR-MAST": [
+    "FRAME",
+    "SENSOR-HEAD"
+   ],
+   "AMR-CTRL": [
+    "COMPUTE",
+    "PCBA"
+   ],
+   "AMR-POWER": [
+    "BATT-PACK",
+    "FRAME",
+    "PCBA"
+   ]
+  },
+  "parts": [
+   {
+    "code": "DRIVE-UNIT",
+    "site": {
+     "id": "DRIVE-UNIT.ZLTECH.SHENZHEN",
+     "company": "ZLTECH (Shenzhen Zhongling)",
+     "country": "CN"
+    },
+    "path": "T",
+    "mode": "ocean",
+    "days": 33.5,
+    "into": [
+     "AMR-BASE"
+    ],
+    "made": 22.4,
+    "made_q": [
+     22.4,
+     22.4,
+     40.5
+    ],
+    "days_q": [
+     33.0,
+     40.2,
+     51.2
+    ],
+    "cands": 7
+   },
+   {
+    "code": "PCBA",
+    "site": {
+     "id": "PCBA.PCBCART.SAMUT-PRAKAN",
+     "company": "PCBCart (Sota Electronics Co., Ltd.)",
+     "country": "TH"
+    },
+    "path": "C",
+    "mode": "air",
+    "days": 5.5,
+    "into": [
+     "AMR-CTRL",
+     "AMR-POWER"
+    ],
+    "made": 69.5,
+    "made_q": [
+     69.0,
+     79.6,
+     146.7
+    ],
+    "days_q": [
+     4.5,
+     5.7,
+     7.7
+    ],
+    "from": [
+     [
+      "CHIP",
+      "CHIP.GIGADEVICE.BEIJING"
+     ],
+     [
+      "POWER-SEMI",
+      "POWER-SEMI.NCE-POWER.WUXI"
+     ]
+    ],
+    "cands": 12
+   },
+   {
+    "code": "CASTER",
+    "site": {
+     "id": "CASTER.CARSUN.DONGGUAN",
+     "company": "Dongguan Carsun Caster",
+     "country": "CN"
+    },
+    "path": "T",
+    "mode": "air",
+    "days": 5.5,
+    "into": [
+     "AMR-BASE"
+    ],
+    "made": 30.1,
+    "made_q": [
+     30.1,
+     30.1,
+     47.2
+    ],
+    "days_q": [
+     4.7,
+     6.3,
+     8.5
+    ],
+    "cands": 7
+   },
+   {
+    "code": "COMPUTE",
+    "site": {
+     "id": "COMPUTE.AAEON.TW",
+     "company": "AAEON",
+     "country": "TW"
+    },
+    "path": "C",
+    "mode": "air",
+    "days": 5.5,
+    "into": [
+     "AMR-CTRL"
+    ],
+    "made": 78.1,
+    "made_q": [
+     77.3,
+     90.1,
+     155.3
+    ],
+    "days_q": [
+     4.8,
+     6.4,
+     8.8
+    ],
+    "from": [
+     [
+      "PCBA",
+      "PCBA.PCBWAY.SHENZHEN"
+     ],
+     [
+      "SOC",
+      "SOC.NVIDIA-ORIN.SANTA-CLARA"
+     ]
+    ],
+    "cands": 2
+   },
+   {
+    "code": "FRAME",
+    "site": {
+     "id": "FRAME.YIJIN.SHENZHEN",
+     "company": "Yijin Solution",
+     "country": "CN"
+    },
+    "path": "T",
+    "mode": "ocean",
+    "days": 33.5,
+    "into": [
+     "AMR-BASE",
+     "AMR-MAST",
+     "AMR-POWER"
+    ],
+    "made": 21.0,
+    "made_q": [
+     21.0,
+     21.0,
+     28.5
+    ],
+    "days_q": [
+     33.0,
+     40.2,
+     51.2
+    ],
+    "cands": 3
+   },
+   {
+    "code": "HARNESS",
+    "site": {
+     "id": "HARNESS.CLOOM.MEDLEY",
+     "company": "Cloom Tech",
+     "country": "US"
+    },
+    "path": "T",
+    "mode": "truck",
+    "days": 5.0,
+    "into": [
+     "AMR-BASE"
+    ],
+    "made": 31.5,
+    "made_q": [
+     31.5,
+     31.5,
+     47.3
+    ],
+    "days_q": [
+     4.5,
+     5.1,
+     6.4
+    ],
+    "cands": 6
+   },
+   {
+    "code": "SENSOR-HEAD",
+    "site": {
+     "id": "SENSOR-HEAD.ROBOSENSE.SHENZHEN",
+     "company": "RoboSense (Active Camera AC1 / AC2)",
+     "country": "CN"
+    },
+    "path": "T",
+    "mode": "air",
+    "days": 5.5,
+    "into": [
+     "AMR-MAST"
+    ],
+    "made": 42.0,
+    "made_q": [
+     42.0,
+     42.0,
+     56.8
+    ],
+    "days_q": [
+     4.7,
+     6.3,
+     8.5
+    ],
+    "cands": 6
+   },
+   {
+    "code": "BATT-PACK",
+    "site": {
+     "id": "BATT-PACK.EVE.HUIZHOU",
+     "company": "EVE Energy",
+     "country": "CN"
+    },
+    "path": "T",
+    "mode": "air",
+    "days": 5.5,
+    "into": [
+     "AMR-POWER"
+    ],
+    "made": 42.0,
+    "made_q": [
+     42.0,
+     42.0,
+     57.9
+    ],
+    "days_q": [
+     4.7,
+     6.3,
+     8.5
+    ],
+    "cands": 8
+   }
+  ],
+  "robot_part": "ROBOT-AMR"
+ }
+}
