@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building robots under uncertainty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{
+  /* Layout: one full-height plate per step of the talk. Heading and prose sit in a left column, the moving
+     visual on the right; map plates run full width. A rail of ticks at the right edge marks the place.
+     One light theme by choice: the page is made to be projected. */
+  --paper:#f4f5f7; --card:#ffffff; --ink:#15181d; --ink2:#535b68; --ink3:#8a919c; --rule:#d2d7de; --land:#dfe3e8;
+  --m1:#c4581b; --m1t:#fbece3; --m2:#1b64be; --m2t:#e8f0fb; --both:#6f7782; --dark:#3d4652; --mid:#aab1ba;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{font-size:clamp(15px,0.5vw + 10.5px,22px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure,table{margin:0}
+h1,h2{font-stretch:112%;text-wrap:balance;letter-spacing:-0.012em}
+h1{font-size:clamp(2.5rem,6.2vw,5.6rem);line-height:1;font-weight:720}
+h2{font-size:clamp(1.65rem,2.75vw,2.9rem);line-height:1.1;font-weight:660}
+p{font-size:1.16rem;max-width:34rem}
+.say{display:flex;flex-direction:column;gap:1rem;min-width:0}
+.say h2{margin-bottom:.35rem}
+.quiet{color:var(--ink2);font-size:.98rem}
+b,strong{font-weight:660}
+.m1{color:var(--m1);font-weight:660}.m2{color:var(--m2);font-weight:660}
+.num{font-variant-numeric:tabular-nums}
+
+.scene{min-height:100vh;min-height:100svh;padding:clamp(2rem,6vh,4.5rem) clamp(3rem,5vw,6rem) clamp(2rem,6vh,4.5rem) clamp(1.1rem,5vw,6rem);
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(1.4rem,3.2vw,3.6rem);align-content:center;align-items:center;
+  border-top:1px solid var(--rule)}
+.scene.wide{grid-template-columns:minmax(0,1fr);gap:clamp(1rem,2.5vh,1.8rem)}
+.scene.wide .say{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:.6rem clamp(1.4rem,3.5vw,4rem);align-items:end}
+.scene.wide .say h2{margin:0}
+.scene.wide .say p{max-width:44rem}
+.show{min-width:0;display:flex;flex-direction:column;gap:.8rem}
+.show svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:var(--sans);fill:var(--ink);font-size:16px}
+svg .t2{fill:var(--ink2)}svg .t3{fill:var(--ink3)}svg .bd{font-weight:660}svg .sm{font-size:14px}
+svg .halo{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.plate{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:clamp(.8rem,1.6vw,1.5rem)}
+.map{border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.map svg{overflow:hidden}
+.scene.wide .map svg{max-height:calc(100svh - 15rem)}
+
+.key{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;font-size:.92rem;color:var(--ink2);align-items:center}
+.key span{display:inline-flex;align-items:center;gap:.45rem}
+.key i{flex:none}
+.key i{display:inline-block;width:1.7rem;height:0;border-top:3px solid var(--ink)}
+.key i.sea{border-top-style:dashed}.key i.truck{border-top-style:dotted}
+.key i.box{width:.8rem;height:.8rem;border:0;border-radius:2px;background:var(--ink)}
+.key i.outline{background:transparent;border:2px solid var(--mid)}
+.key i.hatch{background:repeating-linear-gradient(45deg,var(--dark) 0 1.5px,#fff 1.5px 4px);border:1px solid var(--dark)}
+
+/* start */
+#start{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:clamp(1rem,2.6vh,1.8rem);border-top:0;padding-top:clamp(1.6rem,5vh,3.5rem)}
+#start h1{font-size:clamp(2.1rem,4.6vw,4.6rem)}
+#start .map svg{max-height:calc(100svh - 17rem)}
+#start .lede{font-size:clamp(1.15rem,1.75vw,1.7rem);line-height:1.3;max-width:46rem;color:var(--ink2)}
+#start .who{display:flex;flex-wrap:wrap;gap:.2rem 2.2rem;font-size:1.02rem}
+#start .who span:last-child{color:var(--ink2)}
+#start .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 2rem;font-size:.95rem;color:var(--ink2)}
+kbd{font-family:inherit;font-size:.85em;border:1px solid var(--rule);border-bottom-width:2px;border-radius:4px;padding:.05em .4em;background:var(--card);color:var(--ink)}
+
+table.data{border-collapse:collapse;width:100%;font-size:1.02rem;font-variant-numeric:tabular-nums}
+table.data th{font-weight:600;color:var(--ink2);text-align:left;font-size:.9rem;padding:.3rem .8rem .3rem 0;border-bottom:1px solid var(--ink3)}
+table.data td{padding:.42rem .8rem .42rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
+table.data th.r,table.data td.r{text-align:right;padding-right:0}
+table.data tr:last-child td{border-bottom:0}
+
+ol.blocks{list-style:none;padding:0;display:grid;gap:.55rem;max-width:36rem}
+ol.blocks li{display:grid;grid-template-columns:5.6rem 1fr;gap:.9rem;font-size:1.05rem;padding-top:.55rem;border-top:1px solid var(--rule)}
+ol.blocks li span{color:var(--ink2);font-size:.9rem;padding-top:.12rem}
+.eq{font-size:1.18rem;overflow-x:auto;padding:.2rem 0}
+.eq .katex-display{margin:.2em 0;text-align:left}.eq .katex-display>.katex{text-align:left}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;counter-reset:s}
+.steps li{counter-increment:s;font-size:.98rem;border-top:3px solid var(--m2);padding-top:.5rem}
+.steps li::before{content:counter(s);display:block;font-weight:700;font-size:1.3rem;font-stretch:112%;color:var(--m2)}
+.steps b{display:block}
+.three{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,3vw,3rem)}
+.three li{border-top:3px solid var(--ink);padding-top:.8rem;font-size:1.14rem}
+.three li h3{font-size:1.25rem;font-weight:660;font-stretch:108%;margin-bottom:.4rem;line-height:1.2}
+#limits,#summary{grid-template-columns:minmax(0,1fr);gap:clamp(1.4rem,4vh,2.6rem)}
+#summary .links{display:flex;flex-wrap:wrap;gap:.5rem 2.4rem;font-size:1.05rem}
+a{color:var(--m2);text-underline-offset:.18em}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--ink3);border-radius:5px;padding:.3rem .8rem;cursor:pointer;font-size:.92rem}
+button:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--m2);outline-offset:2px}
+
+/* rail */
+.rail{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:0;padding:.4rem 0}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:.6rem;height:1.25rem;padding:0 .7rem 0 1.2rem;font-size:.8rem;color:var(--ink2)}
+.rail button::after{content:"";width:.7rem;height:2px;background:var(--ink3);transition:width .2s,background .2s}
+.rail button span{opacity:0;background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:0 .45rem;line-height:1.5;white-space:nowrap;transition:opacity .15s;pointer-events:none}
+.rail:hover button span,.rail button:focus-visible span{opacity:1}
+.rail button[aria-current="true"]::after{width:1.5rem;background:var(--ink);height:3px}
+.rail button:focus-visible{outline:3px solid var(--m2);outline-offset:-3px}
+#full{position:fixed;right:.7rem;bottom:.7rem;z-index:5;font-size:.8rem;padding:.2rem .6rem}
+
+.dot{transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.3,1.2);transform-box:fill-box;transform-origin:center}
+.dot.off{opacity:0;transform:translateY(-16px)}
+.fade{transition:opacity .6s}.fade.off{opacity:0}
+
+@media (max-width:820px){
+  .scene,.scene.wide .say{grid-template-columns:minmax(0,1fr)}
+  .scene{padding-right:clamp(1.1rem,5vw,6rem)}
+  .rail,#full{display:none}
+  .steps,.three{grid-template-columns:minmax(0,1fr)}
+  .show.scroll{overflow-x:auto}.show.scroll svg{min-width:640px}
+}
+@media (prefers-reduced-motion:reduce){.dot,.fade{transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="rail" aria-label="Sections of the talk"></nav>
+<button id="full" type="button">Full screen</button>
+
+<main>
+
+<section class="scene" id="start" data-name="Start">
+  <h1>Building robots under uncertainty</h1>
+  <p class="lede">Sourcing the parts of three robots with a deterministic and a stochastic optimization model</p>
+  <div class="who"><span>Zelin Zhao</span><span>Optimization course project, 5 December 2026</span></div>
+  <div class="map"><svg id="v-world" role="img" aria-label="World map of the supplier sites that could make the robots' parts, with the plant in the San Francisco Bay Area"></svg></div>
+  <div class="cap">
+    <span>Each dot is a place where a supplier could make a part: 392 offers from 299 companies in 38 countries. The square is the plant.</span>
+    <span>Scroll, or press <kbd>↓</kbd> or <kbd>space</kbd>, to move through the talk.</span>
+  </div>
+</section>
+
+<section class="scene" id="question" data-name="The question">
+  <div class="say">
+    <h2>Who makes each part, how many, and how does it travel?</h2>
+    <p>A robot maker assembles a humanoid, a collaborative arm and a mobile robot in the San Francisco Bay Area. For an order of ten robots, a plan names the maker of every part, the quantity and price tier, and the lane and mode that carry it to the plant.</p>
+    <p>The plan must meet a deadline and a budget. After it is fixed, US tariffs can rise, shipments can run slow and suppliers can deliver late.</p>
+  </div>
+  <div class="show">
+    <div class="plate"><svg id="v-chain" role="img" aria-label="A part travels from its maker along a lane, through US customs, to the plant. The plan fixes the maker, the lane and the mode; lead time, transit days and duty rates can change later."></svg></div>
+    <table class="data">
+      <thead><tr><th>Robot</th><th>Order</th><th>Ready by</th><th class="r">Budget</th></tr></thead>
+      <tbody>
+        <tr><td>Humanoid</td><td>10 robots</td><td>day 144</td><td class="r">$800,000</td></tr>
+        <tr><td>Collaborative arm</td><td>10 robots</td><td>day 78</td><td class="r">$250,000</td></tr>
+        <tr><td>Mobile robot</td><td>10 robots</td><td>day 100</td><td class="r">$250,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="scene" id="model-1" data-name="Model 1">
+  <div class="say">
+    <h2>Model&nbsp;1 finds the cheapest plan for nominal conditions</h2>
+    <p>A mixed-integer linear program assembled from models taught in the course. Nominal conditions are today's tariffs, scheduled transit days and quoted lead times. The deadline is hard, and the budget is checked at today's duties.</p>
+    <ol class="blocks">
+      <li><span>Lectures 19, 3</span><div>Min-cost flow with recipes: parts flow from makers through assembly to the robot.</div></li>
+      <li><span>Lecture 8</span><div>Binary choices: one maker per part, the required grade, the US-content rule.</div></li>
+      <li><span>Lecture 10</span><div>Big-M and fixed charges: setup charges, minimum orders, price tiers.</div></li>
+      <li><span>Lecture 20</span><div>The ordering constraint of the travelling salesman tour, turned into a schedule.</div></li>
+    </ol>
+  </div>
+  <div class="show">
+    <div class="plate">
+      <p class="quiet">From the order of a tour to the day a part is ready</p>
+      <div class="eq"><span class="tex" data-tex="\begin{aligned}\text{tour:}\quad & u_j \ge u_i + 1 - M\,(1-x_{ij})\\[4pt] \text{ready day:}\quad & t_j \ge t_i + \tau_a + m_j - M_a\,(1-y_a)\end{aligned}">tour: u_j ≥ u_i + 1 − M(1 − x_ij); ready day: t_j ≥ t_i + τ_a + m_j − M_a(1 − y_a)</span></div>
+      <p class="quiet">If lane <i>a</i> carries part <i>i</i> into part <i>j</i>, then <i>j</i> is ready no earlier than <i>i</i>'s ready day, plus the lane's transit days, plus <i>j</i>'s own make time.</p>
+    </div>
+    <div class="plate"><svg id="v-ready" role="img" aria-label="Worked example from the humanoid plan: rotary actuators ready on day 84, 33.5 days at sea, 7 days to build the arms, arms ready on day 124.5"></svg></div>
+  </div>
+</section>
+
+<section class="scene wide" id="plan-1" data-name="Model 1's plan">
+  <div class="say">
+    <h2>Model&nbsp;1's plan for ten humanoids costs $778,482</h2>
+    <p>Nine outside makers: four in China, two in the US, one each in Germany, Taiwan and Vietnam. Six ship by air, one by sea and two by truck. The plant builds the frame, arms, legs, torso and head, then assembles the robots.</p>
+  </div>
+  <div class="show">
+    <div class="map"><svg id="v-map1" role="img" aria-label="Map of Model 1's humanoid plan: lanes from Vietnam, Shenzhen and Huizhou, Ningbo, Taipei, Germany and Florida to the plant in the Bay Area"></svg></div>
+    <div class="key">
+      <span><i></i>air, 5 to 5.5 days</span><span><i class="sea"></i>sea, 33.5 days</span><span><i class="truck"></i>truck, 5 days</span>
+      <span>Dots move at each mode's pace: one second is 2.5 days.</span>
+      <span>Structure parts come by truck from San Francisco, too close to draw.</span>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="schedule" data-name="Its schedule">
+  <div class="say">
+    <h2>Under nominal conditions the plan has 1.5 days to spare</h2>
+    <p>Every part is ordered on day 0. The chain that sets the ready day runs through the head camera: 126 days at the maker, 5.5 days by air, four days to build the head, seven days of final assembly.</p>
+    <p>The rotary actuators take 84 days to make and then cross the Pacific by sea, planned at 33.5 days. The arms, legs and torso start the day they arrive.</p>
+    <div class="key">
+      <span><i class="box" style="background:var(--mid)"></i>maker's lead time</span><span><i class="box outline"></i>in transit</span>
+      <span><i class="box" style="background:var(--dark)"></i>work at the plant</span><span><i class="box" style="background:var(--m1)"></i>the chain that sets the ready day</span>
+    </div>
+  </div>
+  <div class="show scroll"><div class="plate"><svg id="v-gantt" role="img" aria-label="Schedule of Model 1's humanoid plan: nine makers' lead times and transit, then the plant's work, ready on day 142.5 against a deadline of day 144"></svg></div></div>
+</section>
+
+<section class="scene" id="nominal" data-name="Nominal conditions">
+  <div class="say">
+    <h2>Nominal conditions sit at the favourable end</h2>
+    <p>Model 1 plans the sea crossing from China at 33.5 days, the carriers' schedule. In the scenario data only 21 of 100 crossings are that fast. The median is 37 days, and one in ten takes 46 days or longer.</p>
+    <p>Quoted lead times are met in 52% to 100% of cases, depending on the region and the part, and today's duties are the lowest of the six tariff states.</p>
+    <p>Priced on 5,000 scenarios, Model 1's humanoid plan is late in 86% of them, by 34 days on average.</p>
+  </div>
+  <div class="show scroll">
+    <div class="plate"><svg id="v-race" role="img" aria-label="One hundred sea crossings from China to the US west coast arrive between day 29 and day 60; 21 arrive within the 33.5 days Model 1 plans on"></svg></div>
+    <div class="key"><button id="replay" type="button">Replay the crossings</button><span>100 crossings spaced evenly through the transit-time distribution that Model 2 samples from.</span></div>
+  </div>
+</section>
+
+<section class="scene" id="tariffs" data-name="Tariffs">
+  <div class="say">
+    <h2>The budget holds only at today's duties</h2>
+    <p>Six tariff states cover the year ahead, from a quiet year (8%) through a base case (46%) to escalation (7%).</p>
+    <p>Model 1's plan costs $778,482 at today's duties and $914,236 under escalation. It is over the $800,000 budget in four of the six states, which together carry 76% of the probability.</p>
+  </div>
+  <div class="show scroll"><div class="plate"><svg id="v-tariff1" role="img" aria-label="Cost of Model 1's humanoid plan in each of six tariff states, from $778,482 to $914,236, against the $800,000 budget"></svg></div></div>
+</section>
+
+<section class="scene" id="model-2" data-name="Model 2">
+  <div class="say">
+    <h2>Model&nbsp;2 commits on day 0, then reacts to each scenario</h2>
+    <p>A two-stage stochastic program on the same network and costs. On day 0 it fixes the plan, and the budget must hold in all six tariff states.</p>
+    <p>Each scenario then draws a tariff state, transit days, supplier delays and disruption events. The plan can react in two ways only: expedite, or pay for each day the order is late.</p>
+    <p>For ten humanoids a late day costs $2,794. The late cost stops at a ceiling of $150,000, 15% of the order's sale value.</p>
+  </div>
+  <div class="show scroll">
+    <div class="plate"><svg id="v-stages" role="img" aria-label="Diagram: the plan is fixed on day 0; in each sampled scenario the order is ready before the deadline or after it; a late order is expedited or pays a late cost up to a ceiling"></svg></div>
+    <ol class="steps">
+      <li><b>Choose</b>the plan on a sample of 100 scenarios, by branch-and-Benders-cut.</li>
+      <li><b>Price</b>it on 5,000 fresh scenarios.</li>
+      <li><b>Bound</b>the gap to the best plan with ten further samples: at most 0.24% for the orders of ten.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="scene" id="data" data-name="Data">
+  <div class="say">
+    <h2>Every input value carries a label</h2>
+    <p>Of 6,023 values, 2,434 are sourced from a cited document, 1,069 are derived from sourced numbers by a stated method, and 2,520 are simulated best guesses with their reasoning written down.</p>
+    <p>Tariff rates and prices are mostly sourced. Capacities, setup charges and most of the scenario data are best guesses. The results therefore compare two models on one data set; they are not forecasts.</p>
+    <div class="key"><span><i class="box" style="background:var(--dark)"></i>sourced</span><span><i class="box" style="background:var(--mid)"></i>derived</span><span><i class="box hatch"></i>simulated best guess</span></div>
+  </div>
+  <div class="show scroll"><div class="plate"><svg id="v-prov" role="img" aria-label="Share of sourced, derived and simulated values for each kind of input; 42% of all values are simulated best guesses"></svg></div></div>
+</section>
+
+<section class="scene wide" id="plan-2" data-name="Model 2's plan">
+  <div class="say">
+    <h2>Model&nbsp;2 keeps five makers and replaces four</h2>
+    <p>Each replacement is a maker in China, and every import now flies: the sea shipment is gone. No humanoid plan can avoid China, because one force-sensor grade is made only there.</p>
+  </div>
+  <div class="show">
+    <div class="map"><svg id="v-map2" role="img" aria-label="Map comparing the two humanoid plans: lanes used by both models, by Model 1 only and by Model 2 only"></svg></div>
+    <div class="key">
+      <span><i style="border-color:var(--m1)"></i>Model 1 only</span><span><i style="border-color:var(--m2)"></i>Model 2 only</span><span><i style="border-color:var(--both)"></i>both models</span>
+      <span><i></i>air</span><span><i class="sea"></i>sea</span><span><i class="truck"></i>truck</span>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="budget" data-name="Its budget">
+  <div class="say">
+    <h2>Model&nbsp;2's plan fits the budget in every tariff state</h2>
+    <p>It costs $697,618 to $783,478 before any delay, against $778,482 to $914,236 for Model 1's plan.</p>
+    <p>That margin has a price. No plan that fits the budget in every state is on time, even under nominal conditions. Model 2 spends less up front and accepts a late cost: its plan is late in every scenario, by 25 days on average.</p>
+    <div class="key"><span><i class="box" style="background:var(--m1);border-radius:50%"></i>Model 1's plan</span><span><i class="box" style="background:var(--m2);border-radius:50%"></i>Model 2's plan</span></div>
+  </div>
+  <div class="show scroll"><div class="plate"><svg id="v-tariff2" role="img" aria-label="Cost of both humanoid plans in each tariff state: Model 2's plan stays under the $800,000 budget in all six"></svg></div></div>
+</section>
+
+<section class="scene" id="costs" data-name="Costs">
+  <div class="say">
+    <h2>On the same 5,000 scenarios, Model&nbsp;1's plans cost 0.7% to 13.6% more</h2>
+    <p>Expected cost includes expediting, late cost and new duties. The gap is widest for the humanoid, where Model 1 pays for makers that are on time only under nominal conditions.</p>
+    <p>It is smallest for the collaborative arm, whose two plans differ by ten circuit boards.</p>
+    <p class="quiet">The scenarios come from Model 2's own generator, so Model 2 is expected to do better. The comparison shows by how much, and for which robot.</p>
+    <div class="key"><span><i class="box" style="background:var(--m1)"></i>Model 1's plan</span><span><i class="box" style="background:var(--m2)"></i>Model 2's plan</span></div>
+  </div>
+  <div class="show scroll"><div class="plate"><svg id="v-costs" role="img" aria-label="Expected cost, share of scenarios late and mean days late for both models' plans, for the humanoid, the collaborative arm and the mobile robot"></svg></div></div>
+</section>
+
+<section class="scene" id="speed" data-name="Finding: speed">
+  <div class="say">
+    <h2>A shorter deadline raises cost in steps</h2>
+    <p>With no deadline pressure, Model 1's cheapest humanoid plan costs $640,732 and is ready on day 200. The 144-day deadline adds 21.5%. The fastest possible plan, ready on day 87.5, adds 36%.</p>
+    <p>For the collaborative arm and the mobile robot the fastest plans add 5% and 15%.</p>
+  </div>
+  <div class="show scroll"><div class="plate"><svg id="v-speed" role="img" aria-label="Extra cost of the cheapest plan that is ready by each day, for the three robots; the humanoid's fastest plan costs 36% more than its cheapest"></svg></div></div>
+</section>
+
+<section class="scene" id="average" data-name="Finding: averages">
+  <div class="say">
+    <h2>Planning for the average scenario can cost more than ignoring uncertainty</h2>
+    <p>For the mobile robot, a plan built for the average scenario costs 17.1% more than Model 2's plan and is late in every scenario, by 57.5 days on average. Model 1's plan costs 5.3% more.</p>
+    <p>With every delay at its mean, a plan with no slack looks on time. A part that waits on several suppliers is ready only when the slowest one arrives, and that is later than the average.</p>
+    <div class="key"><span><i class="box" style="background:var(--m1)"></i>Model 1's plan</span><span><i class="box" style="background:var(--mid)"></i>average-scenario plan</span></div>
+  </div>
+  <div class="show scroll"><div class="plate"><svg id="v-value" role="img" aria-label="Extra expected cost over Model 2's plan, for Model 1's plan and for the average-scenario plan, in four orders"></svg></div></div>
+</section>
+
+<section class="scene" id="late-cost" data-name="Finding: late cost">
+  <div class="say">
+    <h2>The price of a late day decides how much speed to buy</h2>
+    <p>For the humanoid, below about $100 per robot-day the cheapest plan wins and runs 88 days late. Above it, $51,000 more up front cuts lateness to 26 days. From about $730, paying the ceiling is cheaper than speed, and the cheapest plan returns.</p>
+    <p>Some lateness cannot be bought off: however high the late cost, about 14 of 100 mobile-robot scenarios and 35 of 100 collaborative-arm scenarios stay late. Perfect foresight would save only 1.8% to 2.9%.</p>
+  </div>
+  <div class="show scroll"><div class="plate"><svg id="v-sweep" role="img" aria-label="Mean days late of the humanoid plan as the cost of a late day rises from $5 to $2,900 per robot-day: about 88 days, then 26 days, then 99 days"></svg></div></div>
+</section>
+
+<section class="scene" id="limits" data-name="Limitations">
+  <h2>What the results rest on</h2>
+  <ul class="three">
+    <li><h3>Estimated inputs</h3>42% of the input values and most of the scenario data are simulated best guesses. The largest effect, the mobile robot's 17.1%, rests on the plan with the largest best-guess share of cost, 75%. Only the late cost and its ceiling were varied.</li>
+    <li><h3>No backup sourcing</h3>A plan cannot hold a second supplier in reserve, so some scenarios stay late at any price. The premium for buying elsewhere when a delay reaches its cap is not charged; we estimate it at 0.2% to 0.7% of expected cost.</li>
+    <li><h3>Solution accuracy</h3>A humanoid order of 100 has a gap of 1.8%, against a 1% target. Two supplementary collaborative-arm runs reached the time limit, and the humanoid and mobile-robot gaps are comparisons rather than proofs.</li>
+  </ul>
+</section>
+
+<section class="scene" id="summary" data-name="Summary">
+  <h2>In short</h2>
+  <ul class="three">
+    <li><h3>Speed is expensive</h3>Model 1, built from course models, finds the cheapest plan for nominal conditions. Its fastest humanoid plan costs 36% more than its cheapest.</li>
+    <li><h3>Nominal is optimistic</h3>Priced on the same sampled scenarios, Model 1's plans cost 0.7% to 13.6% more than Model 2's, most where they pay for speed that the scenarios do not deliver.</li>
+    <li><h3>Averages hide the risk</h3>Modelling the spread of delays is worth 0.7% where parts arrive turnkey and 17.1% where a part waits on several suppliers.</li>
+  </ul>
+  <p style="max-width:52rem">Many inputs are estimates, so these figures describe the method rather than real costs.</p>
+  <div class="links"><span>Paper, code and data: <a href="https://github.com/Asherzzz8688/building-robots-under-uncertainty">github.com/Asherzzz8688/building-robots-under-uncertainty</a></span></div>
+</section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+/*DATA*/
+(() => {
+"use strict";
+const NS = "http://www.w3.org/2000/svg";
+const C = {ink:"#15181d", ink2:"#535b68", ink3:"#8a919c", rule:"#d2d7de", land:"#dfe3e8", paper:"#f4f5f7",
+           m1:"#c4581b", m1t:"#fbece3", m2:"#1b64be", both:"#6f7782", dark:"#3d4652", mid:"#aab1ba", grid:"#e4e7ec"};
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+function S(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const T = (p, x, y, s, a) => S("text", Object.assign({x, y}, a || {}), p, s);
+const usd = n => "$" + Math.round(n).toLocaleString("en-US");
+const kusd = n => "$" + Math.round(n / 1000) + "k";
+const ease = k => 1 - Math.pow(1 - k, 3);
+const clamp = k => Math.max(0, Math.min(1, k));
+// Run f(k) for k from 0 to 1. A timer finishes the job where frames do not run (a hidden tab).
+function tween(ms, f, done) {
+  if (reduce) { f(1); done && done(); return; }
+  let t0 = null, over = false;
+  const end = () => { if (!over) { over = true; f(1); done && done(); } };
+  const tick = t => { if (over) return; if (t0 === null) t0 = t; const k = (t - t0) / ms; if (k >= 1) end(); else { f(k); requestAnimationFrame(tick); } };
+  requestAnimationFrame(tick);
+  setTimeout(end, ms + 700);
+}
+const plays = new Map();
+const stage = (id, play) => plays.set($(id), play);
+function view(id, w, h, x0 = 0, y0 = 0) { const s = $(id); s.setAttribute("viewBox", `${x0} ${y0} ${w} ${h}`); return s; }
+// Draw a path from its start to its end, whatever its dash pattern, by revealing it through a mask.
+let maskN = 0;
+function reveal(svg, path, frame) {
+  const id = "mk" + (++maskN);
+  const m = S("mask", {id, maskUnits: "userSpaceOnUse", x: frame[0], y: frame[1], width: frame[2], height: frame[3]}, svg);
+  const p = S("path", {d: path.getAttribute("d"), fill: "none", stroke: "#fff", "stroke-width": 9, "stroke-linecap": "round"}, m);
+  const L = p.getTotalLength() + 2;
+  p.setAttribute("stroke-dasharray", L); p.setAttribute("stroke-dashoffset", L);
+  path.setAttribute("mask", `url(#${id})`);
+  return k => p.setAttribute("stroke-dashoffset", L * (1 - k));
+}
+
+// ---------------------------------------------------------------- shared land outline
+const defs = S("svg", {width: 0, height: 0, style: "position:absolute", "aria-hidden": "true"}, document.body);
+S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
+
+// ---------------------------------------------------------------- start: every candidate supplier place
+(() => {
+  const [x0, y0, w, h] = DATA.world, svg = view("v-world", w, h, x0, y0);
+  S("use", {href: "#land", fill: C.land}, svg);
+  const dots = DATA.sites.map(([x, y]) => S("circle", {cx: x, cy: y, r: reduce ? 4.2 : 0, fill: C.dark, "fill-opacity": 0.7}, svg));
+  const [px, py] = DATA.plant;
+  if (!reduce) {
+    const ring = S("circle", {cx: px, cy: py, r: 8, fill: "none", stroke: C.ink, "stroke-width": 1.5}, svg);
+    S("animate", {attributeName: "r", values: "8;34", dur: "2.6s", repeatCount: "indefinite"}, ring);
+    S("animate", {attributeName: "opacity", values: "0.7;0", dur: "2.6s", repeatCount: "indefinite"}, ring);
+  }
+  S("rect", {x: px - 7, y: py - 7, width: 14, height: 14, fill: C.ink, stroke: C.paper, "stroke-width": 2}, svg);
+  T(svg, px + 14, py + 26, "Plant, Bay Area", {class: "bd halo", style: "font-size:17px"});
+  stage("v-world", () => tween(2200, k => dots.forEach((d, i) => {
+    const lag = (DATA.sites[i][0] - x0) / w * 0.72;
+    d.setAttribute("r", (4.2 * ease(clamp((k - lag) / 0.28))).toFixed(2));
+  })));
+})();
+
+// ---------------------------------------------------------------- the question: maker, lane, customs, plant
+(() => {
+  const svg = view("v-chain", 800, 250);
+  const lane = "M250,74 C350,24 440,124 640,74";
+  S("path", {d: lane, fill: "none", stroke: C.ink3, "stroke-width": 2.5}, svg);
+  S("line", {x1: 520, x2: 520, y1: 22, y2: 124, stroke: C.ink, "stroke-width": 1.5, "stroke-dasharray": "5 4"}, svg);
+  T(svg, 520, 15, "US customs", {"text-anchor": "middle", class: "t2 sm"});
+  for (const [x, w, name] of [[130, 120, "Maker"], [640, 140, "Plant"]]) {
+    S("rect", {x, y: 46, width: w, height: 56, rx: 5, fill: "#fff", stroke: C.ink, "stroke-width": 1.5}, svg);
+    T(svg, x + w / 2, 80, name, {"text-anchor": "middle", class: "bd", style: "font-size:17px"});
+  }
+  T(svg, 385, 104, "Lane", {"text-anchor": "middle", class: "bd", style: "font-size:17px"});
+  if (!reduce) for (const begin of ["0s", "-1.8s"]) {
+    const d = S("circle", {r: 6, fill: C.ink}, svg);
+    S("animateMotion", {path: lane, dur: "3.6s", begin, repeatCount: "indefinite"}, d);
+  }
+  S("line", {x1: 0, x2: 800, y1: 146, y2: 146, stroke: C.rule}, svg);
+  const cols = [190, 385, 520, 710];
+  T(svg, 0, 176, "The plan fixes", {class: "bd"});
+  T(svg, 0, 222, "Can change later", {class: "bd"});
+  const fixed = [["the maker, quantity", "and price tier"], ["the lane", "and the mode"], ["", ""], ["the deadline", "and the budget"]];
+  const later = [["lead time"], ["transit days"], ["duty rates"], [""]];
+  cols.forEach((x, i) => {
+    fixed[i].forEach((s, j) => T(svg, x, 170 + j * 18, s, {"text-anchor": "middle"}));
+    later[i].forEach(s => T(svg, x, 222, s, {"text-anchor": "middle", class: "t2", style: "font-style:italic"}));
+  });
+})();
+
+// ---------------------------------------------------------------- Model 1: the ready-day constraint, worked
+(() => {
+  const svg = view("v-ready", 760, 150);
+  const xs = [70, 400, 690], y = 62;
+  S("line", {x1: xs[0], x2: xs[2], y1: y, y2: y, stroke: C.rule, "stroke-width": 3}, svg);
+  const done = S("line", {x1: xs[0], x2: xs[0], y1: y, y2: y, stroke: C.m1, "stroke-width": 3}, svg);
+  T(svg, (xs[0] + xs[1]) / 2, y - 14, "sea, 33.5 days", {"text-anchor": "middle", class: "t2"});
+  T(svg, (xs[1] + xs[2]) / 2, y - 14, "build the arms, 7 days", {"text-anchor": "middle", class: "t2"});
+  const names = ["actuators ready", "arrive at the plant", "arms ready"], days = [84, 117.5, 124.5];
+  const labels = xs.map((x, i) => {
+    S("circle", {cx: x, cy: y, r: 7, fill: "#fff", stroke: C.ink, "stroke-width": 2}, svg);
+    T(svg, x, y + 30, names[i], {"text-anchor": "middle", class: "sm t2"});
+    return T(svg, x, y + 56, "day " + (i ? "…" : "84"), {"text-anchor": "middle", class: "bd", style: "font-size:20px"});
+  });
+  const dot = S("circle", {cx: xs[0], cy: y, r: 7, fill: C.m1}, svg);
+  T(svg, 380, 142, "124.5  =  84  +  33.5  +  7", {"text-anchor": "middle", class: "t2 sm"});
+  stage("v-ready", () => tween(3200, k => {
+    const day = 84 + 40.5 * k, x = day <= 117.5 ? xs[0] + (xs[1] - xs[0]) * (day - 84) / 33.5 : xs[1] + (xs[2] - xs[1]) * (day - 117.5) / 7;
+    dot.setAttribute("cx", x); done.setAttribute("x2", x);
+    labels[1].textContent = "day " + (day >= 117.5 ? "117.5" : day.toFixed(0));
+    labels[2].textContent = "day " + (day >= 124.5 ? "124.5" : day < 117.5 ? "…" : day.toFixed(0));
+  }));
+})();
+
+// ---------------------------------------------------------------- the Pacific route maps
+function routeMap(id, both) {
+  const P = DATA.plans, f = P.frame, svg = view(id, f[2], f[3], f[0], f[1]);
+  S("use", {href: "#land", fill: C.land}, svg);
+  const dash = {air: "", ocean: "7 4", truck: "0.1 4.5"}, wid = {air: 2, ocean: 2.2, truck: 2.6};
+  const g = S("g", {}, svg), dotsG = S("g", {}, svg);
+  const lanes = P.lanes.filter(l => both || l.cat !== "m2").map(l => {
+    const p = S("path", {d: l.d, fill: "none", stroke: l.cat === "m2" ? C.m2 : C.m1, "stroke-width": wid[l.mode], "stroke-linecap": "round"}, g);
+    if (dash[l.mode]) p.setAttribute("stroke-dasharray", dash[l.mode]);
+    p.style.transition = "stroke .9s, opacity .9s";
+    return Object.assign({p, show: reveal(svg, p, f)}, l);
+  });
+  const flow = (l, col) => {
+    if (reduce) return;
+    const d = S("circle", {r: 3.6, fill: col, stroke: C.paper, "stroke-width": 1}, dotsG);
+    S("animateMotion", {path: l.d, dur: (l.days * 0.4).toFixed(1) + "s", repeatCount: "indefinite"}, d);
+  };
+  const labels = {};
+  for (const pl of P.places) {
+    const grp = S("g", {class: "fade"}, svg);
+    S("circle", {cx: pl.x, cy: pl.y, r: 4, fill: C.ink, stroke: C.paper, "stroke-width": 1.5}, grp);
+    T(grp, pl.x + pl.dx * 1.2, pl.y + pl.dy * 1.2, pl.name, {"text-anchor": pl.anchor, class: "bd halo", style: "font-size:10.5px"});
+    labels[pl.name] = grp;
+    if (pl.cats.join() === "m2") grp.classList.add("off");
+  }
+  T(svg, f[0] + f[2] - 8, (85 - 59) * 4.2 + 12, "from Herzogenaurach, Germany", {"text-anchor": "end", class: "bd halo", style: "font-size:10.5px"});
+  const [px, py] = P.plant;
+  S("rect", {x: px - 5, y: py - 5, width: 10, height: 10, fill: C.ink, stroke: C.paper, "stroke-width": 1.5}, svg);
+  T(svg, px - 9, py + 17, "Plant, Bay Area", {"text-anchor": "end", class: "bd halo", style: "font-size:10.5px"});
+  const inM1 = lanes.filter(l => l.cat !== "m2"), onlyM2 = lanes.filter(l => l.cat === "m2");
+  let table = null;
+  if (both) {          // the four parts whose maker changes, set in the open ocean
+    const x = f[0] + 196, y = f[1] + 196, c1 = x + 96, c2 = x + 232, fs = {style: "font-size:9.5px"};
+    table = S("g", {class: "fade" + (reduce ? "" : " off")}, svg);
+    S("rect", {x: x - 8, y: y - 12, width: 346, height: 76, rx: 3, fill: C.paper, "fill-opacity": 0.9}, table);
+    T(table, x, y, "Part", Object.assign({class: "bd t2"}, fs));
+    T(table, c1, y, "Model 1 buys from", Object.assign({class: "bd", fill: C.m1}, fs));
+    T(table, c2, y, "Model 2 buys from", Object.assign({class: "bd", fill: C.m2}, fs));
+    S("line", {x1: x, x2: x + 330, y1: y + 5, y2: y + 5, stroke: C.ink3, "stroke-width": 0.6}, table);
+    P.swaps.forEach((r, i) => {
+      const yy = y + 18 + i * 13;
+      T(table, x, yy, r.part, Object.assign({class: "bd"}, fs)); T(table, c1, yy, r.m1, fs); T(table, c2, yy, r.m2, fs);
+    });
+  }
+  if (!both) {
+    stage(id, () => tween(1800, k => inM1.forEach((l, i) => l.show(ease(clamp(k * 1.5 - i * 0.07)))), () => inM1.forEach(l => flow(l, C.m1))));
+  } else {
+    inM1.forEach(l => l.show(1));
+    stage(id, () => {
+      inM1.forEach(l => { if (l.cat === "both") l.p.style.stroke = C.both; else l.p.style.opacity = 0.5; });
+      setTimeout(() => {
+        labels["Nanchang"].classList.remove("off");
+        tween(1700, k => onlyM2.forEach((l, i) => l.show(ease(clamp(k * 1.4 - i * 0.1)))), () => {
+          table.classList.remove("off");
+          lanes.forEach(l => { if (l.cat !== "m1") for (let i = 0; i < l.n; i++) flow(l, l.cat === "m2" ? C.m2 : C.both); });
+        });
+      }, reduce ? 0 : 900);
+    });
+  }
+}
+routeMap("v-map1", false);
+routeMap("v-map2", true);
+
+// ---------------------------------------------------------------- Model 1's schedule
+(() => {
+  const R = DATA.gantt, rh = 25, top = 36, L = 258, Rt = 752, H = top + R.length * rh + 34;
+  const svg = view("v-gantt", 760, H), X = d => L + d / 150 * (Rt - L);
+  for (let d = 0; d <= 150; d += 30) {
+    S("line", {x1: X(d), x2: X(d), y1: top - 6, y2: H - 28, stroke: C.grid}, svg);
+    T(svg, X(d), H - 10, d ? "" + d : "day 0", {"text-anchor": "middle", class: "t2 sm"});
+  }
+  const clipId = "gclip", clip = S("rect", {x: L, y: 0, width: reduce ? Rt - L : 0, height: H}, S("clipPath", {id: clipId}, svg));
+  const bars = S("g", {"clip-path": `url(#${clipId})`}, svg);
+  const names = {air: "air", ocean: "sea", truck: "truck"};
+  R.forEach((r, i) => {
+    const y = top + i * rh, col = r.critical ? C.m1 : r.own ? C.dark : C.mid;
+    T(svg, L - 10, y + 14, r.name, {"text-anchor": "end", class: r.critical ? "bd" : ""});
+    S("rect", {x: X(r.start), y: y + 1, width: Math.max(X(r.ready) - X(r.start), 2), height: 17, rx: 2, fill: col}, bars);
+    if (r.transit) {
+      S("rect", {x: X(r.ready) + 1, y: y + 2, width: X(r.transit) - L - 2, height: 15, rx: 2, fill: "#fff", stroke: r.critical ? C.m1 : C.mid, "stroke-width": 2}, bars);
+      const inside = r.ready + r.transit > 95, lab = `${names[r.mode]}, ${r.transit} days`;
+      if (inside) T(bars, X(r.ready) - 7, y + 13, lab, {"text-anchor": "end", class: "sm", fill: r.critical ? "#fff" : C.ink});
+      else T(bars, X(r.ready + r.transit) + 6, y + 13, lab, {class: "t2 sm"});
+    }
+  });
+  const yEnd = top + (R.length - 1) * rh;
+  T(bars, X(135.5) - 7, yEnd + 14, "ready on day 142.5", {"text-anchor": "end", class: "bd", fill: C.m1});
+  S("line", {x1: X(144), x2: X(144), y1: top - 8, y2: H - 28, stroke: C.ink, "stroke-width": 1.6, "stroke-dasharray": "5 4"}, svg);
+  T(svg, X(144), top - 14, "deadline, day 144", {"text-anchor": "end", class: "bd sm"});
+  const now = S("line", {x1: L, x2: L, y1: top - 6, y2: H - 28, stroke: C.ink, "stroke-width": 1, opacity: reduce ? 0 : 1}, svg);
+  stage("v-gantt", () => tween(4200, k => {
+    const x = L + (Rt - L) * k;
+    clip.setAttribute("width", x - L); now.setAttribute("x1", x); now.setAttribute("x2", x);
+  }, () => now.setAttribute("opacity", 0)));
+})();
+
+// ---------------------------------------------------------------- 100 sea crossings
+(() => {
+  const D = DATA.crossings, svg = view("v-race", 760, 272), L = 30, Rt = 740, base = 204, d0 = 28, d1 = 61;
+  const X = d => L + (d - d0) / (d1 - d0) * (Rt - L);
+  S("line", {x1: L, x2: Rt, y1: base, y2: base, stroke: C.ink3}, svg);
+  for (let d = 30; d <= 60; d += 5) {
+    S("line", {x1: X(d), x2: X(d), y1: base, y2: base + 6, stroke: C.ink3}, svg);
+    T(svg, X(d), base + 24, "" + d, {"text-anchor": "middle", class: "t2"});
+  }
+  T(svg, Rt, base + 48, "days at sea, China to the US west coast", {"text-anchor": "end", class: "t2 sm"});
+  S("line", {x1: X(33.5), x2: X(33.5), y1: 52, y2: base + 6, stroke: C.m1, "stroke-width": 2.5}, svg);
+  T(svg, X(33.5) - 8, 24, "Model 1 plans on", {class: "bd", fill: C.m1});
+  T(svg, X(33.5) - 8, 43, "33.5 days", {class: "bd", fill: C.m1});
+  const stack = {}, dots = D.map(d => {
+    const b = Math.floor(d * 2) / 2, j = stack[b] = (stack[b] || 0) + 1;
+    return {d, e: S("circle", {cx: X(b + 0.25), cy: base - 7 - (j - 1) * 10.4, r: 4.6, fill: d <= 33.5 ? C.ink : C.ink3, class: "dot"}, svg)};
+  });
+  const ship = S("g", {}, svg);
+  S("line", {x1: 0, x2: 0, y1: 92, y2: base, stroke: C.ink, "stroke-width": 1}, ship);
+  S("path", {d: "M-15,80 L15,80 L10,91 L-10,91 Z M-3,80 L-3,68 L7,80 Z", fill: C.ink}, ship);
+  const count = T(svg, Rt, 24, "", {"text-anchor": "end", class: "bd num", style: "font-size:19px"});
+  const after = S("g", {class: "fade off"}, svg);
+  S("path", {d: `M${X(33.5) + 6},${base - 84} H${X(60)} `, stroke: C.ink2, "stroke-width": 1.2, fill: "none"}, after);
+  T(after, X(47), base - 93, "79 of 100 take longer", {"text-anchor": "middle", class: "bd"});
+  T(after, X(37.25), base - 7 - 5 * 10.4 - 6, "median 37", {"text-anchor": "middle", class: "sm t2"});
+  let run = 0;
+  const frame = day => {
+    let n = 0;
+    for (const o of dots) { const on = o.d <= day; o.e.classList.toggle("off", !on); n += on; }
+    ship.setAttribute("transform", `translate(${X(Math.min(day, d1 - 0.5))},0)`);
+    count.textContent = `day ${Math.floor(day)}: ${n} of 100 arrived`;
+  };
+  const play = () => {
+    const mine = ++run;
+    after.classList.add("off"); ship.setAttribute("opacity", 1);
+    tween(7600, k => { if (mine === run) frame(d0 + (d1 - d0) * k); },
+          () => { if (mine === run) { ship.setAttribute("opacity", 0); after.classList.remove("off"); count.textContent = "21 of 100 arrive within 33.5 days"; } });
+  };
+  frame(reduce ? d1 : d0);
+  stage("v-race", play);
+  $("replay").addEventListener("click", play);
+})();
+
+// ---------------------------------------------------------------- plan cost by tariff state
+function tariffChart(id, both) {
+  const W = DATA.tariffs, svg = view(id, 760, 410), L = 64, Rt = 748, top = 28, base = 318;
+  const Y = v => base - (v - 650000) / 300000 * (base - top), cw = (Rt - L) / W.length;
+  S("rect", {x: L, y: top, width: Rt - L, height: Y(800000) - top, fill: C.m1t, opacity: 0.6}, svg);
+  for (let v = 650000; v <= 950000; v += 50000) {
+    S("line", {x1: L, x2: Rt, y1: Y(v), y2: Y(v), stroke: v === 650000 ? C.ink3 : C.grid}, svg);
+    T(svg, L - 8, Y(v) + 5, kusd(v), {"text-anchor": "end", class: "t2 sm num"});
+  }
+  S("line", {x1: L, x2: Rt, y1: Y(800000), y2: Y(800000), stroke: C.ink, "stroke-width": 1.8}, svg);
+  T(svg, L + 8, Y(800000) - 8, "budget $800,000", {class: "bd sm"});
+  T(svg, L + 8, top + 18, "over budget", {class: "sm", fill: C.m1});
+  const series = [];
+  W.forEach((w, i) => {
+    const cx = L + cw * (i + 0.5);
+    T(svg, cx, base + 26, w.name, {"text-anchor": "middle", class: "bd", style: "font-size:13.5px"});
+    T(svg, cx, base + 44, Math.round(w.p * 100) + "% chance", {"text-anchor": "middle", class: "t2 sm"});
+    S("rect", {x: cx - w.p * 90, y: base + 54, width: w.p * 180, height: 6, rx: 2, fill: C.ink3}, svg);
+    for (const [key, col, dx] of both ? [["m1", C.m1, -17], ["m2", C.m2, 17]] : [["m1", C.m1, 0]]) {
+      const dot = S("circle", {cx: cx + dx, cy: Y(w[key]), r: 7.5, fill: col, stroke: "#fff", "stroke-width": 2}, svg);
+      const lab = T(svg, cx + dx, Y(w[key]) + (w[key] < 800000 ? 27 : -14), kusd(w[key]), {"text-anchor": "middle", class: "bd sm num"});
+      series.push({dot, lab, y: Y(w[key]), i, moves: !both || key === "m2"});
+    }
+  });
+  const moving = series.filter(s => s.moves);
+  const set = k => moving.forEach(s => {
+    const e = ease(clamp(k * 1.6 - s.i * 0.1));
+    s.dot.setAttribute("cy", base + (s.y - base) * e);
+    s.dot.setAttribute("opacity", e > 0 ? 1 : 0); s.lab.setAttribute("opacity", e >= 0.999 ? 1 : 0);
+  });
+  set(reduce ? 1 : 0);
+  stage(id, () => tween(1900, set));
+}
+tariffChart("v-tariff1", false);
+tariffChart("v-tariff2", true);
+
+// ---------------------------------------------------------------- Model 2's two stages
+(() => {
+  const svg = view("v-stages", 760, 350), dl = 590, ends = [545, 572, 648, 556, 700, 578, 618, 672, 538, 728];
+  S("rect", {x: 6, y: 96, width: 266, height: 164, rx: 6, fill: "#fff", stroke: C.m2, "stroke-width": 2.5}, svg);
+  T(svg, 22, 126, "Day 0: commit the plan", {class: "bd", style: "font-size:16px"});
+  ["makers and quantities", "lanes, modes, price tiers", "in budget in every tariff state", "entry promised before a duty rises"]
+    .forEach((s, i) => T(svg, 22, 156 + i * 24, s, {style: "font-size:15px"}));
+  T(svg, 296, 24, "Then one scenario unfolds: a tariff state, transit days,", {class: "t2"});
+  T(svg, 296, 44, "supplier delays, disruption events", {class: "t2"});
+  S("line", {x1: dl, x2: dl, y1: 58, y2: 306, stroke: C.ink, "stroke-width": 1.6, "stroke-dasharray": "5 4"}, svg);
+  T(svg, dl, 324, "deadline", {"text-anchor": "middle", class: "bd sm"});
+  const items = ends.map((ex, i) => {
+    const ey = 72 + i * 25, late = ex > dl;
+    const p = S("path", {d: `M272,178 C410,178 400,${ey} ${Math.min(ex, dl)},${ey}`, fill: "none", stroke: C.m2, "stroke-width": 1.8, opacity: 0.85}, svg);
+    const Lp = p.getTotalLength() + 1; p.setAttribute("stroke-dasharray", Lp); p.setAttribute("stroke-dashoffset", reduce ? 0 : Lp);
+    const tail = late ? S("line", {x1: dl, x2: dl, y1: ey, y2: ey, stroke: C.ink, "stroke-width": 5, "stroke-linecap": "round", opacity: 0.28}, svg) : null;
+    const dot = S("circle", {cx: ex, cy: ey, r: 6.5, fill: late ? "#fff" : C.ink, stroke: C.ink, "stroke-width": 2.2, class: "dot" + (reduce ? "" : " off")}, svg);
+    if (late && reduce) tail.setAttribute("x2", ex);
+    return {p, Lp, tail, dot, ex};
+  });
+  S("circle", {cx: 296, cy: 340, r: 6, fill: C.ink}, svg); T(svg, 310, 345, "on time", {class: "sm"});
+  S("circle", {cx: 392, cy: 340, r: 6, fill: "#fff", stroke: C.ink, "stroke-width": 2.2}, svg);
+  T(svg, 406, 345, "late: expedite, or pay per day up to the ceiling", {class: "sm"});
+  stage("v-stages", () => tween(3400, k => items.forEach((it, i) => {
+    const a = clamp((k - i * 0.07) / 0.3);
+    it.p.setAttribute("stroke-dashoffset", it.Lp * (1 - ease(a)));
+    if (a >= 1) { it.dot.classList.remove("off"); if (it.tail) it.tail.setAttribute("x2", it.ex); }
+  })));
+})();
+
+// ---------------------------------------------------------------- where the data come from
+(() => {
+  const R = DATA.provenance, rh = 26, svg = view("v-prov", 760, 30 + R.length * rh + 14), x0 = 212, x1 = 668;
+  const pat = S("pattern", {id: "hatch", width: 5, height: 5, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)"}, S("defs", {}, svg));
+  S("rect", {width: 5, height: 5, fill: "#fff"}, pat); S("rect", {width: 1.8, height: 5, fill: C.dark}, pat);
+  T(svg, 752, 14, "best guess", {"text-anchor": "end", class: "t2 sm"});
+  const clips = [];
+  let y = 26;
+  R.forEach(([name, s, d, m], i) => {
+    const tot = s + d + m, head = i === 0;
+    T(svg, x0 - 10, y + 13, name, {"text-anchor": "end", class: head ? "bd" : ""});
+    const c = S("rect", {x: x0, y, width: reduce ? x1 - x0 : 0, height: 16}, S("clipPath", {id: "pc" + i}, svg));
+    const g = S("g", {"clip-path": `url(#pc${i})`}, svg);
+    let x = x0;
+    for (const [v, fill] of [[s, C.dark], [d, C.mid], [m, "url(#hatch)"]]) {
+      if (!v) continue;
+      const w = (x1 - x0) * v / tot;
+      const r = S("rect", {x: x + (x > x0 ? 1 : 0), y: y + 0.5, width: Math.max(w - (x > x0 ? 1 : 0), 1), height: 15, fill}, g);
+      if (fill.startsWith("url")) { r.setAttribute("stroke", C.dark); r.setAttribute("stroke-width", 1); }
+      x += w;
+    }
+    const pct = T(svg, 752, y + 13, Math.round(100 * m / tot) + "%", {"text-anchor": "end", class: (head ? "bd " : "") + "num", opacity: reduce ? 1 : 0});
+    clips.push({c, pct});
+    y += rh + (head ? 8 : 0);
+    if (head) S("line", {x1: 0, x2: 760, y1: y - 5, y2: y - 5, stroke: C.rule}, svg);
+  });
+  stage("v-prov", () => tween(2200, k => clips.forEach((o, i) => {
+    const a = ease(clamp((k - i * 0.05) / 0.4));
+    o.c.setAttribute("width", (x1 - x0) * a); if (a >= 0.999) o.pct.setAttribute("opacity", 1);
+  })));
+})();
+
+// ---------------------------------------------------------------- both plans on the same scenarios
+(() => {
+  const R = DATA.results, svg = view("v-costs", 830, 322), gh = 92, top = 50;
+  const cols = [{x: 160, w: 150, t: "Expected cost"}, {x: 500, w: 100, t: "Scenarios late"}, {x: 690, w: 76, t: "Mean days late"}];
+  cols.forEach(c => T(svg, c.x, 18, c.t, {class: "bd"}));
+  T(svg, cols[0].x + 116, 18, "(scaled within each robot)", {class: "t2 sm"});
+  const bars = [];
+  R.forEach((r, g) => {
+    const y0 = top + g * gh;
+    if (g) S("line", {x1: 0, x2: 830, y1: y0 - 14, y2: y0 - 14, stroke: C.rule}, svg);
+    T(svg, 0, y0 + 26, r.robot, {class: "bd", style: "font-size:15px"});
+    [["m1", C.m1, 0], ["m2", C.m2, 1]].forEach(([k, col, j]) => {
+      const y = y0 + 4 + j * 24;
+      const vals = [[r[k] / r.m1, usd(r[k]) + (j ? "" : `   +${r.extra}%`)], [r.late[j] / 100, r.late[j] + "%"], [r.days[j] / 34, r.days[j].toFixed(1)]];
+      vals.forEach(([f, lab], c) => {
+        const w = Math.max(cols[c].w * f, 2);
+        const rect = S("rect", {x: cols[c].x, y, width: reduce ? w : 0, height: 16, rx: 2, fill: col}, svg);
+        const t = T(svg, cols[c].x + w + 7, y + 13, lab, {class: "num" + (c === 0 && !j ? " bd" : ""), opacity: reduce ? 1 : 0, style: "white-space:pre"});
+        bars.push({rect, t, w, g});
+      });
+    });
+  });
+  stage("v-costs", () => tween(1800, k => bars.forEach(b => {
+    const a = ease(clamp((k - b.g * 0.16) / 0.55));
+    b.rect.setAttribute("width", b.w * a); if (a >= 0.999) b.t.setAttribute("opacity", 1);
+  })));
+})();
+
+// ---------------------------------------------------------------- cost of speed (Model 1)
+(() => {
+  const svg = view("v-speed", 760, 390), L = 62, Rt = 744, top = 30, base = 326;
+  const X = d => L + d / 210 * (Rt - L), Y = p => base - p / 40 * (base - top);
+  for (let p = 0; p <= 40; p += 10) {
+    S("line", {x1: L, x2: Rt, y1: Y(p), y2: Y(p), stroke: p ? C.grid : C.ink3}, svg);
+    T(svg, L - 8, Y(p) + 5, "+" + p + "%", {"text-anchor": "end", class: "t2 sm num"});
+  }
+  for (let d = 0; d <= 200; d += 50) T(svg, X(d), base + 22, "" + d, {"text-anchor": "middle", class: "t2 sm"});
+  T(svg, Rt, base + 46, "robots ready by day", {"text-anchor": "end", class: "t2 sm"});
+  T(svg, 0, 14, "extra cost over the cheapest plan", {class: "t2 sm"});
+  const style = {HUM: [C.m1, 3], COB: [C.dark, 2], AMR: [C.ink3, 2]}, lines = [];
+  for (const k of ["AMR", "COB", "HUM"]) {
+    const [cheap, pts] = DATA.speed[k], q = pts.map(([d, c]) => [d, 100 * (c / cheap - 1)]);
+    let d = `M${X(q[0][0])},${Y(q[0][1])}`;
+    for (let i = 1; i < q.length; i++) d += ` H${X(q[i][0])} V${Y(q[i][1])}`;
+    d += ` H${X(210)}`;
+    const p = S("path", {d, fill: "none", stroke: style[k][0], "stroke-width": style[k][1], "stroke-linejoin": "round"}, svg);
+    const Lp = p.getTotalLength() + 1; p.setAttribute("stroke-dasharray", Lp); p.setAttribute("stroke-dashoffset", reduce ? 0 : Lp);
+    S("circle", {cx: X(q[0][0]), cy: Y(q[0][1]), r: 4.5, fill: style[k][0]}, svg);
+    lines.push({p, Lp});
+  }
+  T(svg, X(87.5) + 10, Y(35.83) - 10, "Humanoid: fastest plan +36%", {class: "bd", fill: C.m1});
+  T(svg, X(57.5) - 10, Y(14.66) + 5, "Mobile robot +15%", {"text-anchor": "end", class: "bd sm t2"});
+  T(svg, X(52.5) - 10, Y(5.22) + 5, "Collaborative arm +5%", {"text-anchor": "end", class: "bd sm"});
+  S("circle", {cx: X(142.5), cy: Y(21.5), r: 5, fill: "#fff", stroke: C.m1, "stroke-width": 2.5}, svg);
+  T(svg, X(142.5) + 10, Y(21.5) - 9, "144-day deadline +21.5%", {class: "sm bd", fill: C.m1});
+  stage("v-speed", () => tween(2600, k => lines.forEach((l, i) => l.p.setAttribute("stroke-dashoffset", l.Lp * (1 - ease(clamp(k * 1.3 - i * 0.12)))))));
+})();
+
+// ---------------------------------------------------------------- Model 1's plan against the average-scenario plan
+(() => {
+  const R = DATA.value, svg = view("v-value", 760, 20 + R.length * 62), x0 = 196, x1 = 690, vmax = 18, bars = [];
+  S("line", {x1: x0, x2: x0, y1: 6, y2: 8 + R.length * 62, stroke: C.ink3}, svg);
+  R.forEach(([name, m1, ev], i) => {
+    const y = 14 + i * 62;
+    T(svg, 0, y + 27, name, {class: "bd"});
+    [[m1, C.m1], [ev, C.mid]].forEach(([v, col], j) => {
+      const w = Math.max((x1 - x0) * v / vmax, 2), yy = y + 3 + j * 22;
+      const rect = S("rect", {x: x0, y: yy, width: reduce ? w : 0, height: 17, rx: 2, fill: col}, svg);
+      const t = T(svg, x0 + w + 7, yy + 13.5, "+" + v.toFixed(1) + "%", {class: "num" + (j ? " t2" : " bd"), opacity: reduce ? 1 : 0});
+      bars.push({rect, t, w, i});
+    });
+  });
+  stage("v-value", () => tween(1800, k => bars.forEach(b => {
+    const a = ease(clamp((k - b.i * 0.12) / 0.55));
+    b.rect.setAttribute("width", b.w * a); if (a >= 0.999) b.t.setAttribute("opacity", 1);
+  })));
+})();
+
+// ---------------------------------------------------------------- the humanoid as the late cost rises
+(() => {
+  const P = DATA.sweep, svg = view("v-sweep", 760, 400), L = 58, Rt = 744, top = 84, base = 336;
+  const lo = Math.log10(4), hi = Math.log10(3500);
+  const X = v => L + (Math.log10(v) - lo) / (hi - lo) * (Rt - L), Y = d => base - d / 100 * (base - top);
+  const s1 = Math.sqrt(75 * 100), s2 = Math.sqrt(279.45 * 730.32);
+  S("rect", {x: X(s1), y: 6, width: X(s2) - X(s1), height: base - 6, fill: "#eceff3"}, svg);
+  for (let d = 0; d <= 100; d += 25) {
+    S("line", {x1: L, x2: Rt, y1: Y(d), y2: Y(d), stroke: d ? C.grid : C.ink3}, svg);
+    T(svg, L - 8, Y(d) + 5, "" + d, {"text-anchor": "end", class: "t2 sm num"});
+  }
+  T(svg, 0, top - 14, "mean days late", {class: "t2 sm"});
+  for (const [v, s] of [[10, "$10"], [30, "$30"], [100, "$100"], [300, "$300"], [1000, "$1,000"], [3000, "$3,000"]])
+    T(svg, X(v), base + 22, s, {"text-anchor": "middle", class: "t2 sm"});
+  T(svg, Rt, base + 46, "cost of a late day per robot (log scale)", {"text-anchor": "end", class: "t2 sm"});
+  for (const [cx, a, b] of [[(L + X(s1)) / 2, "Cheapest plan", "88 days late"], [(X(s1) + X(s2)) / 2, "Buys speed", "+$51,000, 26 days late"],
+                            [(X(s2) + Rt) / 2, "Pays the ceiling", "cheapest plan returns"]]) {
+    T(svg, cx, 28, a, {"text-anchor": "middle", class: "bd"});
+    T(svg, cx, 47, b, {"text-anchor": "middle", class: "t2 sm"});
+  }
+  const groups = [P.filter(p => p[0] < s1), P.filter(p => p[0] > s1 && p[0] < s2), P.filter(p => p[0] > s2)];
+  for (const g of groups) S("path", {d: g.map(([v, y], i) => (i ? "L" : "M") + X(v) + "," + Y(y)).join(""), fill: "none", stroke: C.ink3, "stroke-width": 1.5}, svg);
+  const dots = P.map(([v, y]) => {
+    const baseCase = Math.abs(v - 279.45) < 1;
+    return S("circle", {cx: X(v), cy: Y(y), r: baseCase ? 8 : 5, fill: baseCase ? C.m2 : C.ink2, stroke: "#fff", "stroke-width": baseCase ? 2.5 : 1.5,
+                        class: "dot" + (reduce ? "" : " off")}, svg);
+  });
+  T(svg, X(279.45), Y(25.89) + 26, "base case, $279", {"text-anchor": "middle", class: "bd sm", fill: C.m2});
+  stage("v-sweep", () => tween(2400, k => dots.forEach((d, i) => { if (k >= i / dots.length * 0.9) d.classList.remove("off"); })));
+})();
+
+// ---------------------------------------------------------------- equations
+document.querySelectorAll(".tex").forEach(e => {
+  try { if (window.katex) katex.render(e.dataset.tex, e, {displayMode: true, throwOnError: false}); } catch (_) { /* the plain text stays */ }
+});
+
+// ---------------------------------------------------------------- play each visual when it comes into view
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const p = plays.get(e.target); plays.delete(e.target); io.unobserve(e.target); if (p) p();
+  }), {threshold: 0.25});
+  plays.forEach((_, el) => io.observe(el));
+} else plays.forEach(p => p());
+
+// ---------------------------------------------------------------- rail, keys, full screen
+const scenes = [...document.querySelectorAll("section[data-name]")], rail = document.querySelector(".rail");
+let current = 0, ticks = [];
+const go = i => { i = Math.max(0, Math.min(scenes.length - 1, i)); mark(i); scenes[i].scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"}); };
+ticks = scenes.map((s, i) => {
+  const b = document.createElement("button"), sp = document.createElement("span");
+  b.type = "button"; b.setAttribute("aria-label", s.dataset.name); sp.textContent = s.dataset.name; b.appendChild(sp);
+  b.addEventListener("click", () => go(i)); rail.appendChild(b); return b;
+});
+const mark = i => { current = i; ticks.forEach((t, j) => t.setAttribute("aria-current", j === i ? "true" : "false")); };
+mark(0);
+if ("IntersectionObserver" in window) {
+  const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(scenes.indexOf(e.target)); }), {rootMargin: "-48% 0px -48% 0px"});
+  scenes.forEach(s => so.observe(s));
+}
+addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const onControl = /^(BUTTON|A|INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName);
+  if (["ArrowDown", "ArrowRight", "PageDown"].includes(e.key) || (e.key === " " && !e.shiftKey && !onControl)) { e.preventDefault(); go(current + 1); }
+  else if (["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key) || (e.key === " " && e.shiftKey && !onControl)) { e.preventDefault(); go(current - 1); }
+});
+$("full").addEventListener("click", () => {
+  const d = document;
+  try { (d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen()).catch(() => {}); } catch (_) { /* not allowed here */ }
+});
+})();
+</script>
+</body>
+</html>

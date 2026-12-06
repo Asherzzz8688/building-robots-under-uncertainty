@@ -114,6 +114,7 @@ Research behind these decisions is in [research-log.md](research-log.md). Entrie
 | D-066 | 2026-12-05 | The project report is a typeset PDF built by `report/build_report.py`: 4 pages of body, an appendix, seven figures drawn for their one idea, and every limit stated; the Claude Doc draft is kept as a draft | Decided (you): the typeset format; the layout calls are Claude's |
 | D-067 | 2026-12-05 | A LaTeX edition of the report, typeset by Tectonic as a two-column paper (`report/latex/`): same text, numbers and figures as D-066's PDF, with numbered sections, equations and references; which PDF to keep is yours | Decided (you): try LaTeX, Tectonic via Homebrew; the layout calls are Claude's |
 | D-068 | 2026-12-05 | The LaTeX paper is rewritten as an academic paper for a reader who did not do the work, and becomes the report of record: pass 1 and pass 2 are called Model 1 and Model 2, the data section explains its three labels and states the limitation, the results open with both models' optimal plans and their cost (Table 2) and a route map of the two humanoid plans (Figure 2), and the findings follow as side notes. The HTML edition (D-066) is frozen | Decided (you): the names, the tone, the data and results structure, the route map and its scope; the rest is Claude's |
+| D-069 | 2026-12-05 | For the presentation: a scrolling web page (`report/talk/`, published as a private artifact) in place of slides; the code, data, results and paper in a private GitHub repository; the data tables in one Excel workbook (`data/robot-parts-network-data.xlsx`) | Decided (you): a scrolling page with motion instead of a PowerPoint, the GitHub upload, the data file; the rest is Claude's |
 
 ---
 
@@ -1666,3 +1667,27 @@ A-012 went through every place pass 2 uses a number for something uncertain.
   - Not fixed, and worth knowing: references [1], [2] and [3] are trade press and a third-party summary of the FCC notice, not primary sources; the 1,038 data sources are in the project's data files, not in the reference list.
 - **Still open, as in D-067:** the reference titles were written from the links and not re-read on each page; the Libertinus licence file is still to be added before open-sourcing.
 - **Cost if wrong:** none for the models; no result changed. The paper and the frozen HTML edition now differ in wording, which is intended.
+
+## D-069 · The presentation is a scrolling web page; the code goes to GitHub; the data go into one workbook
+**Status:** Decided (you), 2026-12-05; the calls marked Claude's are mine · 2026-12-05
+
+- **Your instructions:** "I'm about to do a presentation on this poster, and instead of doing a PowerPoint, I want a website, an artifact. While I scroll down, it's sort of like a presentation but has more things moving and better visuals." "Upload and put every coding we had into a GitHub repository, and then also give me the data file in Excel or CSV."
+- **The presentation** (`report/talk/`):
+  - `build_talk.py` reads the run files and data tables, checks the figures the page quotes against them, and writes them into `template.html` to give `index.html`, one self-contained page. Published as a private artifact: https://claude.ai/artifact/LccK7VytLJDjJodmiesgk6.
+  - Claude's calls:
+    - A page of its own and not the slide-deck type, because you asked for scrolling and motion.
+    - Seventeen full-height steps, moved through by scrolling, the arrow keys or space, with a rail of section ticks and a full-screen button.
+    - The order of the talk: the question, Model 1, its humanoid plan and schedule, why nominal conditions are optimistic (sea crossings, tariff states), Model 2, the data labels, Model 2's plan, cost on the same scenarios, three findings, limitations, summary. The plans and their cost still come before the findings (D-068).
+    - One light theme, made to be projected. Model 1 is orange and Model 2 blue, as in the paper. Simulated best guesses are hatched in the data chart, so blue stays Model 2's.
+    - "Collaborative arm" and "mobile robot" are written out; the paper's "cobot" and "AMR" are not used on the page.
+  - Motion carries information: the map's dots travel at each mode's pace (one second is 2.5 days), the schedule fills day by day, the 100 sea crossings arrive on their own days.
+  - Shown on the page and not in the paper (A-019): Model 1's schedule part by part, the 100 crossings, the 76% of probability in the four over-budget tariff states, the 52% to 100% range of quotes met on time, and the network's counts (392 offers, 299 companies, 38 countries).
+  - Checked in the browser at 1440 × 810, every step, and at phone width for sideways overflow. Not checked on a projector or in Safari.
+- **The repository:** https://github.com/Asherzzz8688/building-robots-under-uncertainty, private (Claude's call: you did not say public or private; private can be opened later, public cannot be taken back).
+  - Holds the code, data, saved results, docs and logs, the paper and the presentation. Left out by `.gitignore`: `.venv`, caches, `.superpowers`, `.claude`, LaTeX build files.
+  - New files: `README.md` (what the project is, where things are, how to run it), `requirements.txt`.
+  - The absolute path of this computer's project folder was replaced by a neutral one in two plan files and one research-log line. No secret or licence file was found.
+  - Commits carry your GitHub name and GitHub's no-reply address, not your email.
+  - **Before making it public:** add the Libertinus licence text (OFL.txt) to `report/latex/fonts/` (open since D-067), and note that `docs/course-models.md` summarises the course's lecture notes.
+- **The workbook:** `data/robot-parts-network-data.xlsx`, written by `data/make_workbook.py`: a Contents sheet, then one sheet per table (6 network, 10 Model 1 inputs, 12 Model 2 scenario tables, 5 label and check tables). Every sheet's size and sampled cells were compared with its CSV: no difference. The CSV files stay the tables of record.
+- **Cost if wrong:** none for the models; no result changed. If the repository should be public, that is one setting, after the licence file is added.

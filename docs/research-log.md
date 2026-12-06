@@ -1949,3 +1949,20 @@ Mean days late is averaged over all scenarios, on-time ones included.
 **Confidence:** High. The plans are read from the run files by script, and the map's key is checked against the runs by an assertion in `fig_map`.
 
 **What it means for the project:** the report's results now open with a table of both models' plans and their cost (Table 2) and a route map of the two humanoid plans (Figure 2). The earlier findings follow as side notes (D-068).
+
+## A-019 · 2026-12-05 · Analysis: figures read from the run files for the presentation
+
+**Question:** the presentation (D-069) shows a few things the paper does not. Are they what the run files and data say?
+
+**Done:** `report/talk/build_talk.py` reads each from its file and stops if a figure quoted on the page does not match.
+
+**Findings:**
+1. **Model 1's humanoid schedule** (`results/pass1/HUM-N10-D144-B800000-20261205-142939/timeline.csv`, `shipments.csv`). The chain that sets the ready day runs through the head camera: 126 days at the maker, 5.5 days by air, 4 days to build the head, 7 days of final assembly, ready on day 142.5. The rotary actuators are ready on day 84 and arrive by sea on day 117.5; the arms, legs and torso start that day and are ready by day 124.5, 11 days before final assembly starts on day 135.5. So under nominal conditions the sea leg is not on the critical chain: it could run 11 days over its plan before it moved the ready day. The page therefore uses the sea crossing to show that nominal conditions are optimistic, and does not say that the sea leg causes the plan's lateness.
+2. **100 sea crossings.** Model 2's own rule for China to US ocean days (D-055: shifted lognormal through P10 32, P50 37, P90 46, P99 56.5) evaluated at 100 evenly spaced probabilities: 21 are within Model 1's 33.5 days and 10 take 46 days or longer, from 29.4 to 59.8 days. This agrees with the table's `days_typ_pct` of 21.3.
+3. **Tariff states.** Model 1's humanoid plan is over the \$800,000 budget in W2, W3, W4 and W5, whose probabilities sum to 0.46 + 0.15 + 0.08 + 0.07 = 0.76. Its cost by state is \$778,482, \$793,587, \$805,677, \$843,837, \$837,916, \$914,236; Model 2's is \$697,618, \$697,618, \$705,927, \$733,624, \$728,084, \$783,478 (`comparisons.json`, `plan.json` of run `HUM-N10-D144-B800000-psi279.45-20261205-025529`).
+4. **Quotes met on time.** `inputs/worlds/quote_delay.csv`: `p_on_time` runs from 0.52 to 1.0 over the 62 region and part-family rows, median 0.70. These rows are simulated best guesses.
+5. **The network's size.** `suppliers.csv` without the 17 own-plant rows: 392 offers (one supplier site making one part) from 299 companies in 38 countries, at 251 distinct places; 157 lanes; 65 rows in `parts.csv`, three of them the finished robots.
+
+**Confidence:** High for 1, 3 and 5 (read from files, asserted in the build). High for 2 as a description of the sampling rule; the rule itself is a simulated best guess. Item 4 describes simulated data.
+
+**What it means for the project:** nothing changes in the models or the paper. Finding 1 is worth remembering when explaining the humanoid result: the plan has 1.5 days of slack on its head-camera chain and 11 days on its sea leg. Which delays produce the 86% of late scenarios was not broken down; that would need the scenario-by-scenario recompute of Model 1's plan.
