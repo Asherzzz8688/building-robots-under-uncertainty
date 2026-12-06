@@ -122,10 +122,10 @@ def fig_anatomy():
     """One part's path to the robot, top to bottom; each stage's course model sits on its right."""
     W = 337
     rows = [  # (title, sub, pills)
-        ("Input makers", "chips, motors, metals", ["Flow + recipe · L19, L3"]),
-        ("Part maker", "turnkey or consigned", ["One maker per part · L8", "Price tiers + setups · L10"]),
+        ("Input suppliers", "chips, motors, metals", ["Flow + recipe · L19, L3"]),
+        ("Part supplier", "turnkey or consigned", ["One supplier per input · L8", "Price tiers + setups · L10"]),
         ("Ready day", "slowest input + make days", ["MTZ ready day · L20"]),
-        ("Lane and mode", "ocean, air or truck", ["Big-M link · L10"]),
+        ("Lane and mode", "sea, air, truck or rail", ["Big-M link · L10"]),
         ("Robot plant", "Bay Area · N robots", ["Deadline · L20, budget · L8"]),
     ]
     b = [arrow_defs()]
@@ -169,8 +169,8 @@ def fig_stages():
             out.append(text(14 + (i % 2) * 160, y + 34 + (i // 2) * 15, "· " + it, size=9.6))
         return out
 
-    b += panel(1, "Day 0: one plan, fixed now", ["makers and quantities", "lanes, modes, price tiers",
-                                                 "in budget in every tariff state", "entry promised before duty rises"], True)
+    b += panel(1, "Day 0: one plan, fixed now", ["suppliers and quantities", "lanes, modes, price tiers",
+                                                 "in budget in every tariff state", "customs dates before duty rises"], True)
     xs = [10, 92, 250]                       # scenario boxes, 76 wide
     cx = [x + 38 for x in xs]
     ln = f'stroke="{INK3}" stroke-width="1.1" fill="none"'
@@ -184,8 +184,8 @@ def fig_stages():
     # gather: ticks, bar, stem
     b.append(f'<path d="M{cx[0]},103 V112 M{cx[1]},103 V112 M{cx[2]},103 V112 M{cx[0]},112 H{cx[-1]}" {ln}/>')
     b.append(f'<path d="M168,112 V131" {ln} marker-end="url(#ah)"/>')
-    b += panel(133, "Then each scenario reacts (recourse): a linear program", ["ready days play out", "expedite: up to 3 levers",
-                                                                         "pay ψ per robot-day late", "… up to the ceiling C"], False)
+    b += panel(133, "Then, in each scenario, the plan can only react", ["ready days play out", "expedite: three ways",
+                                                                    "pay for each day late", "… up to a ceiling"], False)
     b.append(f'<rect x="4" y="198" width="{W - 8}" height="34" rx="4" fill="#f3f5f8"/>')
     b.append(text(W / 2, 212, "Minimize: plan cost, averaged over the six tariff states,", anchor="middle", size=9.6))
     b.append(text(W / 2, 225, "+ the average over scenarios of expediting and late cost", anchor="middle", size=9.6))

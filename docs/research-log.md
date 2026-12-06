@@ -1998,3 +1998,46 @@ Mean days late is averaged over all scenarios, on-time ones included.
 **Confidence:** High: read from the same code and seeds as the paper's runs, with both expected costs asserted.
 
 **What it means for the project:** nothing changes in the models or the paper. The talk's 4.2 sentence changes from 21 to 9 of 100.
+
+## R-055 · 2026-12-05 · Reader test: the paper read piece by piece by a reader with no context
+**Question:** where does a reader who knows nothing of the project lose the thread of the paper (`report/latex/report.tex`, 10 pages)?
+
+**Done:** the paper was cut into 79 pieces (a paragraph, table or figure each) in the order they appear in the PDF, with floats at their place on the page. A reader got the next piece only after handing in notes on the current one (what it understood, terms used before they were explained, steps it had to fill in, mismatches, what it expected next), and could flip to a figure, table or glossary entry only when the text pointed there. After the main body it answered ten comprehension questions from memory. Reader A, a student of the course who has not studied stochastic programming, read all 79 pieces; its notes are in [reader-test-2026-12-05.md](reader-test-2026-12-05.md). Reader B, the grading professor, was stopped by the model's safeguards after piece 23 of 79; its notes to that point agree with A's on the items marked (both).
+
+**Findings** (each checked against the paper by Claude):
+1. **Order.** Table 2, the results, sits at the top of page 3 inside the Model 2 method, six paragraphs before the text first refers to it (both). The deadlines and budgets first appear in it and are explained only in 6.1 (both). "The six tariff states" are used two paragraphs before they are introduced (both). The speed finding (6.3, item 1) comes after the paragraph that relies on it. The Limitations use three ideas that exist only in the appendix: delay caps, "comparisons rather than proofs", and the supplementary cobot runs.
+2. **The paragraph "Cost on the same scenarios"** carries the whole argument, and its reason is its last sentence. Its example, the sea leg planned at 33.5 days against a median of 37, accounts for 3.5 days, not for 34 days late on average; A-019 found 11 days of slack on that leg and 1.5 days on the head-camera chain. "A late cost capped at C" reads as if Model 2 pays the cap; 25 days at $2,794 a day is about $70,000.
+3. **Promised, not delivered.** Table 1 lists "LP duality: value of one more robot"; no such result is in the paper. Section 3 cites Figure C.1 for "the recipe is a tree"; the figure is a chain of five boxes (both). The abstract says Model 2 is solved with Benders decomposition; Table G.1 shows the cobot and the humanoid order of 100 solved by the extensive form. Finding 2 says "the cheapest plan returns" where Figure G.1 shows about 99 days late against 88, and its shaded band ends near $450 where the text says $730.
+4. **Terms.** Supplier, maker, outside maker, production site, supplier site and choice name one thing, and "robot maker" is the buyer (both). "The buyer" is the robot maker everywhere except "let the buyer cancel", where it is the customer (both). "Lead time" is used nine times, never defined, and is not in the glossary. "Tier" means a level of the parts tree and a price tier (both). Lane in the body is option in Appendix C, where rail appears as a fourth mode. Constraint tags (C1) and equation numbers (C.1) look alike. The humanoid's sale price is never stated.
+5. **Sentences that stopped the reader.** The customs-entry promise (both); "Both models include..., Model 1 adds..., Model 2 further adds..." (both); "a second link stops duty-free spares to unused makers" (both); the solution method, three unfamiliar methods in three sentences; "Perfect foresight gives the EVPI".
+6. **What the 13.6% measures** (both). It mixes uncertainty with a hard against a priced deadline, and with Model 1's fast-end transit days. The paper says so in one sentence after the table, not where the number is first given. Table G.2 shows the humanoid plan moving from 98.8 to 25.0 days late when the ceiling goes from 10% to 15%; the body does not say this.
+7. **Appendix.** Table G.1's EVPI row is not the difference of the rows above it, and its robust rows are not described before the table; the note under it holds twelve SAA numbers in one paragraph. "(C11)" names a row that does not exist. The cap switch, indexed by scenario, is listed under "decided on day 0" without a word of why.
+8. **Understood on first reading:** the introduction, the assembly-tree paragraph and equation (1), the late-cost formula with its contract evidence, the three data labels, Figures 1, 2, E.2 and F.1, and Table 2's layout. The reader answered all ten comprehension questions correctly.
+9. **Not real:** the percent column of Figure E.1 looked clipped in the test image only; the PDF is correct. The Ningbo dot in Figure 2 is correctly "both" (the force-sensor maker there is in both plans).
+
+**Confidence:** High that these are places where a new reader stops; one full reader and one partial, of the same model family. Medium on ranking.
+
+**What it means for the project:** nothing in the models or results changes. The findings are proposed edits to the paper; none has been made.
+
+**Follow-up, same day:** the edits were made (D-082), and a second reader read the revised paper (R-056).
+
+## R-056 · 2026-12-05 · Second reader test, on the revised paper
+**Question:** after the edits of D-082, where does a new reader with no context still lose the thread?
+
+**Done:** the revised paper (11 pages) was cut into 83 pieces in page order. A fresh reader (a master's student of the course: no stochastic programming, no Benders, no supply-chain practice) got each piece only after handing in notes on the one before, answered a comprehension check from memory after the main body, and wrote an overall report. Its notes are in `docs/reader-test-2026-12-05-second.md`.
+
+**Findings** (each checked against the paper, the code and the result files by Claude):
+1. **Read well:** the title through Section 3, Section 5, Sections 6.1 and 6.4, the Limitations and the Conclusion. The reader answered the comprehension check correctly, and every number it recomputed agrees (the cost gaps, the deadlines as midpoints, 21.5%, the supplier counts, "four of six states", 79%, the sums of Table E.1, EVPI, the Phase I shortfalls).
+2. **Model 2's humanoid plan is late in 100% of scenarios**, and the reader met this cold in Table 2. The Key Results box gave Model 1's 86% without it, which misleads.
+3. **"Late in 86%, by 34 days on average"** reads as 34 days when late; it is the mean over all scenarios (the note under Table 2 says so).
+4. **"Two stages" paragraph:** "averaged exactly" and the customs sentence were the hardest lines of the body; the appendix's word "promise" is clearer.
+5. **Solution method:** nothing said what Benders keeps or why the bound is a lower bound. "Ten further samples" was wrong: `network/pass2/saa.py` uses ten samples of which the main sample is one, certifies the best of the ten plans, and the paper reports the main sample's plan (within 0.1% of the certified cost for the orders of 10, 0.9% for the order of 100).
+6. **Pricing a plan** was never defined. `network/pass2/evaluate.py` fixes the day-0 choices and solves each scenario's LP; the budget covers the up-front cost and expediting, not the late cost.
+7. **Figure 1** used "recourse", psi, C and "Scenario 100" before the text explains them.
+8. **Two measures of the SAA gap:** 0.24% is a 95% upper end, 1.8% a point gap (its upper end is 2.8%).
+9. **Small disagreements:** $2,794 a day against $279 x 10; "eight shipments" against seven importing suppliers (they are eight promises); "no plan can avoid China" against the introduction's cost without Chinese parts (true in this network); the cobot's Thai supplier is still in Model 2's plan; "one after another" for own-plant steps; rail missing in Figure C.1; W0 and W1 look the same in Table E.2 (W1 adds duties on goods from other countries); "published code" against "will be published"; 14 and 35 late scenarios against "only 5 and 10".
+10. **No value was run between $279 and $730** in the late-cost sweep, so "at $730 and above" overstated what is known.
+
+**Confidence:** High on items 2 to 10: each is a fact of the text or the code. One reader; the same model family as the first.
+
+**What it means for the project:** wording and labels only; no model, data or result changed. The fixes are recorded under D-082 ("Second reader"), with what was left as is.

@@ -127,6 +127,7 @@ Research behind these decisions is in [research-log.md](research-log.md). Entrie
 | D-079 | 2026-12-05 | Web screen 2 becomes "Optimization problem": objective, decision variables, constraints, parameters; "sourcing plan" is defined once, as the name of a solution | Decided (you): "what the hell is a plan decides for every part? ... Can we have something more professional and accurate?"; the wording is Claude's |
 | D-080 | 2026-12-05 | The web page is rebuilt for a listening audience: each screen shows a plain title, one sentence and its figure; all explanation moves to the speaker script; one plain vocabulary throughout; checked by a reader who knows nothing about the project | Decided (you): "please don't be too text-heavy ... Just tell me what to say in the script"; the wording and the reader test are Claude's |
 | D-081 | 2026-12-05 | The web page shows ideas as pictures and blocks instead of words: an assembly tree with a known/uncertain switch, technique and change blocks with pop-ups, switchable spreads, hover sources, per-model scorecard, a blueprint that swaps suppliers, a schedule with a delay slider | Decided (you): "reduce words, but change it to visualizing representations"; the designs, the Gantt over a separate tree for 6.3, and the data draws are Claude's |
+| D-082 | 2026-12-05 | The paper is revised from a reader test (R-055): one name per thing (supplier), every term defined at first use, Table 2 and the map moved to the Results, the main comparison explained in two steps, self-contained limitations, appendix tables introduced; a second reader's findings applied (R-056); body kept at four pages | Decided (you): "apply it and keep style: professional, academic, and reading-friendly"; the wording, the cuts and what moved to the appendix are Claude's |
 
 ---
 
@@ -1890,3 +1891,44 @@ A-012 went through every place pass 2 uses a number for something uncertain.
 - **Checked:** every pop-up's drawing stays in its frame; every screen by eye at 1440 × 810, heights at 1280 × 720 and 1440 × 810, mobile width; no errors in the console. Artifact republished (version 1796531450-30fb).
 - **Cost if wrong:** presentation only; D-080's page is in the repository's history.
 
+## D-082 · The paper is revised from a reader test
+**Status:** Decided (you), 2026-12-05; the wording, the cuts and what moved to the appendix are Claude's · 2026-12-05
+
+- **Your instructions:** have a reader with no context read the paper part by part, never seeing ahead (R-055); then "apply it and keep style: professional, academic, and reading-friendly".
+- **One name per thing** (`report/latex/report.tex`, and the labels of Figures 1 and C.1 in `report/build_report.py`):
+  - *Supplier* is the only word for a company that makes a part. Maker, outside maker and production site are gone from the paper.
+  - The buyer is "a robot manufacturer"; the party that may cancel a late order is "the customer".
+  - *Level* is a level of the parts tree; *price tier* is a price step. *Lane* is a transport link; *shipping option* is defined once and tied to Appendix C's option. Sea, not ocean.
+- **Defined where first used:** plan, recipe, lead time, turnkey and consigned, tariffs (import duties), US-content rule, nominal conditions, tariff state, scenario, extensive form, cut, SAA gap, in sample, EVPI. The glossary is alphabetical and has seven new entries.
+- **Order:** Table 2 and the route map now sit at the top of the Results page, after the text that introduces them (they were six paragraphs ahead of it). Section 6.1 explains how the deadlines and budgets were set before the table shows them. Tariff states and scenarios are introduced before they are used.
+- **Results rewritten:**
+  - 6.1 gives what speed costs in Model 1 and how the deadlines follow from it.
+  - 6.3 "Cost on the same scenarios" makes its argument in two led paragraphs. Model 1 pays for a schedule that does not hold: 1.5 days of slack on a chain through the head camera, a sea leg that 79% of voyages exceed, over budget in four of six tariff states. Model 2 buys less speed: cheaper suppliers, late in every scenario by 25 days, at a late cost that averages less than half the ceiling.
+  - 6.4 "The price of a late day" holds the late-cost regimes. The lateness that cannot be bought off moved, with its numbers, to the Limitations; the EVPI result moved to 6.3.
+- **What the 13.6% measures** is said in four places: the abstract, "How plans are compared" (Model 1 differs in three ways at once), the Limitations and the Conclusion. No new run separates the three; the average-scenario benchmark stays out (D-075).
+- **Limitations:** four bullets that need no appendix to be understood. New in them: the humanoid result depends on the ceiling (at 10% of sale value Model 2 returns to the cheapest plan, 99 days late), and the delay caps are explained in place.
+- **Promised and now delivered:** the value of one more robot from LP duality ($17,606, $7,533 and $4,944, against average costs per robot of $77,848, $17,273 and $15,738) and the Phase I shortfalls are in Appendix F. Figure C.1 is cited for what it shows, not as a tree. The body says the cobot is solved in extensive form.
+- **Appendix:**
+  - C: constraint numbering explained; displays without a row number are unnumbered, so (C.1) cannot be read as (C1); (C11) explained; ties and the zero optimality gap (moved from the body).
+  - D: a note on the ceiling switch; what a missed promise pays on fresh scenarios.
+  - F and G: a paragraph before each table says how to read it. Table G.1 gains an in-sample block (optimum, foresight, and EVPI as their difference). New Table G.2 gives the SAA bounds. The ceiling table is introduced.
+- **Fit:** the edits ran to five pages. The body is back to four by tightening every section; no finding was removed. Cuts of substance: Table 1's cells fit one line each, the optimality-gap story is in Appendix C, the data-label examples are shorter. The paper is 11 pages (was 10).
+- **Layout rule added:** a list stays on the page of the line that introduces it.
+- **Second reader (R-056):** a fresh reader read the revised paper, and its findings were applied in the same style:
+  - The Key Results box and Section 6.2 now say that Model 2's humanoid plan is late in every scenario by choice, before Table 2 shows "100%".
+  - "34 days late" is stated as the average over all scenarios. A late day is "about $2,800" ($279 x 10 robots).
+  - "Two stages" states the objective in words (up-front cost weighted by the tariff-state probabilities, plus the average expediting and late cost) and uses the appendix's word *promise* for a customs date. *Promise* replaces *recourse* in the glossary.
+  - "Solution method" says what Benders keeps (the plan and an estimate of each scenario's cost) and why the SAA bound is a lower bound; "ten further samples" was wrong and is now "ten such samples", the main sample among them.
+  - "How plans are compared" says how a plan is priced: day-0 choices fixed, each scenario's LP expedites within what is left of the budget and pays the late cost on top.
+  - Section 6.1 states the deadline rule first. SAA gaps are quoted one way, at the upper end of their 95% interval (0.24%; 2.8% for the order of 100, point gap 1.8%).
+  - Section 6.4 says $730 is the next value tested after $279. Limitations: delay caps in plain words; why the humanoid and AMR gaps are estimates.
+  - Figure 1's labels use words only (no "recourse", psi or C); its caption says the scenarios are the 100 sampled ones. Figure C.1 says "sea, air, truck or rail" and "One supplier per input". Figure 2's caption reads "each by a supplier in China".
+  - Appendix: a turnkey part's ready day and "days to assemble" in Section 3; own-plant steps cover a batch of N units; W1 against W0 under Table E.2; the bad case in Figure E.2 and the glossary; the cost-per-robot sentence has a subject; in Appendix G the SAA table is explained before it, and the 14 and 35 late scenarios are reconciled with the 5 and 10.
+  - Cuts made to stay at four pages: shorter wording only. The reason the cobot is solved in extensive form is now only in Appendix D.
+  - Not done from the second reader's list: an up-front-cost row in Table 2, moving Figures F.1 and G.1 or Table D.1 into the body, the fourth small difference between the models (capital in transit priced at mean transit days), a table for the cost per robot by order size, renaming "priced" or "simulated best guess".
+- **Left as is:**
+  - Symbols reused in two roles ($u_i$, $M$, $C$).
+  - No assembly-tree figure in the paper (the talk page has one, D-081).
+  - The design documents and the code keep "maker" as a working word, like the folder names `pass1` and `pass2`.
+  - The frozen HTML edition is not rebuilt; its two figure functions now carry the new labels.
+- **Cost if wrong:** wording and layout only; no model, data or result changed. The earlier text is in the repository's history.
