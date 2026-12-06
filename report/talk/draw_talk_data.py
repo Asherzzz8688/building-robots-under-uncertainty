@@ -8,8 +8,12 @@ keeps, for every future:
   - the day each plan's robots are ready if nothing is rushed;
   - each plan's cost and days late, priced by the same code as the paper (network.pass2.evaluate.price_plan).
 
-Run:  .venv/bin/python report/talk/draw_talk_data.py      (a few minutes)
-Writes results/pass2/talk-draws.json, which report/talk/build_talk.py reads.
+For the cobot and the mobile robot (D-084), `--robot COB` or `--robot AMR` keeps the same per-plan numbers (ready days,
+costs, parts bought) without the humanoid's three named inputs.
+
+Run:  .venv/bin/python report/talk/draw_talk_data.py [--robot HUM|COB|AMR]     (a few minutes each)
+Writes results/pass2/talk-draws.json (humanoid) or talk-draws-COB.json / talk-draws-AMR.json, which
+report/talk/build_talk.py reads.
 """
 from __future__ import annotations
 
@@ -32,13 +36,21 @@ from network.pass2.sampler import bind, draw_sample, draw_worlds  # noqa: E402
 from network.pass2.scenario import build_scenario  # noqa: E402
 from network.pass2.tables import read_world_tables  # noqa: E402
 
-RUN = "HUM-N10-D144-B800000-psi279.45-20261205-025529"
-REQ = "--S-out 5000 --robot HUM --n 10 --deadline 144 --budget 800000 --S 100 --time-limit 1200 --M 10"
+RUNS = {"HUM": ("HUM-N10-D144-B800000-psi279.45-20261205-025529", "--deadline 144 --budget 800000", (877268, 772404)),
+        "COB": ("COB-N10-D78-B250000-psi96.95-20261205-033358", "--deadline 78 --budget 250000", (181125, 179818)),
+        "AMR": ("AMR-N10-D100-B250000-psi65.75-20261205-025650", "--deadline 100 --budget 250000", (169308, 160847))}
+PLANT = {"HUM": {"ROBOT-HUM", "HUM-HEAD", "HUM-TORSO", "HUM-ARM", "HUM-LEG", "FRAME"},
+         "COB": {"ROBOT-COB", "COB-ARM", "COB-WRIST", "COB-CTRL", "COB-PENDANT", "FRAME"},
+         "AMR": {"ROBOT-AMR", "AMR-BASE", "AMR-MAST", "AMR-POWER", "AMR-CTRL"}}
 
 
-def main():
+def main(robot="HUM"):
+    RUN, req, expect = RUNS[robot]
     t, wt = read_tables(), read_world_tables()
-    a = parse_args(REQ.split())
+    saved_req = (ROOT / "results/pass2/runs" / RUN / "summary.md").read_text()
+    method = ["--method", "ef"] if json.loads((ROOT / "results/pass2/runs" / RUN / "plan.json").read_text())["method"] == "ef" else []
+    a = parse_args(f"--S-out 5000 --robot {robot} --n 10 {req} --S 100 --time-limit 1200 --M 10".split() + method)
+    assert f"--robot {robot} --n 10 {req}" in saved_req
     inst = build_instance(t, a.robot, a.n, a.deadline, a.budget, Settings(time_limit=a.time_limit, mip_gap=a.mip_gap))
     psi = a.psi if a.psi is not None else _mid_anchor(wt, a.robot)
     scn = build_scenario(inst, t, wt, settings_from_args(a, wt, psi))
@@ -51,26 +63,26 @@ def main():
     smp = bind(scn, worlds, p)
 
     used1 = m1.base.used_options
-    sea = next(o for o in used1 if o.startswith("ACT-ROT.") and o.endswith(":ocean"))
-    air = next(o for o in used1 if o.startswith("SENSOR-HEAD.") and o.endswith(":air"))
-    cam = inst.options[air].src
-    assert inst.choices[cam].ready == 126.0 and inst.options[sea].days == 33.5, (inst.choices[cam].ready,)
-
-    out = dict(run=RUN, weights=[round(q, 8) for q in p], states=[w.state for w in worlds],
-               sea=dict(option=sea, quoted=inst.options[sea].days, days=[round(w.tau.get(sea), 2) for w in worlds]),
-               air=dict(option=air, quoted=inst.options[air].days, days=[round(w.tau.get(air), 2) for w in worlds]),
-               lead=dict(choice=cam, quoted=inst.choices[cam].ready, days=[round(w.quote.get(cam), 2) for w in worlds]))
-    # how many suppliers could make each purchased part, and by which modes it could travel to the plant
-    plant_parts = {"ROBOT-HUM", "HUM-HEAD", "HUM-TORSO", "HUM-ARM", "HUM-LEG", "FRAME"}
+    out = dict(run=RUN, robot=robot, weights=[round(q, 8) for q in p], states=[w.state for w in worlds])
+    if robot == "HUM":
+        sea = next(o for o in used1 if o.startswith("ACT-ROT.") and o.endswith(":ocean"))
+        air = next(o for o in used1 if o.startswith("SENSOR-HEAD.") and o.endswith(":air"))
+        cam = inst.options[air].src
+        assert inst.choices[cam].ready == 126.0 and inst.options[sea].days == 33.5, (inst.choices[cam].ready,)
+        out.update(sea=dict(option=sea, quoted=inst.options[sea].days, days=[round(w.tau.get(sea), 2) for w in worlds]),
+                   air=dict(option=air, quoted=inst.options[air].days, days=[round(w.tau.get(air), 2) for w in worlds]),
+                   lead=dict(choice=cam, quoted=inst.choices[cam].ready, days=[round(w.quote.get(cam), 2) for w in worlds]))
+    plant_parts = PLANT[robot]
+    # how many supplier sites could make each purchased part, and by which modes it could travel to the plant
     cands = {}
-    for a, o in inst.options.items():
+    for k, o in inst.options.items():
         src, dst = inst.choices[o.src], inst.choices[o.dst]
-        if src.path == "T" and dst.part in plant_parts and o.mode != "internal":
+        if not src.own and dst.part in plant_parts and o.mode != "internal":
             c = cands.setdefault(src.part, dict(sites=set(), modes=set()))
             c["sites"].add(o.src.split("|")[0])
             c["modes"].add(o.mode)
     out["candidates"] = {k: dict(sites=len(v["sites"]), modes=sorted(v["modes"])) for k, v in sorted(cands.items())}
-    quoted = World(id=0, state="TODAY", tau={a: o.days for a, o in inst.options.items()}, pre={},
+    quoted = World(id=0, state="TODAY", tau={k: o.days for k, o in inst.options.items()}, pre={},
                    quote={i: c.ready for i, c in inst.choices.items() if c.path == "T"}, ebar={})
 
     def q(vals, k):
@@ -84,29 +96,33 @@ def main():
         return round(s[-1][0], 1)
 
     for key, plan in (("m1", m1), ("m2", m2)):
-        ready = [round(walk(scn, smp, plan, w, {}).ready[inst.robot_choice], 2) for w in worlds]
+        walks = [walk(scn, smp, plan, w, {}).ready for w in worlds]
+        base = walk(scn, smp, plan, quoted, {}).ready
+        ready = [round(r[inst.robot_choice], 2) for r in walks]
         pr = price_plan(scn, plan, worlds, p)
-        # each purchased part the plan ships to the plant: its supplier, mode, quoted days and their spread
+        # each purchased part the plan ships to the plant: its supplier, mode, quoted days and their spread;
+        # a part a supplier builds from parts we buy (path C) is ready when the walk says, not on a quote
         bought = {}
-        for a in plan.base.used_options:
-            o = inst.options[a]
+        for k in plan.base.used_options:
+            o = inst.options[k]
             src, dst = inst.choices[o.src], inst.choices[o.dst]
-            if src.path != "T" or dst.part not in plant_parts or src.part in bought:
+            if src.own or dst.part not in plant_parts or src.part in bought:
                 continue
-            lead = [w.quote.get(o.src) for w in worlds]
-            days = [w.tau.get(a) for w in worlds]
-            bought[src.part] = dict(site=o.src.split("|")[0], mode=o.mode, lead=src.ready, days=o.days,
-                                    lead_q=[q(lead, k) for k in (0.1, 0.5, 0.9)],
-                                    days_q=[q(days, k) for k in (0.1, 0.5, 0.9)])
+            lead = [w.quote.get(o.src) for w in worlds] if src.path == "T" else [r[o.src] for r in walks]
+            days = [w.tau.get(k) for w in worlds]
+            bought[src.part] = dict(site=o.src.split("|")[0], path=src.path, mode=o.mode,
+                                    lead=src.ready if src.path == "T" else round(base[o.src], 2), days=o.days,
+                                    lead_q=[q(lead, x) for x in (0.1, 0.5, 0.9)],
+                                    days_q=[q(days, x) for x in (0.1, 0.5, 0.9)])
         out[key] = dict(ready=ready, cost=[round(c) for c in pr.per_world], expected_cost=pr.mean,
-                        z_state=plan.z_state, bought=bought,
-                        ready_quoted=round(walk(scn, smp, plan, quoted, {}).ready[inst.robot_choice], 2))
-        print(f"{key}: expected ${pr.mean:,.0f}; ready day median {sorted(ready)[len(ready) // 2]}", flush=True)
-    assert round(out["m1"]["expected_cost"]) == 877268 and round(out["m2"]["expected_cost"]) == 772404
-    dest = ROOT / "results/pass2/talk-draws.json"
+                        p_late=pr.p_late,
+                        z_state=plan.z_state, bought=bought, ready_quoted=round(base[inst.robot_choice], 2))
+        print(f"{robot} {key}: expected ${pr.mean:,.0f}; ready day median {sorted(ready)[len(ready) // 2]}", flush=True)
+    assert (round(out["m1"]["expected_cost"]), round(out["m2"]["expected_cost"])) == expect, robot
+    dest = ROOT / "results/pass2" / ("talk-draws.json" if robot == "HUM" else f"talk-draws-{robot}.json")
     dest.write_text(json.dumps(out, separators=(",", ":")))
     print(f"wrote {dest.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[sys.argv.index("--robot") + 1] if "--robot" in sys.argv else "HUM")

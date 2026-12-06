@@ -129,6 +129,7 @@ Research behind these decisions is in [research-log.md](research-log.md). Entrie
 | D-081 | 2026-12-05 | The web page shows ideas as pictures and blocks instead of words: an assembly tree with a known/uncertain switch, technique and change blocks with pop-ups, switchable spreads, hover sources, per-model scorecard, a blueprint that swaps suppliers, a schedule with a delay slider | Decided (you): "reduce words, but change it to visualizing representations"; the designs, the Gantt over a separate tree for 6.3, and the data draws are Claude's |
 | D-082 | 2026-12-05 | The paper is revised from a reader test (R-055): one name per thing (supplier), every term defined at first use, Table 2 and the map moved to the Results, the main comparison explained in two steps, self-contained limitations, appendix tables introduced; a second reader's findings applied (R-056); body kept at four pages | Decided (you): "apply it and keep style: professional, academic, and reading-friendly"; the wording, the cuts and what moved to the appendix are Claude's |
 | D-083 | 2026-12-06 | The talk page's decision screen shows all three robots' assembly trees, and a new screen 2.1 shows the real-world factors: one part's landed cost (duties, customs fees, shipping) and the 22 factors screened, as blocks with pop-ups | Decided (you): "where are the three types of robot? ... Add them"; "add another section under decision, like 2.1, ... real-world factor acknowledgement"; the designs and the choice of part are Claude's |
+| D-084 | 2026-12-06 | The talk page's results screens 6.1 to 6.5 get a robot switch (Humanoid, Collaborative arm, Mobile robot); each screen redraws both plans for the chosen robot's order of ten | Decided (you): "I thought we have three types of robot ... Can I add another button here to switch between robots types"; the designs and wording are Claude's |
 
 ---
 
@@ -1948,5 +1949,23 @@ A-012 went through every place pass 2 uses a number for something uncertain.
 - **Script:** screen 2 gains the robot clicks, and 2.1 has 25 seconds. To stay at 7:00, sentences were cut from the title, the introduction, Model 2's Benders line, 6.4 and 7.1. The talk now runs to about 1,000 spoken words. The term table adds "landed cost" at 2.1.
 - **Why the rotary actuators:** they are Model 1's largest import by value and its one sea route. They are also the part that changes supplier in Model 2 (6.2), so the same part runs through the talk.
 - **Not changed:** the paper, the models and the results.
+- **Cost if wrong:** presentation only; the earlier page is in the repository's history.
+
+## D-084 · A robot switch on the results screens (6.1 to 6.5)
+**Date:** 2026-12-06 · **Status:** Decided (you asked; the designs are Claude's) · **Republished:** artifact version 1796582428-7d7c
+
+**What you asked:** the results screens showed only the humanoid, so they looked like "only one path for models 1 and 2" although the project has three robots: "Can I add another button here to switch between robots types".
+
+**Done:**
+- **The switch:** each results heading (6.1 to 6.5) has Humanoid, Collaborative arm and Mobile robot buttons. They are one switch: choosing a robot on any screen changes all five. The page opens on the humanoid, which looks as before.
+- **What each screen shows for the chosen robot:**
+  - **6.1:** the scorecard (how each part travels, cost at today's tariffs against the budget, ready day against the deadline) and the map of both plans' routes. The heading reads "for ten humanoids / collaborative arms / mobile robots", and the sentence is the robot's own (see A-022).
+  - **6.2:** the humanoid keeps its drawing. The other two robots show a list of their purchased parts with each plan's supplier and route; changed parts turn blue. A part a supplier builds from parts we buy reads "built from parts we supply", so the mobile robot's circuit boards, bought finished in Model 2, count as a change.
+  - **6.3:** Model 1's schedule for the robot, with the delay slider. The chart recomputes the schedule from each route's own transit time (a part can ship two ways: the mobile robot's chips take 2 days by truck to Shenzhen and 3 to Thailand), and lands on the saved ready days 142.5, 61.5 and 93.6.
+  - **6.4:** cost in each of the six tariff outlooks, with the axis fitted to the robot.
+  - **6.5:** cost in each of the 5,000 futures for the robot. The averages view for all three robots is unchanged.
+- **Data:** `draw_talk_data.py` takes `--robot COB` or `--robot AMR` and writes `results/pass2/talk-draws-COB.json` and `talk-draws-AMR.json`. It re-solves each saved Model 2 run (the cobot's with its extensive-form method), asserts the saved objective and the paper's expected costs, and records each part's supply path and the share of late futures. The humanoid file was redrawn and matches the earlier one field for field. `build_talk.py` adds `robot_results()` for all three robots, asserts that the schedule's ready day equals the tree's, and takes the routes and places for the map from the supplier table.
+- **Script:** one optional "If asked" line at 6.1 and a note on the robot buttons; the timed talk still uses the humanoid and stays at 7:00.
+- **Not changed:** the paper, the models, the results, 4.2 and the findings screens (7.1, 7.2), which remain the humanoid's.
 - **Cost if wrong:** presentation only; the earlier page is in the repository's history.
 

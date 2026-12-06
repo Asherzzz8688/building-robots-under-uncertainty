@@ -261,6 +261,7 @@ input[type=range]{accent-color:var(--m1);width:10rem}
 
 .tabs .grp{display:flex;flex-wrap:wrap;gap:.5rem}
 .tabs .grp+.grp{padding-left:.7rem;border-left:1px solid var(--line)}
+.sh .grp.res{margin-left:auto;display:flex;flex-wrap:wrap;gap:.4rem;align-self:center}
 .factors[hidden]{display:none}
 .factors{display:grid;grid-template-columns:1.15fr 1.15fr 1fr 1fr;gap:1rem;padding-top:.9rem}
 .factors h3{font-size:.95rem;font-weight:600;margin:0 0 .55rem;color:var(--ink)}
@@ -275,6 +276,7 @@ input[type=range]{accent-color:var(--m1);width:10rem}
   .part{scroll-snap-align:start}
 }
 @media (max-width:900px){
+  .sh:has(.res){flex-wrap:wrap}.sh .grp.res{flex-basis:100%;margin-left:0}
   .factors{grid-template-columns:1fr 1fr}
   .hero .wrap,.row,.panel.duo,.m2grid{grid-template-columns:minmax(0,1fr)}
   .wires{display:none}
@@ -547,10 +549,10 @@ input[type=range]{accent-color:var(--m1);width:10rem}
 </div></section>
 
 <section class="part" id="results"><div class="wrap">
-  <header class="sh rv"><span class="no">6.1</span><h2>Results: the two plans for ten humanoids</h2></header>
+  <header class="sh rv"><span class="no">6.1</span><h2>Results: the two plans for ten <span class="rname">humanoids</span></h2><span class="grp res" role="group" aria-label="Robot"><button type="button" data-res="HUM" aria-pressed="true">Humanoid</button><button type="button" data-res="COB" aria-pressed="false">Collaborative arm</button><button type="button" data-res="AMR" aria-pressed="false">Mobile robot</button></span></header>
   <div class="row">
     <div class="say rv">
-      <p class="big">Model 1 ships one part by sea. Model 2 flies every import.</p>
+      <p class="big" id="m-say">Model 1 ships one part by sea. Model 2 flies every import.</p>
       <svg id="v-score" role="img" aria-label="How each plan ships its nine parts, its cost at today's tariffs against the $800,000 budget, and its ready day against the day 144 deadline"></svg>
     </div>
     <figure class="rv">
@@ -562,19 +564,19 @@ input[type=range]{accent-color:var(--m1);width:10rem}
         <svg id="v-map" role="img" aria-label="Map of the humanoid sourcing plans: routes from Vietnam, Shenzhen and Huizhou, Nanchang, Ningbo, Taipei, Germany and Florida to the plant in the Bay Area"></svg>
         <div class="key">
           <span><i style="border-color:var(--m1)"></i>Model 1</span><span><i style="border-color:var(--m2)"></i>Model 2</span><span><i style="border-color:var(--both)"></i>both plans</span>
-          <span><i></i>air</span><span><i class="sea"></i>sea, 33.5 days</span><span><i class="truck"></i>truck</span>
+          <span><i></i>air</span><span id="sea-key"><i class="sea"></i>sea, 33.5 days</span><span><i class="truck"></i>truck</span>
         </div>
       </div>
-      <figcaption>Where each plan buys the humanoid's parts. Dots move at each mode's pace.</figcaption>
+      <figcaption>Where each plan buys the <span class="rone">humanoid</span>'s parts. Dots move at each mode's pace.</figcaption>
     </figure>
   </div>
 </div></section>
 
 <section class="part"><div class="wrap">
-  <header class="sh rv"><span class="no">6.2</span><h2>Results: which parts change</h2></header>
+  <header class="sh rv"><span class="no">6.2</span><h2>Results: which parts change</h2><span class="grp res" role="group" aria-label="Robot"><button type="button" data-res="HUM" aria-pressed="true">Humanoid</button><button type="button" data-res="COB" aria-pressed="false">Collaborative arm</button><button type="button" data-res="AMR" aria-pressed="false">Mobile robot</button></span></header>
   <div class="row">
     <div class="say rv">
-      <p class="big">Four of the nine parts change supplier.</p>
+      <p class="big" id="bp-say">Four of the nine parts change supplier.</p>
     </div>
     <figure class="rv">
       <div class="panel">
@@ -583,18 +585,19 @@ input[type=range]{accent-color:var(--m1);width:10rem}
           <span class="note" id="bp-note" aria-live="polite"></span>
         </div>
         <svg id="v-parts" class="robot bp" role="img" aria-label="Drawing of the humanoid with its nine purchased parts, each labelled with the supplier the selected plan buys it from"></svg>
+        <svg id="v-swap" class="bp" role="img" aria-label="Each purchased part with the supplier and route of the selected plan"></svg>
       </div>
-      <figcaption>Each part labelled with its supplier and how it travels.</figcaption>
+      <figcaption id="bp-cap">Each part labelled with its supplier and how it travels.</figcaption>
     </figure>
   </div>
 </div></section>
 
 <section class="part"><div class="wrap">
-  <header class="sh rv"><span class="no">6.3</span><h2>Results: Model 1's schedule</h2></header>
+  <header class="sh rv"><span class="no">6.3</span><h2>Results: Model 1's schedule</h2><span class="grp res" role="group" aria-label="Robot"><button type="button" data-res="HUM" aria-pressed="true">Humanoid</button><button type="button" data-res="COB" aria-pressed="false">Collaborative arm</button><button type="button" data-res="AMR" aria-pressed="false">Mobile robot</button></span></header>
   <div class="row">
     <div class="say rv">
-      <p class="big">Model 1's plan is ready 1.5 days before the deadline.</p>
-      <p class="sub">Any delay on the orange chain makes it late.</p>
+      <p class="big" id="g-say">Model 1's plan is ready 1.5 days before the deadline.</p>
+      <p class="sub" id="g-sub">Any delay on the orange chain makes it late.</p>
     </div>
     <figure class="rv scroll">
       <div class="panel">
@@ -605,16 +608,16 @@ input[type=range]{accent-color:var(--m1);width:10rem}
           <span><i class="box" style="background:var(--dark)"></i>plant work</span><span><i class="box" style="background:var(--m1)"></i>sets the ready day</span>
         </div>
       </div>
-      <figcaption>Model 1's humanoid schedule, if every quoted time holds.</figcaption>
+      <figcaption id="g-cap">Model 1's humanoid schedule, if every quoted time holds.</figcaption>
     </figure>
   </div>
 </div></section>
 
 <section class="part"><div class="wrap">
-  <header class="sh rv"><span class="no">6.4</span><h2>Results: cost if tariffs change</h2></header>
+  <header class="sh rv"><span class="no">6.4</span><h2>Results: cost if tariffs change</h2><span class="grp res" role="group" aria-label="Robot"><button type="button" data-res="HUM" aria-pressed="true">Humanoid</button><button type="button" data-res="COB" aria-pressed="false">Collaborative arm</button><button type="button" data-res="AMR" aria-pressed="false">Mobile robot</button></span></header>
   <div class="row">
     <div class="say rv">
-      <p class="big">If tariffs rise, Model 1's plan goes over budget. Model 2's never does.</p>
+      <p class="big" id="t-say">If tariffs rise, Model 1's plan goes over budget. Model 2's never does.</p>
     </div>
     <figure class="rv scroll">
       <div class="panel">
@@ -624,13 +627,13 @@ input[type=range]{accent-color:var(--m1);width:10rem}
         </div>
         <svg id="v-tariff" role="img" aria-label="Cost of both humanoid plans under each of six tariff outlooks: Model 1's plan runs from $778,482 to $914,236; Model 2's plan stays under the $800,000 budget in all six. Each outlook explains itself on hover or focus."></svg>
       </div>
-      <figcaption>Cost of the humanoid plans under six possible tariff outlooks, before any delay. Point at an outlook to see it.</figcaption>
+      <figcaption id="t-cap">Cost of the humanoid plans under six possible tariff outlooks, before any delay. Point at an outlook to see it.</figcaption>
     </figure>
   </div>
 </div></section>
 
 <section class="part"><div class="wrap">
-  <header class="sh rv"><span class="no">6.5</span><h2>Results: cost over 5,000 futures</h2></header>
+  <header class="sh rv"><span class="no">6.5</span><h2>Results: cost over 5,000 futures</h2><span class="grp res" role="group" aria-label="Robot"><button type="button" data-res="HUM" aria-pressed="true">Humanoid</button><button type="button" data-res="COB" aria-pressed="false">Collaborative arm</button><button type="button" data-res="AMR" aria-pressed="false">Mobile robot</button></span></header>
   <div class="row">
     <div class="say rv">
       <p class="big">Over 5,000 possible futures, Model 1's plans cost up to 13.6% more.</p>
@@ -638,12 +641,12 @@ input[type=range]{accent-color:var(--m1);width:10rem}
     <figure class="rv scroll">
       <div class="panel">
         <div class="tabs" role="group" aria-label="View">
-          <button type="button" data-cv="dist" aria-pressed="true">Humanoid, every future</button><button type="button" data-cv="avg" aria-pressed="false">Three robots, averages</button>
+          <button type="button" data-cv="dist" aria-pressed="true"><span class="rcap">Humanoid</span>, every future</button><button type="button" data-cv="avg" aria-pressed="false">Three robots, averages</button>
           <span class="key"><span><i class="box" style="background:var(--m1)"></i>Model 1's plan</span><span><i class="box" style="background:var(--m2)"></i>Model 2's plan</span></span>
         </div>
         <svg id="v-costs" role="img" aria-label="Cost of both humanoid plans in each of 5,000 simulated futures, and, for all three robots, expected cost, share of futures late and mean days late"></svg>
       </div>
-      <figcaption>Both plans over the same 5,000 simulated futures, orders of ten robots.</figcaption>
+      <figcaption id="cv-cap">Both plans over the same 5,000 simulated futures, orders of ten robots.</figcaption>
     </figure>
   </div>
 </div></section>
@@ -1420,78 +1423,146 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
     }};
 })();
 
-// ---------------------------------------------------------------- the humanoid plans on one Pacific map, with a scorecard beside it
+// ---------------------------------------------------------------- results: one robot at a time, the same on every results screen
+const RES = {r: "HUM", fns: []};
+const onRobot = fn => RES.fns.push(fn);
+const NUMW = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+const Cap = t => t[0].toUpperCase() + t.slice(1);
+const ROBOT_PL = {HUM: "humanoids", COB: "collaborative arms", AMR: "mobile robots"};
+const ROBOT_ONE = {HUM: "humanoid", COB: "collaborative arm", AMR: "mobile robot"};
+// what each robot's results say, from DATA.res (checked in build_talk.py)
+const SAY61 = {HUM: "Model 1 ships one part by sea. Model 2 flies every import.",
+               COB: "Both models choose the same suppliers and routes.",
+               AMR: "Model 2 changes two parts and is ready 24 days sooner."};
+const SAY62 = {HUM: "Four of the nine parts change supplier.",
+               COB: "No part changes. Model 2 times its imports to clear customs before new duties.",
+               AMR: "Two of the eight parts change: a new battery supplier, and boards bought finished."};
+function setRobot(r) {
+  RES.r = r;
+  document.querySelectorAll("[data-res]").forEach(b => b.setAttribute("aria-pressed", b.dataset.res === r ? "true" : "false"));
+  document.querySelectorAll(".rname").forEach(e => e.textContent = ROBOT_PL[r]);
+  document.querySelectorAll(".rone").forEach(e => e.textContent = ROBOT_ONE[r]);
+  document.querySelectorAll(".rcap").forEach(e => e.textContent = Cap(ROBOT_ONE[r]));
+  RES.fns.forEach(f => f(r));
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-res]"); if (b && b.dataset.res !== RES.r) setRobot(b.dataset.res); });
+// a round step for an axis between lo and hi with about n ticks
+const niceStep = (lo, hi, n) => { const raw = (hi - lo) / n, m = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 2.5, 5, 10].map(k => k * m).find(s => s >= raw); };
+const moneyK = v => v >= 1e6 ? "$" + (v / 1e6).toFixed(2) + "M" : kusd(v);
+// how a plan ships its parts, in words
+const shipWords = parts => {
+  const n = {air: 0, ocean: 0, truck: 0};
+  parts.forEach(p => n[p.mode] = (n[p.mode] || 0) + 1);
+  return [["air", "by air"], ["ocean", "by sea"], ["truck", "by truck"]].filter(([k]) => n[k]).map(([k, w]) => `${NUMW[n[k]]} ${w}`).join(", ");
+};
+const planNotes = r => {
+  const P = DATA.res[r].plan, a = P.m1.parts, b = P.m2.parts, kept = a.filter((p, i) => p.site === b[i].site).length;
+  return {m1: `${Cap(NUMW[a.length])} suppliers: ${shipWords(a)}.`,
+          m2: kept === a.length ? `All ${NUMW[kept]} kept: ${shipWords(b)}.` : `${Cap(NUMW[kept])} kept, ${NUMW[a.length - kept]} replaced: ${shipWords(b)}.`, kept, n: a.length};
+};
+
+// ---------------------------------------------------------------- the two plans on one Pacific map, with a scorecard beside it
 const score = (() => {
-  const svg = view("v-score", 430, 300), P = DATA.plan, lx = 74, rx = 420;
+  const svg = view("v-score", 430, 300), lx = 74, rx = 420;
   const glyph = {air: "M1,7 H17 Q20,7 20,8.5 Q20,10 17,10 H1 Z M7,7 L11,1 H13.5 L11.5,7 Z M7,10 L11,16 H13.5 L11.5,10 Z M1.5,7 L0,3.5 H2.5 L5,7 Z",
                  ocean: "M0,9 H20 L17,14.5 H3 Z M4,9 V5 H13 V9 Z M7,5 V2 H9.5 V5 Z",
                  truck: "M0,3 H12 V12 H0 Z M12,6 H16.5 L20,9.5 V12 H12 Z"};
-  const groups = {m1: S("g", {class: "fade"}, svg), m2: S("g", {class: "fade"}, svg)};
-  T(svg, 0, 14, "How the nine parts travel", {class: "t2 sm"});
-  T(svg, 0, 108, "Cost at today's tariffs", {class: "t2 sm"});
-  T(svg, 0, 186, "Ready day", {class: "t2 sm"});
-  const Xc = v => lx + (v - 600000) / 250000 * (rx - lx), Xd = d => lx + (d - 130) / 100 * (rx - lx);
-  S("line", {x1: Xc(800000), x2: Xc(800000), y1: 114, y2: 164, stroke: C.ink, "stroke-width": 1.6}, svg);
-  T(svg, Xc(800000) + 4, 176, "budget", {class: "sm t2"});
-  S("line", {x1: Xd(144), x2: Xd(144), y1: 198, y2: 256, stroke: C.ink, "stroke-width": 1.4, "stroke-dasharray": "4 3"}, svg);
-  T(svg, Xd(144), 272, "deadline 144", {"text-anchor": "middle", class: "sm t2"});
-  for (const d of [175, 200, 225]) T(svg, Xd(d), 272, "" + d, {"text-anchor": "middle", class: "sm t3"});
-  T(svg, 0, 294, "Dot: quoted times. Bar: 8 futures in 10.", {class: "sm t3"});
-  ["m1", "m2"].forEach((k, j) => {
-    const g = groups[k], col = k === "m1" ? C.m1 : C.m2, p = P[k], name = k === "m1" ? "Model 1" : "Model 2";
-    T(g, 0, 40 + j * 30, name, {class: "sm bd", fill: col});
-    p.parts.forEach((q, i) => {
-      const gl = S("g", {transform: `translate(${lx + i * 38},${27 + j * 30}) scale(1.2)`}, g);
-      S("path", {d: glyph[q.mode] || glyph.air, fill: col}, gl);
-      if (q.mode === "truck") [[4, 13], [15, 13]].forEach(([cx, cy]) => S("circle", {cx, cy, r: 2.2, fill: col, stroke: C.panel}, gl));
-      S("title", {}, gl, `${q.name}: ${q.site}, by ${MODE[q.mode]}`);
+  let groups, mode = "m1";
+  const draw = r => {
+    svg.replaceChildren();
+    const R = DATA.res[r], P = R.plan, n = P.m1.parts.length, B = R.budget, D = R.deadline;
+    groups = {m1: S("g", {class: "fade"}, svg), m2: S("g", {class: "fade"}, svg)};
+    T(svg, 0, 14, `How the ${NUMW[n]} parts travel`, {class: "t2 sm"});
+    T(svg, 0, 108, "Cost at today's tariffs", {class: "t2 sm"});
+    T(svg, 0, 186, "Ready day", {class: "t2 sm"});
+    const cLo = Math.min(0.75 * B, 0.92 * Math.min(P.m1.cost, P.m2.cost)), cHi = cLo + (1.0625 * B - 0.75 * B) * (B - cLo) / (0.25 * B);
+    const Xc = v => lx + (v - cLo) / (cHi - cLo) * (rx - lx);
+    const dLo = Math.min(D - 14, Math.min(P.m1.ready, P.m2.ready, P.m1.ready_q[0], P.m2.ready_q[0]) - 6), dHi = dLo + 100 * D / 144;
+    const Xd = d => lx + (d - dLo) / (dHi - dLo) * (rx - lx);
+    S("line", {x1: Xc(B), x2: Xc(B), y1: 114, y2: 164, stroke: C.ink, "stroke-width": 1.6}, svg);
+    T(svg, Xc(B) + 4, 176, "budget", {class: "sm t2"});
+    S("line", {x1: Xd(D), x2: Xd(D), y1: 198, y2: 256, stroke: C.ink, "stroke-width": 1.4, "stroke-dasharray": "4 3"}, svg);
+    T(svg, Xd(D), 272, "deadline " + D, {"text-anchor": "middle", class: "sm t2"});
+    const st = niceStep(D, dHi, 4);
+    for (let v = Math.ceil((D + st * 0.9) / st) * st; v < dHi; v += st) if (Xd(v) - Xd(D) > 52) T(svg, Xd(v), 272, "" + v, {"text-anchor": "middle", class: "sm t3"});
+    T(svg, 0, 294, "Dot: quoted times. Bar: 8 futures in 10.", {class: "sm t3"});
+    ["m1", "m2"].forEach((k, j) => {
+      const g = groups[k], col = k === "m1" ? C.m1 : C.m2, p = P[k], name = k === "m1" ? "Model 1" : "Model 2";
+      T(g, 0, 40 + j * 30, name, {class: "sm bd", fill: col});
+      p.parts.forEach((q, i) => {
+        const gl = S("g", {transform: `translate(${lx + i * 38},${27 + j * 30}) scale(1.2)`}, g);
+        S("path", {d: glyph[q.mode] || glyph.air, fill: col}, gl);
+        if (q.mode === "truck") [[4, 13], [15, 13]].forEach(([cx, cy]) => S("circle", {cx, cy, r: 2.2, fill: col, stroke: C.panel}, gl));
+        S("title", {}, gl, `${q.name}: ${q.site}, by ${MODE[q.mode]}`);
+      });
+      const y = 122 + j * 24;
+      S("rect", {x: lx, y, width: Xc(p.cost) - lx, height: 16, rx: 2, fill: col}, g);
+      T(g, 0, y + 13, name, {class: "sm bd", fill: col});
+      const inside = Xc(p.cost) - lx >= 64;                  // a short bar takes its label after it
+      T(g, Xc(p.cost) + (inside ? -6 : 6), y + 13, kusd(p.cost), {"text-anchor": inside ? "end" : "start", class: "sm bd", fill: inside ? C.onm1 : col});
+      const yr = 216 + j * 28, hiQ = Math.min(p.ready_q[2], dHi);
+      T(g, 0, yr + 5, name, {class: "sm bd", fill: col});
+      S("rect", {x: Xd(p.ready_q[0]), y: yr - 5, width: Math.max(Xd(hiQ) - Xd(p.ready_q[0]), 2), height: 10, rx: 3, fill: col, "fill-opacity": 0.3}, g);
+      S("circle", {cx: Xd(p.ready), cy: yr, r: 6.5, fill: col, stroke: C.panel, "stroke-width": 2}, g);
+      const left = k === "m1" && Xd(p.ready) - lx >= 40;
+      T(g, Xd(p.ready) + (left ? -10 : 10), yr - 9, "day " + f1(p.ready), {"text-anchor": left ? "end" : "start", class: "sm bd"});
     });
-    const y = 122 + j * 24;
-    S("rect", {x: lx, y, width: Xc(p.cost) - lx, height: 16, rx: 2, fill: col}, g);
-    T(g, 0, y + 13, name, {class: "sm bd", fill: col});
-    T(g, Xc(p.cost) - 6, y + 13, kusd(p.cost), {"text-anchor": "end", class: "sm bd", fill: C.onm1});
-    const yr = 216 + j * 28;
-    T(g, 0, yr + 5, name, {class: "sm bd", fill: col});
-    S("rect", {x: Xd(p.ready_q[0]), y: yr - 5, width: Xd(Math.min(p.ready_q[2], 230)) - Xd(p.ready_q[0]), height: 10, rx: 3, fill: col, "fill-opacity": 0.3}, g);
-    S("circle", {cx: Xd(p.ready), cy: yr, r: 6.5, fill: col, stroke: C.panel, "stroke-width": 2}, g);
-    T(g, Xd(p.ready) + (k === "m1" ? -10 : 10), yr - 9, "day " + f1(p.ready), {"text-anchor": k === "m1" ? "end" : "start", class: "sm bd"});
-  });
-  return mode => { groups.m1.classList.toggle("dim", mode === "m2"); groups.m2.classList.toggle("dim", mode === "m1"); };
+    set(mode);
+  };
+  const set = m => { mode = m; if (!groups) return; groups.m1.classList.toggle("dim", m === "m2"); groups.m2.classList.toggle("dim", m === "m1"); };
+  draw("HUM");
+  onRobot(draw);
+  return set;
 })();
 (() => {
   const P = DATA.plans, f = P.frame, svg = view("v-map", f[2], f[3], f[0], f[1]);
   S("use", {href: "#land", fill: C.land}, svg);
   const dash = {air: "", ocean: "7 4", truck: "0.1 4.5"}, wid = {air: 2, ocean: 2.2, truck: 2.6};
-  const g = S("g", {}, svg), dotsG = S("g", {}, svg);
-  const lanes = P.lanes.map(l => {
-    const p = S("path", {d: l.d, fill: "none", stroke: C.m1, "stroke-width": wid[l.mode], "stroke-linecap": "round"}, g);
-    if (dash[l.mode]) p.setAttribute("stroke-dasharray", dash[l.mode]);
-    p.style.transition = "stroke .6s, opacity .6s";
-    return Object.assign({p, show: reveal(svg, p, f)}, l);
-  });
-  const labels = P.places.map(pl => {
-    const grp = S("g", {class: "fade"}, svg);
-    S("circle", {cx: pl.x, cy: pl.y, r: 4, fill: C.ink, stroke: C.panel, "stroke-width": 1.5}, grp);
-    T(grp, pl.x + pl.dx * 1.2, pl.y + pl.dy * 1.2, pl.name, {"text-anchor": pl.anchor, class: "bd halo", style: "font-size:10.5px"});
-    return {grp, cats: pl.cats};
-  });
-  const de = S("g", {class: "fade"}, svg);
-  T(de, f[0] + f[2] - 8, (85 - 59) * 4.2 + 12, "from Herzogenaurach, Germany", {"text-anchor": "end", class: "bd halo", style: "font-size:10.5px"});
-  labels.push({grp: de, cats: ["m1"]});
+  const g = S("g", {}, svg), lab = S("g", {}, svg), dotsG = S("g", {}, svg);
   const [px, py] = P.plant;
   S("rect", {x: px - 5, y: py - 5, width: 10, height: 10, fill: C.ink, stroke: C.panel, "stroke-width": 1.5}, svg);
   T(svg, px - 9, py + 17, "Plant, Bay Area", {"text-anchor": "end", class: "bd halo", style: "font-size:10.5px"});
+  let lanes = [], labels = [], robot = "HUM", mode = "m1", drawn = false;
+  const build = r => {
+    g.replaceChildren(); lab.replaceChildren(); dotsG.replaceChildren();
+    const src = r === "HUM" ? P.lanes : DATA.res[r].map.lanes;
+    const sea = [...new Set(["m1", "m2"].flatMap(k => DATA.res[r].plan[k].parts.filter(q => q.mode === "ocean").map(q => q.days)))].sort((x, y) => x - y);
+    $("sea-key").style.display = sea.length ? "" : "none";
+    $("sea-key").lastChild.textContent = "sea, " + sea.map(f1).join(" to ") + " days";
+    lanes = src.map(l => {
+      const p = S("path", {d: l.d, fill: "none", stroke: C.m1, "stroke-width": wid[l.mode], "stroke-linecap": "round"}, g);
+      if (dash[l.mode]) p.setAttribute("stroke-dasharray", dash[l.mode]);
+      p.style.transition = "stroke .6s, opacity .6s";
+      return Object.assign({p, show: reveal(g, p, f)}, l);
+    });
+    if (r === "HUM") {
+      labels = P.places.map(pl => {
+        const grp = S("g", {class: "fade"}, lab);
+        S("circle", {cx: pl.x, cy: pl.y, r: 4, fill: C.ink, stroke: C.panel, "stroke-width": 1.5}, grp);
+        T(grp, pl.x + pl.dx * 1.2, pl.y + pl.dy * 1.2, pl.name, {"text-anchor": pl.anchor, class: "bd halo", style: "font-size:10.5px"});
+        return {grp, cats: pl.cats};
+      });
+      const de = S("g", {class: "fade"}, lab);
+      T(de, f[0] + f[2] - 8, (85 - 59) * 4.2 + 12, "from Herzogenaurach, Germany", {"text-anchor": "end", class: "bd halo", style: "font-size:10.5px"});
+      labels.push({grp: de, cats: ["m1"]});
+    } else {
+      labels = DATA.res[r].map.places.map(pl => {
+        const grp = S("g", {class: "fade"}, lab);
+        S("circle", {cx: pl.x, cy: pl.y, r: 4, fill: C.ink, stroke: C.panel, "stroke-width": 1.5}, grp);
+        const east = pl.east || pl.x - 6 * pl.name.length < f[0] + 4;   // no room on the left: label to the right
+        T(grp, pl.x + (east ? 8 : -8), pl.y + 15, pl.name, {"text-anchor": east ? "start" : "end", class: "bd halo", style: "font-size:10.5px"});
+        return {grp, cats: pl.cats};
+      });
+    }
+    lanes.forEach(l => l.show(drawn || l.cat === "m2" || reduce ? 1 : 0));
+  };
   const paint = {m1: {m1: C.m1, both: C.m1}, m2: {m2: C.m2, both: C.m2}, both: {m1: C.m1, m2: C.m2, both: C.both}};
-  const notes = {m1: "Nine suppliers. Six parts by air, one by sea, two by truck.",
-                 m2: "Five suppliers kept, four replaced. Every import flies.",
-                 both: "Grey routes are used by both plans."};
   const tabs = [...document.querySelectorAll("[data-plan]")];
-  let drawn = false;
-  const flows = mode => {
+  const flows = m => {
     dotsG.replaceChildren();
     if (reduce) return;
     for (const l of lanes) {
-      const col = paint[mode][l.cat]; if (!col) continue;
+      const col = paint[m][l.cat]; if (!col) continue;
       const dur = l.days * 0.4;
       for (let i = 0; i < l.n; i++) {
         const d = S("circle", {r: 3.6, fill: col, stroke: C.panel, "stroke-width": 1}, dotsG);
@@ -1499,28 +1570,35 @@ const score = (() => {
       }
     }
   };
-  const setMode = (mode, byClick) => {
+  const setMode = (m, byClick) => {
+    mode = m;
     if (byClick && !drawn) { drawn = true; lanes.forEach(l => l.show(1)); }
-    for (const l of lanes) { const col = paint[mode][l.cat]; l.p.style.opacity = col ? 1 : 0; if (col) l.p.style.stroke = col; }
-    for (const lb of labels) lb.grp.classList.toggle("off", !lb.cats.some(c => paint[mode][c]));
-    tabs.forEach(b => b.setAttribute("aria-pressed", b.dataset.plan === mode ? "true" : "false"));
-    $("map-note").textContent = notes[mode];
-    score(mode);
-    if (drawn) flows(mode);
+    for (const l of lanes) { const col = paint[m][l.cat]; l.p.style.opacity = col ? 1 : 0; if (col) l.p.style.stroke = col; }
+    for (const lb of labels) lb.grp.classList.toggle("off", !lb.cats.some(c => paint[m][c]));
+    tabs.forEach(b => b.setAttribute("aria-pressed", b.dataset.plan === m ? "true" : "false"));
+    const N = planNotes(robot);
+    $("map-note").textContent = m === "both" ? "Grey routes are used by both plans." : N[m];
+    score(m);
+    if (drawn) flows(m);
   };
   tabs.forEach(b => b.addEventListener("click", () => setMode(b.dataset.plan, true)));
-  lanes.forEach(l => { if (l.cat === "m2" || reduce) l.show(1); });
   if (reduce) drawn = true;
+  build("HUM");
   setMode("m1", false);
+  onRobot(r => {
+    robot = r; drawn = true; build(r); setMode(mode, false);
+    $("m-say").textContent = SAY61[r];
+    $("v-map").setAttribute("aria-label", `Map of the ${ROBOT_ONE[r]} sourcing plans: each supplier's route to the plant in the Bay Area`);
+  });
   stage("v-map", () => {
     if (drawn) return;
     const first = lanes.filter(l => l.cat !== "m2");
     tween(1800, k => { if (!drawn) first.forEach((l, i) => l.show(ease(clamp(k * 1.5 - i * 0.07)))); },
-          () => { if (!drawn) { drawn = true; lanes.forEach(l => l.show(1)); flows("m1"); } });
+          () => { if (!drawn) { drawn = true; lanes.forEach(l => l.show(1)); flows(mode); } });
   });
 })();
 
-// ---------------------------------------------------------------- which parts change: the drawing as a blueprint, Model 1 then Model 2
+// ---------------------------------------------------------------- which parts change: the humanoid as a blueprint; the other robots as a list
 (() => {
   const svg = $("v-parts"); svg.setAttribute("viewBox", "-60 18 680 584");
   S("use", {href: "#robot-body"}, svg);
@@ -1541,8 +1619,9 @@ const score = (() => {
     HARNESS: {side: 1, y: 296, lead: "M360,296 H414", at: [360, 296],
       shapes: [["path", {d: "M304,152 H338 Q360,152 360,172 V332 M298,254 V292 Q298,318 304,340 V452", class: "wire"}]]},
   };
-  const by = k => Object.fromEntries(DATA.plan[k].parts.map(p => [p.code, p]));
-  const P1 = by("m1"), P2 = by("m2"), hlLayer = S("g", {}, svg), labels = S("g", {}, svg), items = [];
+  const by = (r, k) => Object.fromEntries(DATA.res[r].plan[k].parts.map(p => [p.code, p]));
+  const sup = p => `${p.site}${p.path === "C" ? ", built from parts we supply" : ""}, by ${MODE[p.mode]}`;
+  const P1 = by("HUM", "m1"), P2 = by("HUM", "m2"), hlLayer = S("g", {}, svg), labels = S("g", {}, svg), hum = [];
   for (const code in draw) {
     const g = draw[code], a = P1[code], b = P2[code];
     const hl = S("g", {class: "bpg"}, hlLayer);
@@ -1554,19 +1633,44 @@ const score = (() => {
     const x = g.side ? 422 : 138, anchor = g.side ? "start" : "end";
     T(lab, x, g.y - 2, a.name, {"text-anchor": anchor});
     const sup = T(lab, x, g.y + 16, "", {"text-anchor": anchor, class: "sup"});
-    items.push({hl, sup, a, b, changed: a.site !== b.site});
+    hum.push({hl, sup, a, b, changed: a.site !== b.site});
   }
+  // the other robots: one row per part, its supplier and route under the plan shown
+  const lst = $("v-swap"); view("v-swap", 680, 470);
+  let items = hum, robot = "HUM";
+  const buildList = r => {
+    lst.replaceChildren();
+    const A = by(r, "m1"), B = by(r, "m2"), codes = Object.keys(A), rh = Math.min(52, 440 / codes.length);
+    T(lst, 0, 16, "Part", {class: "t2 sm"}); T(lst, 250, 16, "Supplier and route", {class: "t2 sm"});
+    return codes.map((c, i) => {
+      const y = 46 + i * rh, a = A[c], b = B[c];
+      S("line", {x1: 0, x2: 680, y1: y + rh / 2 - 6, y2: y + rh / 2 - 6, stroke: C.grid}, lst);
+      T(lst, 0, y + 6, a.name, {class: "bd", style: "font-size:16px"});
+      const hl = S("g", {class: "bpg"}, lst);
+      hl.style.setProperty("--dx", "40px");
+      S("rect", {x: 228, y: y - 12, width: 12, height: 22, rx: 2, class: "bph"}, hl);
+      const sup = T(lst, 250, y + 6, "", {class: "sup", style: "font-size:16px"});
+      return {hl, sup, a, b, changed: a.site !== b.site || a.path !== b.path};
+    });
+  };
   const tabs = [...document.querySelectorAll("[data-bp]")], note = $("bp-note");
   let shown = "m1", run = 0;
   const paint = (it, k) => {
     const p = k === "m1" ? it.a : it.b, col = k === "m1" ? C.m1 : it.changed ? C.m2 : C.both;
     it.hl.style.setProperty("--c", col); it.sup.style.fill = col;
-    it.sup.textContent = `${p.site}, by ${MODE[p.mode]}`;
+    it.sup.textContent = robot === "HUM" ? `${p.site}, by ${MODE[p.mode]}` : sup(p);
+  };
+  const words = () => {
+    const n = items.length, ch = items.filter(i => i.changed).length;
+    $("bp-say").textContent = SAY62[robot];
+    const sea = items.filter(i => i.a.mode === "ocean").map(i => i.a.name.toLowerCase());
+    return {m1: `${Cap(NUMW[n])} suppliers` + (sea.length ? `; the ${sea.join(" and ")} cross${sea.length > 1 ? "" : "es"} by sea.` : "."),
+            m2: ch ? `Blue: ${NUMW[ch]} changed. Grey: the same ${NUMW[n - ch]}.` : `The same ${NUMW[n]} suppliers and routes.`};
   };
   const set = (k, animate) => {
     shown = k; const mine = ++run;
     tabs.forEach(b => b.setAttribute("aria-pressed", b.dataset.bp === k ? "true" : "false"));
-    note.textContent = k === "m1" ? "Nine suppliers; the rotary actuators cross by sea." : "Blue: four new suppliers. Grey: the same five.";
+    note.textContent = words()[k];
     for (const it of items) {
       if (!animate || reduce || !it.changed) { paint(it, k); continue; }
       it.hl.classList.add("out"); it.sup.classList.add("out");
@@ -1574,123 +1678,169 @@ const score = (() => {
     }
   };
   tabs.forEach(b => b.addEventListener("click", () => { if (b.dataset.bp !== shown) set(b.dataset.bp, true); }));
+  onRobot(r => {
+    robot = r;
+    svg.style.display = r === "HUM" ? "" : "none"; lst.style.display = r === "HUM" ? "none" : "";
+    items = r === "HUM" ? hum : buildList(r);
+    $("bp-cap").textContent = r === "HUM" ? "Each part labelled with its supplier and how it travels." : `The ${ROBOT_ONE[r]}'s purchased parts, each with its supplier and how it travels.`;
+    set(shown, false);
+  });
+  lst.style.display = "none";
   set("m1", false);
 })();
 
 // ---------------------------------------------------------------- Model 1's schedule: the assembly tree in time, with a delay to try
 (() => {
-  const R = DATA.gantt, J = DATA.joins, rh = 25, top = 36, L = 258, Rt = 752, H = top + R.length * rh + 34, DMAX = 180;
-  const svg = view("v-gantt", 760, H), X = d => L + d / DMAX * (Rt - L);
-  for (let d = 0; d <= DMAX; d += 30) {
-    S("line", {x1: X(d), x2: X(d), y1: top - 6, y2: H - 28, stroke: C.grid}, svg);
-    T(svg, X(d), H - 10, d ? "" + d : "day 0", {"text-anchor": "middle", class: "t2 sm"});
-  }
-  const lead = {}, make = {}, transit = {}, row = {};
-  R.forEach((r, i) => { transit[r.code] = r.transit || 0; row[r.code] = i; (r.own ? make : lead)[r.code] = r.ready - r.start; });
-  const steps = ["FRAME", "HUM-TORSO", "HUM-ARM", "HUM-LEG", "HUM-HEAD", "ROBOT-HUM"];
-  const users = {};
-  for (const s in J) for (const i of J[s]) (users[i] = users[i] || []).push(s);
-  const plan = delay => {
-    const st = {}, rd = {}, arr = {}, from = {};
-    for (const c in lead) { st[c] = 0; rd[c] = lead[c] + (delay[c] || 0); arr[c] = rd[c] + transit[c]; }
-    for (const s of steps) {
-      let m = -1, who = null;
-      for (const i of J[s]) if (arr[i] > m + 1e-9) { m = arr[i]; who = i; }
-      st[s] = m; rd[s] = m + make[s]; arr[s] = rd[s] + transit[s]; from[s] = who;
+  const svg = $("v-gantt"), dl = $("dl"), dlv = $("dl-v"), dlp = $("dl-part");
+  let render = () => {};
+  const build = r => {
+    svg.replaceChildren();
+    const Rr = DATA.res[r], R = Rr.gantt, Dl = Rr.deadline, rh = 25, top = 36, L = 258, Rt = 752, H = top + R.length * rh + 34;
+    const DMAX = Math.ceil(Dl * 1.25 / 30) * 30, tick = DMAX >= 150 ? 30 : DMAX >= 90 ? 20 : 10;
+    view("v-gantt", 760, H);
+    const X = d => L + d / DMAX * (Rt - L);
+    for (let d = 0; d <= DMAX; d += tick) {
+      S("line", {x1: X(d), x2: X(d), y1: top - 6, y2: H - 28, stroke: C.grid}, svg);
+      T(svg, X(d), H - 10, d ? "" + d : "day 0", {"text-anchor": "middle", class: "t2 sm"});
     }
-    const crit = new Set();
-    for (let c = "ROBOT-HUM"; c; c = from[c]) crit.add(c);
-    return {st, rd, arr, crit};
-  };
-  const clipId = "gclip", clip = S("rect", {x: L, y: 0, width: reduce ? Rt - L : 0, height: H}, S("clipPath", {id: clipId}, svg));
-  const bars = S("g", {"clip-path": `url(#${clipId})`}, svg), names = S("g", {}, svg);
-  const dl = $("dl"), dlv = $("dl-v"), dlp = $("dl-part");
-  let sel = "SENSOR-HEAD";
-  const nameEls = {};
-  R.forEach((r, i) => {
-    const y = top + i * rh, t = T(names, L - 10, y + 14, r.name, {"text-anchor": "end"});
-    nameEls[r.code] = t;
-    if (!r.own) {
-      t.classList.add("pickable"); t.setAttribute("tabindex", 0); t.setAttribute("role", "button");
-      const go = () => { sel = r.code; dl.value = 0; render(); };
-      t.addEventListener("click", go); t.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
-    }
-  });
-  S("line", {x1: X(144), x2: X(144), y1: top - 8, y2: H - 28, stroke: C.ink, "stroke-width": 1.6, "stroke-dasharray": "5 4"}, svg);
-  T(svg, X(144), top - 14, "deadline, day 144", {"text-anchor": "end", class: "bd sm"});
-  const render = () => {
-    const d = +dl.value, s = plan({[sel]: d});
-    bars.replaceChildren();
-    dlv.textContent = `${f1(d)} days`;
-    dlp.textContent = R[row[sel]].name.split(",")[0].toLowerCase();
-    for (const c in nameEls) { nameEls[c].classList.toggle("bd", s.crit.has(c)); nameEls[c].classList.toggle("sel", c === sel); }
-    R.forEach((r, i) => {
-      const y = top + i * rh, c = r.code, crit = s.crit.has(c), col = crit ? C.m1 : r.own ? C.dark : C.mid;
-      const x0 = X(s.st[c]), x1 = X(s.rd[c]);
-      S("rect", {x: x0, y: y + 1, width: Math.max(x1 - x0, 2), height: 17, rx: 2, fill: col}, bars);
-      if (c === sel && d > 0) S("rect", {x: X(s.rd[c] - d), y: y + 1, width: X(d) - X(0), height: 17, rx: 2, fill: "url(#dhatch)", stroke: col, "stroke-width": 1.2}, bars);
-      if (r.transit) {
-        S("rect", {x: x1 + 1, y: y + 2, width: X(r.transit) - L - 2, height: 15, rx: 2, fill: C.panel, stroke: crit ? C.m1 : C.mid, "stroke-width": 2}, bars);
-        const inside = s.rd[c] > 60, lab = `${MODE[r.mode]}, ${r.transit} days`;
-        if (inside) T(bars, x1 - 7, y + 13, lab, {"text-anchor": "end", class: "sm", fill: crit ? C.onm1 : C.ink});
-        else T(bars, X(s.arr[c]) + 6, y + 13, lab, {class: "t2 sm"});
+    const lead = {}, make = {}, transit = {}, row = {}, J = {}, users = {};
+    R.forEach((x, i) => { transit[x.code] = x.transit || 0; row[x.code] = i; if (x.inputs.length) { J[x.code] = x.inputs; make[x.code] = x.ready - x.start; } else lead[x.code] = x.ready - x.start; });
+    for (const s in J) for (const i of J[s]) (users[i] = users[i] || []).push(s);
+    // steps in an order where each comes after its inputs
+    const steps = [], seen = new Set(Object.keys(lead));
+    while (steps.length < Object.keys(J).length) for (const s in J) if (!seen.has(s) && J[s].every(i => seen.has(i))) { steps.push(s); seen.add(s); }
+    const root = R[R.length - 1].code;
+    const plan = delay => {
+      const st = {}, rd = {}, arr = {}, from = {};
+      for (const c in lead) { st[c] = 0; rd[c] = lead[c] + (delay[c] || 0); arr[c] = rd[c] + transit[c]; }
+      for (const s of steps) {
+        let m = -1, who = null;
+        for (const i of J[s]) { const t = rd[i] + (R[row[s]].tin[i] ?? transit[i]); if (t > m + 1e-9) { m = t; who = i; } }
+        st[s] = m; rd[s] = m + make[s]; arr[s] = rd[s] + transit[s]; from[s] = who;
       }
-      // waiting: from arrival to the start of the step that uses it
-      const u = users[c];
-      if (u) {
-        const start = Math.min(...u.map(v => s.st[v]));
-        if (start - s.arr[c] > 1) S("line", {x1: X(s.arr[c]) + 3, x2: X(start), y1: y + 9.5, y2: y + 9.5, stroke: C.ink3, "stroke-width": 1.6, "stroke-dasharray": "1 4", "stroke-linecap": "round"}, bars);
+      const crit = new Set();
+      for (let c = root; c; c = from[c]) crit.add(c);
+      return {st, rd, arr, crit};
+    };
+    const clipId = "gclip", clip = S("rect", {x: L, y: 0, width: Rt - L + 10, height: H}, S("clipPath", {id: clipId}, svg));
+    const bars = S("g", {"clip-path": `url(#${clipId})`}, svg), names = S("g", {}, svg);
+    const crit0 = plan({}).crit;
+    let sel = R.find(x => !x.inputs.length && crit0.has(x.code)).code;
+    const nameEls = {};
+    R.forEach((x, i) => {
+      const y = top + i * rh, t = T(names, L - 10, y + 14, x.name, {"text-anchor": "end"});
+      nameEls[x.code] = t;
+      if (!x.inputs.length) {
+        t.classList.add("pickable"); t.setAttribute("tabindex", 0); t.setAttribute("role", "button");
+        const go = () => { sel = x.code; dl.value = 0; render(); };
+        t.addEventListener("click", go); t.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
       }
     });
-    const end = s.rd["ROBOT-HUM"], late = end - 144, yEnd = top + (R.length - 1) * rh;
-    T(bars, X(s.st["ROBOT-HUM"]) - 7, yEnd + 14, late > 0 ? `ready on day ${f1(end)}: ${f1(late)} days late` : `ready on day ${f1(end)}`, {"text-anchor": "end", class: "bd", fill: C.m1});
+    S("line", {x1: X(Dl), x2: X(Dl), y1: top - 8, y2: H - 28, stroke: C.ink, "stroke-width": 1.6, "stroke-dasharray": "5 4"}, svg);
+    T(svg, X(Dl), top - 14, `deadline, day ${Dl}`, {"text-anchor": "end", class: "bd sm"});
+    const pat = S("pattern", {id: "dhatch", width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)"}, S("defs", {}, svg));
+    S("rect", {width: 6, height: 6, fill: C.panel}, pat); S("rect", {width: 2.4, height: 6, fill: C.m1}, pat);
+    render = () => {
+      const d = +dl.value, s = plan({[sel]: d});
+      bars.replaceChildren();
+      dlv.textContent = `${f1(d)} days`;
+      const w = R[row[sel]].name.split(",")[0];
+      dlp.textContent = /^\w[a-z]*[A-Z]/.test(w) ? w : w[0].toLowerCase() + w.slice(1);   // keeps SoC as written
+      for (const c in nameEls) { nameEls[c].classList.toggle("bd", s.crit.has(c)); nameEls[c].classList.toggle("sel", c === sel); }
+      R.forEach((x, i) => {
+        const y = top + i * rh, c = x.code, crit = s.crit.has(c), col = crit ? C.m1 : x.own ? C.dark : C.mid;
+        const x0 = X(s.st[c]), x1 = X(s.rd[c]);
+        S("rect", {x: x0, y: y + 1, width: Math.max(x1 - x0, 2), height: 17, rx: 2, fill: col}, bars);
+        if (c === sel && d > 0) S("rect", {x: X(s.rd[c] - d), y: y + 1, width: X(d) - X(0), height: 17, rx: 2, fill: "url(#dhatch)", stroke: col, "stroke-width": 1.2}, bars);
+        if (x.transit) {
+          S("rect", {x: x1 + 1, y: y + 2, width: X(x.transit) - L - 2, height: 15, rx: 2, fill: C.panel, stroke: crit ? C.m1 : C.mid, "stroke-width": 2}, bars);
+          const lab = `${MODE[x.mode]}, ${x.transit} days`, inside = s.rd[c] > DMAX / 3 && X(s.rd[c]) - X(s.st[c] || 0) > 84;
+          if (inside) T(bars, x1 - 7, y + 13, lab, {"text-anchor": "end", class: "sm", fill: crit ? C.onm1 : C.ink});
+          else T(bars, X(s.arr[c]) + 6, y + 13, lab, {class: "t2 sm"});
+        }
+        const u = users[c];
+        if (u) {
+          const start = Math.min(...u.map(v => s.st[v]));
+          if (start - s.arr[c] > 1) S("line", {x1: X(s.arr[c]) + 3, x2: X(start), y1: y + 9.5, y2: y + 9.5, stroke: C.ink3, "stroke-width": 1.6, "stroke-dasharray": "1 4", "stroke-linecap": "round"}, bars);
+        }
+      });
+      const end = s.rd[root], late = end - Dl, yEnd = top + (R.length - 1) * rh;
+      T(bars, X(s.st[root]) - 7, yEnd + 14, late > 0 ? `ready on day ${f1(end)}: ${f1(late)} days late` : `ready on day ${f1(end)}`, {"text-anchor": "end", class: "bd", fill: C.m1});
+    };
+    dl.value = 0;
+    render();
+    const slack = Dl - R[R.length - 1].ready;
+    $("g-say").textContent = `Model 1's plan is ready ${f1(slack)} day${slack === 1 ? "" : "s"} before the deadline.`;
+    $("g-sub").textContent = slack <= 2 ? "Any delay on the orange chain makes it late." : `A delay of more than ${f1(slack)} days on the orange chain makes it late.`;
+    $("g-cap").textContent = `Model 1's ${ROBOT_ONE[r]} schedule, if every quoted time holds.`;
+    svg.setAttribute("aria-label", `Schedule of Model 1's ${ROBOT_ONE[r]} plan: suppliers' lead times and transit, waiting at the plant, then the plant's work, ready on day ${f1(R[R.length - 1].ready)} against a deadline of day ${Dl}`);
+    return {clip, L, Rt, top, H};
   };
-  const pat = S("pattern", {id: "dhatch", width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)"}, S("defs", {}, svg));
-  S("rect", {width: 6, height: 6, fill: C.panel}, pat); S("rect", {width: 2.4, height: 6, fill: C.m1}, pat);
-  dl.addEventListener("input", render);
-  render();
-  const now = S("line", {x1: L, x2: L, y1: top - 6, y2: H - 28, stroke: C.ink, "stroke-width": 1, opacity: reduce ? 0 : 1}, svg);
-  stage("v-gantt", () => tween(4200, k => {
-    const x = L + (Rt - L) * k;
-    clip.setAttribute("width", x - L); now.setAttribute("x1", x); now.setAttribute("x2", x);
-  }, () => { now.setAttribute("opacity", 0); clip.setAttribute("width", Rt - L + 10); }));
+  dl.addEventListener("input", () => render());
+  const g0 = build("HUM");
+  onRobot(r => build(r));
+  if (!reduce) {
+    g0.clip.setAttribute("width", 0);
+    const now = S("line", {x1: g0.L, x2: g0.L, y1: g0.top - 6, y2: g0.H - 28, stroke: C.ink, "stroke-width": 1}, svg);
+    stage("v-gantt", () => tween(4200, k => {
+      if (!now.isConnected) return;
+      const x = g0.L + (g0.Rt - g0.L) * k;
+      g0.clip.setAttribute("width", x - g0.L); now.setAttribute("x1", x); now.setAttribute("x2", x);
+    }, () => { now.remove(); g0.clip.setAttribute("width", g0.Rt - g0.L + 10); }));
+  }
 })();
 
 // ---------------------------------------------------------------- plan cost by tariff outlook
 (() => {
-  const W = DATA.tariffs, svg = view("v-tariff", 760, 400), L = 64, Rt = 748, top = 18, base = 308;
-  const Y = v => base - (v - 650000) / 300000 * (base - top), cw = (Rt - L) / W.length;
-  S("rect", {x: L, y: top, width: Rt - L, height: Y(800000) - top, fill: C.m1t}, svg);
-  for (let v = 650000; v <= 950000; v += 50000) {
-    S("line", {x1: L, x2: Rt, y1: Y(v), y2: Y(v), stroke: v === 650000 ? C.ink3 : C.grid}, svg);
-    T(svg, L - 8, Y(v) + 5, kusd(v), {"text-anchor": "end", class: "t2 sm num"});
-  }
-  S("line", {x1: L, x2: Rt, y1: Y(800000), y2: Y(800000), stroke: C.ink, "stroke-width": 1.8}, svg);
-  T(svg, L + 8, Y(800000) - 8, "budget $800,000", {class: "bd sm"});
-  T(svg, L + 8, top + 18, "over budget", {class: "sm", fill: C.m1});
-  const series = {m1: [], m2: []};
-  let shown = "m1", run = 0;
-  W.forEach((w, i) => {
-    const cx = L + cw * (i + 0.5);
-    const hit = S("rect", {x: cx - cw / 2 + 2, y: top, width: cw - 4, height: base + 62 - top, fill: "transparent"}, svg);
-    hover(hit, () => [`${w.name}: ${Math.round(w.p * 100)}% chance`, [{t: w.what[0]}, {t: w.what[1]},
-      {t: `Model 1's plan ${usd(w.m1)}`, sw: C.m1}, shown === "both" ? {t: `Model 2's plan ${usd(w.m2)}`, sw: C.m2} : {}]]);
-    T(svg, cx, base + 26, w.name, {"text-anchor": "middle", class: "bd", style: "font-size:13.5px"});
-    T(svg, cx, base + 44, Math.round(w.p * 100) + "% chance", {"text-anchor": "middle", class: "t2 sm"});
-    S("rect", {x: cx - w.p * 90, y: base + 54, width: w.p * 180, height: 6, rx: 2, fill: C.ink3}, svg);
-    for (const [key, col, dx] of [["m1", C.m1, -17], ["m2", C.m2, 17]]) {
-      const dot = S("circle", {cx: cx + dx, cy: Y(w[key]), r: 7.5, fill: col, stroke: C.panel, "stroke-width": 2, "pointer-events": "none"}, svg);
-      const lab = T(svg, cx + dx, Y(w[key]) + (w[key] < 800000 ? 27 : -14), kusd(w[key]), {"text-anchor": "middle", class: "bd sm num", "pointer-events": "none"});
-      series[key].push({dot, lab, y: Y(w[key]), i});
-    }
-  });
+  const svg = $("v-tariff"), L = 64, Rt = 748, top = 18, base = 308;
+  let shown = "m1", run = 0, series = {m1: [], m2: []};
   const set = (list, k) => list.forEach(s => {
     const e = ease(clamp(k * 1.6 - s.i * 0.1));
     s.dot.setAttribute("cy", base + (s.y - base) * e);
     s.dot.setAttribute("opacity", e > 0 ? 1 : 0); s.lab.setAttribute("opacity", e >= 0.999 ? 1 : 0);
   });
-  set(series.m1, reduce ? 1 : 0); set(series.m2, 0);
+  const build = (r, done) => {
+    svg.replaceChildren(); view("v-tariff", 760, 400);
+    const Rr = DATA.res[r], W = Rr.tariffs, B = Rr.budget, vals = W.flatMap(w => [w.m1, w.m2]).concat([B]);
+    const st = r === "HUM" ? 50000 : niceStep(Math.min(...vals), Math.max(...vals), 5);
+    const lo = r === "HUM" ? 650000 : Math.floor(Math.min(...vals) * 0.97 / st) * st, hi = r === "HUM" ? 950000 : Math.ceil(Math.max(...vals) * 1.03 / st) * st;
+    const Y = v => base - (v - lo) / (hi - lo) * (base - top), cw = (Rt - L) / W.length;
+    S("rect", {x: L, y: top, width: Rt - L, height: Math.max(Y(B) - top, 0), fill: C.m1t}, svg);
+    for (let v = lo; v <= hi + 1; v += st) {
+      S("line", {x1: L, x2: Rt, y1: Y(v), y2: Y(v), stroke: v === lo ? C.ink3 : C.grid}, svg);
+      T(svg, L - 8, Y(v) + 5, kusd(v), {"text-anchor": "end", class: "t2 sm num"});
+    }
+    if (B <= hi) {
+      S("line", {x1: L, x2: Rt, y1: Y(B), y2: Y(B), stroke: C.ink, "stroke-width": 1.8}, svg);
+      T(svg, L + 8, Y(B) - 8, "budget " + usd(B), {class: "bd sm"});
+      if (Y(B) - top >= 34) T(svg, L + 8, top + 18, "over budget", {class: "sm", fill: C.m1});
+    }
+    series = {m1: [], m2: []};
+    W.forEach((w, i) => {
+      const cx = L + cw * (i + 0.5);
+      const hit = S("rect", {x: cx - cw / 2 + 2, y: top, width: cw - 4, height: base + 62 - top, fill: "transparent"}, svg);
+      hover(hit, () => [`${w.name}: ${Math.round(w.p * 100)}% chance`, [{t: w.what[0]}, {t: w.what[1]},
+        {t: `Model 1's plan ${usd(w.m1)}`, sw: C.m1}, shown === "both" ? {t: `Model 2's plan ${usd(w.m2)}`, sw: C.m2} : {}]]);
+      T(svg, cx, base + 26, w.name, {"text-anchor": "middle", class: "bd", style: "font-size:13.5px"});
+      T(svg, cx, base + 44, Math.round(w.p * 100) + "% chance", {"text-anchor": "middle", class: "t2 sm"});
+      S("rect", {x: cx - w.p * 90, y: base + 54, width: w.p * 180, height: 6, rx: 2, fill: C.ink3}, svg);
+      for (const [key, col, dx] of [["m1", C.m1, -17], ["m2", C.m2, 17]]) {
+        const dot = S("circle", {cx: cx + dx, cy: Y(w[key]), r: 7.5, fill: col, stroke: C.panel, "stroke-width": 2, "pointer-events": "none"}, svg);
+        const near = Math.abs(Y(w.m1) - Y(w.m2)) < 18, ax = near ? (dx < 0 ? "end" : "start") : "middle";   // level dots: labels go outward
+        const lab = T(svg, cx + dx + (near ? (dx < 0 ? 9 : -9) : 0), Y(w[key]) + (w[key] < B && Y(w[key]) < base - 30 ? 27 : -14), kusd(w[key]), {"text-anchor": ax, class: "bd sm num", "pointer-events": "none"});
+        series[key].push({dot, lab, y: Y(w[key]), i});
+      }
+    });
+    set(series.m1, done ? 1 : 0); set(series.m2, done && shown === "both" ? 1 : 0);
+    const o1 = W.filter(w => w.m1 > B).length, o2 = W.filter(w => w.m2 > B).length;
+    $("t-say").textContent = o1 && !o2 ? "If tariffs rise, Model 1's plan goes over budget. Model 2's never does."
+      : !o1 && !o2 ? "Both plans stay within budget, but only Model 2's cost holds steady." : `Over budget in ${NUMW[o1]} outlooks for Model 1, ${NUMW[o2]} for Model 2.`;
+    $("t-cap").textContent = `Cost of the ${ROBOT_ONE[r]} plans under six possible tariff outlooks, before any delay. Point at an outlook to see it.`;
+    svg.setAttribute("aria-label", `Cost of both ${ROBOT_ONE[r]} plans under each of six tariff outlooks, against the ${usd(B)} budget. Each outlook explains itself on hover or focus.`);
+  };
+  build("HUM", reduce);
   stage("v-tariff", () => tween(1900, k => set(series.m1, k)));
+  onRobot(r => build(r, true));
   const tabs = [...document.querySelectorAll("[data-tariff]")];
   tabs.forEach(b => b.addEventListener("click", () => {
     const want = b.dataset.tariff; if (want === shown) return;
@@ -1737,31 +1887,43 @@ const score = (() => {
 
 // ---------------------------------------------------------------- both plans on the same futures: every future, then the averages
 (() => {
-  const svg = view("v-costs", 830, 322), K = DATA.cost, R = DATA.results;
+  const svg = view("v-costs", 830, 322), R = DATA.results;
   const gd = S("g", {}, svg), ga = S("g", {}, svg);
-  // every future: the humanoid plans' cost
-  const L = 50, Rt = 820, top = 66, base = 262, n = K.m1.length, hi = K.lo + n * K.step;
-  const X = v => L + (v - K.lo) / (hi - K.lo) * (Rt - L), Y = s => base - s / 0.4 * (base - top);
-  for (let s = 0; s <= 0.4; s += 0.1) {
-    S("line", {x1: L, x2: Rt, y1: Y(s), y2: Y(s), stroke: s ? C.grid : C.ink3}, gd);
-    T(gd, L - 8, Y(s) + 5, Math.round(s * 100) + "%", {"text-anchor": "end", class: "t2 sm num"});
-  }
-  T(gd, 0, top - 14, "share of futures", {class: "t2 sm"});
-  for (let v = 750000; v <= hi; v += 50000) T(gd, X(v), base + 22, kusd(v), {"text-anchor": "middle", class: "t2 sm num"});
-  T(gd, Rt, base + 46, "cost of the humanoid plan in one future", {"text-anchor": "end", class: "t2 sm"});
-  const hists = ["m1", "m2"].map(k => {
-    const col = k === "m1" ? C.m1 : C.m2;
-    return K[k].map((s, i) => S("rect", {x: X(K.lo + i * K.step) + 0.5, y: base, width: X(K.step) - X(0) - 1, height: 0, fill: col, "fill-opacity": 0.55, stroke: col, "stroke-width": 1, "data-h": s}, gd));
-  });
-  const vline = (v, col, dash, lab, y, anchor) => {
-    S("line", {x1: X(v), x2: X(v), y1: y + 6, y2: base, stroke: col, "stroke-width": 2, "stroke-dasharray": dash}, gd);
-    T(gd, X(v) + (anchor === "end" ? -6 : 6), y, lab, {"text-anchor": anchor, class: "bd sm", fill: col});
+  const L = 50, Rt = 820, top = 66, base = 262;
+  let hists = [];
+  const buildDist = r => {
+    gd.replaceChildren();
+    const K = DATA.res[r].cost, n = K.m1.length, hi = K.lo + n * K.step, extra = R[["HUM", "COB", "AMR"].indexOf(r)].extra;
+    const ymax = Math.ceil(Math.max(...K.m1, ...K.m2) * 10 - 1e-9) / 10, ys = ymax > 0.25 ? 0.1 : 0.05;
+    const X = v => L + (v - K.lo) / (hi - K.lo) * (Rt - L), Y = s => base - s / ymax * (base - top);
+    for (let s = 0; s <= ymax + 1e-9; s += ys) {
+      S("line", {x1: L, x2: Rt, y1: Y(s), y2: Y(s), stroke: s ? C.grid : C.ink3}, gd);
+      T(gd, L - 8, Y(s) + 5, Math.round(s * 100) + "%", {"text-anchor": "end", class: "t2 sm num"});
+    }
+    T(gd, 0, top - 14, "share of futures", {class: "t2 sm"});
+    const xs = r === "HUM" ? 50000 : niceStep(K.lo, hi, 6);
+    for (let v = Math.ceil((K.lo + (r === "HUM" ? 1 : 0)) / xs) * xs; v <= hi; v += xs) T(gd, X(v), base + 22, kusd(v), {"text-anchor": "middle", class: "t2 sm num"});
+    T(gd, Rt, base + 46, `cost of the ${ROBOT_ONE[r]} plan in one future`, {"text-anchor": "end", class: "t2 sm"});
+    hists = ["m1", "m2"].map(k => {
+      const col = k === "m1" ? C.m1 : C.m2;
+      return K[k].map((s, i) => S("rect", {x: X(K.lo + i * K.step) + 0.5, y: base, width: X(K.step) - X(0) - 1, height: 0, fill: col, "fill-opacity": 0.55, stroke: col, "stroke-width": 1, "data-h": s}, gd));
+    });
+    const vline = (v, col, dash, lab, y, anchor) => {
+      S("line", {x1: X(v), x2: X(v), y1: y + 6, y2: base, stroke: col, "stroke-width": 2, "stroke-dasharray": dash}, gd);
+      T(gd, X(v) + (anchor === "end" ? -6 : 6), y, lab, {"text-anchor": anchor, class: "bd sm", fill: col});
+    };
+    const side = v => X(v) < (L + Rt) / 2 + 60 ? "start" : "end";
+    const lines = [[K.mean[1], C.m2, "5 4", `Model 2 average ${kusd(K.mean[1])}`], [K.paper, C.m1, "", `Model 1 on paper ${kusd(K.paper)}`],
+                   [K.mean[0], C.m1, "5 4", `Model 1 average ${kusd(K.mean[0])}: +${extra}%`]];
+    if (r === "HUM") { vline(...lines[0], 22, "end"); vline(...lines[1], 22, "start"); vline(...lines[2], 44, "start"); }
+    else [...lines].sort((p, q) => p[0] - q[0]).forEach((l, i) => vline(...l, 16 + i * 18, side(l[0])));   // leftmost highest, clear of the axis title
+    $("cv-cap").textContent = `Both plans over the same 5,000 simulated futures, orders of ten robots.`;
   };
-  vline(K.mean[1], C.m2, "5 4", `Model 2 average ${kusd(K.mean[1])}`, 22, "end");
-  vline(K.paper, C.m1, "", `Model 1 on paper ${kusd(K.paper)}`, 22, "start");
-  vline(K.mean[0], C.m1, "5 4", `Model 1 average ${kusd(K.mean[0])}: +13.6%`, 44, "start");
-  const grow = k => hists.forEach(h => h.forEach(r => { const s = +r.getAttribute("data-h") * ease(k); r.setAttribute("y", Y(s)); r.setAttribute("height", base - Y(s)); }));
-  grow(reduce ? 1 : 0);
+  const growTo = k => hists.forEach(h => h.forEach(rr => {
+    const sh = +rr.getAttribute("data-h"), K = DATA.res[RES.r].cost, ymax = Math.ceil(Math.max(...K.m1, ...K.m2) * 10 - 1e-9) / 10;
+    const y = base - sh * ease(k) / ymax * (base - top); rr.setAttribute("y", y); rr.setAttribute("height", base - y);
+  }));
+  buildDist("HUM"); growTo(reduce ? 1 : 0);
   // the averages for all three robots
   const gh = 92, t0 = 50;
   const cols = [{x: 160, w: 150, t: "Expected cost"}, {x: 500, w: 100, t: "Futures late"}, {x: 690, w: 76, t: "Mean days late"}];
@@ -1793,7 +1955,8 @@ const score = (() => {
   };
   tabs.forEach(b => b.addEventListener("click", () => set(b.dataset.cv)));
   set("dist");
-  stage("v-costs", () => tween(1500, grow));
+  stage("v-costs", () => tween(1500, growTo));
+  onRobot(r => { buildDist(r); growTo(1); });
 })();
 
 // ---------------------------------------------------------------- cost of speed (Model 1), each humanoid step explained on hover

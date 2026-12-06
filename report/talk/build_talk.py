@@ -314,6 +314,121 @@ def landed():
     return out
 
 
+PASS1 = {"HUM": "results/pass1/HUM-N10-D144-B800000-20261205-142939", "COB": "results/pass1/COB-N10-D78-B250000-20261205-142940",
+         "AMR": "results/pass1/AMR-N10-D100-B250000-20261205-142940"}
+DRAWS = {"HUM": "results/pass2/talk-draws.json", "COB": "results/pass2/talk-draws-COB.json", "AMR": "results/pass2/talk-draws-AMR.json"}
+STATE_NAME = {"W0": "No change", "W1": "China deal", "W2": "Base case", "W3": "Robot-parts duty", "W4": "Truce lapses",
+              "W5": "Escalation"}
+
+
+def site_xy():
+    return {r["node_id"]: (float(r["lat"]), float(r["lon"])) for r in rows("data/network/suppliers.csv")}
+
+
+def robot_results(r):
+    """Everything the results screens draw for one robot's order of ten (D-084): both plans' parts, costs, ready days,
+    cost by tariff outlook, cost in every future, Model 1's schedule, and the routes on the map."""
+    d = json.loads((ROOT / DRAWS[r]).read_text())
+    w = d["weights"]
+    tr = json.loads((ROOT / "results/pass2/talk-trees.json").read_text())[r]
+    names = TREE_PART[r]
+    out = dict(robot=r, name=ROBOT_NAME[r], deadline=tr["deadline"], budget=tr["budget"])
+    # both plans
+    plan = {}
+    for k in ("m1", "m2"):
+        parts_ = []
+        for code in names:
+            b = d[k]["bought"][code]
+            parts_.append(dict(code=code, name=names[code], site=TREE_SITE[b["site"]], path=b.get("path", "T"), mode=b["mode"], lead=round(b["lead"], 1),
+                               days=b["days"], lead_q=b["lead_q"], days_q=b["days_q"]))
+        rr = d[k]["ready"]
+        plan[k] = dict(parts=parts_, cost=round(d[k]["z_state"]["W0"]), ready=d[k]["ready_quoted"],
+                       ready_q=[round(wq(rr, w, x), 1) for x in (0.1, 0.5, 0.9)], expected=round(d[k]["expected_cost"]),
+                       p_late=round(100 * d[k]["p_late"], 1))
+    out["plan"] = plan
+    # cost by tariff outlook
+    out["tariffs"] = [dict(id=x["state_id"], name=STATE_NAME[x["state_id"]], p=float(x["probability"]),
+                           m1=round(d["m1"]["z_state"][x["state_id"]]), m2=round(d["m2"]["z_state"][x["state_id"]]),
+                           what=OUTLOOK[x["state_id"]]) for x in rows("data/network/inputs/worlds/tariff_states.csv")]
+    # cost in every future: shares per bin, bins sized to the robot
+    allc = d["m1"]["cost"] + d["m2"]["cost"]
+    step = 10000 if r == "HUM" else 2000
+    lo = (min(allc) // step) * step
+    if r == "HUM":
+        lo = 720000
+    nb = int((max(allc) - lo) // step) + 1
+    hist = {}
+    for k in ("m1", "m2"):
+        h = [0.0] * nb
+        for c, q in zip(d[k]["cost"], w):
+            h[min(int((c - lo) // step), nb - 1)] += q / sum(w)
+        hist[k] = [round(x, 4) for x in h]
+    out["cost"] = dict(lo=lo, step=step, m1=hist["m1"], m2=hist["m2"],
+                       mean=[round(d["m1"]["expected_cost"]), round(d["m2"]["expected_cost"])], paper=plan["m1"]["cost"])
+    # Model 1's schedule, by choice (a part can come from two suppliers), with each step's inputs
+    run = PASS1[r]
+    ship = rows(f"{run}/shipments.csv")
+    joins, tin = {}, {}
+    for x in ship:
+        joins.setdefault(x["to"], []).append(x["from"])
+        tin.setdefault(x["to"], {})[x["from"]] = float(x["days"] or 0)   # transit on this route (a part can ship two ways)
+    xy_ = site_xy()
+    gantt_ = []
+    for x in rows(f"{run}/timeline.csv"):
+        c = x["choice"]
+        own = ".OWN." in c
+        node = c.split("|")[0]
+        legs = [y for y in ship if y["from"] == c and y["mode"] != "internal"]
+        mode, days = (legs[0]["mode"], float(legs[0]["days"])) if legs else (None, 0)
+        part = x["part"]
+        if own:
+            label = TREE_STEP.get(part, "Final assembly")
+        else:
+            city = TREE_SITE.get(node, node).split(", ")[-1]
+            label = f"{names.get(part, (lambda s: s[0].upper() + s[1:])(SUB_NAME.get(part, part)))}, {city}"
+        gantt_.append(dict(code=c, name=label, own=own, start=float(x["start"]), ready=float(x["ready"]), mode=mode,
+                           transit=days, critical=x["critical"] == "yes", inputs=sorted(set(joins.get(c, []))), tin=tin.get(c, {})))
+    assert abs(gantt_[-1]["ready"] - tr["ready"]) < 0.05, (r, gantt_[-1]["ready"])
+    out["gantt"] = gantt_
+    # the routes on the map: each purchased part's supplier, by plan, into the plant
+    px, py = xy(*br.MAP_PLANT)
+    groups = {}
+    for k in ("m1", "m2"):
+        for code in names:
+            b = d[k]["bought"][code]
+            lat, lon = xy_[b["site"]]
+            if abs(lat - br.MAP_PLANT[0]) + abs(lon - br.MAP_PLANT[1]) < 1.5:
+                continue                                     # made in the Bay Area: no route to draw
+            groups.setdefault((b["site"], b["mode"]), set()).add(k)
+    places = []                                              # supplier sites within 3 degrees share a label
+    for (site, mode) in groups:
+        lat, lon = xy_[site]
+        city = TREE_SITE[site].split(", ")[-1]
+        pl = next((p for p in places if abs(p["lat"] - lat) + abs(p["lon"] - lon) < 3), None)
+        if pl is None:
+            places.append(dict(lat=lat, lon=lon, names=[city], cats=set()))
+        elif city not in pl["names"]:
+            pl["names"].append(city)
+    lanes_ = []
+    for (site, mode), ks in sorted(groups.items()):
+        cat = "both" if len(ks) == 2 else next(iter(ks))
+        lat, lon = xy_[site]
+        pl = next(p for p in places if abs(p["lat"] - lat) + abs(p["lon"] - lon) < 3)
+        pl["cats"].add(cat)
+        x0, y0 = xy(lat, lon)
+        if lon < 0 and lon > br.MAP_PLANT[1]:
+            rise = 30                                        # east of the plant: across the US
+        else:
+            rise = 26 if mode == "ocean" else {"both": 80, "m1": 68, "m2": 92}[cat]
+        mx, my = (x0 + px) / 2, (y0 + py) / 2 - rise
+        lanes_.append(dict(mode=mode, cat=cat, days=dict(air=5.5, ocean=33.5, truck=5).get(mode, 5), n=1,
+                           d=f"M{x0:.1f},{y0:.1f} Q{mx:.1f},{my:.1f} {px:.1f},{py:.1f}"))
+    out["map"] = dict(lanes=lanes_, places=[dict(name=", ".join(p["names"]), x=xy(p["lat"], p["lon"])[0],
+                                                 y=xy(p["lat"], p["lon"])[1], cats=sorted(p["cats"]),
+                                                 east=p["lon"] < 0) for p in places])
+    return out
+
+
 def speed_steps():
     """The humanoid's cheapest plan by deadline (results/pass1/milestone1-cases/cases.json): for each point of the
     cost-of-speed curve, the parts whose supplier differs from the next slower point."""
@@ -396,7 +511,7 @@ def main():
         land=land_path(), sites=sites, plant=list(xy(*br.MAP_PLANT)), world=[0, round((85 - 72) * S, 1),
                                                                              round(360 * KX, 1), round(114 * S, 1)],
         plans=plans(), gantt=gantt(), joins=JOINS, parts=parts(), tariffs=tariffs(), steps=speed_steps(),
-        dist=dist, cost=cost, plan=plan, cands=cands, trees=trees(), landed=landed(), provnotes=PROV_NOTES, lanes=lanes(),
+        dist=dist, cost=cost, plan=plan, cands=cands, trees=trees(), landed=landed(), res={r: robot_results(r) for r in ("HUM", "COB", "AMR")}, provnotes=PROV_NOTES, lanes=lanes(),
         # data/network/provenance.csv, non-blank values (sourced, derived, simulated), as in the paper's Figure E.1
         provenance=[["All 6,023 values", 2434, 1069, 2520], ["Tariff and fee rates", 78, 6, 3],
                     ["Route costs", 52, 238, 31], ["Unit prices", 615, 153, 149], ["Route times", 37, 191, 157],

@@ -7,6 +7,7 @@ Most figures answer a click or a pointer: buttons switch views, blocks open a po
 - **Length:** 7 minutes, about 1,000 spoken words, plus the time to scroll and click.
 - **Clock:** each heading gives the time for that screen and, in brackets, where the clock should be when you leave it.
 - **Moving between screens:** scroll down; each screen settles into place. The links in the top bar jump to a section.
+- **Robots:** screens 2 and 6.1 to 6.5 have Humanoid, Collaborative arm and Mobile robot buttons. The talk uses the humanoid; the other two are for questions.
 - **Figures:** each figure draws itself when its screen arrives. Start speaking while it draws. Lines marked **Do** are clicks. Every pop-up and hover is optional: skip it if time is short.
 - **Colours:** orange is Model 1, blue is Model 2, on every screen.
 - **If you are running late:** shorten 6.3 and 7.1 to their first sentence. Next, skip the factor view on 2.1, then drop 5 (Data).
@@ -123,6 +124,8 @@ Model 1's plan for ten humanoids: the rotary actuators come from Shenzhen by sea
 
 **Say:**
 Model 2 keeps five suppliers, replaces four, and flies every import. It costs $698,000, but even on quoted times it is ready on day 159.5, 15 days late: late days are cheaper than speed.
+
+**If asked:** the robot buttons at the top right of 6.1 to 6.5 show the same screens for the other two robots. For the collaborative arm both models pick the same suppliers and routes; Model 2 only times its imports to clear customs before new duties. For the mobile robot, Model 2 changes the battery supplier and buys the circuit boards finished, and is ready 24 days sooner, on day 69.9 against 93.6.
 
 ## 6.2 Results: which parts change · 0:20 (clock 4:20)
 

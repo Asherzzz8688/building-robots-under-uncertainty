@@ -2058,3 +2058,18 @@ Mean days late is averaged over all scenarios, on-time ones included.
 
 **What it means for the project:** nothing changes in the models or the paper; the talk page gains the cobot and AMR trees and screen 2.1.
 
+## A-022 · 2026-12-06 · Analysis: both plans for the cobot and the mobile robot, for the talk page's results screens (D-084)
+**Question:** what do Model 1's and Model 2's plans look like for the collaborative arm and the mobile robot, at the paper's orders of ten?
+
+**Method:** `report/talk/draw_talk_data.py --robot COB|AMR` re-solves each saved Model 2 run, asserts its objective, prices both plans in the same 5,000 fresh futures (the saved seed) and in each tariff outlook, and reads each plan's parts and quoted ready day. Model 1's schedule comes from the pass-1 runs' `timeline.csv` and `shipments.csv`.
+
+**Findings:**
+1. **Cobot (day 78, $250,000):** both models choose the same six suppliers and routes, all by air or truck, ready on day 61.5. At today's tariffs Model 1's plan costs $172,726 and Model 2's $172,857. Model 2 promises customs clearance before new duties on five imports, so its cost is $172,857 in every tariff outlook. Model 1's runs from $172,726 (no change) to $216,456 (escalation), under budget in all six. Over the 5,000 futures: Model 1 $181,125, Model 2 $179,818 (0.7% more for Model 1); late in 47.4% and 50.5% of futures.
+2. **Mobile robot (day 100, $250,000):** Model 2 changes two of eight parts. The battery moves from EVE (Huizhou) to BAK (Shenzhen). The circuit boards are bought finished from PCBCart (Thailand) instead of built there from chips the plan buys, which takes the compute's build from 78.1 days to 44. Model 2's quoted ready day is 69.9 against Model 1's 93.6. At today's tariffs: Model 1 $157,382, Model 2 $159,217. Across the six outlooks, Model 1 $157,382 to $173,194, Model 2 $159,217 to $161,570, both under budget. Over the futures: Model 1 $169,308, Model 2 $160,847 (5.3% more for Model 1); late in 55.7% and 14.1% of futures.
+3. **Model 1's mobile-robot schedule:** the chips (GigaDevice, Beijing) set the ready day; they reach the Shenzhen board maker in 2 days by truck and the Thailand one in 3, so a schedule must use each route's own transit time to land on day 93.6.
+4. **Humanoid:** unchanged; the redrawn per-future file matches the earlier one.
+
+**Confidence:** High: same code, data and seeds as the paper's runs, with objectives, expected costs and ready days asserted.
+
+**What it means for the project:** nothing changes in the models or the paper. The cobot shows that when the plans agree, Model 2's gain is in customs timing, not suppliers; the mobile robot shows the paper's 5.3% gap coming from speed bought cheaply.
+
