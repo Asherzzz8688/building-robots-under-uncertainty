@@ -1960,7 +1960,7 @@ A-012 went through every place pass 2 uses a number for something uncertain.
 **Done:**
 - **The switch:** each results heading (6.1 to 6.5) has Humanoid, Collaborative arm and Mobile robot buttons. They are one switch: choosing a robot on any screen changes all five. The page opens on the humanoid, which looks as before.
 - **What each screen shows for the chosen robot:**
-  - **6.1:** the scorecard (how each part travels, cost at today's tariffs against the budget, ready day against the deadline) and the map of both plans' routes. The heading reads "for ten humanoids / collaborative arms / mobile robots", and the sentence is the robot's own (see A-022).
+  - **6.1:** the scorecard (how each part travels, cost at today's tariffs against the budget, ready day against the deadline) and the map of both plans' routes. The heading reads "for ten humanoids / collaborative arms / mobile robots", and the sentence is the robot's own (see A-022). *(Corrected in D-086: the cobot's sentence said both plans were the same; they differ in who makes the compute's circuit boards.)*
   - **6.2:** the humanoid keeps its drawing. The other two robots show a list of their purchased parts with each plan's supplier and route; changed parts turn blue. A part a supplier builds from parts we buy reads "built from parts we supply", so the mobile robot's circuit boards, bought finished in Model 2, count as a change.
   - **6.3:** Model 1's schedule for the robot, with the delay slider. The chart recomputes the schedule from each route's own transit time (a part can ship two ways: the mobile robot's chips take 2 days by truck to Shenzhen and 3 to Thailand), and lands on the saved ready days 142.5, 61.5 and 93.6.
   - **6.4:** cost in each of the six tariff outlooks, with the axis fitted to the robot.
@@ -1985,3 +1985,19 @@ A-012 went through every place pass 2 uses a number for something uncertain.
 - **Not changed:** the paper, the models and the results.
 - **Cost if wrong:** presentation only; the earlier page is in the repository's history.
 
+## D-086 · Each robot's results in the paper's appendix
+**Date:** 2026-12-06 · **Status:** Decided (you asked; the content is Claude's) · **Republished:** not yet: the page link is public, so it waits for your go-ahead
+
+**What you asked:** "Have those included in the appendix of the poster as well?" The project has no poster, so this was read as the paper of record (`report/latex/report.tex`): the cobot and mobile-robot results the talk page now shows go into the paper's appendix.
+
+**Done:**
+- **Paper, new Appendix H "Results for each robot"** (A-024), after Appendix G:
+  - **Table H.1:** every part whose supplier, route or make terms differ between the two plans, for all three robots.
+  - **Table H.2:** each plan's cost in each tariff state, before expediting and lateness, with each robot's budget.
+  - **Paragraphs:** what sets Model 1's ready day (the slowest chain, supplier on-time shares, the share of futures ready by the deadline), and how Model 2's plan responds to the cost of a late day.
+- **Paper, other changes:** the main text's "removing three Chinese suppliers" points to Table H.1. In Appendix G, "the cobot and AMR plans change their up-front cost by at most 1.2%" (three anchor points, not the whole sweep) becomes a pointer to Appendix H. The main text stays at four pages.
+- **Talk page, a correction found while checking the tables:** 6.1 and 6.2 compared only the parts that reach the plant, so they said the cobot's plans were the same and that the mobile robot's differed in two parts. Each part made from parts we supply now names who makes its boards. The cobot's sentence reads "The plans nearly coincide: Model 2 buys ten circuit boards in China, not Thailand"; the mobile robot's reads "Model 2 changes three parts". `build_talk.py` reads each plan's shipments between suppliers to find the board makers.
+- **Script:** the 6.1 "If asked" line is corrected the same way.
+- **Logs:** A-022 finding 1 and 2 and D-084's 6.1 description carry correction notes.
+- **Not changed:** the models and the results.
+- **Cost if wrong:** the paper gains two pages of appendix; the main text and its results are unchanged.

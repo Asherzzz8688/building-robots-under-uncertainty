@@ -275,7 +275,7 @@ We solve an order of ten of each robot and set each deadline halfway between the
 \subsection{The optimal plans}
 \lead{Humanoid.}Table~\ref{tab:plans} gives both models' optimal plans, and Figure~\ref{fig:map} maps the humanoid's. Model~1 buys from nine outside suppliers, four of them in China. Its rotary actuators travel from Shenzhen by sea, planned at 33.5 days; the other imports fly. Under nominal conditions the robots are ready on day 142.5. Model~2 keeps five of these suppliers, replaces four, each with a supplier in China, and flies every import; its plan is cheaper but slower, and is late in every scenario by choice (Section~\ref{sec:cost}). No humanoid plan in this network avoids China: one force-sensor grade is made only there.
 
-\lead{Cobot and AMR.}The cobot plans nearly coincide: Model~2 moves ten circuit boards from its Thai supplier, which keeps the rest, to one in China. For the AMR, Model~1's two consigned board suppliers both wait for chips from the same two suppliers in China; Model~2 buys all boards turnkey from one supplier, removing three Chinese suppliers.
+\lead{Cobot and AMR.}The cobot plans nearly coincide: Model~2 moves ten circuit boards from its Thai supplier, which keeps the rest, to one in China. For the AMR, Model~1's two consigned board suppliers both wait for chips from the same two suppliers in China; Model~2 buys all boards turnkey from one supplier, removing three Chinese suppliers (Table~\ref{tab:diff3}).
 
 \subsection{Cost on the same scenarios}
 \label{sec:cost}
@@ -724,7 +724,7 @@ Solved by & Benders & EF & Benders & EF, $S = 50$ \\
 \caption{\textbf{A higher late cost first buys speed; once it is high enough to reach the ceiling, lateness is cheaper again.} Humanoid order of 10, deadline 144 days: mean days late over the 100 sampled scenarios, by cost per robot-day late. Every plan from \$730 to \$750,000 per robot-day is the cheapest plan again, with every scenario at the ceiling.}
 \label{fig:sweep}
 \end{figure}
-\noindent Across the same sweep the cobot and AMR plans change their up-front cost by at most 1.2\%. Two cobot runs, at \$493 and \$986 per robot-day, reached the time limit; both returned the plan of their proven neighbours. In some fresh scenarios the humanoid and AMR plans missed a customs date (a promise) that the sample problems treat as certain, so their SAA gaps are estimates rather than proofs; the humanoid order of 100 misses the 1\% target because its sample problems stopped at a 1\% solver gap. Of the scenarios that stay late at any price (14 of 100 for the AMR, 35 of 100 for the cobot), only 5 and 10 hold a delay that no plan within budget avoids; in the others, a different choice of suppliers would have been on time.
+\noindent Appendix~\ref{app:robots} gives the same sweep for the cobot and the AMR. Two cobot runs, at \$493 and \$986 per robot-day, reached the time limit; both returned the plan of their proven neighbours. In some fresh scenarios the humanoid and AMR plans missed a customs date (a promise) that the sample problems treat as certain, so their SAA gaps are estimates rather than proofs; the humanoid order of 100 misses the 1\% target because its sample problems stopped at a 1\% solver gap. Of the scenarios that stay late at any price (14 of 100 for the AMR, 35 of 100 for the cobot), only 5 and 10 hold a delay that no plan within budget avoids; in the others, a different choice of suppliers would have been on time.
 
 \noindent Table~\ref{tab:saa} gives the SAA bounds. The lower bound is the mean optimal cost of ten sample problems, the main sample among them. The upper bound prices the best of the ten sample plans on a second set of 5,000 scenarios; Tables~\ref{tab:plans} and~\ref{tab:g1} report the plan of the main sample, whose cost is within 0.1\% of that bound for the orders of 10 and within 0.9\% for the order of 100. For each order of 10 the upper bound falls below the lower bound by sampling noise, so the gap is quoted at the upper end of its 95\% interval; the point gap of the order of 100 is 1.8\%.
 
@@ -769,6 +769,66 @@ None & \$778,498 & 24.8 & \$179,918 & 7.3 & \$160,847 & 2.3 \\
 \bottomrule
 \end{tabular*}
 \end{table}
+
+\section{Results for each robot}
+\label{app:robots}
+\noindent Section~\ref{sec:results} explains the humanoid in detail. This appendix gives the same results for all three orders of ten: where the two plans differ, what each plan costs in each tariff state, what sets Model~1's ready day, and how Model~2's plan responds to the cost of a late day.
+
+\lead{Where the plans differ.}Table~\ref{tab:diff3} lists every part whose supplier, route or make terms differ between the two plans; all other parts are the same in both. The cobot's plans differ only inside one part: AAEON in Taipei builds the compute in both, but Model~2 sends it ten circuit boards from JLCPCB in Zhuhai, China, instead of from PCBCart in Thailand. For the AMR, Model~1 has PCBCart and PCBWay build boards from chips it buys from GigaDevice and NCE Power, both in China; Model~2 buys all boards finished from PCBCart, which removes PCBWay and both chip suppliers.
+
+\begin{table*}[t]
+\caption{Parts whose supplier, route or make terms differ between the two plans, orders of 10}
+\label{tab:diff3}
+\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.05}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Part & Model~1 & Model~2 \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Humanoid: four of nine purchased parts differ}} \\
+Head camera & Orbbec, Vietnam; air & RoboSense, Shenzhen; air \\
+Rotary actuators & Leadshine, Shenzhen; sea & CubeMars, Nanchang; air \\
+Linear actuators & Schaeffler, Germany; air & Shuanglin, Ningbo; air \\
+Battery & EVE, Huizhou; air & BAK, Shenzhen; air \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Cobot: one of six purchased parts differs}} \\
+Compute & AAEON, Taipei, with boards from PCBCart, Thailand; air & AAEON, Taipei, with boards from JLCPCB, Zhuhai; air \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{AMR: three of eight purchased parts differ}} \\
+Battery & EVE, Huizhou; air & BAK, Shenzhen; air \\
+Circuit boards & PCBCart, Thailand, built from chips we buy; air & PCBCart, Thailand, bought finished; air \\
+Compute & AAEON, Taipei, with boards from PCBWay, Shenzhen; air & AAEON, Taipei, with boards from PCBCart, Thailand; air \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\lead{Cost in each tariff state.}Table~\ref{tab:statecost} prices each plan, before expediting and lateness, in each tariff state. Model~1's plans are cheapest at today's duties and rise with the state; only the humanoid's crosses its budget. Model~2's cobot plan costs the same in every state, because it promises to clear customs on each import from China and Thailand before that import's duty rises; its AMR plan varies by 1.5\%.
+
+\begin{table*}[t]
+\centering\begin{minipage}{0.86\textwidth}
+\caption{Cost of each plan by tariff state, before expediting and lateness, orders of 10}
+\label{tab:statecost}
+\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Humanoid} & \multicolumn{2}{c}{Cobot} & \multicolumn{2}{c}{AMR} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Tariff state & Chance & Model~1 & Model~2 & Model~1 & Model~2 & Model~1 & Model~2 \\
+\midrule
+W0 quiet & 8\% & \$778,482 & \$697,618 & \$172,726 & \$172,857 & \$157,382 & \$159,217 \\
+W1 China deal & 16\% & \$793,587 & \$697,618 & \$172,889 & \$172,857 & \$157,464 & \$159,217 \\
+W2 base & 46\% & \$805,677 & \$705,927 & \$177,105 & \$172,857 & \$161,845 & \$159,859 \\
+W3 base + robotics 232 & 15\% & \$843,837 & \$733,624 & \$191,159 & \$172,857 & \$163,155 & \$159,859 \\
+W4 truce lapses & 8\% & \$837,916 & \$728,084 & \$188,348 & \$172,857 & \$170,575 & \$161,570 \\
+W5 escalation & 7\% & \$914,236 & \$783,478 & \$216,456 & \$172,857 & \$173,194 & \$161,570 \\
+Budget & & \multicolumn{2}{c}{\$800,000} & \multicolumn{2}{c}{\$250,000} & \multicolumn{2}{c}{\$250,000} \\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{table*}
+
+\lead{What sets Model~1's ready day.}Under nominal conditions the humanoid is ready on day 142.5, 1.5 days before its deadline; the cobot on day 61.5, 16.5 days early; and the AMR on day 93.6, 6.4 days early. Each ready day is set by one chain that starts at a supplier's lead time: the humanoid's head camera (Orbbec, quoted at 126 days), the cobot's computer modules (NVIDIA, Santa Clara, 28 days, then the compute in Taipei) and the AMR's chips (GigaDevice, Beijing, 56 days, then boards in Shenzhen and the compute in Taipei). These suppliers deliver on time in 60\%, 57\% and 59\% of the 5,000 fresh scenarios. With nothing expedited, Model~1's robots are ready by the deadline in 8\% of scenarios for the humanoid, 48\% for the cobot and 33\% for the AMR; Model~2's AMR plan, quoted ready on day 69.9, is ready by day 100 in 72\%.
+
+\lead{The price of a late day.}The cobot and AMR show only the first two of the humanoid's three regimes. At the lowest values tested, \$5 per robot-day for the cobot and up to \$10 for the AMR, Model~2 chooses the cheapest plan, 42 and 54 days late on average over the 100 sampled scenarios. From the next value, \$10 and \$10.70, it buys speed and keeps it at every higher value tested: at the base values, \$97 and \$66, it is 7 and 3 days late. That speed costs \$2,900 and \$5,600 up front, far below the ceilings of \$60,000 and \$52,500, so accepting the ceiling never becomes cheaper; the humanoid's speed costs \$51,000 against a ceiling of \$150,000.
 
 \section{Faults found by questioning results}
 \label{app:faults}

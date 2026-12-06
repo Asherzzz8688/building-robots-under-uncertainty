@@ -263,7 +263,7 @@ TREE_STEP = {"FRAME": "Frame", "HUM-HEAD": "Head", "HUM-TORSO": "Torso", "HUM-AR
 TREE_SITE = dict(SITE, **{"ACT-ROT.CUBEMARS.NANCHANG": "CubeMars, Nanchang", "FT-SENS.KUNWEI.CHANGZHOU": "Kunwei, Changzhou",
                           "PCBA.PCBCART.SAMUT-PRAKAN": "PCBCart, Thailand", "COMPUTE.AAEON.TW": "AAEON, Taipei",
                           "DRIVE-UNIT.ZLTECH.SHENZHEN": "ZLTECH, Shenzhen", "CASTER.CARSUN.DONGGUAN": "Carsun, Dongguan",
-                          "FRAME.YIJIN.SHENZHEN": "Yijin, Shenzhen", "PCBA.PCBWAY.SHENZHEN": "PCBWay, Shenzhen",
+                          "FRAME.YIJIN.SHENZHEN": "Yijin, Shenzhen", "PCBA.PCBWAY.SHENZHEN": "PCBWay, Shenzhen", "PCBA.JLCPCB.ZHUHAI": "JLCPCB, Zhuhai",
                           "SOC.NVIDIA-ORIN.SANTA-CLARA": "NVIDIA, Santa Clara", "CHIP.GIGADEVICE.BEIJING": "GigaDevice, Beijing",
                           "POWER-SEMI.NCE-POWER.WUXI": "NCE Power, Wuxi"})
 INPUT_TITLE = {"HUM": {"sea": "Rotary actuators by sea, Shenzhen to the plant: days", "air": "Head camera by air, Vietnam to the plant: days",
@@ -342,13 +342,21 @@ def robot_results(r):
     tr = json.loads((ROOT / "results/pass2/talk-trees.json").read_text())[r]
     names = TREE_PART[r]
     out = dict(robot=r, name=ROBOT_NAME[r], deadline=tr["deadline"], budget=tr["budget"])
-    # both plans
+    # both plans; for a part a supplier builds from parts we buy (path C), the supplier of the boards inside it
+    # (a second-tier change: the cobot's Model 2 buys its compute's boards in Zhuhai, not Thailand, D-086)
+    run2 = json.loads((ROOT / "results/pass2/runs" / d["run"] / "plan.json").read_text())
+    feeds = {"m1": [(x["from"], x["to"]) for x in rows(f"{PASS1[r]}/shipments.csv")],
+             "m2": [(x["src"], x["dst"]) for x in run2["lanes"]]}
     plan = {}
     for k in ("m1", "m2"):
         parts_ = []
         for code in names:
             b = d[k]["bought"][code]
-            parts_.append(dict(code=code, name=names[code], site=TREE_SITE[b["site"]], path=b.get("path", "T"), mode=b["mode"], lead=round(b["lead"], 1),
+            src = next(f for f, t in feeds[k] if f.split("|")[0] == b["site"] and t.split(".")[0] in TREE_STEP | {"ROBOT-" + r: 1}) \
+                if b.get("path") == "C" else None
+            boards = sorted({TREE_SITE[f.split("|")[0]] for f, t in feeds[k] if t == src and f.startswith("PCBA.")}) if src else []
+            parts_.append(dict(code=code, name=names[code], site=TREE_SITE[b["site"]], path=b.get("path", "T"), boards=boards,
+                               mode=b["mode"], lead=round(b["lead"], 1),
                                days=b["days"], lead_q=b["lead_q"], days_q=b["days_q"]))
         rr = d[k]["ready"]
         plan[k] = dict(parts=parts_, cost=round(d[k]["z_state"]["W0"]), ready=d[k]["ready_quoted"],

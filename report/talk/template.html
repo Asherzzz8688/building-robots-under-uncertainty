@@ -1291,11 +1291,11 @@ const ROBOT_PL = {HUM: "humanoids", COB: "collaborative arms", AMR: "mobile robo
 const ROBOT_ONE = {HUM: "humanoid", COB: "collaborative arm", AMR: "mobile robot"};
 // what each robot's results say, from DATA.res (checked in build_talk.py)
 const SAY61 = {HUM: "Model 1 ships one part by sea. Model 2 flies every import.",
-               COB: "Both models choose the same suppliers and routes.",
-               AMR: "Model 2 changes two parts and is ready 24 days sooner."};
+               COB: "The plans nearly coincide: Model 2 buys ten circuit boards in China, not Thailand.",
+               AMR: "Model 2 changes three parts and is ready 24 days sooner."};
 const SAY62 = {HUM: "Four of the nine parts change supplier.",
-               COB: "No part changes. Model 2 times its imports to clear customs before new duties.",
-               AMR: "Two of the eight parts change: a new battery supplier, and boards bought finished."};
+               COB: "One of the six parts changes: the compute is built with boards from China.",
+               AMR: "Three of the eight parts change: a new battery supplier, and all boards bought finished from one supplier."};
 function setRobot(r) {
   RES.r = r;
   document.querySelectorAll("[data-res]").forEach(b => b.setAttribute("aria-pressed", b.dataset.res === r ? "true" : "false"));
@@ -1317,7 +1317,7 @@ const shipWords = parts => {
 const planNotes = r => {
   const P = DATA.res[r].plan, a = P.m1.parts, b = P.m2.parts, kept = a.filter((p, i) => p.site === b[i].site).length;
   return {m1: `${Cap(NUMW[a.length])} suppliers: ${shipWords(a)}.`,
-          m2: kept === a.length ? `All ${NUMW[kept]} kept: ${shipWords(b)}.` : `${Cap(NUMW[kept])} kept, ${NUMW[a.length - kept]} replaced: ${shipWords(b)}.`, kept, n: a.length};
+          m2: kept === a.length ? `The same ${NUMW[kept]} suppliers ship to the plant: ${shipWords(b)}.` : `${Cap(NUMW[kept])} kept, ${NUMW[a.length - kept]} replaced: ${shipWords(b)}.`, kept, n: a.length};
 };
 
 // ---------------------------------------------------------------- what can go wrong: one value against a spread, for five inputs
@@ -1631,7 +1631,7 @@ const score = (() => {
       shapes: [["path", {d: "M304,152 H338 Q360,152 360,172 V332 M298,254 V292 Q298,318 304,340 V452", class: "wire"}]]},
   };
   const by = (r, k) => Object.fromEntries(DATA.res[r].plan[k].parts.map(p => [p.code, p]));
-  const sup = p => `${p.site}${p.path === "C" ? ", built from parts we supply" : ""}, by ${MODE[p.mode]}`;
+  const sup = p => `${p.site}${p.path !== "C" ? "" : p.boards.length ? ", with boards from " + p.boards.join(" and ") : ", built from parts we supply"}, by ${MODE[p.mode]}`;
   const P1 = by("HUM", "m1"), P2 = by("HUM", "m2"), hlLayer = S("g", {}, svg), labels = S("g", {}, svg), hum = [];
   for (const code in draw) {
     const g = draw[code], a = P1[code], b = P2[code];
@@ -1661,7 +1661,7 @@ const score = (() => {
       hl.style.setProperty("--dx", "40px");
       S("rect", {x: 228, y: y - 12, width: 12, height: 22, rx: 2, class: "bph"}, hl);
       const sup = T(lst, 250, y + 6, "", {class: "sup", style: "font-size:16px"});
-      return {hl, sup, a, b, changed: a.site !== b.site || a.path !== b.path};
+      return {hl, sup, a, b, changed: a.site !== b.site || a.path !== b.path || a.boards.join() !== b.boards.join()};
     });
   };
   const tabs = [...document.querySelectorAll("[data-bp]")], note = $("bp-note");

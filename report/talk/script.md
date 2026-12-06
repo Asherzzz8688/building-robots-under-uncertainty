@@ -125,7 +125,7 @@ Model 1's plan for ten humanoids: the rotary actuators come from Shenzhen by sea
 **Say:**
 Model 2 keeps five suppliers, replaces four, and flies every import. It costs $698,000, but even on quoted times it is ready on day 159.5, 15 days late: late days are cheaper than speed.
 
-**If asked:** the robot buttons at the top right of 6.1 to 6.5 show the same screens for the other two robots. For the collaborative arm both models pick the same suppliers and routes; Model 2 only times its imports to clear customs before new duties. For the mobile robot, Model 2 changes the battery supplier and buys the circuit boards finished, and is ready 24 days sooner, on day 69.9 against 93.6.
+**If asked:** the robot buttons at the top right of 6.1 to 6.5 show the same screens for the other two robots. For the collaborative arm the plans nearly coincide: Model 2 has the compute's circuit boards made in China, not Thailand, and times its imports to clear customs before new duties. For the mobile robot, Model 2 changes three parts: a new battery supplier, and all boards bought finished from one supplier in Thailand. It is ready 24 days sooner, on day 69.9 against 93.6.
 
 ## 6.2 Results: which parts change · 0:20 (clock 4:20)
 
