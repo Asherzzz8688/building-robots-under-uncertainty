@@ -2073,3 +2073,18 @@ Mean days late is averaged over all scenarios, on-time ones included.
 
 **What it means for the project:** nothing changes in the models or the paper. The cobot shows that when the plans agree, Model 2's gain is in customs timing, not suppliers; the mobile robot shows the paper's 5.3% gap coming from speed bought cheaply.
 
+## A-023 · 2026-12-06 · Analysis: what can go wrong, the cost of speed and the cost of a late day for the cobot and the mobile robot (D-085)
+**Question:** how do the talk page's last humanoid-only screens (4.2, 7.1, 7.2) read for the other two robots?
+
+**Method:** the redrawn per-future files (`draw_talk_data.py --robot COB|AMR`, same seeds as the paper), the cost-of-speed curves in `results/pass1/milestone1-cases/cases.json`, and the saved Model 2 late-cost sweeps in `results/pass2/sweeps/` (in sample, 100 futures).
+
+**Findings:**
+1. **Inputs on the slowest chains (5,000 futures, 100 shown):** the compute's flight from Taipei is as fast as Model 1's 5.5 days in 28 of 100. NVIDIA (SoC modules, cobot) is on time in 57% of futures and GigaDevice (chips, mobile robot) in 59%; when late, up to 118 and 140 days against quotes of 28 and 56. The mobile robot's drive units cross by sea in 33.5 days or less in 13 of 100.
+2. **Ready day of Model 1's plan, nothing rushed:** cobot ready by day 78 in about half the futures (median day 79.5); mobile robot ready by day 100 in 33 of 100 (median day 109.9).
+3. **Cost of speed (Model 1):** the cobot's fastest plan costs 5% more than its cheapest, the mobile robot's 15%. Meeting the deadline adds 2.3% (cobot, day 78) and 5.1% (mobile robot, day 100).
+4. **Cost of a late day (Model 2):** the cobot's plan runs 42 days late on average at $5 per robot-day and about 7 to 8 days from $10 up. The mobile robot's runs 54 days late up to $10, then about 3 days. Neither returns to the cheapest plan as the price rises, unlike the humanoid's. Speed costs $2,900 and $5,600 per order at the base case, far below the late-cost caps of $60,000 and $52,500, so paying the cap never beats buying speed. The humanoid's speed costs $51,000 against a $150,000 cap that 9.4% of futures reach.
+
+**Confidence:** High: read from the saved runs and the same code and seeds as the paper; the cobot's sweep has two points at $493 and $986 per robot-day that stopped at the time limit, and they do not change the reading.
+
+**What it means for the project:** the cap's flip in 7.2 is a humanoid result, not a general one; the page now says so for the other two robots.
+

@@ -130,6 +130,7 @@ Research behind these decisions is in [research-log.md](research-log.md). Entrie
 | D-082 | 2026-12-05 | The paper is revised from a reader test (R-055): one name per thing (supplier), every term defined at first use, Table 2 and the map moved to the Results, the main comparison explained in two steps, self-contained limitations, appendix tables introduced; a second reader's findings applied (R-056); body kept at four pages | Decided (you): "apply it and keep style: professional, academic, and reading-friendly"; the wording, the cuts and what moved to the appendix are Claude's |
 | D-083 | 2026-12-06 | The talk page's decision screen shows all three robots' assembly trees, and a new screen 2.1 shows the real-world factors: one part's landed cost (duties, customs fees, shipping) and the 22 factors screened, as blocks with pop-ups | Decided (you): "where are the three types of robot? ... Add them"; "add another section under decision, like 2.1, ... real-world factor acknowledgement"; the designs and the choice of part are Claude's |
 | D-084 | 2026-12-06 | The talk page's results screens 6.1 to 6.5 get a robot switch (Humanoid, Collaborative arm, Mobile robot); each screen redraws both plans for the chosen robot's order of ten | Decided (you): "I thought we have three types of robot ... Can I add another button here to switch between robots types"; the designs and wording are Claude's |
+| D-085 | 2026-12-06 | The robot switch extends to 4.2 (what can go wrong), 7.1 (cost of speed) and 7.2 (cost of a late day); one switch drives 4.2 to 7.2 | Decided (you): "Yes, add it"; the choice of inputs per robot and the designs are Claude's |
 
 ---
 
@@ -1967,5 +1968,20 @@ A-012 went through every place pass 2 uses a number for something uncertain.
 - **Data:** `draw_talk_data.py` takes `--robot COB` or `--robot AMR` and writes `results/pass2/talk-draws-COB.json` and `talk-draws-AMR.json`. It re-solves each saved Model 2 run (the cobot's with its extensive-form method), asserts the saved objective and the paper's expected costs, and records each part's supply path and the share of late futures. The humanoid file was redrawn and matches the earlier one field for field. `build_talk.py` adds `robot_results()` for all three robots, asserts that the schedule's ready day equals the tree's, and takes the routes and places for the map from the supplier table.
 - **Script:** one optional "If asked" line at 6.1 and a note on the robot buttons; the timed talk still uses the humanoid and stays at 7:00.
 - **Not changed:** the paper, the models, the results, 4.2 and the findings screens (7.1, 7.2), which remain the humanoid's.
+- **Cost if wrong:** presentation only; the earlier page is in the repository's history.
+
+## D-085 · The robot switch on 4.2, 7.1 and 7.2
+**Date:** 2026-12-06 · **Status:** Decided (you: "Yes, add it"; the designs are Claude's) · **Republished:** not yet: the page link is now public, so it waits for your go-ahead
+
+**What you asked:** after D-084, screens 4.2, 7.1 and 7.2 were still the humanoid's alone; you asked for the switch there too.
+
+**Done:**
+- **One switch:** 4.2, 6.1 to 6.5, 7.1 and 7.2 share one robot switch; choosing a robot on any of them changes all. Screen 2 keeps its own.
+- **4.2, What can go wrong:** each robot shows the inputs on its own slowest chain, as 100 evenly spaced futures. Cobot: the compute's flight from Taipei and NVIDIA's lead time for the SoC modules; it ships nothing by sea, so the Sea crossing button hides. Mobile robot: the drive units' sea crossing from Shenzhen, the compute's flight and GigaDevice's lead time for the chips. Robot ready day uses each robot's deadline (78, 100). The "How it is drawn" pop-ups follow: each lane's own fit (Taiwan to the US by air for the compute) and the robot's own lead-time split.
+- **7.1, Cost of speed:** the chosen robot's curve turns orange with its deadline mark (cobot day 78, +2.3%; mobile robot day 100, +5.1%) and its steps on hover; the sentence below names its fastest plan's premium (+5%, +15%).
+- **7.2, Cost of a late day:** drawn from each robot's saved late-cost sweep. The cobot and the mobile robot have two ranges, not three: the cheapest plan below about $7 and $10 per robot-day, then a plan that buys speed and keeps it. "Pays the cap" and "Why the cap flips it" hide for them, and a second line says why (speed costs $2,900 and $5,600 against caps of $60,000 and $52,500).
+- **Data:** `draw_talk_data.py --robot COB|AMR` now also keeps those inputs' per-future values (re-run; expected costs asserted again). `build_talk.py` reads the sweeps' `sweep.csv` and `summary.md` (cap asserted), finds the range break from the data, builds each robot's cost-of-speed steps, and asserts that the humanoid's dots, lead-time split, steps and sweep equal what the page showed before.
+- **Script:** the robot note covers the new screens, and 7.2's "If asked" adds the other two robots.
+- **Not changed:** the paper, the models and the results.
 - **Cost if wrong:** presentation only; the earlier page is in the repository's history.
 

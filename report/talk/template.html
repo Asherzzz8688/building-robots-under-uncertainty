@@ -511,7 +511,7 @@ input[type=range]{accent-color:var(--m1);width:10rem}
 </div></section>
 
 <section class="part"><div class="wrap">
-  <header class="sh rv"><span class="no">4.2</span><h2>What can go wrong</h2></header>
+  <header class="sh rv"><span class="no">4.2</span><h2>What can go wrong</h2><span class="grp res" role="group" aria-label="Robot"><button type="button" data-res="HUM" aria-pressed="true">Humanoid</button><button type="button" data-res="COB" aria-pressed="false">Collaborative arm</button><button type="button" data-res="AMR" aria-pressed="false">Mobile robot</button></span></header>
   <div class="row">
     <div class="say rv">
       <p class="big">Model 1 plans on one number. Model 2 plans on a spread.</p>
@@ -526,7 +526,7 @@ input[type=range]{accent-color:var(--m1);width:10rem}
         <svg id="v-dist" role="img" aria-label="One hundred possible futures of the selected input, with Model 1's single value marked"></svg>
         <div class="key"><span><i style="border-color:var(--m1)"></i>Model 1's single value</span><span><i class="box" style="background:var(--m2);border-radius:50%"></i>one possible future in Model 2</span></div>
       </div>
-      <figcaption>One hundred futures for the humanoid order, spread evenly through Model 2's distributions.</figcaption>
+      <figcaption>One hundred futures for the <span class="rone">humanoid</span> order, spread evenly through Model 2's distributions.</figcaption>
     </figure>
   </div>
 </div></section>
@@ -652,26 +652,27 @@ input[type=range]{accent-color:var(--m1);width:10rem}
 </div></section>
 
 <section class="part" id="findings"><div class="wrap">
-  <header class="sh rv"><span class="no">7.1</span><h2>Findings: cost of speed</h2></header>
+  <header class="sh rv"><span class="no">7.1</span><h2>Findings: cost of speed</h2><span class="grp res" role="group" aria-label="Robot"><button type="button" data-res="HUM" aria-pressed="true">Humanoid</button><button type="button" data-res="COB" aria-pressed="false">Collaborative arm</button><button type="button" data-res="AMR" aria-pressed="false">Mobile robot</button></span></header>
   <div class="row">
     <div class="say rv">
       <p class="big">Speed is expensive.</p>
-      <p class="sub">The fastest humanoid plan costs 36% more than the cheapest.</p>
+      <p class="sub" id="sp-sub">The fastest humanoid plan costs 36% more than the cheapest.</p>
     </div>
     <figure class="rv scroll">
       <div class="panel">
         <svg id="v-speed" role="img" aria-label="Extra cost of the cheapest plan that is ready by each day, for the three robots; the humanoid's fastest plan costs 36% more than its cheapest. Each step of the humanoid curve names the parts that change supplier."></svg>
       </div>
-      <figcaption>Extra cost of the cheapest plan that is ready by each day. Point at a humanoid step to see what changes.</figcaption>
+      <figcaption id="sp-cap">Extra cost of the cheapest plan that is ready by each day. Point at a humanoid step to see what changes.</figcaption>
     </figure>
   </div>
 </div></section>
 
 <section class="part"><div class="wrap">
-  <header class="sh rv"><span class="no">7.2</span><h2>Findings: cost of a late day</h2></header>
+  <header class="sh rv"><span class="no">7.2</span><h2>Findings: cost of a late day</h2><span class="grp res" role="group" aria-label="Robot"><button type="button" data-res="HUM" aria-pressed="true">Humanoid</button><button type="button" data-res="COB" aria-pressed="false">Collaborative arm</button><button type="button" data-res="AMR" aria-pressed="false">Mobile robot</button></span></header>
   <div class="row">
     <div class="say rv">
       <p class="big">The cost of a late day decides how much speed to buy.</p>
+      <p class="sub" id="sw-sub"></p>
     </div>
     <figure class="rv scroll">
       <div class="panel">
@@ -681,7 +682,7 @@ input[type=range]{accent-color:var(--m1);width:10rem}
         </div>
         <svg id="v-sweep" role="img" aria-label="Mean days late of the humanoid plan as the cost of a late day rises from $5 to $2,900 per robot-day: about 88 days, then 26 days, then 99 days"></svg>
       </div>
-      <figcaption>Average days late of Model 2's humanoid plan as the cost of a late day rises.</figcaption>
+      <figcaption id="sw-cap">Average days late of Model 2's humanoid plan as the cost of a late day rises.</figcaption>
     </figure>
   </div>
 </div></section>
@@ -1280,19 +1281,63 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
     }};
 })();
 
+// ---------------------------------------------------------------- one robot at a time: the switch on 4.2, the results and the findings
+const RES = {r: "HUM", fns: []};
+const onRobot = fn => RES.fns.push(fn);
+const NUMW = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+const Cap = t => t[0].toUpperCase() + t.slice(1);
+const lc = t => /^\w[a-z]*[A-Z]/.test(t) ? t : t[0].toLowerCase() + t.slice(1);   // "Head camera" to "head camera", keeps "SoC"
+const ROBOT_PL = {HUM: "humanoids", COB: "collaborative arms", AMR: "mobile robots"};
+const ROBOT_ONE = {HUM: "humanoid", COB: "collaborative arm", AMR: "mobile robot"};
+// what each robot's results say, from DATA.res (checked in build_talk.py)
+const SAY61 = {HUM: "Model 1 ships one part by sea. Model 2 flies every import.",
+               COB: "Both models choose the same suppliers and routes.",
+               AMR: "Model 2 changes two parts and is ready 24 days sooner."};
+const SAY62 = {HUM: "Four of the nine parts change supplier.",
+               COB: "No part changes. Model 2 times its imports to clear customs before new duties.",
+               AMR: "Two of the eight parts change: a new battery supplier, and boards bought finished."};
+function setRobot(r) {
+  RES.r = r;
+  document.querySelectorAll("[data-res]").forEach(b => b.setAttribute("aria-pressed", b.dataset.res === r ? "true" : "false"));
+  document.querySelectorAll(".rname").forEach(e => e.textContent = ROBOT_PL[r]);
+  document.querySelectorAll(".rone").forEach(e => e.textContent = ROBOT_ONE[r]);
+  document.querySelectorAll(".rcap").forEach(e => e.textContent = Cap(ROBOT_ONE[r]));
+  RES.fns.forEach(f => f(r));
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-res]"); if (b && b.dataset.res !== RES.r) setRobot(b.dataset.res); });
+// a round step for an axis between lo and hi with about n ticks
+const niceStep = (lo, hi, n) => { const raw = (hi - lo) / n, m = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 2.5, 5, 10].map(k => k * m).find(s => s >= raw); };
+const moneyK = v => v >= 1e6 ? "$" + (v / 1e6).toFixed(2) + "M" : kusd(v);
+// how a plan ships its parts, in words
+const shipWords = parts => {
+  const n = {air: 0, ocean: 0, truck: 0};
+  parts.forEach(p => n[p.mode] = (n[p.mode] || 0) + 1);
+  return [["air", "by air"], ["ocean", "by sea"], ["truck", "by truck"]].filter(([k]) => n[k]).map(([k, w]) => `${NUMW[n[k]]} ${w}`).join(", ");
+};
+const planNotes = r => {
+  const P = DATA.res[r].plan, a = P.m1.parts, b = P.m2.parts, kept = a.filter((p, i) => p.site === b[i].site).length;
+  return {m1: `${Cap(NUMW[a.length])} suppliers: ${shipWords(a)}.`,
+          m2: kept === a.length ? `All ${NUMW[kept]} kept: ${shipWords(b)}.` : `${Cap(NUMW[kept])} kept, ${NUMW[a.length - kept]} replaced: ${shipWords(b)}.`, kept, n: a.length};
+};
+
 // ---------------------------------------------------------------- what can go wrong: one value against a spread, for five inputs
 (() => {
-  const D = DATA.dist, svg = view("v-dist", 760, 300), L = 24, Rt = 740, base = 236, sp = 9.4, maxH = 176;
-  const conf = {
-    sea: {title: "Rotary actuators by sea, Shenzhen to the plant: days", q: D.sea.quoted, dots: D.sea.dots, lab: "Model 1: 33.5 days",
-          count: n => `${n} of 100 as fast as Model 1 assumes`, ok: v => v <= D.sea.quoted},
-    air: {title: "Head camera by air, Vietnam to the plant: days", q: D.air.quoted, dots: D.air.dots, lab: "Model 1: 5.5 days",
-          count: n => `${n} of 100 as fast as Model 1 assumes`, ok: v => v <= D.air.quoted},
-    lead: {title: "Head camera supplier's lead time: days", q: D.lead.quoted, dots: D.lead.dots, lab: "Model 1: 126 days",
-           count: n => `${n} of 100 on time; the rest run late`, ok: v => v <= D.lead.quoted + 1e-9},
-    ready: {title: "Day Model 1's ten robots are ready, if nothing is rushed", q: D.ready.quoted, dots: D.ready.dots, lab: "Model 1: day 142.5",
-            count: n => `${n} of 100 ready by the deadline, day 144`, ok: v => v <= 144, deadline: 144},
+  const svg = view("v-dist", 760, 300), L = 24, Rt = 740, base = 236, sp = 9.4, maxH = 176;
+  let D, conf, cur = "sea";
+  // the chosen robot's inputs: its sea import (if any), the flight and the supplier on its slowest chain, its ready day
+  const mk = r => {
+    D = DATA.res[r].dist; conf = {};
+    const lane = k => ({title: D[k].title, q: D[k].quoted, dots: D[k].dots, lab: `Model 1: ${f1(D[k].quoted)} days`,
+                        count: n => `${n} of 100 as fast as Model 1 assumes`, ok: v => v <= D[k].quoted});
+    if (D.sea) conf.sea = lane("sea");
+    conf.air = lane("air");
+    conf.lead = {title: D.lead.title, q: D.lead.quoted, dots: D.lead.dots, lab: `Model 1: ${f1(D.lead.quoted)} days`,
+                 count: n => `${n} of 100 on time; the rest run late`, ok: v => v <= D.lead.quoted + 1e-9};
+    conf.ready = {title: "Day Model 1's ten robots are ready, if nothing is rushed", q: D.ready.quoted, dots: D.ready.dots,
+                  lab: `Model 1: day ${f1(D.ready.quoted)}`, count: n => `${n} of 100 ready by the deadline, day ${D.ready.deadline}`,
+                  ok: v => v <= D.ready.deadline, deadline: D.ready.deadline};
   };
+  mk("HUM");
   const g = S("g", {}, svg);
   const tabs = [...document.querySelectorAll("[data-dist]")], how = $("dist-how");
   let run = 0;
@@ -1306,7 +1351,7 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
     T(g, Rt, base + 46, title, {"text-anchor": "end", class: "t2 sm"});
   };
   const show = key => {
-    g.replaceChildren();
+    cur = key; g.replaceChildren();
     tabs.forEach(b => b.setAttribute("aria-pressed", b.dataset.dist === key ? "true" : "false"));
     how.dataset.pop = "d-" + key;
     if (key === "tariff") return tariff();
@@ -1356,7 +1401,12 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
   };
   tabs.forEach(b => b.addEventListener("click", () => show(b.dataset.dist)));
   show("sea");
-  stage("v-dist", () => show("sea"));
+  stage("v-dist", () => show(cur));
+  onRobot(r => {
+    mk(r);
+    tabs.find(b => b.dataset.dist === "sea").style.display = D.sea ? "" : "none";   // the cobot ships nothing by sea
+    show(cur === "sea" && !D.sea ? "air" : cur);
+  });
   // how each spread is drawn
   const density = (gg, ln, X, Yd, col, hi = ln.max) => {
     const pts = [];
@@ -1379,10 +1429,9 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
     T(gg, X(q) - 6, 22, "Model 1", {"text-anchor": "end", class: "sm bd", fill: C.m1});
     T(gg, 530, 50, "+ disruption events", {"text-anchor": "end", class: "sm bd"}); T(gg, 530, 68, `capped at ${ln.max} days`, {"text-anchor": "end", class: "sm t2"});
   };
-  const LN = DATA.lanes;
   POPS["d-sea"] = {t: "How a sea crossing is drawn", lines: ["A curve fitted to the lane's 10th, 50th and 90th percentiles from 2026 shipping data.", "Disruptions such as typhoons and port congestion add days in some futures, never past the lane's worst case."],
-    draw: lanePop(LN.sea, 26, 70, 33.5, "days at sea")};
-  POPS["d-air"] = {t: "How an air shipment is drawn", lines: ["The same method, fitted to air freight's percentiles.", "Air is fast and tight: a bad flight costs days, not weeks."], draw: lanePop(LN.air, 1.5, 12, 5.5, "days in the air")};
+    draw: gg => lanePop(D.sea.lane, 26, 70, D.sea.quoted, "days at sea")(gg)};
+  POPS["d-air"] = {t: "How an air shipment is drawn", lines: ["The same method, fitted to air freight's percentiles.", "Air is fast and tight: a bad flight costs days, not weeks."], draw: gg => lanePop(D.air.lane, 1.5, 12, D.air.quoted, "days in the air")(gg)};
   POPS["d-lead"] = {t: "How a supplier's lead time is drawn", lines: ["Each supplier is on time with a chance set by its region and kind of part.", "If late, the delay follows a skewed curve with a cap: by then the buyer would order elsewhere."],
     draw: gg => {
       const on = D.lead.on_time, X = v => 40 + v * 490;
@@ -1410,7 +1459,7 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
     }};
   POPS["d-ready"] = {t: "How the ready day is drawn", lines: ["In each future, the drawn lead times and transit days run through the assembly tree.", "Each step waits for its slowest input, so the slowest chain sets the day."],
     draw: gg => {
-      [["head camera", 30, 120, 175], ["rotary actuators", 80, 115, 160], ["linear actuators", 130, 112, 182]].forEach(([n, y, a, b]) => {
+      [[D.ready.chain[0], 30, 120, 175], [D.ready.chain[1], 80, 115, 160], [D.ready.chain[2], 130, 112, 182]].forEach(([n, y, a, b]) => {
         const X = d => 170 + (d - 80) / 140 * 360;
         T(gg, 160, y + 14, n, {"text-anchor": "end", class: "sm"});
         S("rect", {x: X(80), y, width: X(a) - X(80), height: 18, rx: 2, fill: C.mid}, gg);
@@ -1422,44 +1471,6 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
       T(gg, 470, 140, "slowest", {class: "sm t2"}); T(gg, 470, 156, "chain", {class: "sm t2"});
     }};
 })();
-
-// ---------------------------------------------------------------- results: one robot at a time, the same on every results screen
-const RES = {r: "HUM", fns: []};
-const onRobot = fn => RES.fns.push(fn);
-const NUMW = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
-const Cap = t => t[0].toUpperCase() + t.slice(1);
-const ROBOT_PL = {HUM: "humanoids", COB: "collaborative arms", AMR: "mobile robots"};
-const ROBOT_ONE = {HUM: "humanoid", COB: "collaborative arm", AMR: "mobile robot"};
-// what each robot's results say, from DATA.res (checked in build_talk.py)
-const SAY61 = {HUM: "Model 1 ships one part by sea. Model 2 flies every import.",
-               COB: "Both models choose the same suppliers and routes.",
-               AMR: "Model 2 changes two parts and is ready 24 days sooner."};
-const SAY62 = {HUM: "Four of the nine parts change supplier.",
-               COB: "No part changes. Model 2 times its imports to clear customs before new duties.",
-               AMR: "Two of the eight parts change: a new battery supplier, and boards bought finished."};
-function setRobot(r) {
-  RES.r = r;
-  document.querySelectorAll("[data-res]").forEach(b => b.setAttribute("aria-pressed", b.dataset.res === r ? "true" : "false"));
-  document.querySelectorAll(".rname").forEach(e => e.textContent = ROBOT_PL[r]);
-  document.querySelectorAll(".rone").forEach(e => e.textContent = ROBOT_ONE[r]);
-  document.querySelectorAll(".rcap").forEach(e => e.textContent = Cap(ROBOT_ONE[r]));
-  RES.fns.forEach(f => f(r));
-}
-document.addEventListener("click", e => { const b = e.target.closest("[data-res]"); if (b && b.dataset.res !== RES.r) setRobot(b.dataset.res); });
-// a round step for an axis between lo and hi with about n ticks
-const niceStep = (lo, hi, n) => { const raw = (hi - lo) / n, m = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 2.5, 5, 10].map(k => k * m).find(s => s >= raw); };
-const moneyK = v => v >= 1e6 ? "$" + (v / 1e6).toFixed(2) + "M" : kusd(v);
-// how a plan ships its parts, in words
-const shipWords = parts => {
-  const n = {air: 0, ocean: 0, truck: 0};
-  parts.forEach(p => n[p.mode] = (n[p.mode] || 0) + 1);
-  return [["air", "by air"], ["ocean", "by sea"], ["truck", "by truck"]].filter(([k]) => n[k]).map(([k, w]) => `${NUMW[n[k]]} ${w}`).join(", ");
-};
-const planNotes = r => {
-  const P = DATA.res[r].plan, a = P.m1.parts, b = P.m2.parts, kept = a.filter((p, i) => p.site === b[i].site).length;
-  return {m1: `${Cap(NUMW[a.length])} suppliers: ${shipWords(a)}.`,
-          m2: kept === a.length ? `All ${NUMW[kept]} kept: ${shipWords(b)}.` : `${Cap(NUMW[kept])} kept, ${NUMW[a.length - kept]} replaced: ${shipWords(b)}.`, kept, n: a.length};
-};
 
 // ---------------------------------------------------------------- the two plans on one Pacific map, with a scorecard beside it
 const score = (() => {
@@ -1959,7 +1970,7 @@ const score = (() => {
   onRobot(r => { buildDist(r); growTo(1); });
 })();
 
-// ---------------------------------------------------------------- cost of speed (Model 1), each humanoid step explained on hover
+// ---------------------------------------------------------------- cost of speed (Model 1): the chosen robot's curve leads, its steps explained on hover
 (() => {
   const svg = view("v-speed", 760, 390), L = 62, Rt = 744, top = 30, base = 326;
   const X = d => L + d / 210 * (Rt - L), Y = p => base - p / 40 * (base - top);
@@ -1970,75 +1981,104 @@ const score = (() => {
   for (let d = 0; d <= 200; d += 50) T(svg, X(d), base + 22, "" + d, {"text-anchor": "middle", class: "t2 sm"});
   T(svg, Rt, base + 46, "robots ready by day", {"text-anchor": "end", class: "t2 sm"});
   T(svg, 0, 14, "extra cost over the cheapest plan", {class: "t2 sm"});
-  const style = {HUM: [C.m1, 3], COB: [C.dark, 2], AMR: [C.ink3, 2]}, lines = [];
+  const curves = S("g", {}, svg), marks = S("g", {}, svg), lines = {};
+  const up = (k, c) => 100 * (c / DATA.speed[k][0] - 1);
   for (const k of ["AMR", "COB", "HUM"]) {
-    const [cheap, pts] = DATA.speed[k], q = pts.map(([d, c]) => [d, 100 * (c / cheap - 1)]);
+    const [, pts] = DATA.speed[k], q = pts.map(([d, c]) => [d, up(k, c)]);
     let d = `M${X(q[0][0])},${Y(q[0][1])}`;
     for (let i = 1; i < q.length; i++) d += ` H${X(q[i][0])} V${Y(q[i][1])}`;
     d += ` H${X(210)}`;
-    const p = S("path", {d, fill: "none", stroke: style[k][0], "stroke-width": style[k][1], "stroke-linejoin": "round"}, svg);
+    const p = S("path", {d, fill: "none", "stroke-linejoin": "round"}, curves);
+    p.style.transition = "stroke .5s, stroke-width .5s";
     const Lp = p.getTotalLength() + 1; p.setAttribute("stroke-dasharray", Lp); p.setAttribute("stroke-dashoffset", reduce ? 0 : Lp);
-    S("circle", {cx: X(q[0][0]), cy: Y(q[0][1]), r: 4.5, fill: style[k][0]}, svg);
-    lines.push({p, Lp});
+    const dot = S("circle", {cx: X(q[0][0]), cy: Y(q[0][1]), r: 4.5}, curves);
+    const top_ = q[0], lab = T(curves, X(top_[0]) + (k === "HUM" ? 10 : -10), Y(top_[1]) + (k === "HUM" ? -10 : 5), "", {"text-anchor": k === "HUM" ? "start" : "end", class: "bd"});
+    lines[k] = {p, Lp, dot, lab, fast: top_[1]};
   }
-  T(svg, X(87.5) + 10, Y(35.83) - 10, "Humanoid: fastest plan +36%", {class: "bd", fill: C.m1});
-  T(svg, X(57.5) - 10, Y(14.66) + 5, "Mobile robot +15%", {"text-anchor": "end", class: "bd sm t2"});
-  T(svg, X(52.5) - 10, Y(5.22) + 5, "Collaborative arm +5%", {"text-anchor": "end", class: "bd sm"});
-  S("circle", {cx: X(142.5), cy: Y(21.5), r: 5, fill: C.panel, stroke: C.m1, "stroke-width": 2.5}, svg);
-  T(svg, X(142.5) + 10, Y(21.5) - 9, "144-day deadline +21.5%", {class: "sm bd", fill: C.m1});
-  const cheap = DATA.speed.HUM[0];
-  DATA.steps.forEach(s => {
-    const up = 100 * (s.cost / cheap - 1), g = S("g", {}, svg);
-    S("circle", {cx: X(s.ready), cy: Y(up), r: 4, fill: C.m1, stroke: C.panel, "stroke-width": 1.5}, g);
-    S("circle", {cx: X(s.ready), cy: Y(up), r: 13, fill: "transparent"}, g);
-    hover(g, () => [`Ready by day ${f1(s.ready)}: +${f1(up)}%`, [{t: `Plan cost ${usd(s.cost)}`, sw: C.m1},
-      {t: s.parts.length ? `New supplier, against the next slower plan: ${s.parts.join(", ").toLowerCase()}` : "The cheapest plan"}]]);
-  });
-  stage("v-speed", () => tween(2600, k => lines.forEach((l, i) => l.p.setAttribute("stroke-dashoffset", l.Lp * (1 - ease(clamp(k * 1.3 - i * 0.12)))))));
+  const draw = r => {
+    for (const k in lines) {
+      const l = lines[k], on = k === r, col = on ? C.m1 : k === "COB" ? C.dark : C.ink3;
+      l.p.setAttribute("stroke", col); l.p.setAttribute("stroke-width", on ? 3 : 2); l.dot.setAttribute("fill", col);
+      l.lab.textContent = `${Cap(ROBOT_ONE[k])}${on ? ": fastest plan" : ""} +${Math.round(l.fast)}%`;
+      l.lab.setAttribute("fill", on ? C.m1 : C.ink2); l.lab.setAttribute("class", on ? "bd" : "bd sm");
+    }
+    marks.replaceChildren();
+    const R = DATA.res[r], dl = R.deadline, pts = DATA.speed[r][1], hit = pts.filter(([d]) => d <= dl).reduce((a, b) => b[0] > a[0] ? b : a);
+    const u = up(r, hit[1]);
+    S("circle", {cx: X(hit[0]), cy: Y(u), r: 5, fill: C.panel, stroke: C.m1, "stroke-width": 2.5}, marks);
+    T(marks, X(hit[0]) + 10, Y(u) - 9, `${dl}-day deadline +${f1(u)}%`, {class: "sm bd", fill: C.m1});
+    R.steps.forEach(st => {
+      const v = up(r, st.cost), g = S("g", {}, marks);
+      S("circle", {cx: X(st.ready), cy: Y(v), r: 4, fill: C.m1, stroke: C.panel, "stroke-width": 1.5}, g);
+      S("circle", {cx: X(st.ready), cy: Y(v), r: 13, fill: "transparent"}, g);
+      hover(g, () => [`Ready by day ${f1(st.ready)}: +${f1(v)}%`, [{t: `Plan cost ${usd(st.cost)}`, sw: C.m1},
+        {t: st.parts.length ? `New supplier, against the next slower plan: ${st.parts.map(lc).join(", ")}` : "The cheapest plan"}]]);
+    });
+    $("sp-sub").textContent = `The fastest ${ROBOT_ONE[r]} plan costs ${Math.round(lines[r].fast)}% more than the cheapest.`;
+    $("sp-cap").textContent = `Extra cost of the cheapest plan that is ready by each day. Point at a ${ROBOT_ONE[r]} step to see what changes.`;
+    svg.setAttribute("aria-label", `Extra cost of the cheapest plan that is ready by each day, for the three robots; the ${ROBOT_ONE[r]}'s fastest plan costs ${Math.round(lines[r].fast)}% more than its cheapest. Each step of its curve names the parts that change supplier.`);
+  };
+  draw("HUM");
+  onRobot(draw);
+  stage("v-speed", () => tween(2600, k => ["AMR", "COB", "HUM"].forEach((key, i) => lines[key].p.setAttribute("stroke-dashoffset", lines[key].Lp * (1 - ease(clamp(k * 1.3 - i * 0.12)))))));
 })();
 
-// ---------------------------------------------------------------- the humanoid as the late cost rises
+// ---------------------------------------------------------------- Model 2's plan as the late cost rises, for the chosen robot
 (() => {
-  const P = DATA.sweep, svg = view("v-sweep", 760, 392), L = 58, Rt = 744, top = 76, base = 328;
+  const svg = view("v-sweep", 760, 392), L = 58, Rt = 744, top = 76, base = 328;
   const lo = Math.log10(4), hi = Math.log10(3500);
   const X = v => L + (Math.log10(v) - lo) / (hi - lo) * (Rt - L), Y = d => base - d / 100 * (base - top);
-  const s1 = Math.sqrt(75 * 100), s2 = Math.sqrt(279.45 * 730.32), edges = [L, X(s1), X(s2), Rt];
-  const regime = v => v < s1 ? 0 : v < s2 ? 1 : 2;
-  const bands = [0, 1, 2].map(i => S("rect", {x: edges[i], y: 2, width: edges[i + 1] - edges[i], height: base - 2, fill: C.raise, class: "fade"}, svg));
+  const bandG = S("g", {}, svg), axisG = S("g", {}, svg), plotG = S("g", {}, svg);
   for (let d = 0; d <= 100; d += 25) {
-    S("line", {x1: L, x2: Rt, y1: Y(d), y2: Y(d), stroke: d ? C.grid : C.ink3}, svg);
-    T(svg, L - 8, Y(d) + 5, "" + d, {"text-anchor": "end", class: "t2 sm num"});
+    S("line", {x1: L, x2: Rt, y1: Y(d), y2: Y(d), stroke: d ? C.grid : C.ink3}, axisG);
+    T(axisG, L - 8, Y(d) + 5, "" + d, {"text-anchor": "end", class: "t2 sm num"});
   }
-  T(svg, 0, top - 14, "mean days late", {class: "t2 sm"});
-  for (const [v, s] of [[10, "$10"], [30, "$30"], [100, "$100"], [300, "$300"], [1000, "$1,000"], [3000, "$3,000"]])
-    T(svg, X(v), base + 22, s, {"text-anchor": "middle", class: "t2 sm"});
-  T(svg, Rt, base + 46, "cost of a late day per robot (log scale)", {"text-anchor": "end", class: "t2 sm"});
-  const info = [["Cheapest plan", "88 days late"], ["Buys speed", "+$51,000, 26 days late"], ["Pays the cap", "cheapest plan returns"]];
-  const groups = info.map(([a, b], i) => {
-    const g = S("g", {class: "fade"}, svg), cx = (edges[i] + edges[i + 1]) / 2;
-    T(g, cx, 24, a, {"text-anchor": "middle", class: "bd"});
-    T(g, cx, 43, b, {"text-anchor": "middle", class: "t2 sm"});
-    S("path", {d: P.filter(p => regime(p[0]) === i).map(([v, y], n) => (n ? "L" : "M") + X(v) + "," + Y(y)).join(""), fill: "none", stroke: C.ink3, "stroke-width": 1.5}, g);
-    return g;
-  });
-  const dots = P.map(([v, y]) => {
-    const baseCase = Math.abs(v - 279.45) < 1, g = groups[regime(v)];
-    const d = S("circle", {cx: X(v), cy: Y(y), r: baseCase ? 8 : 5, fill: baseCase ? C.m2 : C.ink2, stroke: C.panel, "stroke-width": baseCase ? 2.5 : 1.5,
-                           class: "dot" + (reduce ? "" : " off")}, g);
-    const h = S("circle", {cx: X(v), cy: Y(y), r: 11, fill: "transparent"}, g);
-    hover(h, () => [`$${Math.round(v).toLocaleString("en-US")} per robot-day`, [{t: `${f1(y)} days late on average`, sw: C.m2}]]);
-    return d;
-  });
-  T(groups[1], X(279.45), Y(25.89) + 26, "base case, $279", {"text-anchor": "middle", class: "bd sm", fill: C.m2});
-  stage("v-sweep", () => tween(2400, k => dots.forEach((d, i) => { if (k >= i / dots.length * 0.9) d.classList.remove("off"); })));
-  const tabs = [...document.querySelectorAll("[data-regime]")];
+  T(axisG, 0, top - 14, "mean days late", {class: "t2 sm"});
+  for (const [v, t] of [[10, "$10"], [30, "$30"], [100, "$100"], [300, "$300"], [1000, "$1,000"], [3000, "$3,000"]])
+    T(axisG, X(v), base + 22, t, {"text-anchor": "middle", class: "t2 sm"});
+  T(axisG, Rt, base + 46, "cost of a late day per robot (log scale)", {"text-anchor": "end", class: "t2 sm"});
+  const tabs = [...document.querySelectorAll("[data-regime]")], capBtn = document.querySelector('[data-pop="cap"]');
+  let bands = [], groups = [], dots = [], picked = "all";
   const pick = r => {
+    picked = r;
     tabs.forEach(t => t.setAttribute("aria-pressed", t.dataset.regime === r ? "true" : "false"));
     bands.forEach((b, i) => { b.style.opacity = r === "all" ? (i === 1 ? 1 : 0) : (+r === i ? 1 : 0); });
     groups.forEach((g, i) => { g.style.opacity = r === "all" || +r === i ? 1 : 0.25; });
   };
+  const draw = (r, done) => {
+    bandG.replaceChildren(); plotG.replaceChildren();
+    const W = DATA.res[r].sweep, P = W.points, edges = [L, ...W.edges.map(X), Rt], n = W.info.length;
+    const regime = v => W.edges.filter(e => v >= e).length;
+    bands = W.info.map((_, i) => S("rect", {x: edges[i], y: 2, width: edges[i + 1] - edges[i], height: base - 2, fill: C.raise, class: "fade"}, bandG));
+    groups = W.info.map(([a, b], i) => {
+      const g = S("g", {class: "fade"}, plotG), cx = (edges[i] + edges[i + 1]) / 2;
+      T(g, cx, 24, a, {"text-anchor": "middle", class: "bd"});
+      T(g, cx, 43, b, {"text-anchor": "middle", class: "t2 sm"});
+      S("path", {d: P.filter(p => regime(p[0]) === i).map(([v, y], k) => (k ? "L" : "M") + X(v) + "," + Y(y)).join(""), fill: "none", stroke: C.ink3, "stroke-width": 1.5}, g);
+      return g;
+    });
+    dots = P.map(([v, y]) => {
+      const baseCase = Math.abs(v - W.base) < 0.01, g = groups[regime(v)];
+      const d = S("circle", {cx: X(v), cy: Y(y), r: baseCase ? 8 : 5, fill: baseCase ? C.m2 : C.ink2, stroke: C.panel, "stroke-width": baseCase ? 2.5 : 1.5,
+                             class: "dot" + (done || reduce ? "" : " off")}, g);
+      const h = S("circle", {cx: X(v), cy: Y(y), r: 11, fill: "transparent"}, g);
+      hover(h, () => [`$${Math.round(v).toLocaleString("en-US")} per robot-day`, [{t: `${f1(y)} days late on average`, sw: C.m2}]]);
+      return d;
+    });
+    const bc = P.find(([v]) => Math.abs(v - W.base) < 0.01);
+    T(groups[regime(W.base)], X(W.base), Y(bc[1]) + (Y(bc[1]) > base - 40 ? -18 : 26), `base case, $${Math.round(W.base)}`, {"text-anchor": "middle", class: "bd sm", fill: C.m2});
+    // the cap only flips the humanoid's plan: for the other two, speed costs far less than the cap
+    tabs.find(t => t.dataset.regime === "2").style.display = n > 2 ? "" : "none";
+    capBtn.style.display = n > 2 ? "" : "none";
+    $("sw-sub").textContent = n > 2 ? "" : `Speed costs about ${usd(W.extra)}, far below the ${usd(W.cap)} cap, so the cheapest plan never returns.`;
+    $("sw-cap").textContent = `Average days late of Model 2's ${ROBOT_ONE[r]} plan as the cost of a late day rises.`;
+    svg.setAttribute("aria-label", `Mean days late of Model 2's ${ROBOT_ONE[r]} plan as the cost of a late day rises from $5 to $3,000 per robot-day: ${W.info.map(x => x[0].toLowerCase() + ", " + x[1]).join("; then ")}`);
+    pick(picked === "2" && n < 3 ? "all" : picked);
+  };
+  draw("HUM", false);
+  onRobot(r => draw(r, true));
+  stage("v-sweep", () => tween(2400, k => dots.forEach((d, i) => { if (k >= i / dots.length * 0.9) d.classList.remove("off"); })));
   tabs.forEach(t => t.addEventListener("click", () => pick(t.dataset.regime)));
-  pick("all");
 })();
 
 // ---------------------------------------------------------------- the closing cards: one small picture each

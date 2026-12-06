@@ -7,7 +7,7 @@ Most figures answer a click or a pointer: buttons switch views, blocks open a po
 - **Length:** 7 minutes, about 1,000 spoken words, plus the time to scroll and click.
 - **Clock:** each heading gives the time for that screen and, in brackets, where the clock should be when you leave it.
 - **Moving between screens:** scroll down; each screen settles into place. The links in the top bar jump to a section.
-- **Robots:** screens 2 and 6.1 to 6.5 have Humanoid, Collaborative arm and Mobile robot buttons. The talk uses the humanoid; the other two are for questions.
+- **Robots:** screens 2, 4.2, 6.1 to 6.5, 7.1 and 7.2 have Humanoid, Collaborative arm and Mobile robot buttons; on 4.2 to 7.2 they act as one switch. The talk uses the humanoid; the other two are for questions.
 - **Figures:** each figure draws itself when its screen arrives. Start speaking while it draws. Lines marked **Do** are clicks. Every pop-up and hover is optional: skip it if time is short.
 - **Colours:** orange is Model 1, blue is Model 2, on every screen.
 - **If you are running late:** shorten 6.3 and 7.1 to their first sentence. Next, skip the factor view on 2.1, then drop 5 (Data).
@@ -190,7 +190,7 @@ Above that, Model 2 spends $51,000 more up front and cuts lateness to 26 days.
 **Say:**
 Above about $730, paying the cap is cheaper than speed, and the cheapest plan returns.
 
-**If asked:** **Why the cap flips it** opens the reason.
+**If asked:** **Why the cap flips it** opens the reason. For the collaborative arm and the mobile robot there is no flip: once a late day costs about $10 per robot, both buy speed and keep it, because speed costs them only $2,900 and $5,600, far below their caps of $60,000 and $52,500.
 
 ## 8 Limitations · 0:20 (clock 6:35)
 

@@ -9,7 +9,9 @@ keeps, for every future:
   - each plan's cost and days late, priced by the same code as the paper (network.pass2.evaluate.price_plan).
 
 For the cobot and the mobile robot (D-084), `--robot COB` or `--robot AMR` keeps the same per-plan numbers (ready days,
-costs, parts bought) without the humanoid's three named inputs.
+costs, parts bought) and, since D-085, the inputs on each robot's slowest chain: the compute's flight from Taipei, the
+lead time of the supplier that starts the chain (NVIDIA's SoC modules; GigaDevice's chips) and, for the mobile robot,
+the drive units' sea crossing.
 
 Run:  .venv/bin/python report/talk/draw_talk_data.py [--robot HUM|COB|AMR]     (a few minutes each)
 Writes results/pass2/talk-draws.json (humanoid) or talk-draws-COB.json / talk-draws-AMR.json, which
@@ -43,6 +45,8 @@ PLANT = {"HUM": {"ROBOT-HUM", "HUM-HEAD", "HUM-TORSO", "HUM-ARM", "HUM-LEG", "FR
          "COB": {"ROBOT-COB", "COB-ARM", "COB-WRIST", "COB-CTRL", "COB-PENDANT", "FRAME"},
          "AMR": {"ROBOT-AMR", "AMR-BASE", "AMR-MAST", "AMR-POWER", "AMR-CTRL"}}
 
+NAMED = {"COB": dict(air="COMPUTE", lead="SOC"), "AMR": dict(sea="DRIVE-UNIT", air="COMPUTE", lead="CHIP")}
+
 
 def main(robot="HUM"):
     RUN, req, expect = RUNS[robot]
@@ -64,6 +68,20 @@ def main(robot="HUM"):
 
     used1 = m1.base.used_options
     out = dict(run=RUN, robot=robot, weights=[round(q, 8) for q in p], states=[w.state for w in worlds])
+    plant_parts = PLANT[robot]
+    if robot != "HUM":
+        # the inputs screen 4.2 shows (D-085): a sea import (the mobile robot's drive units), the air import on the
+        # slowest chain (compute from Taipei) and the lead time of the supplier that starts that chain
+        nm = NAMED[robot]
+        into = lambda part, mode: next(k for k in used1 if inst.options[k].part == part and inst.options[k].mode == mode
+                                       and inst.choices[inst.options[k].dst].part in plant_parts)
+        for key in ("sea", "air"):
+            if key in nm:
+                k = into(nm[key], "ocean" if key == "sea" else "air")
+                out[key] = dict(option=k, quoted=inst.options[k].days, days=[round(w.tau.get(k), 2) for w in worlds])
+        src = next(inst.options[k].src for k in used1 if inst.choices[inst.options[k].src].part == nm["lead"])
+        assert inst.choices[src].path == "T"
+        out["lead"] = dict(choice=src, quoted=inst.choices[src].ready, days=[round(w.quote.get(src), 2) for w in worlds])
     if robot == "HUM":
         sea = next(o for o in used1 if o.startswith("ACT-ROT.") and o.endswith(":ocean"))
         air = next(o for o in used1 if o.startswith("SENSOR-HEAD.") and o.endswith(":air"))
@@ -72,7 +90,6 @@ def main(robot="HUM"):
         out.update(sea=dict(option=sea, quoted=inst.options[sea].days, days=[round(w.tau.get(sea), 2) for w in worlds]),
                    air=dict(option=air, quoted=inst.options[air].days, days=[round(w.tau.get(air), 2) for w in worlds]),
                    lead=dict(choice=cam, quoted=inst.choices[cam].ready, days=[round(w.quote.get(cam), 2) for w in worlds]))
-    plant_parts = PLANT[robot]
     # how many supplier sites could make each purchased part, and by which modes it could travel to the plant
     cands = {}
     for k, o in inst.options.items():

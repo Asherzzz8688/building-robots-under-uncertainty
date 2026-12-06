@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import math
 import sys
 from pathlib import Path
@@ -265,6 +266,14 @@ TREE_SITE = dict(SITE, **{"ACT-ROT.CUBEMARS.NANCHANG": "CubeMars, Nanchang", "FT
                           "FRAME.YIJIN.SHENZHEN": "Yijin, Shenzhen", "PCBA.PCBWAY.SHENZHEN": "PCBWay, Shenzhen",
                           "SOC.NVIDIA-ORIN.SANTA-CLARA": "NVIDIA, Santa Clara", "CHIP.GIGADEVICE.BEIJING": "GigaDevice, Beijing",
                           "POWER-SEMI.NCE-POWER.WUXI": "NCE Power, Wuxi"})
+INPUT_TITLE = {"HUM": {"sea": "Rotary actuators by sea, Shenzhen to the plant: days", "air": "Head camera by air, Vietnam to the plant: days",
+                       "lead": "Head camera supplier's lead time: days"},
+               "COB": {"air": "Compute by air, Taipei to the plant: days", "lead": "SoC modules supplier's lead time (NVIDIA, Santa Clara): days"},
+               "AMR": {"sea": "Drive units by sea, Shenzhen to the plant: days", "air": "Compute by air, Taipei to the plant: days",
+                       "lead": "Chip supplier's lead time (GigaDevice, Beijing): days"}}
+INPUT_LANE = {"HUM": {"sea": "CN", "air": "SEA"}, "COB": {"air": "TW"}, "AMR": {"sea": "CN", "air": "TW"}}
+CHAIN = {"HUM": ["head camera", "rotary actuators", "linear actuators"], "COB": ["SoC modules", "force sensor", "rotary actuators"],
+         "AMR": ["chips", "battery", "drive units"]}               # three inputs drawn in the ready-day pop-up
 SUB_NAME = {"SOC": "SoC modules", "PCBA": "circuit boards", "CHIP": "chips", "POWER-SEMI": "power chips"}
 
 
@@ -390,6 +399,21 @@ def robot_results(r):
                            transit=days, critical=x["critical"] == "yes", inputs=sorted(set(joins.get(c, []))), tin=tin.get(c, {})))
     assert abs(gantt_[-1]["ready"] - tr["ready"]) < 0.05, (r, gantt_[-1]["ready"])
     out["gantt"] = gantt_
+    # what can go wrong (4.2): inputs on the robot's slowest chain, as 100 evenly spaced futures (D-085)
+    dots = lambda vals: [round(wq(vals, w, (i + 0.5) / 100), 2) for i in range(100)]
+    dist = {}
+    for key in ("sea", "air", "lead"):
+        if key in d:
+            x = dict(quoted=d[key]["quoted"], dots=dots(d[key]["days"]), title=INPUT_TITLE[r][key])
+            if key == "lead":
+                x["on_time"] = round(sum(q for v, q in zip(d[key]["days"], w) if v <= d[key]["quoted"] + 1e-9), 3)
+            else:
+                x["lane"] = lane_fit(INPUT_LANE[r][key], "ocean" if key == "sea" else "air")
+            dist[key] = x
+    dist["ready"] = dict(quoted=d["m1"]["ready_quoted"], dots=dots(d["m1"]["ready"]), deadline=tr["deadline"], chain=CHAIN[r])
+    out["dist"] = dist
+    out["steps"] = speed_steps(r)
+    out["sweep"] = sweep(r)
     # the routes on the map: each purchased part's supplier, by plan, into the plant
     px, py = xy(*br.MAP_PLANT)
     groups = {}
@@ -429,10 +453,12 @@ def robot_results(r):
     return out
 
 
-def speed_steps():
-    """The humanoid's cheapest plan by deadline (results/pass1/milestone1-cases/cases.json): for each point of the
+def speed_steps(robot="HUM"):
+    """A robot's cheapest plan by deadline (results/pass1/milestone1-cases/cases.json): for each point of the
     cost-of-speed curve, the parts whose supplier differs from the next slower point."""
-    rows_ = json.loads((ROOT / "results/pass1/milestone1-cases/cases.json").read_text())["curves"]["HUM"]
+    rows_ = json.loads((ROOT / "results/pass1/milestone1-cases/cases.json").read_text())["curves"][robot]
+    name = (lambda p: PART_NAME.get(p, "Compute")) if robot == "HUM" else \
+        (lambda p: TREE_PART[robot].get(p) or (lambda t: t[0].upper() + t[1:])(SUB_NAME.get(p, p)))
     pts, out = [], []
     for r in rows_:
         if not pts or (round(r["cost"]), r["ready"]) != pts[-1][0]:
@@ -450,10 +476,43 @@ def speed_steps():
             else:
                 last[part] = ch[1:]
         moved = sorted({p for p in set(first) | set(last) if first.get(p) != last.get(p)})
-        names = sorted({PART_NAME.get(p, "Compute") for p in moved})
+        names = sorted({name(p) for p in moved})
         out.append(dict(ready=ready, cost=cost, parts=names))
-    assert [o["ready"] for o in out] == [87.5, 103.5, 131.5, 142.5, 159.5, 185.5, 200.0], [o["ready"] for o in out]
+    if robot == "HUM":
+        assert [o["ready"] for o in out] == [87.5, 103.5, 131.5, 142.5, 159.5, 185.5, 200.0], [o["ready"] for o in out]
     return out
+
+
+SWEEP = {"HUM": "results/pass2/sweeps/HUM-N10-D144-B800000-psi279.45-20261205-030709",
+         "COB": "results/pass2/sweeps/COB-N10-D78-B250000-psi96.95-20261205-051118",
+         "AMR": "results/pass2/sweeps/AMR-N10-D100-B250000-psi65.75-20261205-032851"}
+BASE_PSI = {"HUM": 279.45, "COB": 96.95, "AMR": 65.75}           # the base-case late cost per robot-day
+CAP = {"HUM": 150000, "COB": 60000, "AMR": 52500}               # the ceiling on late cost for the order (sweep summary.md)
+
+
+def sweep(robot):
+    """Model 2 re-solved as the cost of a late day rises (the saved sweeps, in sample): mean days late at each price
+    from $4 to $3,500 per robot-day, where the plan's behaviour changes, and what each range costs (D-085)."""
+    rs = [r for r in rows(f"{SWEEP[robot]}/sweep.csv") if r["psi_per_robot"]]
+    cap = int(re.search(r"ceiling of \$([\d,]+)", (ROOT / SWEEP[robot] / "summary.md").read_text()).group(1).replace(",", ""))
+    assert cap == CAP[robot], (robot, cap)
+    pts = [[float(r["psi_per_robot"]), round(float(r["late_mean"]), 2)] for r in rs if 4 <= float(r["psi_per_robot"]) <= 3500]
+    first = {float(r["psi_per_robot"]): float(r["first_cost"]) for r in rs}
+    if robot == "HUM":
+        edges = [(75 * 100) ** 0.5, (279.45 * 730.32) ** 0.5]
+        info = [["Cheapest plan", "88 days late"], ["Buys speed", "+$51,000, 26 days late"], ["Pays the cap", "cheapest plan returns"]]
+        assert pts[:3] == [[5.0, 88.36], [10.0, 87.53], [15.0, 87.53]] and pts[-1] == [2921.28, 99.17], pts
+    else:
+        # the first big drop in lateness: below it the cheapest plan, above it the plan buys speed and keeps it
+        i = next(i for i in range(1, len(pts)) if pts[i][1] < 0.5 * pts[i - 1][1])
+        edges = [(pts[i - 1][0] * pts[i][0]) ** 0.5]
+        assert all(y < 0.5 * pts[i - 1][1] for _, y in pts[i:]), (robot, pts)   # the cheapest plan never returns
+        extra = first[BASE_PSI[robot]] - min(first.values())
+        late0 = sum(y for _, y in pts[:i]) / i
+        late1 = next(y for v, y in pts if abs(v - BASE_PSI[robot]) < 0.01)
+        info = [["Cheapest plan", f"{round(late0)} days late"], ["Buys speed", f"+${round(extra, -2):,.0f}, {round(late1)} days late"]]
+    extra = round(first[BASE_PSI[robot]] - min(first.values()), -2)   # what the base-case plan pays for speed
+    return dict(points=pts, base=BASE_PSI[robot], cap=CAP[robot], extra=extra, edges=[round(e, 2) for e in edges], info=info)
 
 
 # what each kind of input value rests on (data/network/provenance.csv notes; paper Section 5 and Table E.1)
@@ -491,14 +550,16 @@ OUTLOOK = {"W0": ["no new duty", ""], "W1": ["no new duty on China", "other Asia
            "W5": ["as Truce lapses, then motion parts +50 from day 180", "chips +25 more from day 272"]}
 
 
+def lane_fit(o, m, d="US"):
+    """The fitted spread of one lane (data/network/inputs/worlds/lane_spread.csv)."""
+    r = next(r for r in rows("data/network/inputs/worlds/lane_spread.csv") if (r["origin"], r["dest"], r["mode"]) == (o, d, m))
+    return {k: float(r[c]) for k, c in (("shift", "fit_shift"), ("mu", "fit_mu"), ("sigma", "fit_sigma"), ("p10", "p10_days"),
+                                        ("p50", "p50_days"), ("p90", "p90_days"), ("max", "max_days"))}
+
+
 def lanes():
     """The fitted spread of the two lanes the page explains: China to the US by sea, Southeast Asia to the US by air."""
-    out = {}
-    for key, (o, d, m) in {"sea": ("CN", "US", "ocean"), "air": ("SEA", "US", "air")}.items():
-        r = next(r for r in rows("data/network/inputs/worlds/lane_spread.csv") if (r["origin"], r["dest"], r["mode"]) == (o, d, m))
-        out[key] = {k: float(r[c]) for k, c in (("shift", "fit_shift"), ("mu", "fit_mu"), ("sigma", "fit_sigma"), ("p10", "p10_days"),
-                                                ("p50", "p50_days"), ("p90", "p90_days"), ("max", "max_days"))}
-    return out
+    return {"sea": lane_fit("CN", "ocean"), "air": lane_fit("SEA", "air")}
 
 
 def main():
@@ -534,6 +595,13 @@ def main():
                [45.77, 87.53], [50, 87.53], [75, 87.50], [100, 25.56], [150, 25.61], [279.45, 25.89],
                [730.32, 99.17], [1460.64, 99.17], [2921.28, 99.17]],
     )
+    # the humanoid on the switchable screens (4.2, 7.1, 7.2) must read exactly as before the switch (D-085)
+    H = data["res"]["HUM"]
+    assert all(H["dist"][k]["dots"] == dist[k]["dots"] and H["dist"][k]["quoted"] == dist[k]["quoted"] for k in dist), "HUM dist"
+    assert H["dist"]["lead"]["on_time"] == dist["lead"]["on_time"] and H["dist"]["sea"]["lane"] == data["lanes"]["sea"]
+    assert H["steps"] == data["steps"] and H["sweep"]["points"] == data["sweep"], "HUM steps or sweep"
+    for k in ("dist", "steps", "sweep", "lanes"):                  # read from DATA.res now
+        del data[k]
     page = (HERE / "template.html").read_text(encoding="utf-8")
     assert page.count("/*DATA*/") == 1
     page = page.replace("/*DATA*/", "const DATA = " + json.dumps(data, separators=(",", ":")) + ";")
