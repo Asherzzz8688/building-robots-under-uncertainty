@@ -5,7 +5,7 @@ Run:  python3 report/talk/build_talk.py
 The page is one self-contained HTML file. This script collects the numbers its visuals draw from the
 project's data and saved runs, checks the figures quoted in the page's text against them, and writes
 them into the template as one JSON object (DATA). Names and colours follow the paper: Model 1 orange,
-Model 2 blue.
+Model 2 blue. Each part of the page fits one screen; the words to say are in report/talk/script.md.
 """
 from __future__ import annotations
 
@@ -138,6 +138,35 @@ def gantt():
     return out
 
 
+PARTS = [("SENSOR-HEAD", "camera", "Head camera"), ("ACT-ROT", "rotary", "Rotary actuators"),
+         ("FT-SENS", "force", "Force sensors"), ("HAND", "hands", "Hands"), ("ACT-LIN", "linear", "Linear actuators"),
+         ("COMPUTE", "compute", "Compute"), ("BATT-PACK", "battery", "Battery"), ("HARNESS", "harness", "Wiring harness"),
+         ("STRUCT", "structure", "Structure parts")]
+KEPT = {"HAND.HITBOT.SHENZHEN": "Hitbot, Shenzhen", "FT-SENS.KELI.NINGBO": "Keli, Ningbo",
+        "COMPUTE.ADVANTECH.TW": "Advantech, Taipei", "HARNESS.CLOOM.MEDLEY": "Cloom, Medley, Florida",
+        "STRUCT.FICTIV.SAN-FRANCISCO": "Fictiv, San Francisco"}
+
+
+def parts():
+    """The humanoid's nine purchased parts: maker under each model, and Model 1's lead time and transit."""
+    assert set(KEPT) == br.MAP_SHARED
+    run = "results/pass1/HUM-N10-D144-B800000-20261205-142939"
+    lead = {r["part"]: float(r["ready"]) - float(r["start"]) for r in rows(f"{run}/timeline.csv")}
+    ship = {r["part"]: (r["mode"], float(r["days"])) for r in rows(f"{run}/shipments.csv") if r["mode"] != "internal"}
+    swap = {s1.split(".")[0]: (l1.replace(" (sea)", ""), l2) for _, s1, l1, _, l2 in br.MAP_SWAPS}
+    kept = {s_.split(".")[0]: label for s_, label in KEPT.items()}
+    out = []
+    for code, key, name in PARTS:
+        m1, m2 = swap[code] if code in swap else (kept[code], kept[code])
+        mode, days = ship[code]
+        out.append(dict(key=key, name=name, m1=m1, m2=m2, changed=code in swap, lead=round(lead[code], 1),
+                        mode=mode, transit=days))
+    assert sum(p["changed"] for p in out) == 4 and len(out) == 9
+    head = next(p for p in out if p["key"] == "camera")
+    assert (head["lead"], head["transit"], head["mode"]) == (126.0, 5.5, "air")
+    return out
+
+
 def crossings():
     """100 China-US ocean crossings spaced evenly through the distribution Model 2 samples from (D-055)."""
     row = next(r for r in rows("data/network/inputs/worlds/lane_spread.csv")
@@ -182,7 +211,7 @@ def main():
     data = dict(
         land=land_path(), sites=sites, plant=list(xy(*br.MAP_PLANT)), world=[0, round((85 - 72) * S, 1),
                                                                              round(360 * KX, 1), round(114 * S, 1)],
-        plans=plans(), gantt=gantt(), crossings=crossings(), tariffs=tariffs(),
+        plans=plans(), gantt=gantt(), parts=parts(), crossings=crossings(), tariffs=tariffs(),
         # data/network/provenance.csv, non-blank values (sourced, derived, simulated), as in the paper's Figure E.1
         provenance=[["All 6,023 values", 2434, 1069, 2520], ["Tariff and fee rates", 78, 6, 3],
                     ["Lane costs", 52, 238, 31], ["Unit prices", 615, 153, 149], ["Lane times", 37, 191, 157],

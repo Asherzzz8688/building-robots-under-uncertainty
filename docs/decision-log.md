@@ -116,6 +116,7 @@ Research behind these decisions is in [research-log.md](research-log.md). Entrie
 | D-068 | 2026-12-05 | The LaTeX paper is rewritten as an academic paper for a reader who did not do the work, and becomes the report of record: pass 1 and pass 2 are called Model 1 and Model 2, the data section explains its three labels and states the limitation, the results open with both models' optimal plans and their cost (Table 2) and a route map of the two humanoid plans (Figure 2), and the findings follow as side notes. The HTML edition (D-066) is frozen | Decided (you): the names, the tone, the data and results structure, the route map and its scope; the rest is Claude's |
 | D-069 | 2026-12-05 | For the presentation: a scrolling web page (`report/talk/`, published as a private artifact) in place of slides; the code, data, results and paper in a private GitHub repository; the data tables in one Excel workbook (`data/robot-parts-network-data.xlsx`) | Decided (you): a scrolling page with motion instead of a PowerPoint, the GitHub upload, the data file; the rest is Claude's |
 | D-070 | 2026-12-05 | The presentation page is rebuilt as a website: one continuous page in the paper's order with plain section titles, no full-height slides or dividing lines, a robotics theme (dark, with a light mode), and a line-drawn humanoid as the opening figure | Decided (you): a website and not slides, plain titles, model types as bullets without lecture numbers, a robotic and futuristic yet academic theme; the design is Claude's ("I'll trust your taste") |
+| D-071 | 2026-12-05 | The web page is refitted for presenting: every part fits one computer screen with a balanced figure and a few bullets, figures gain buttons to click through while speaking (plan views, a part picker on the robot drawing, tariff plans, late-cost ranges), and the spoken words move to a speaker script (`report/talk/script.md`) | Decided (you): one screen per part, less text, bullets or visuals or interactions, and a script; the layout and the choice of interactions are Claude's |
 
 ---
 
@@ -1713,3 +1714,23 @@ A-012 went through every place pass 2 uses a number for something uncertain.
 - **References looked at** (R-054): Distill's interactive articles and the AI 2027 report for the form of a report as a web page; Figure, 1X and Hello Robo for how robotics companies look.
 - **Checked:** every section in the browser at 1440 × 810 in dark mode; the opening, Data, the plan map, the schedule and the tariff chart in light mode; phone width for sideways overflow (none). No console errors. Not checked on a projector or in Safari.
 - **Cost if wrong:** none for the models; no figure on the page changed. The earlier slide-like page is in the repository's history (commit `8ea6c05`).
+
+## D-071 · One screen per part, bullets in place of prose, presenter buttons, and a speaker script
+**Status:** Decided (you), 2026-12-05; the layout and the choice of interactions are Claude's · 2026-12-05
+
+- **Your instructions:** "Each section can be fitted on a computer screen." "The ratio of the graph to the text is unbalanced." "It's too text-heavy. Give me a script for the presentation, and then, beside that, for each section or each part I'm presenting, make sort of bullet points or visually, or just allow me to interact and show what each part is."
+- **What changed** (the theme, section order and titles of D-070 stay; the artifact link is unchanged):
+  - **One screen per part.** The page has 17 screens: the opening, then 1, 2, 3, 4.1, 4.2, 5, 6.1 to 6.5, 7.1 to 7.3, 8, 9. Each is at least one window high, centred, and settles into place when scrolled (scroll snap, on screens wider than 900 px). Figures are capped by the window height, so nothing runs below the fold.
+  - **Balance.** Text takes one third of the width and the figure two thirds. The Introduction is the exception: the world map runs full width with four short bullets under it.
+  - **Less text.** Paragraphs became bullets with a bold lead and one fact each. The sentences that explained them moved to the script.
+  - **Presenter interactions.** 6.1: three views of the plan map (Model 1, Model 2, Both). 6.2 (new): the robot drawing as a part picker; selecting a part highlights it and shows its maker under each model and Model 1's lead and transit days. 6.4: the tariff chart opens with Model 1 alone and adds Model 2 on "Both plans". 7.3: buttons for the three ranges of the late cost (cheapest plan, buys speed, pays the ceiling). 4.1 keeps its Replay button.
+  - **Limitations and Conclusion** are three cards each, with one headline figure per card.
+  - **Speaker script:** `report/talk/script.md`, one entry per screen with what to click and what to say; about 1,460 spoken words, about 11 minutes; it names the screens to skip for an 8-minute talk.
+- **Claude's calls:**
+  - The makers table under the map (D-070) became the part picker, so the four changed makers are shown on the robot and not read from a table.
+  - Sub-parts are numbered 4.1, 6.1 and so on, so a listener can follow where the talk is.
+  - The script is a separate file and is not shown on the page, so the audience sees bullets while the speaker has full sentences.
+  - Talk length: you gave none, so the script is written for about 11 minutes, with cuts marked.
+- **New check in the build script:** `parts()` reads Model 1's makers, lead times and transit modes from the saved humanoid run and Model 2's replacements from the paper's own table, and asserts that five makers are kept, four change, and the head camera is 126 days plus 5.5 days by air.
+- **Checked:** every screen in the browser at 1440 × 810 and 1280 × 720 (no screen taller than the window), all buttons clicked, light mode on the part picker and Limitations, phone width for sideways overflow (none). No console errors. Every figure in the script was compared with the page. Not checked on a projector or in Safari.
+- **Cost if wrong:** none for the models; no result changed. The longer-text website is in the repository's history (commit `4ab7bfd`).

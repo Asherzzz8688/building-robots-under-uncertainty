@@ -11,9 +11,9 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
 :root{
-  /* A report written as a website: one continuous page in the order of the paper. Prose sits in a left column
-     and stays in view while its figure scrolls past; maps run the full width. Each block rises into place as it
-     enters the window. Gunmetal surfaces, drawing-sheet corner marks and a line-drawn humanoid carry the robotics
+  /* A report written as a website: one continuous page in the order of the paper. Text sits in a left column
+     as short bullets beside its figure, and every part fills one screen. Each block rises into place as it
+     enters the window, and some figures have buttons for the presenter. Gunmetal surfaces, drawing-sheet corner marks and a line-drawn humanoid carry the robotics
      theme; a serif sets the prose. Dark by choice, with a light mode for bright rooms. */
   --bg:#141a22; --panel:#1a222c; --raise:#232d3a; --ink:#e9eef4; --ink2:#a9b4c2; --ink3:#748294; --line:#2f3b4a; --grid:#263140; --land:#2a3644;
   --m1:#e27d3a; --m1t:rgba(226,125,58,.14); --m2:#4b97e6; --both:#8a96a6; --dark:#c6cfda; --mid:#5d6a7c; --onm1:#11161c;
@@ -26,18 +26,18 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{font-size:clamp(16px,0.35vw + 12.5px,20px);scroll-behavior:smooth;scroll-padding-top:4.5rem}
+html{font-size:clamp(16px,0.35vw + 12.5px,20px);scroll-behavior:smooth;scroll-padding-top:3.4rem}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:1.08rem;line-height:1.62;-webkit-font-smoothing:antialiased;transition:background-color .3s,color .3s}
 h1,h2,h3,p,ul,ol,figure,table{margin:0}
 h1,h2,h3,.top,figcaption,table,button,.key,.meta,.no{font-family:var(--sans)}
 h1,h2{font-stretch:112%;font-weight:600;text-wrap:balance;letter-spacing:-0.005em}
 h1{font-size:clamp(2.3rem,4.5vw,4.3rem);line-height:1.04}
-h2{font-size:clamp(1.6rem,2.4vw,2.35rem);line-height:1.15}
+h2{font-size:clamp(1.45rem,2.1vw,2.1rem);line-height:1.15}
 h3{font-size:1.18rem;font-weight:600;font-stretch:106%;line-height:1.25}
 b,strong{font-weight:650}
 a{color:var(--m2);text-underline-offset:.18em}
 .num{font-variant-numeric:tabular-nums}
-.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1.1rem,5vw,4rem)}
+.wrap{max-width:86rem;margin:0 auto;padding:0 clamp(1.1rem,3.6vw,3.6rem)}
 
 /* top bar */
 .top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
@@ -65,15 +65,16 @@ button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:v
 .hero .lede{font-family:var(--sans);font-size:clamp(1.1rem,1.5vw,1.4rem);line-height:1.35;color:var(--ink2);margin-top:1.1rem;max-width:34rem}
 .hero .meta{display:flex;flex-wrap:wrap;gap:.2rem 1.8rem;font-size:.95rem;margin-top:1.6rem}
 .hero .meta span:last-child{color:var(--ink2)}
-.hero .abs{margin-top:1.8rem;max-width:36rem;color:var(--ink2)}
-.hero .abs b{color:var(--ink);font-weight:600}
-.robot{display:block;width:100%;height:auto;max-height:calc(100svh - 8.5rem)}
+.gist{margin:2rem 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.7rem 1.4rem;max-width:36rem}
+.gist dt{font-family:var(--sans);font-weight:600;white-space:nowrap}
+.gist dd{margin:0;color:var(--ink2)}
+.robot{display:block;width:100%;height:auto;max-height:calc(100svh - 12.5rem)}
 .ln{fill:none;stroke:var(--ink2);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
 .ln.hv{stroke:var(--ink);stroke-width:1.9}
-.robot .fl{fill:var(--raise)}
-.robot .hx{fill:none;stroke:var(--ink3);stroke-width:1.3;stroke-dasharray:3 4}
-.robot .cl{fill:none;stroke:var(--ink3);stroke-width:.8;stroke-dasharray:14 4 2 4}
-.robot .ld{fill:none;stroke:var(--ink3);stroke-width:1}
+.fl{fill:var(--raise)}
+.hx{fill:none;stroke:var(--ink3);stroke-width:1.3;stroke-dasharray:3 4}
+.cl{fill:none;stroke:var(--ink3);stroke-width:.8;stroke-dasharray:14 4 2 4}
+.ld{fill:none;stroke:var(--ink3);stroke-width:1}
 .robot .pt{fill:var(--ink)}
 .robot text{font-family:var(--sans);font-size:15px;font-weight:500;fill:var(--ink)}
 .hero figcaption{max-width:30rem;margin:.4rem auto 0;text-align:center}
@@ -81,35 +82,47 @@ button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:v
 @keyframes rise{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:no-preference){
   .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s cubic-bezier(.5,0,.2,1) forwards;animation-delay:calc(var(--i,0)*45ms + 200ms)}
-  .robot .fl{fill-opacity:0;animation:rise .8s 1.5s forwards;animation-name:fillin}
-  .robot .hx,.robot .cl{opacity:0;animation:rise .8s 1.6s forwards}
+  .fl{fill-opacity:0;animation:rise .8s 1.5s forwards;animation-name:fillin}
+  .hx,.cl{opacity:0;animation:rise .8s 1.6s forwards}
   .robot .co{opacity:0;animation:rise .6s forwards;animation-delay:calc(var(--i,0)*110ms + 1.9s)}
 }
 @keyframes fillin{to{fill-opacity:1}}
 
-/* sections */
-section{padding:clamp(3.2rem,9vh,6rem) 0 0}
-main>section:last-of-type{padding-bottom:clamp(3rem,8vh,5rem)}
-.sh{display:flex;align-items:baseline;gap:1rem;margin-bottom:1.6rem}
-.sh .no{font-size:clamp(1.6rem,2.4vw,2.35rem);font-weight:300;font-stretch:112%;color:var(--ink3);line-height:1.15;font-variant-numeric:tabular-nums}
-.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,4rem);align-items:start}
-.row+.row,.row+.full,.full+.row,.lead+.row,.lead+.full,.full+.full{margin-top:clamp(2.4rem,6vh,4rem)}
-.prose{display:flex;flex-direction:column;gap:.95rem;min-width:0}
-.prose p,.lead p,.prose li{max-width:36rem}
-.prose h3{margin-top:.2rem}
-.lead{display:flex;flex-direction:column;gap:.95rem}
-.lead p{max-width:44rem}
-@media (min-width:900px){.row>*{position:sticky;top:4.6rem}}
-.quiet{color:var(--ink2);font-size:.98rem}
+/* sections: every part fills one screen below the top bar */
+.part{min-height:calc(100svh - 3.4rem);display:flex;align-items:center;padding:1.4rem 0}
+.part>.wrap{width:100%}
+.sh{display:flex;align-items:baseline;gap:.9rem;margin-bottom:clamp(1rem,2.6vh,1.6rem)}
+.sh .no{font-size:clamp(1.45rem,2.1vw,2.1rem);font-weight:300;font-stretch:112%;color:var(--ink3);line-height:1.15;font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,10fr);gap:clamp(1.5rem,3.2vw,3.2rem);align-items:center}
+.row.wide{grid-template-columns:minmax(0,1fr);gap:1.2rem}
+.row.wide .say{order:2}
+.row.wide .say>ul.pts{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem}
+.row.wide .say>ul.pts li{font-size:1.02rem}
+.say{display:flex;flex-direction:column;gap:1.1rem;min-width:0}
+.say .one{font-size:1.1rem}
+.quiet{color:var(--ink3);font-size:.95rem;font-family:var(--sans)}
 .m1{color:var(--m1);font-weight:650}.m2{color:var(--m2);font-weight:650}
-ul.pts{padding:0;list-style:none;display:grid;gap:.6rem}
-ul.pts li{position:relative;padding-left:1.35rem}
-ul.pts li::before{content:"";position:absolute;left:0;top:.62em;width:.46rem;height:.46rem;border:1.5px solid var(--ink2)}
-ol.steps{padding:0;list-style:none;counter-reset:s;display:grid;gap:.6rem}
-ol.steps li{counter-increment:s;position:relative;padding-left:2rem}
+ul.pts{padding:0;list-style:none;display:grid;gap:.8rem}
+ul.pts li{position:relative;padding-left:1.35rem;color:var(--ink2);line-height:1.5}
+ul.pts li b{color:var(--ink)}
+ul.pts li::before{content:"";position:absolute;left:0;top:.56em;width:.46rem;height:.46rem;border:1.5px solid var(--ink2)}
+.say>ul.pts li{font-size:1.16rem}
+ol.steps{padding:0;list-style:none;counter-reset:s;display:grid;gap:.5rem;color:var(--ink2)}
+ol.steps li{counter-increment:s;position:relative;padding-left:1.8rem}
+ol.steps li b{color:var(--ink)}
 ol.steps li::before{content:counter(s);position:absolute;left:0;top:.1em;font-family:var(--sans);font-weight:600;color:var(--m2);font-size:1.05rem}
+.stack{display:flex;flex-direction:column;gap:1.1rem;min-width:0}
+.orders{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;font-family:var(--sans)}
+.orders li{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:.8rem 1rem;display:flex;flex-direction:column;gap:.1rem;font-size:.92rem;color:var(--ink2)}
+.orders li b{font-size:1.02rem;color:var(--ink);margin-bottom:.25rem}
 .three{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.4rem,3vw,3rem)}
-.three li{display:flex;flex-direction:column;gap:.5rem}
+.three>li{display:flex;flex-direction:column;gap:.8rem}
+.three.take>li{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:1.3rem 1.4rem 1.5rem}
+.three.take h3{font-size:1.25rem}
+.three.take .num{font-family:var(--sans);font-weight:600;font-size:clamp(1.9rem,3.1vw,3rem);line-height:1.05;white-space:nowrap;margin-top:.5rem}
+.three.take p{font-size:1.14rem;color:var(--ink2)}
+.three.take ul.pts{margin-top:.5rem;padding-top:1rem;border-top:1px solid var(--line)}
+.end{margin-top:2rem;color:var(--ink2);max-width:46rem}
 
 /* figures */
 figure{counter-increment:fig;min-width:0;display:flex;flex-direction:column;gap:.7rem}
@@ -121,8 +134,10 @@ figcaption::before{content:"Figure " counter(fig) ".  ";color:var(--ink);font-we
 .panel::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
 .panel::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
 .panel.map{padding:0;overflow:hidden}
-.panel svg{display:block;width:100%;height:auto;overflow:visible}
-.panel.map svg{overflow:hidden;max-height:76svh}
+.panel svg{display:block;width:100%;height:auto;overflow:visible;max-height:calc(100svh - 14.5rem)}
+.panel.map svg{overflow:hidden;max-height:calc(100svh - 17rem)}
+.row.wide .panel.map svg{max-height:calc(100svh - 19.5rem)}
+#v-ready{max-height:9rem}
 .panel.map .key,.panel.map .tabs{padding:0 clamp(.8rem,1.5vw,1.4rem)}
 .panel.map .tabs{padding-top:clamp(.8rem,1.5vw,1.2rem)}
 .panel.map .key{padding-bottom:clamp(.8rem,1.5vw,1.2rem)}
@@ -138,6 +153,24 @@ svg .halo{paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoi
 .key i.hatch{background:repeating-linear-gradient(45deg,var(--dark) 0 1.5px,var(--panel) 1.5px 4px);border:1px solid var(--dark)}
 .tabs{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
 .tabs .note{font-family:var(--sans);font-size:.9rem;color:var(--ink2);margin-left:.6rem}
+.tabs .key{margin-left:auto}
+.panel.duo{display:grid;grid-template-columns:minmax(0,13fr) minmax(0,8fr);gap:1.2rem;align-items:center}
+.card{font-family:var(--sans);display:flex;flex-direction:column;gap:.5rem;padding-right:.6rem}
+.card h3{font-size:1.5rem;font-stretch:110%}
+.card .tag{font-size:.9rem;color:var(--ink2);margin-bottom:.5rem}
+.card dl{margin:0;display:grid;gap:.15rem}
+.card dt{font-size:.85rem;font-weight:600;color:var(--ink2);margin-top:.7rem}
+.card dt.m1{color:var(--m1)}.card dt.m2{color:var(--m2)}
+.card dd{margin:0;font-size:1.08rem}
+.pick{cursor:pointer;outline:none}
+.pick text{fill:var(--ink2)}
+.pick.chg text{font-weight:700;fill:var(--ink)}
+.pick[aria-pressed="true"] text{fill:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.pick:focus-visible text{text-decoration:underline}
+.hlg{opacity:0;transition:opacity .25s;cursor:pointer}
+.hlg.on{opacity:1}
+.hl{fill:var(--ink);fill-opacity:.18;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
+.hl.wire{fill:none;stroke-width:3}
 table.data{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums;line-height:1.4}
 table.data th{font-weight:600;color:var(--ink2);text-align:left;font-size:.85rem;padding:.3rem .9rem .35rem 0;border-bottom:1px solid var(--ink3)}
 table.data td{padding:.45rem .9rem .45rem 0;border-bottom:1px solid var(--line);vertical-align:top}
@@ -155,10 +188,16 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
 .dot.off{opacity:0;transform:translateY(-16px)}
 .fade{transition:opacity .6s}.fade.off{opacity:0}
 
+@media (min-width:901px) and (min-height:600px){
+  html{scroll-snap-type:y proximity}
+  .part{scroll-snap-align:start}
+}
 @media (max-width:900px){
-  .hero .wrap,.row{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap,.row,.panel.duo{grid-template-columns:minmax(0,1fr)}
   .hero .wrap{min-height:0}
-  .three{grid-template-columns:minmax(0,1fr)}
+  .part{min-height:0;padding:2.6rem 0}
+  .three,.orders,.row.wide .say>ul.pts{grid-template-columns:minmax(0,1fr)}
+  .panel svg,.panel.map svg,.robot{max-height:none}
   .top .name{display:none}.top .links{margin-left:0}
   .scroll{overflow-x:auto}.scroll svg{min-width:640px}
 }
@@ -183,13 +222,17 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
 
 <main id="top">
 
-<div class="hero">
+<div class="hero part">
   <div class="wrap">
     <div>
       <h1>Building robots under uncertainty</h1>
       <p class="lede">Sourcing the parts of three robots with a deterministic and a stochastic optimization model</p>
       <div class="meta"><span>Zelin Zhao</span><span>Optimization course project, 5 December 2026</span></div>
-      <p class="abs">A robot maker must decide who makes each part, in what quantity, and how it travels to the plant. <b>Model 1</b>, a mixed-integer linear program, finds the cheapest plan for nominal conditions. <b>Model 2</b>, a two-stage stochastic program, fixes the plan on day 0 and prices it over sampled tariffs, transit times and supplier delays. On the same 5,000 scenarios, Model 1's plans cost 0.7% to 13.6% more than Model 2's.</p>
+      <dl class="gist">
+        <dt>Model 1</dt><dd>A mixed-integer linear program: the cheapest plan for nominal conditions.</dd>
+        <dt>Model 2</dt><dd>A two-stage stochastic program: a plan priced over sampled scenarios.</dd>
+        <dt>Result</dt><dd>On the same 5,000 scenarios, Model 1's plans cost 0.7% to 13.6% more.</dd>
+      </dl>
     </div>
     <figure>
       <svg class="robot" viewBox="0 18 560 584" role="img" aria-label="Line drawing of a humanoid robot, front view, with its nine purchased parts labelled: head camera, rotary actuators, force sensors, hands, linear actuators, compute, battery, wiring harness and structure parts">
@@ -209,19 +252,23 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
             <rect class="ln" pathLength="1" x="252" y="466" width="8" height="34" rx="2"/><path class="ln" pathLength="1" d="M256,500 V528"/><circle class="ln" pathLength="1" cx="256" cy="530" r="2.5"/>
             <path class="ln hv" pathLength="1" d="M238,546 H274 Q280,546 280,552 V576 H232 V552 Q232,546 238,546 Z"/>
           </g>
+        
+          <g id="robot-body">
+            <path class="cl" d="M280,26 V596"/>
+            <path class="ld" d="M150,576 H410"/>
+            <rect class="fl" x="256" y="142" width="48" height="34" rx="3"/><rect class="fl" x="250" y="192" width="60" height="62" rx="4"/><rect class="fl" x="260" y="64" width="40" height="18" rx="9"/>
+            <rect class="ln hv" pathLength="1" x="250" y="44" width="60" height="66" rx="22"/>
+            <rect class="ln" pathLength="1" x="260" y="64" width="40" height="18" rx="9"/><circle class="ln" pathLength="1" cx="271" cy="73" r="3"/><circle class="ln" pathLength="1" cx="289" cy="73" r="3"/>
+            <path class="ln hv" pathLength="1" d="M268,110 V124 M292,110 V124"/>
+            <path class="ln hv" pathLength="1" d="M214,132 Q214,124 224,124 H336 Q346,124 346,132 L330,268 H230 Z"/>
+            <rect class="ln" pathLength="1" x="256" y="142" width="48" height="34" rx="3"/><path class="ln" pathLength="1" d="M263,151 H297 M263,159 H297 M263,167 H285"/>
+            <rect class="ln" pathLength="1" x="250" y="192" width="60" height="62" rx="4"/><path class="ln" pathLength="1" d="M250,212 H310 M250,233 H310 M272,188 H288"/>
+            <path class="ln hv" pathLength="1" d="M232,276 H328 L318,312 H242 Z"/>
+            <use href="#limb"/><use href="#limb" transform="translate(560,0) scale(-1,1)"/>
+            <path class="hx" d="M304,152 H338 Q360,152 360,172 V332 M298,254 V292 Q298,318 304,340 V452"/>
+          </g>
         </defs>
-        <path class="cl" d="M280,26 V596"/>
-        <path class="ld" d="M150,576 H410"/>
-        <rect class="fl" x="256" y="142" width="48" height="34" rx="3"/><rect class="fl" x="250" y="192" width="60" height="62" rx="4"/><rect class="fl" x="260" y="64" width="40" height="18" rx="9"/>
-        <rect class="ln hv" pathLength="1" x="250" y="44" width="60" height="66" rx="22"/>
-        <rect class="ln" pathLength="1" x="260" y="64" width="40" height="18" rx="9"/><circle class="ln" pathLength="1" cx="271" cy="73" r="3"/><circle class="ln" pathLength="1" cx="289" cy="73" r="3"/>
-        <path class="ln hv" pathLength="1" d="M268,110 V124 M292,110 V124"/>
-        <path class="ln hv" pathLength="1" d="M214,132 Q214,124 224,124 H336 Q346,124 346,132 L330,268 H230 Z"/>
-        <rect class="ln" pathLength="1" x="256" y="142" width="48" height="34" rx="3"/><path class="ln" pathLength="1" d="M263,151 H297 M263,159 H297 M263,167 H285"/>
-        <rect class="ln" pathLength="1" x="250" y="192" width="60" height="62" rx="4"/><path class="ln" pathLength="1" d="M250,212 H310 M250,233 H310 M272,188 H288"/>
-        <path class="ln hv" pathLength="1" d="M232,276 H328 L318,312 H242 Z"/>
-        <use href="#limb"/><use href="#limb" transform="translate(560,0) scale(-1,1)"/>
-        <path class="hx" d="M304,152 H338 Q360,152 360,172 V332 M298,254 V292 Q298,318 304,340 V452"/>
+        <use href="#robot-body"/>
         <g class="co" style="--i:0"><path class="ld" d="M271,73 H146"/><circle class="pt" cx="271" cy="73" r="2.6"/><text x="138" y="78" text-anchor="end">Head camera</text></g>
         <g class="co" style="--i:1"><path class="ld" d="M186,144 H146"/><circle class="pt" cx="186" cy="144" r="2.6"/><text x="138" y="149" text-anchor="end">Rotary actuators</text></g>
         <g class="co" style="--i:2"><path class="ld" d="M191,342 H146"/><circle class="pt" cx="191" cy="342" r="2.6"/><text x="138" y="347" text-anchor="end">Force sensors</text></g>
@@ -232,58 +279,65 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
         <g class="co" style="--i:7"><path class="ld" d="M360,296 H414"/><circle class="pt" cx="360" cy="296" r="2.6"/><text x="422" y="301" text-anchor="start">Wiring harness</text></g>
         <g class="co" style="--i:8"><path class="ld" d="M316,388 H414"/><circle class="pt" cx="316" cy="388" r="2.6"/><text x="422" y="393" text-anchor="start">Structure parts</text></g>
       </svg>
-      <figcaption>The nine parts of the humanoid that are bought from outside makers. The plant builds the frame, arms, legs, torso and head, and assembles the robot.</figcaption>
+      <figcaption>The humanoid's nine purchased parts. The plant builds the frame, arms, legs, torso and head, and assembles the robot.</figcaption>
     </figure>
   </div>
 </div>
 
-<section id="introduction"><div class="wrap">
+<section class="part" id="introduction"><div class="wrap">
   <header class="sh rv"><span class="no">1</span><h2>Introduction</h2></header>
-  <div class="lead rv">
-    <p>A robot maker in the San Francisco Bay Area assembles three robots: a humanoid, a collaborative arm and a mobile robot. Their parts can come from 392 supplier offers, made by 299 companies in 38 countries and carried over 157 lanes by air, sea and truck.</p>
-    <p>The sourcing plan is fixed before its conditions are known. After the order is placed, US tariffs can rise, shipments can run slow and suppliers can deliver late. This project builds two optimization models of the decision and compares the plans they produce. Model 1 assumes nominal conditions. Model 2 plans against a sample of scenarios.</p>
-  </div>
-  <figure class="full rv">
-    <div class="panel map"><svg id="v-world" role="img" aria-label="World map of the supplier sites that could make the robots' parts, with the plant in the San Francisco Bay Area"></svg></div>
-    <figcaption>Candidate suppliers. Each dot is a place where a supplier could make a part; the square is the plant.</figcaption>
-  </figure>
-</div></section>
-
-<section id="problem"><div class="wrap">
-  <header class="sh rv"><span class="no">2</span><h2>Problem</h2></header>
-  <div class="row">
-    <div class="prose rv">
-      <p>For an order of ten robots, a plan names the maker of every part, the quantity and price tier, and the lane and mode that carry the part to the plant.</p>
-      <p>The plan must meet a deadline and a budget. Lead times, transit days and duty rates can still change after the plan is fixed.</p>
-      <table class="data">
-        <thead><tr><th>Robot</th><th>Order</th><th>Ready by</th><th class="r">Budget</th></tr></thead>
-        <tbody>
-          <tr><td>Humanoid</td><td>10 robots</td><td>day 144</td><td class="r">$800,000</td></tr>
-          <tr><td>Collaborative arm</td><td>10 robots</td><td>day 78</td><td class="r">$250,000</td></tr>
-          <tr><td>Mobile robot</td><td>10 robots</td><td>day 100</td><td class="r">$250,000</td></tr>
-        </tbody>
-      </table>
+  <div class="row wide">
+    <div class="say rv">
+      <ul class="pts">
+        <li><b>Three robots</b>, assembled in the San Francisco Bay Area: a humanoid, a collaborative arm and a mobile robot.</li>
+        <li><b>392 supplier offers</b> from 299 companies in 38 countries, over 157 lanes by air, sea and truck.</li>
+        <li><b>The plan is fixed first.</b> Tariffs, transit times and supplier delays are known only later.</li>
+        <li><b>Two models of the decision.</b> Model 1 assumes nominal conditions; Model 2 plans against sampled scenarios.</li>
+      </ul>
     </div>
-    <figure class="rv scroll">
-      <div class="panel"><svg id="v-chain" role="img" aria-label="A part travels from its maker along a lane, through US customs, to the plant. The plan fixes the maker, the lane and the mode; lead time, transit days and duty rates can change later."></svg></div>
-      <figcaption>The path of one part, with what the plan fixes and what can change afterwards.</figcaption>
+    <figure class="rv">
+      <div class="panel map"><svg id="v-world" role="img" aria-label="World map of the supplier sites that could make the robots' parts, with the plant in the San Francisco Bay Area"></svg></div>
+      <figcaption>Candidate suppliers. Each dot is a place where a supplier could make a part; the square is the plant.</figcaption>
     </figure>
   </div>
 </div></section>
 
-<section id="model-1"><div class="wrap">
+<section class="part" id="problem"><div class="wrap">
+  <header class="sh rv"><span class="no">2</span><h2>Problem</h2></header>
+  <div class="row">
+    <div class="say rv">
+      <ul class="pts">
+        <li><b>A plan names, for every part:</b> the maker, the quantity and price tier, and the lane and mode to the plant.</li>
+        <li><b>It must meet</b> a deadline and a budget.</li>
+        <li><b>It cannot control</b> lead times, transit days or duty rates, which can change after the plan is fixed.</li>
+      </ul>
+    </div>
+    <div class="stack rv">
+      <figure class="scroll">
+        <div class="panel"><svg id="v-chain" role="img" aria-label="A part travels from its maker along a lane, through US customs, to the plant. The plan fixes the maker, the lane and the mode; lead time, transit days and duty rates can change later."></svg></div>
+        <figcaption>The path of one part, with what the plan fixes and what can change afterwards.</figcaption>
+      </figure>
+      <ul class="orders" aria-label="The three orders">
+        <li><b>Humanoid</b><span>10 robots</span><span>ready by day 144</span><span>budget $800,000</span></li>
+        <li><b>Collaborative arm</b><span>10 robots</span><span>ready by day 78</span><span>budget $250,000</span></li>
+        <li><b>Mobile robot</b><span>10 robots</span><span>ready by day 100</span><span>budget $250,000</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="part" id="model-1"><div class="wrap">
   <header class="sh rv"><span class="no">3</span><h2>Model 1: deterministic model</h2></header>
   <div class="row">
-    <div class="prose rv">
-      <p>Model 1 is a mixed-integer linear program that finds the cheapest plan for nominal conditions: today's tariffs, scheduled transit days and quoted lead times. The deadline is a hard constraint, and the budget is checked at today's duties.</p>
-      <p>It combines models taught in the course:</p>
+    <div class="say rv">
+      <p class="one">A mixed-integer linear program. It finds the cheapest plan under today's tariffs, scheduled transit days and quoted lead times.</p>
       <ul class="pts">
-        <li>Minimum-cost network flow with recipes: parts flow from makers through assembly to the finished robot.</li>
-        <li>Binary selection and logical constraints: one maker per part, the required grade, the US-content rule.</li>
-        <li>Big-M constraints and fixed charges: setup charges, minimum orders and price tiers.</li>
-        <li>The Miller–Tucker–Zemlin ordering constraints of the travelling salesman problem, adapted to give the day each part is ready.</li>
-        <li>LP duality, with the binary choices fixed: the value of one more robot.</li>
-        <li>Phase I: when a request is infeasible, the deadline, the budget and the US-content rule are relaxed in turn to show why.</li>
+        <li><b>Minimum-cost network flow</b> with recipes: makers, assembly, robot.</li>
+        <li><b>Binary selection:</b> one maker per part, the required grade, the US-content rule.</li>
+        <li><b>Big-M and fixed charges:</b> setup charges, minimum orders, price tiers.</li>
+        <li><b>Miller–Tucker–Zemlin ordering constraints</b> of the travelling salesman problem, adapted to ready days.</li>
+        <li><b>LP duality:</b> the value of one more robot.</li>
+        <li><b>Phase I:</b> why a request is infeasible.</li>
       </ul>
     </div>
     <figure class="rv scroll">
@@ -298,27 +352,16 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
   </div>
 </div></section>
 
-<section id="model-2"><div class="wrap">
-  <header class="sh rv"><span class="no">4</span><h2>Model 2: two-stage stochastic model</h2></header>
-  <div class="lead rv">
-    <p>Model 2 is a two-stage stochastic program on the same network and costs. It replaces the single nominal forecast with sampled scenarios.</p>
-  </div>
+<section class="part" id="model-2"><div class="wrap">
+  <header class="sh rv"><span class="no">4.1</span><h2>Model 2: sources of uncertainty</h2></header>
   <div class="row">
-    <div class="prose rv">
-      <h3>Sources of uncertainty</h3>
-      <p>Nominal conditions sit at the favourable end of what can happen. Model 1 plans the sea crossing from China at 33.5 days, the carriers' schedule. In the scenario data only 21 of 100 crossings are that fast. The median is 37 days, and one in ten takes 46 days or longer.</p>
-      <p>Quoted lead times are met in 52% to 100% of cases, depending on the region and the part. Six tariff states cover the year ahead, and today's duties are the lowest of them.</p>
-      <table class="data">
-        <thead><tr><th>Tariff state</th><th class="r">Probability</th></tr></thead>
-        <tbody>
-          <tr><td>Quiet year (today's duties)</td><td class="r">8%</td></tr>
-          <tr><td>China deal</td><td class="r">16%</td></tr>
-          <tr><td>Base case</td><td class="r">46%</td></tr>
-          <tr><td>Robot-parts duty</td><td class="r">15%</td></tr>
-          <tr><td>Truce lapses</td><td class="r">8%</td></tr>
-          <tr><td>Escalation</td><td class="r">7%</td></tr>
-        </tbody>
-      </table>
+    <div class="say rv">
+      <ul class="pts">
+        <li><b>Nominal conditions sit at the favourable end</b> of what can happen.</li>
+        <li><b>Sea crossing from China:</b> planned at 33.5 days. Only 21 of 100 are that fast; the median is 37 days.</li>
+        <li><b>Quoted lead times</b> are met in 52% to 100% of cases.</li>
+        <li><b>Six tariff states</b> for the year ahead; today's duties are the lowest.</li>
+      </ul>
     </div>
     <figure class="rv scroll">
       <div class="panel">
@@ -328,32 +371,44 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
       <figcaption>One hundred sea crossings from China to the US west coast, spaced evenly through the transit-time distribution that Model 2 samples from.</figcaption>
     </figure>
   </div>
+</div></section>
+
+<section class="part"><div class="wrap">
+  <header class="sh rv"><span class="no">4.2</span><h2>Model 2: two stages</h2></header>
   <div class="row">
-    <div class="prose rv">
-      <h3>Two stages</h3>
-      <p>On day 0 the model fixes the plan, and the budget must hold in all six tariff states.</p>
-      <p>Each scenario then draws a tariff state, transit days, supplier delays and disruption events. The plan can react in two ways only: expedite, or pay for each day the order is late.</p>
-      <p>For ten humanoids a late day costs $2,794. The late cost stops at a ceiling of $150,000, 15% of the order's sale value.</p>
+    <div class="say rv">
+      <ul class="pts">
+        <li><b>Day 0:</b> fix the plan. The budget must hold in all six tariff states.</li>
+        <li><b>Then a scenario unfolds:</b> a tariff state, transit days, supplier delays, disruption events.</li>
+        <li><b>Two reactions only:</b> expedite, or pay $2,794 per late day, up to $150,000 (ten humanoids).</li>
+      </ul>
       <h3>Solution method</h3>
       <ol class="steps">
-        <li>Choose the plan on a sample of 100 scenarios, by branch-and-Benders-cut.</li>
-        <li>Price it on 5,000 fresh scenarios.</li>
-        <li>Bound the gap to the best plan with ten further samples: at most 0.24% for the orders of ten.</li>
+        <li><b>Choose</b> the plan on 100 sampled scenarios, by branch-and-Benders-cut.</li>
+        <li><b>Price</b> it on 5,000 fresh scenarios.</li>
+        <li><b>Bound</b> the gap to the best plan: at most 0.24% for orders of ten.</li>
       </ol>
     </div>
     <figure class="rv scroll">
-      <div class="panel"><svg id="v-stages" role="img" aria-label="Diagram: the plan is fixed on day 0; in each sampled scenario the order is ready before the deadline or after it; a late order is expedited or pays a late cost up to a ceiling"></svg></div>
+      <div class="panel">
+        <svg id="v-stages" role="img" aria-label="Diagram: the plan is fixed on day 0; in each sampled scenario the order is ready before the deadline or after it; a late order is expedited or pays a late cost up to a ceiling"></svg>
+      </div>
       <figcaption>The plan is fixed first. Each scenario then decides whether the order is on time.</figcaption>
     </figure>
   </div>
 </div></section>
 
-<section id="data"><div class="wrap">
+<section class="part" id="data"><div class="wrap">
   <header class="sh rv"><span class="no">5</span><h2>Data</h2></header>
   <div class="row">
-    <div class="prose rv">
-      <p>Every input value carries a label. Of 6,023 values, 2,434 are sourced from a cited document, 1,069 are derived from sourced numbers by a stated method, and 2,520 are simulated best guesses with their reasoning written down.</p>
-      <p>Tariff rates and prices are mostly sourced. Capacities, setup charges and most of the scenario data are best guesses. The results therefore compare two models on one data set; they are not forecasts.</p>
+    <div class="say rv">
+      <ul class="pts">
+        <li><b>6,023 input values</b>, each with a label.</li>
+        <li><b>2,434 sourced</b> from a cited document.</li>
+        <li><b>1,069 derived</b> from sourced numbers by a stated method.</li>
+        <li><b>2,520 simulated best guesses</b>, with the reasoning written down.</li>
+        <li><b>So</b> the results compare two models on one data set. They are not forecasts.</li>
+      </ul>
     </div>
     <figure class="rv scroll">
       <div class="panel">
@@ -365,49 +420,73 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
   </div>
 </div></section>
 
-<section id="results"><div class="wrap">
-  <header class="sh rv"><span class="no">6</span><h2>Results</h2></header>
-  <div class="lead rv">
-    <h3>Sourcing plans for ten humanoids</h3>
-    <p><span class="m1">Model 1's plan</span> costs $778,482 at today's duties. It buys from nine outside makers: four in China, two in the US, one each in Germany, Taiwan and Vietnam. Six parts ship by air, one by sea and two by truck.</p>
-    <p><span class="m2">Model 2's plan</span> keeps five of these makers and replaces four. Each replacement is a maker in China, and every import now flies. No humanoid plan can avoid China, because one force-sensor grade is made only there.</p>
-  </div>
-  <figure class="full rv">
-    <div class="panel map">
-      <div class="tabs" role="group" aria-label="Plan shown on the map">
-        <button type="button" data-plan="m1" aria-pressed="true">Model 1</button><button type="button" data-plan="m2" aria-pressed="false">Model 2</button><button type="button" data-plan="both" aria-pressed="false">Both</button>
-        <span class="note" id="map-note" aria-live="polite"></span>
-      </div>
-      <svg id="v-map" role="img" aria-label="Map of the humanoid sourcing plans: lanes from Vietnam, Shenzhen and Huizhou, Nanchang, Ningbo, Taipei, Germany and Florida to the plant in the Bay Area"></svg>
-      <div class="key">
-        <span><i style="border-color:var(--m1)"></i>Model 1</span><span><i style="border-color:var(--m2)"></i>Model 2</span><span><i style="border-color:var(--both)"></i>both plans</span>
-        <span><i></i>air, 5 to 5.5 days</span><span><i class="sea"></i>sea, 33.5 days</span><span><i class="truck"></i>truck, 5 days</span>
-      </div>
-    </div>
-    <figcaption>The humanoid plans. Dots move at each mode's pace. Structure parts come by truck from San Francisco, too close to the plant to draw.</figcaption>
-  </figure>
+<section class="part" id="results"><div class="wrap">
+  <header class="sh rv"><span class="no">6.1</span><h2>Results: sourcing plans for ten humanoids</h2></header>
   <div class="row">
-    <div class="prose rv">
-      <p>The four parts whose maker changes are the linear and rotary actuators, the battery and the head camera. The rotary actuators no longer cross the Pacific by sea.</p>
+    <div class="say rv">
+      <ul class="pts">
+        <li><span class="m1">Model 1's plan:</span> $778,482 at today's duties. Nine makers: four in China, two in the US, one each in Germany, Taiwan and Vietnam.</li>
+        <li><b>Six parts by air,</b> one by sea, two by truck.</li>
+        <li><span class="m2">Model 2's plan:</span> keeps five makers and replaces four. Every import flies.</li>
+        <li><b>China is in both plans:</b> one force-sensor grade is made only there.</li>
+      </ul>
     </div>
-    <div class="rv scroll">
-      <table class="data">
-        <thead><tr><th>Part</th><th>Model 1 buys from</th><th>Model 2 buys from</th></tr></thead>
-        <tbody>
-          <tr><td>Linear actuators</td><td>Schaeffler, Germany</td><td>Shuanglin, Ningbo</td></tr>
-          <tr><td>Rotary actuators</td><td>Leadshine, Shenzhen (sea)</td><td>CubeMars, Nanchang</td></tr>
-          <tr><td>Battery</td><td>EVE, Huizhou</td><td>BAK, Shenzhen</td></tr>
-          <tr><td>Head camera</td><td>Orbbec, Bac Ninh, Vietnam</td><td>RoboSense, Shenzhen</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <figure class="rv">
+      <div class="panel map">
+        <div class="tabs" role="group" aria-label="Plan shown on the map">
+          <button type="button" data-plan="m1" aria-pressed="true">Model 1</button><button type="button" data-plan="m2" aria-pressed="false">Model 2</button><button type="button" data-plan="both" aria-pressed="false">Both</button>
+          <span class="note" id="map-note" aria-live="polite"></span>
+        </div>
+        <svg id="v-map" role="img" aria-label="Map of the humanoid sourcing plans: lanes from Vietnam, Shenzhen and Huizhou, Nanchang, Ningbo, Taipei, Germany and Florida to the plant in the Bay Area"></svg>
+        <div class="key">
+          <span><i style="border-color:var(--m1)"></i>Model 1</span><span><i style="border-color:var(--m2)"></i>Model 2</span><span><i style="border-color:var(--both)"></i>both plans</span>
+          <span><i></i>air</span><span><i class="sea"></i>sea, 33.5 days</span><span><i class="truck"></i>truck</span>
+        </div>
+      </div>
+      <figcaption>The humanoid plans. Dots move at each mode's pace. Structure parts come by truck from San Francisco, too close to the plant to draw.</figcaption>
+    </figure>
   </div>
+</div></section>
+
+<section class="part"><div class="wrap">
+  <header class="sh rv"><span class="no">6.2</span><h2>Results: what changes between the plans</h2></header>
   <div class="row">
-    <div class="prose rv">
-      <h3>Schedule of Model 1's plan</h3>
-      <p>Under nominal conditions the plan is ready on day 142.5, with 1.5 days to spare. Every part is ordered on day 0.</p>
-      <p>The chain that sets the ready day runs through the head camera: 126 days at the maker, 5.5 days by air, four days to build the head and seven days of final assembly.</p>
-      <p>The rotary actuators take 84 days to make and then cross the Pacific by sea, planned at 33.5 days. The arms, legs and torso start the day they arrive.</p>
+    <div class="say rv">
+      <ul class="pts">
+        <li><b>Five makers kept:</b> hands, force sensors, compute, wiring harness, structure parts.</li>
+        <li><b>Four replaced:</b> linear actuators, rotary actuators, battery, head camera.</li>
+        <li><b>Each replacement is a maker in China,</b> and the sea shipment is gone.</li>
+      </ul>
+      <p class="quiet">Select a part on the drawing to see who makes it.</p>
+    </div>
+    <figure class="rv">
+      <div class="panel duo">
+        <svg id="v-parts" class="robot" role="group" aria-label="Drawing of the humanoid; select one of its nine purchased parts"></svg>
+        <div class="card" id="part-card" aria-live="polite">
+          <h3 id="pc-name"></h3>
+          <p class="tag" id="pc-tag"></p>
+          <dl>
+            <dt class="m1">Model 1 buys from</dt><dd id="pc-m1"></dd>
+            <dt class="m2">Model 2 buys from</dt><dd id="pc-m2"></dd>
+            <dt>Model 1's schedule</dt><dd id="pc-time"></dd>
+          </dl>
+        </div>
+      </div>
+      <figcaption>The nine purchased parts of the humanoid and their makers under each model. Bold labels mark the four parts whose maker changes.</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section class="part"><div class="wrap">
+  <header class="sh rv"><span class="no">6.3</span><h2>Results: schedule of Model 1's plan</h2></header>
+  <div class="row">
+    <div class="say rv">
+      <ul class="pts">
+        <li><b>Ready on day 142.5</b> under nominal conditions, 1.5 days before the deadline.</li>
+        <li><b>Every part is ordered on day 0.</b></li>
+        <li><b>The head camera sets the ready day:</b> 126 days at the maker, 5.5 by air, 4 to build the head, 7 of final assembly.</li>
+        <li><b>Rotary actuators:</b> 84 days to make, then 33.5 days by sea.</li>
+      </ul>
     </div>
     <figure class="rv scroll">
       <div class="panel">
@@ -420,28 +499,43 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
       <figcaption>Schedule of Model 1's humanoid plan under nominal conditions.</figcaption>
     </figure>
   </div>
+</div></section>
+
+<section class="part"><div class="wrap">
+  <header class="sh rv"><span class="no">6.4</span><h2>Results: cost in each tariff state</h2></header>
   <div class="row">
-    <div class="prose rv">
-      <h3>Cost in each tariff state</h3>
-      <p>Model 1's plan costs $778,482 at today's duties and $914,236 under escalation. It is over the $800,000 budget in four of the six states, which together carry 76% of the probability.</p>
-      <p>Model 2's plan fits the budget in every state. It costs $697,618 to $783,478 before any delay.</p>
-      <p>That margin has a price. No plan that fits the budget in every state is on time, even under nominal conditions. Model 2 spends less up front and accepts a late cost.</p>
+    <div class="say rv">
+      <ul class="pts">
+        <li><span class="m1">Model 1's plan:</span> $778,482 at today's duties, $914,236 under escalation.</li>
+        <li><b>Over the $800,000 budget in four of six states,</b> which carry 76% of the probability.</li>
+        <li><span class="m2">Model 2's plan:</span> $697,618 to $783,478. Within budget in every state.</li>
+        <li><b>The price of that margin:</b> no plan that fits every state is on time, so Model 2 accepts a late cost.</li>
+      </ul>
     </div>
     <figure class="rv scroll">
       <div class="panel">
+        <div class="tabs" role="group" aria-label="Plans shown in the chart">
+          <button type="button" data-tariff="m1" aria-pressed="true">Model 1</button><button type="button" data-tariff="both" aria-pressed="false">Both plans</button>
+          <span class="key"><span><i class="box" style="background:var(--m1);border-radius:50%"></i>Model 1's plan</span><span><i class="box" style="background:var(--m2);border-radius:50%"></i>Model 2's plan</span></span>
+        </div>
         <svg id="v-tariff" role="img" aria-label="Cost of both humanoid plans in each of six tariff states: Model 1's plan runs from $778,482 to $914,236; Model 2's plan stays under the $800,000 budget in all six"></svg>
-        <div class="key"><span><i class="box" style="background:var(--m1);border-radius:50%"></i>Model 1's plan</span><span><i class="box" style="background:var(--m2);border-radius:50%"></i>Model 2's plan</span></div>
       </div>
-      <figcaption>Cost of the two humanoid plans in each tariff state, before any delay.</figcaption>
+      <figcaption>Cost of the humanoid plans in each tariff state, before any delay.</figcaption>
     </figure>
   </div>
+</div></section>
+
+<section class="part"><div class="wrap">
+  <header class="sh rv"><span class="no">6.5</span><h2>Results: expected cost on 5,000 scenarios</h2></header>
   <div class="row">
-    <div class="prose rv">
-      <h3>Expected cost on 5,000 scenarios</h3>
-      <p>Priced on the same 5,000 scenarios, Model 1's plans cost 0.7% to 13.6% more than Model 2's. Expected cost includes expediting, late cost and new duties.</p>
-      <p>The gap is widest for the humanoid, where Model 1 pays for makers that are on time only under nominal conditions: its plan is late in 86% of scenarios, by 34 days on average. Model 2's humanoid plan is late in every scenario, by 25 days on average.</p>
-      <p>The gap is smallest for the collaborative arm, whose two plans differ by ten circuit boards.</p>
-      <p class="quiet">The scenarios come from Model 2's own generator, so Model 2 is expected to do better. The comparison shows by how much, and for which robot.</p>
+    <div class="say rv">
+      <ul class="pts">
+        <li><b>Both plans, the same 5,000 scenarios.</b> Expected cost includes expediting, late cost and new duties.</li>
+        <li><b>Model 1's plans cost 0.7% to 13.6% more.</b></li>
+        <li><b>Humanoid, the widest gap:</b> Model 1's plan is late in 86% of scenarios, by 34 days on average. Model 2's is late in all, by 25 days.</li>
+        <li><b>Collaborative arm, the smallest:</b> the two plans differ by ten circuit boards.</li>
+      </ul>
+      <p class="quiet">The scenarios come from Model 2's own generator, so Model 2 is expected to do better.</p>
     </div>
     <figure class="rv scroll">
       <div class="panel">
@@ -453,24 +547,37 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
   </div>
 </div></section>
 
-<section id="findings"><div class="wrap">
-  <header class="sh rv"><span class="no">7</span><h2>Further findings</h2></header>
+<section class="part" id="findings"><div class="wrap">
+  <header class="sh rv"><span class="no">7.1</span><h2>Findings: cost of speed</h2></header>
   <div class="row">
-    <div class="prose rv">
-      <h3>Cost of speed</h3>
-      <p>With no deadline pressure, Model 1's cheapest humanoid plan costs $640,732 and is ready on day 200. The 144-day deadline adds 21.5%. The fastest possible plan, ready on day 87.5, adds 36%.</p>
-      <p>For the collaborative arm and the mobile robot the fastest plans add 5% and 15%. Cost rises in steps rather than smoothly.</p>
+    <div class="say rv">
+      <ul class="pts">
+        <li><b>Cheapest humanoid plan:</b> $640,732, ready on day 200.</li>
+        <li><b>The 144-day deadline</b> adds 21.5%.</li>
+        <li><b>The fastest plan,</b> ready on day 87.5, adds 36%.</li>
+        <li><b>Collaborative arm and mobile robot:</b> their fastest plans add 5% and 15%.</li>
+        <li><b>Cost rises in steps,</b> not smoothly.</li>
+      </ul>
     </div>
     <figure class="rv scroll">
-      <div class="panel"><svg id="v-speed" role="img" aria-label="Extra cost of the cheapest plan that is ready by each day, for the three robots; the humanoid's fastest plan costs 36% more than its cheapest"></svg></div>
+      <div class="panel">
+        <svg id="v-speed" role="img" aria-label="Extra cost of the cheapest plan that is ready by each day, for the three robots; the humanoid's fastest plan costs 36% more than its cheapest"></svg>
+      </div>
       <figcaption>Extra cost of Model 1's cheapest plan that is ready by each day.</figcaption>
     </figure>
   </div>
+</div></section>
+
+<section class="part"><div class="wrap">
+  <header class="sh rv"><span class="no">7.2</span><h2>Findings: planning for the average scenario</h2></header>
   <div class="row">
-    <div class="prose rv">
-      <h3>Planning for the average scenario</h3>
-      <p>For the mobile robot, a plan built for the average scenario costs 17.1% more than Model 2's plan and is late in every scenario, by 57.5 days on average. Model 1's plan costs 5.3% more.</p>
-      <p>With every delay at its mean, a plan with no slack looks on time. A part that waits on several suppliers is ready only when the slowest one arrives, and that is later than the average.</p>
+    <div class="say rv">
+      <ul class="pts">
+        <li><b>Mobile robot:</b> a plan built for the average scenario costs 17.1% more than Model 2's. Model 1's costs 5.3% more.</li>
+        <li><b>It is late in every scenario,</b> by 57.5 days on average.</li>
+        <li><b>Why:</b> with every delay at its mean, a plan with no slack looks on time.</li>
+        <li><b>A part that waits on several suppliers</b> is ready when the slowest arrives, which is later than the average.</li>
+      </ul>
     </div>
     <figure class="rv scroll">
       <div class="panel">
@@ -480,37 +587,61 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
       <figcaption>Extra expected cost over Model 2's plan.</figcaption>
     </figure>
   </div>
+</div></section>
+
+<section class="part"><div class="wrap">
+  <header class="sh rv"><span class="no">7.3</span><h2>Findings: cost of a late day</h2></header>
   <div class="row">
-    <div class="prose rv">
-      <h3>Cost of a late day</h3>
-      <p>For the humanoid, below about $100 per robot-day the cheapest plan wins and runs 88 days late. Above it, $51,000 more up front cuts lateness to 26 days. From about $730, paying the ceiling is cheaper than speed, and the cheapest plan returns.</p>
-      <p>Some lateness cannot be bought off: however high the late cost, about 14 of 100 mobile-robot scenarios and 35 of 100 collaborative-arm scenarios stay late. Perfect foresight would save only 1.8% to 2.9%.</p>
+    <div class="say rv">
+      <ul class="pts">
+        <li><b>Below about $100 per robot-day:</b> the cheapest plan wins and runs 88 days late.</li>
+        <li><b>Above it:</b> $51,000 more up front cuts lateness to 26 days.</li>
+        <li><b>From about $730:</b> paying the ceiling is cheaper than speed, and the cheapest plan returns.</li>
+        <li><b>Some lateness cannot be bought off:</b> 14 of 100 mobile-robot and 35 of 100 collaborative-arm scenarios stay late.</li>
+        <li><b>Perfect foresight</b> would save only 1.8% to 2.9%.</li>
+      </ul>
     </div>
     <figure class="rv scroll">
-      <div class="panel"><svg id="v-sweep" role="img" aria-label="Mean days late of the humanoid plan as the cost of a late day rises from $5 to $2,900 per robot-day: about 88 days, then 26 days, then 99 days"></svg></div>
+      <div class="panel">
+        <div class="tabs" role="group" aria-label="Range of the late cost to highlight">
+          <button type="button" data-regime="all" aria-pressed="true">All</button><button type="button" data-regime="0" aria-pressed="false">Cheapest plan</button><button type="button" data-regime="1" aria-pressed="false">Buys speed</button><button type="button" data-regime="2" aria-pressed="false">Pays the ceiling</button>
+        </div>
+        <svg id="v-sweep" role="img" aria-label="Mean days late of the humanoid plan as the cost of a late day rises from $5 to $2,900 per robot-day: about 88 days, then 26 days, then 99 days"></svg>
+      </div>
       <figcaption>Mean days late of Model 2's humanoid plan as the cost of a late day rises.</figcaption>
     </figure>
   </div>
 </div></section>
 
-<section id="limitations"><div class="wrap">
+<section class="part" id="limitations"><div class="wrap">
   <header class="sh rv"><span class="no">8</span><h2>Limitations</h2></header>
-  <ul class="three">
-    <li class="rv"><h3>Estimated inputs</h3><p>42% of the input values and most of the scenario data are simulated best guesses. The largest effect, the mobile robot's 17.1%, rests on the plan with the largest best-guess share of cost, 75%. Only the late cost and its ceiling were varied.</p></li>
-    <li class="rv"><h3>No backup sourcing</h3><p>A plan cannot hold a second supplier in reserve, so some scenarios stay late at any price. The premium for buying elsewhere when a delay reaches its cap is not charged; we estimate it at 0.2% to 0.7% of expected cost.</p></li>
-    <li class="rv"><h3>Solution accuracy</h3><p>A humanoid order of 100 has a gap of 1.8%, against a 1% target. Two supplementary collaborative-arm runs reached the time limit, and the humanoid and mobile-robot gaps are comparisons rather than proofs.</p></li>
+  <ul class="three take">
+    <li class="rv"><h3>Estimated inputs</h3><div class="num">42%</div>
+      <p>of the input values are simulated best guesses.</p><ul class="pts">
+      <li><b>Most of the scenario data</b> is estimated too.</li>
+      <li><b>The largest effect,</b> the mobile robot's 17.1%, rests on the plan with the largest best-guess share of cost, 75%.</li>
+      <li><b>Only the late cost and its ceiling</b> were varied.</li></ul></li>
+    <li class="rv"><h3>No backup sourcing</h3><div class="num">0.2% to 0.7%</div>
+      <p>of expected cost: the premium for buying elsewhere, which is not charged.</p><ul class="pts">
+      <li><b>No second supplier in reserve,</b> so some scenarios stay late at any price.</li></ul></li>
+    <li class="rv"><h3>Solution accuracy</h3><div class="num">1.8%</div>
+      <p>gap for the humanoid order of 100, against a 1% target.</p><ul class="pts">
+      <li><b>Two supplementary collaborative-arm runs</b> reached the time limit.</li>
+      <li><b>The humanoid and mobile-robot gaps</b> are comparisons, not proofs.</li></ul></li>
   </ul>
 </div></section>
 
-<section id="conclusion"><div class="wrap">
+<section class="part" id="conclusion"><div class="wrap">
   <header class="sh rv"><span class="no">9</span><h2>Conclusion</h2></header>
-  <div class="lead rv">
-    <p>Model 1, assembled from course models, finds the cheapest plan for nominal conditions and shows what speed costs: the fastest humanoid plan costs 36% more than the cheapest.</p>
-    <p>Nominal conditions are optimistic. Priced on the same sampled scenarios, Model 1's plans cost 0.7% to 13.6% more than Model 2's, most where they pay for speed that the scenarios do not deliver.</p>
-    <p>Averages hide the risk. Modelling the spread of delays is worth 0.7% where parts arrive turnkey and 17.1% where a part waits on several suppliers.</p>
-    <p>Many inputs are estimates, so these figures describe the method rather than real costs.</p>
-    <p>Paper, code and data: <a href="https://github.com/Asherzzz8688/building-robots-under-uncertainty">github.com/Asherzzz8688/building-robots-under-uncertainty</a></p>
-  </div>
+  <ul class="three take">
+    <li class="rv"><h3>Speed is expensive</h3><div class="num">+36%</div>
+      <p>Model 1's fastest humanoid plan against its cheapest.</p></li>
+    <li class="rv"><h3>Nominal conditions are optimistic</h3><div class="num">+0.7% to +13.6%</div>
+      <p>Model 1's plans against Model 2's, on the same 5,000 scenarios.</p></li>
+    <li class="rv"><h3>Averages hide the risk</h3><div class="num">0.7% to 17.1%</div>
+      <p>The value of modelling the spread of delays, largest where a part waits on several suppliers.</p></li>
+  </ul>
+  <p class="end rv">Many inputs are estimates, so these figures describe the method rather than real costs.<br>Paper, code and data: <a href="https://github.com/Asherzzz8688/building-robots-under-uncertainty">github.com/Asherzzz8688/building-robots-under-uncertainty</a></p>
 </div></section>
 
 </main>
@@ -569,6 +700,55 @@ function reveal(svg, path, frame) {
 
 // ---------------------------------------------------------------- the opening drawing: one stroke after another
 document.querySelectorAll(".robot .ln").forEach((e, i) => e.style.setProperty("--i", i % 34));
+
+// ---------------------------------------------------------------- the nine purchased parts: pick one to see its makers
+(() => {
+  const svg = $("v-parts"); svg.setAttribute("viewBox", "0 18 560 584");
+  S("use", {href: "#robot-body"}, svg);
+  const mir = "translate(560,0) scale(-1,1)", both = (tag, a) => [[tag, a], [tag, Object.assign({transform: mir}, a)]];
+  const palm = "M188,350 H212 V370 Q212,376 206,376 H194 Q188,376 188,370 Z";
+  // each part: where it is drawn, where its label sits, and the leader between them
+  const draw = {
+    structure: {side: 1, y: 388, lead: "M316,388 H414", at: [316, 388],
+      shapes: [["path", {d: "M214,132 Q214,124 224,124 H336 Q346,124 346,132 L330,268 H230 Z M232,276 H328 L318,312 H242 Z"}],
+               ...both("rect", {x: 244, y: 342, width: 24, height: 86, rx: 10})]},
+    camera: {side: 0, y: 73, lead: "M271,73 H146", at: [271, 73], shapes: [["rect", {x: 260, y: 64, width: 40, height: 18, rx: 9}]]},
+    rotary: {side: 0, y: 144, lead: "M186,144 H146", at: [186, 144],
+      shapes: [[200, 144, 14], [200, 250, 10], [256, 326, 12], [256, 442, 11]].flatMap(([cx, cy, r]) => both("circle", {cx, cy, r}))},
+    force: {side: 0, y: 342, lead: "M191,342 H146", at: [191, 342], shapes: both("rect", {x: 189, y: 336, width: 22, height: 12, rx: 2})},
+    hands: {side: 0, y: 384, lead: "M188,372 L176,384 H146", at: [188, 372], shapes: both("path", {d: palm})},
+    linear: {side: 0, y: 484, lead: "M252,484 H146", at: [252, 484], shapes: both("rect", {x: 250, y: 464, width: 12, height: 38, rx: 2})},
+    compute: {side: 1, y: 100, lead: "M296,150 L340,100 H414", at: [296, 150], shapes: [["rect", {x: 256, y: 142, width: 48, height: 34, rx: 3}]]},
+    battery: {side: 1, y: 222, lead: "M302,222 H414", at: [302, 222], shapes: [["rect", {x: 250, y: 192, width: 60, height: 62, rx: 4}]]},
+    harness: {side: 1, y: 296, lead: "M360,296 H414", at: [360, 296],
+      shapes: [["path", {d: "M304,152 H338 Q360,152 360,172 V332 M298,254 V292 Q298,318 304,340 V452", class: "hl wire"}]]},
+  };
+  const hlLayer = S("g", {}, svg), labels = S("g", {}, svg), byKey = {};
+  const modeName = {air: "air", ocean: "sea", truck: "truck"};
+  const select = key => {
+    const d = byKey[key];
+    for (const k in byKey) { byKey[k].hl.classList.toggle("on", k === key); byKey[k].pick.setAttribute("aria-pressed", k === key ? "true" : "false"); }
+    $("pc-name").textContent = d.name;
+    $("pc-tag").textContent = d.changed ? "The maker changes between the plans." : "The same maker in both plans.";
+    $("pc-m1").textContent = d.m1; $("pc-m2").textContent = d.m2;
+    $("pc-time").textContent = `${+d.lead.toFixed(1)} days at the maker, then ${d.transit} days by ${modeName[d.mode]}`;
+  };
+  for (const key of Object.keys(draw)) {
+    const g = draw[key], d = DATA.parts.find(p => p.key === key);
+    const hl = S("g", {class: "hlg"}, hlLayer);
+    for (const [tag, a] of g.shapes) S(tag, Object.assign({class: "hl"}, a), hl);
+    hl.addEventListener("click", () => select(key));
+    const pick = S("g", {class: "pick" + (d.changed ? " chg" : ""), role: "button", tabindex: 0, "aria-pressed": "false", "aria-label": d.name}, labels);
+    S("path", {class: "ld", d: g.lead}, pick);
+    S("circle", {class: "pt", cx: g.at[0], cy: g.at[1], r: 2.6}, pick);
+    T(pick, g.side ? 422 : 138, g.y + 5, d.name, {"text-anchor": g.side ? "start" : "end"});
+    S("rect", {x: g.side ? 414 : 4, y: g.y - 15, width: 142, height: 30, fill: "transparent"}, pick);
+    pick.addEventListener("click", () => select(key));
+    pick.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(key); } });
+    byKey[key] = Object.assign({hl, pick}, d);
+  }
+  select("camera");
+})();
 
 // ---------------------------------------------------------------- shared land outline
 const defs = S("svg", {width: 0, height: 0, style: "position:absolute", "aria-hidden": "true"}, document.body);
@@ -786,7 +966,7 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
 
 // ---------------------------------------------------------------- plan cost by tariff state
 (() => {
-  const W = DATA.tariffs, svg = view("v-tariff", 760, 410), L = 64, Rt = 748, top = 28, base = 318;
+  const W = DATA.tariffs, svg = view("v-tariff", 760, 400), L = 64, Rt = 748, top = 18, base = 308;
   const Y = v => base - (v - 650000) / 300000 * (base - top), cw = (Rt - L) / W.length;
   S("rect", {x: L, y: top, width: Rt - L, height: Y(800000) - top, fill: C.m1t}, svg);
   for (let v = 650000; v <= 950000; v += 50000) {
@@ -796,7 +976,7 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
   S("line", {x1: L, x2: Rt, y1: Y(800000), y2: Y(800000), stroke: C.ink, "stroke-width": 1.8}, svg);
   T(svg, L + 8, Y(800000) - 8, "budget $800,000", {class: "bd sm"});
   T(svg, L + 8, top + 18, "over budget", {class: "sm", fill: C.m1});
-  const series = [];
+  const series = {m1: [], m2: []};
   W.forEach((w, i) => {
     const cx = L + cw * (i + 0.5);
     T(svg, cx, base + 26, w.name, {"text-anchor": "middle", class: "bd", style: "font-size:13.5px"});
@@ -805,16 +985,26 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
     for (const [key, col, dx] of [["m1", C.m1, -17], ["m2", C.m2, 17]]) {
       const dot = S("circle", {cx: cx + dx, cy: Y(w[key]), r: 7.5, fill: col, stroke: C.panel, "stroke-width": 2}, svg);
       const lab = T(svg, cx + dx, Y(w[key]) + (w[key] < 800000 ? 27 : -14), kusd(w[key]), {"text-anchor": "middle", class: "bd sm num"});
-      series.push({dot, lab, y: Y(w[key]), i, late: key === "m2" ? 0.35 : 0});
+      series[key].push({dot, lab, y: Y(w[key]), i});
     }
   });
-  const set = k => series.forEach(s => {
-    const e = ease(clamp((k - s.late) * 2.2 - s.i * 0.1));
+  const set = (list, k) => list.forEach(s => {
+    const e = ease(clamp(k * 1.6 - s.i * 0.1));
     s.dot.setAttribute("cy", base + (s.y - base) * e);
     s.dot.setAttribute("opacity", e > 0 ? 1 : 0); s.lab.setAttribute("opacity", e >= 0.999 ? 1 : 0);
   });
-  set(reduce ? 1 : 0);
-  stage("v-tariff", () => tween(2600, set));
+  set(series.m1, reduce ? 1 : 0); set(series.m2, 0);
+  stage("v-tariff", () => tween(1900, k => set(series.m1, k)));
+  // the presenter shows Model 1's plan first, then adds Model 2's
+  const tabs = [...document.querySelectorAll("[data-tariff]")];
+  let shown = "m1", run = 0;
+  tabs.forEach(b => b.addEventListener("click", () => {
+    const want = b.dataset.tariff; if (want === shown) return;
+    shown = want; const mine = ++run;
+    tabs.forEach(t => t.setAttribute("aria-pressed", t === b ? "true" : "false"));
+    set(series.m1, 1);
+    if (want === "both") tween(1500, k => { if (mine === run) set(series.m2, k); }); else set(series.m2, 0);
+  }));
 })();
 
 // ---------------------------------------------------------------- Model 2's two stages
@@ -959,11 +1149,12 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
 
 // ---------------------------------------------------------------- the humanoid as the late cost rises
 (() => {
-  const P = DATA.sweep, svg = view("v-sweep", 760, 400), L = 58, Rt = 744, top = 84, base = 336;
+  const P = DATA.sweep, svg = view("v-sweep", 760, 392), L = 58, Rt = 744, top = 76, base = 328;
   const lo = Math.log10(4), hi = Math.log10(3500);
   const X = v => L + (Math.log10(v) - lo) / (hi - lo) * (Rt - L), Y = d => base - d / 100 * (base - top);
-  const s1 = Math.sqrt(75 * 100), s2 = Math.sqrt(279.45 * 730.32);
-  S("rect", {x: X(s1), y: 6, width: X(s2) - X(s1), height: base - 6, fill: C.raise}, svg);
+  const s1 = Math.sqrt(75 * 100), s2 = Math.sqrt(279.45 * 730.32), edges = [L, X(s1), X(s2), Rt];
+  const regime = v => v < s1 ? 0 : v < s2 ? 1 : 2;
+  const bands = [0, 1, 2].map(i => S("rect", {x: edges[i], y: 2, width: edges[i + 1] - edges[i], height: base - 2, fill: C.raise, class: "fade"}, svg));
   for (let d = 0; d <= 100; d += 25) {
     S("line", {x1: L, x2: Rt, y1: Y(d), y2: Y(d), stroke: d ? C.grid : C.ink3}, svg);
     T(svg, L - 8, Y(d) + 5, "" + d, {"text-anchor": "end", class: "t2 sm num"});
@@ -972,20 +1163,30 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
   for (const [v, s] of [[10, "$10"], [30, "$30"], [100, "$100"], [300, "$300"], [1000, "$1,000"], [3000, "$3,000"]])
     T(svg, X(v), base + 22, s, {"text-anchor": "middle", class: "t2 sm"});
   T(svg, Rt, base + 46, "cost of a late day per robot (log scale)", {"text-anchor": "end", class: "t2 sm"});
-  for (const [cx, a, b] of [[(L + X(s1)) / 2, "Cheapest plan", "88 days late"], [(X(s1) + X(s2)) / 2, "Buys speed", "+$51,000, 26 days late"],
-                            [(X(s2) + Rt) / 2, "Pays the ceiling", "cheapest plan returns"]]) {
-    T(svg, cx, 28, a, {"text-anchor": "middle", class: "bd"});
-    T(svg, cx, 47, b, {"text-anchor": "middle", class: "t2 sm"});
-  }
-  const groups = [P.filter(p => p[0] < s1), P.filter(p => p[0] > s1 && p[0] < s2), P.filter(p => p[0] > s2)];
-  for (const g of groups) S("path", {d: g.map(([v, y], i) => (i ? "L" : "M") + X(v) + "," + Y(y)).join(""), fill: "none", stroke: C.ink3, "stroke-width": 1.5}, svg);
+  const info = [["Cheapest plan", "88 days late"], ["Buys speed", "+$51,000, 26 days late"], ["Pays the ceiling", "cheapest plan returns"]];
+  const groups = info.map(([a, b], i) => {
+    const g = S("g", {class: "fade"}, svg), cx = (edges[i] + edges[i + 1]) / 2;
+    T(g, cx, 24, a, {"text-anchor": "middle", class: "bd"});
+    T(g, cx, 43, b, {"text-anchor": "middle", class: "t2 sm"});
+    S("path", {d: P.filter(p => regime(p[0]) === i).map(([v, y], n) => (n ? "L" : "M") + X(v) + "," + Y(y)).join(""), fill: "none", stroke: C.ink3, "stroke-width": 1.5}, g);
+    return g;
+  });
   const dots = P.map(([v, y]) => {
     const baseCase = Math.abs(v - 279.45) < 1;
     return S("circle", {cx: X(v), cy: Y(y), r: baseCase ? 8 : 5, fill: baseCase ? C.m2 : C.ink2, stroke: C.panel, "stroke-width": baseCase ? 2.5 : 1.5,
-                        class: "dot" + (reduce ? "" : " off")}, svg);
+                        class: "dot" + (reduce ? "" : " off")}, groups[regime(v)]);
   });
-  T(svg, X(279.45), Y(25.89) + 26, "base case, $279", {"text-anchor": "middle", class: "bd sm", fill: C.m2});
+  T(groups[1], X(279.45), Y(25.89) + 26, "base case, $279", {"text-anchor": "middle", class: "bd sm", fill: C.m2});
   stage("v-sweep", () => tween(2400, k => dots.forEach((d, i) => { if (k >= i / dots.length * 0.9) d.classList.remove("off"); })));
+  // the presenter can walk through the three ranges one at a time
+  const tabs = [...document.querySelectorAll("[data-regime]")];
+  const pick = r => {
+    tabs.forEach(t => t.setAttribute("aria-pressed", t.dataset.regime === r ? "true" : "false"));
+    bands.forEach((b, i) => { b.style.opacity = r === "all" ? (i === 1 ? 1 : 0) : (+r === i ? 1 : 0); });
+    groups.forEach((g, i) => { g.style.opacity = r === "all" || +r === i ? 1 : 0.25; });
+  };
+  tabs.forEach(t => t.addEventListener("click", () => pick(t.dataset.regime)));
+  pick("all");
 })();
 
 // ---------------------------------------------------------------- equations
@@ -1009,12 +1210,15 @@ if ("IntersectionObserver" in window) {
 // ---------------------------------------------------------------- top bar: the place on the page, and the light or dark mode
 const links = [...document.querySelectorAll(".top .links a")], secs = links.map(a => $(a.getAttribute("href").slice(1)));
 if ("IntersectionObserver" in window) {
+  const parts = [...document.querySelectorAll("main section.part")];
+  let last = -1;
+  const owner = new Map(parts.map(p => { const k = secs.indexOf(p); if (k >= 0) last = k; return [p, last]; }));
   const so = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    const i = secs.indexOf(e.target);
+    const i = owner.get(e.target);
     links.forEach((a, j) => a.setAttribute("aria-current", j === i ? "true" : "false"));
   }), {rootMargin: "-45% 0px -50% 0px"});
-  secs.forEach(s => so.observe(s));
+  parts.forEach(s => so.observe(s));
 }
 const bar = $("bar");
 let waiting = false;
