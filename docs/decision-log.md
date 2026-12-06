@@ -119,6 +119,7 @@ Research behind these decisions is in [research-log.md](research-log.md). Entrie
 | D-071 | 2026-12-05 | The web page is refitted for presenting: every part fits one computer screen with a balanced figure and a few bullets, figures gain buttons to click through while speaking (plan views, a part picker on the robot drawing, tariff plans, late-cost ranges), and the spoken words move to a speaker script (`report/talk/script.md`) | Decided (you): one screen per part, less text, bullets or visuals or interactions, and a script; the layout and the choice of interactions are Claude's |
 | D-072 | 2026-12-05 | The project has five authors: Zelin Zhao, Hanao Zheng, Hong Hang, Zexi Xie and Chenglin Yang, named on the paper, the web page, the earlier HTML edition and the README | Decided (you): add the four names; the order (Zelin Zhao first, then the order you gave) is Claude's |
 | D-073 | 2026-12-05 | The talk is 7 minutes: the speaker script is rewritten to about 890 spoken words with a running clock per screen; the page is unchanged | Decided (you): about 7 minutes; what was shortened is Claude's |
+| D-074 | 2026-12-05 | The Problem screen separates decisions from inputs: the figure's rows are "Decisions" and "Inputs", and it states that lead times, transit days and duty rates are known values in Model 1 and uncertain in Model 2 | Decided (you): "can change later" was confusing, since change is Model 2's subject; the rewording is Claude's |
 
 ---
 
@@ -1759,3 +1760,17 @@ A-012 went through every place pass 2 uses a number for something uncertain.
   - If the speaker runs late: drop the sentences on 6.3 and 7.1 first, then Data.
 - **Not changed:** the page and every figure on it. The 11-minute script is in the repository's history (commit `c617ef4`).
 - **Cost if wrong:** none for the models. A different length is a rewrite of one file.
+
+## D-074 · The Problem screen separates decisions from inputs, and says which model treats the inputs as uncertain
+**Status:** Decided (you), 2026-12-05; the rewording is Claude's · 2026-12-05
+
+- **Your comment** (first of a review of the page part by part): on the Problem screen, "can change later" looks confusing; that is for the second model to solve, and the first is static planning only.
+- **That reading is right.** Model 1 takes lead times, transit days and duty rates as known values. Only Model 2 lets them vary. The old figure put "can change later" in the common problem statement, before either model was introduced.
+- **What changed on the page** (screen 2):
+  - The figure's rows are now "Decisions" (maker, quantity and price tier; lane and mode) and "Inputs" (lead time, transit days, duty rates; deadline, budget). A bracket under the first three inputs reads "Model 1: known values" in orange and "Model 2: uncertain" in blue.
+  - The old row "The plan fixes" also listed the deadline and the budget, which the plan does not choose. They are now inputs.
+  - Bullets: "A plan decides, for every part…", "It must meet a deadline and a budget", "Its inputs are lead times, transit days and duty rates: known values in Model 1, uncertain in Model 2."
+  - Caption: "The path of one part: what the plan decides, and the inputs it is given."
+- **The speaker script** follows: screen 2 now says the bottom row shows the inputs, which Model 1 takes as known and Model 2 treats as uncertain.
+- **Checked:** the screen at 1440 × 810 and 1280 × 720 (fits), phone width (no sideways overflow), no console errors.
+- **Cost if wrong:** none for the models; wording and one figure only.

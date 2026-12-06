@@ -31,9 +31,10 @@ The difficulty is the order of events. The plan is fixed first. Tariffs, transit
 ## 2 Problem · 0:20 (clock 1:10)
 
 **Say:**
-A plan names, for every part, the maker, the quantity and the lane to the plant.
+A plan decides, for every part, the maker, the quantity and the lane to the plant.
 It must meet a deadline and a budget: for ten humanoids, day 144 and $800,000.
-What it cannot control is on the bottom row of the figure: lead times, transit days and duty rates.
+The bottom row of the figure shows its inputs: lead times, transit days and duty rates.
+Model 1 takes them as known values. Model 2 treats them as uncertain.
 
 ## 3 Model 1: deterministic model · 0:35 (clock 1:45)
 

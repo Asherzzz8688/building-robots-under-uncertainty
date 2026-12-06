@@ -307,15 +307,15 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
   <div class="row">
     <div class="say rv">
       <ul class="pts">
-        <li><b>A plan names, for every part:</b> the maker, the quantity and price tier, and the lane and mode to the plant.</li>
+        <li><b>A plan decides, for every part:</b> the maker, the quantity and price tier, and the lane and mode to the plant.</li>
         <li><b>It must meet</b> a deadline and a budget.</li>
-        <li><b>It cannot control</b> lead times, transit days or duty rates, which can change after the plan is fixed.</li>
+        <li><b>Its inputs</b> are lead times, transit days and duty rates: known values in Model 1, uncertain in Model 2.</li>
       </ul>
     </div>
     <div class="stack rv">
       <figure class="scroll">
-        <div class="panel"><svg id="v-chain" role="img" aria-label="A part travels from its maker along a lane, through US customs, to the plant. The plan fixes the maker, the lane and the mode; lead time, transit days and duty rates can change later."></svg></div>
-        <figcaption>The path of one part, with what the plan fixes and what can change afterwards.</figcaption>
+        <div class="panel"><svg id="v-chain" role="img" aria-label="A part travels from its maker along a lane, through US customs, to the plant. The plan decides the maker, the quantity, the lane and the mode. Its inputs are lead time, transit days and duty rates, which are known values in Model 1 and uncertain in Model 2, and the deadline and budget."></svg></div>
+        <figcaption>The path of one part: what the plan decides, and the inputs it is given.</figcaption>
       </figure>
       <ul class="orders" aria-label="The three orders">
         <li><b>Humanoid</b><span>10 robots</span><span>ready by day 144</span><span>budget $800,000</span></li>
@@ -775,7 +775,7 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
 
 // ---------------------------------------------------------------- the problem: maker, lane, customs, plant
 (() => {
-  const svg = view("v-chain", 800, 250);
+  const svg = view("v-chain", 800, 284);
   const lane = "M250,74 C350,24 440,124 640,74";
   S("path", {d: lane, fill: "none", stroke: C.ink3, "stroke-width": 2.5}, svg);
   S("line", {x1: 520, x2: 520, y1: 22, y2: 124, stroke: C.ink, "stroke-width": 1.5, "stroke-dasharray": "5 4"}, svg);
@@ -791,14 +791,18 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
   }
   S("line", {x1: 0, x2: 800, y1: 146, y2: 146, stroke: C.rule}, svg);
   const cols = [190, 385, 520, 710];
-  T(svg, 0, 176, "The plan fixes", {class: "bd"});
-  T(svg, 0, 222, "Can change later", {class: "bd"});
-  const fixed = [["the maker, quantity", "and price tier"], ["the lane", "and the mode"], ["", ""], ["the deadline", "and the budget"]];
-  const later = [["lead time"], ["transit days"], ["duty rates"], [""]];
+  T(svg, 0, 176, "Decisions", {class: "bd"});
+  T(svg, 0, 222, "Inputs", {class: "bd"});
+  const decided = [["the maker, quantity", "and price tier"], ["the lane", "and the mode"], [""], [""]];
+  const given = ["lead time", "transit days", "duty rates", "deadline, budget"];
   cols.forEach((x, i) => {
-    fixed[i].forEach((s, j) => T(svg, x, 170 + j * 18, s, {"text-anchor": "middle"}));
-    later[i].forEach(s => T(svg, x, 222, s, {"text-anchor": "middle", class: "t2", style: "font-style:italic"}));
+    decided[i].forEach((t, j) => T(svg, x, 170 + j * 18, t, {"text-anchor": "middle"}));
+    T(svg, x, 222, given[i], {"text-anchor": "middle", class: "t2"});
   });
+  // the three inputs that the two models treat differently
+  S("path", {d: "M140,234 V241 H570 V234", fill: "none", stroke: C.ink3, "stroke-width": 1.2}, svg);
+  T(svg, 347, 266, "Model 1: known values", {"text-anchor": "end", class: "bd", fill: C.m1});
+  T(svg, 363, 266, "Model 2: uncertain", {class: "bd", fill: C.m2});
 })();
 
 // ---------------------------------------------------------------- Model 1: the ready-day constraint, worked
