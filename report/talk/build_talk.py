@@ -192,7 +192,7 @@ def tariffs():
     over = comp["pass1"]["over_budget"]
     why = comp["robust"][0]["why_text"]                  # Model 1's plan cost in each state is quoted there
     m1 = {w: float(why.split(f"in {w}")[0].split("$")[-1].replace(",", "").strip()) for w in m2}
-    names = {"W0": "Quiet year", "W1": "China deal", "W2": "Base case", "W3": "Robot-parts duty",
+    names = {"W0": "No change", "W1": "China deal", "W2": "Base case", "W3": "Robot-parts duty",
              "W4": "Truce lapses", "W5": "Escalation"}
     out = []
     for r in rows("data/network/inputs/worlds/tariff_states.csv"):
@@ -214,7 +214,7 @@ def main():
         plans=plans(), gantt=gantt(), parts=parts(), crossings=crossings(), tariffs=tariffs(),
         # data/network/provenance.csv, non-blank values (sourced, derived, simulated), as in the paper's Figure E.1
         provenance=[["All 6,023 values", 2434, 1069, 2520], ["Tariff and fee rates", 78, 6, 3],
-                    ["Lane costs", 52, 238, 31], ["Unit prices", 615, 153, 149], ["Lane times", 37, 191, 157],
+                    ["Route costs", 52, 238, 31], ["Unit prices", 615, 153, 149], ["Route times", 37, 191, 157],
                     ["Supplier lead times", 152, 26, 209], ["Minimum orders", 91, 11, 130],
                     ["Recipe quantities", 55, 17, 121], ["Consigned make terms", 10, 25, 145],
                     ["Capacity", 41, 14, 278], ["Setup charges", 2, 4, 214], ["Own-plant hours", 0, 0, 17]],

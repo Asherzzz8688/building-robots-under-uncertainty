@@ -125,6 +125,7 @@ Research behind these decisions is in [research-log.md](research-log.md). Entrie
 | D-077 | 2026-12-05 | Timing is explained as an assembly tree, not a tour, in the paper's body and appendix; Model 2 presents the model before the real-world uncertainty, in the paper and on the web page | Decided (you): "the construction of a robot is somewhat different to the net traveling problem"; "acknowledge our modeling before our acknowledgement of the real-world situation" |
 | D-078 | 2026-12-05 | Web screens 3 and 4.1 show each model's formula with every part labelled; the ready-day example and the two-stage diagram leave the page to make room | Decided (you): "can we have the model formula, please? With parts labeled"; dropping the two diagrams is Claude's |
 | D-079 | 2026-12-05 | Web screen 2 becomes "Optimization problem": objective, decision variables, constraints, parameters; "sourcing plan" is defined once, as the name of a solution | Decided (you): "what the hell is a plan decides for every part? ... Can we have something more professional and accurate?"; the wording is Claude's |
+| D-080 | 2026-12-05 | The web page is rebuilt for a listening audience: each screen shows a plain title, one sentence and its figure; all explanation moves to the speaker script; one plain vocabulary throughout; checked by a reader who knows nothing about the project | Decided (you): "please don't be too text-heavy ... Just tell me what to say in the script"; the wording and the reader test are Claude's |
 
 ---
 
@@ -1840,4 +1841,30 @@ A-012 went through every place pass 2 uses a number for something uncertain.
 - **Speaker script:** screen 2 rewritten to walk through objective, variables, constraints and parameters; 0:30 (from 0:20), with 5 s each from 6.2 and 7.1. About 960 words, 7:00.
 - **Checked:** every screen fits at 1440 × 810 and 1280 × 720; no sideways overflow on a phone. Artifact republished (version 1796527740-0b88).
 - **Cost if wrong:** text only.
+
+## D-080 · The web page is rebuilt for a listening audience
+**Status:** Decided (you), 2026-12-05; the wording and the reader test are Claude's · 2026-12-05
+
+- **Your instructions:** the presentation was confusing because it threw many concepts on screen without regard for how a listener follows a talk; "please don't be too text-heavy, or sometimes you don't even need the text. Just tell me what to say in the script"; the reasons behind modelling techniques belong in the script, not on the screen; "ensure the layout is good and on point".
+- **Cause, in the way the page was made:** the page was written by shrinking the paper, so it kept the paper's density and private words; fixes were local and added words; checks measured fit and errors, not understanding; no list said where each concept is introduced.
+- **What changed** (`report/talk/template.html`, `build_talk.py`):
+  - Every screen: a plain title, one large sentence (sometimes a short second line), and the figure. All bullet lists are gone.
+  - Hero: the research question replaces the three-line summary.
+  - Titles: The decision; Model 1: plan for quoted times; Model 2: plan for many futures; What can go wrong; Results: the two plans, which parts change, Model 1's schedule, cost if tariffs change, average cost over 5,000 futures.
+  - Removed from the screens: the three order cards (screen 2), the list of course techniques (screen 3), the solution-method list (4.2). They are said instead.
+  - One vocabulary on screens, figures and formulas: supplier (not maker), route (not lane), quoted times (not nominal conditions), possible future (scenario), tariff outlook (tariff state), rushing (expediting), cap (ceiling), tariffs (not duty), total cost (not landed cost), best guess (not estimate). The first tariff outlook is labelled "No change" (it is today's tariffs; the paper calls it the quiet year).
+  - Limitations and Conclusion: one number and one line per card; the optimality gap is named as such.
+- **Speaker script** (`report/talk/script.md`): carries every explanation; opens with the story in one paragraph and a table of where each term is first explained. About 960 words, 7:00 (4.1 now 0:40, 4.2 0:25, title 0:20).
+- **Reader test:** a fresh agent, told it knows optimization but nothing of the project, read only what the audience sees and hears. Fixes made from its report:
+  - Model 2's lack of a hard deadline is now said (4.1), and why it is cheaper yet always late (6.4, 6.5).
+  - The tariff outlooks are placed in stage one, and the plan's cost averaged over them (4.1).
+  - The Benders sentence moved from the screen of 100 ships to 4.1, so 100 futures and 100 ships are not confused.
+  - "Today's tariffs" now matches the "No change" column (6.4).
+  - The late cost is said per robot ($279), matching the formula's key.
+  - The four costs are named the same way on screens 2 and 3; the US-content row is said.
+  - The 35-of-100 limitation says it counts sampled futures; the order of 100 humanoids is introduced before its gap.
+  - "Orange chain" on screen and in speech.
+- **Checked:** every screen by eye at 1440 × 810; heights at 1280 × 720 and 1440 × 810; no sideways overflow on a phone; no errors. Artifact republished (version 1796528683-8e7e).
+- **Left as is:** the formulas on screens 3 and 4.1 (you asked for them); the 7.2 figure's 26 days (the late-cost sweep, on the 100 sampled futures) beside 6.5's 25.0 (5,000 futures).
+- **Cost if wrong:** presentation only; the earlier screens are in the repository's history.
 
