@@ -1981,3 +1981,20 @@ Mean days late is averaged over all scenarios, on-time ones included.
 
 **Confidence:** High that these are fair examples; they are examples chosen by Claude, not a survey.
 
+
+## A-020 · 2026-12-05 · Analysis: per-future numbers for the web page's spreads (D-081)
+**Question:** the saved runs keep only averages; the talk now shows spreads. What do the 5,000 fresh futures of the humanoid run look like, input by input?
+
+**Method:** `report/talk/draw_talk_data.py` rebuilds the humanoid scenario (run `HUM-N10-D144-B800000-psi279.45-20261205-025529`, same seed and settings), re-solves Model 2 and asserts the saved objective, draws the same 5,000 futures, and prices both plans with `price_plan` (asserts $877,268 and $772,404). Output: `results/pass2/talk-draws.json`. The page shows 100 weighted quantile points of each spread.
+
+**Findings:**
+1. **Sea crossing, Shenzhen to the plant** (Model 1 quotes 33.5 days): with disruption events, 9 of 100 points are at or under 33.5. The D-080 page drew the base curve without events and showed 21.
+2. **Camera flight from Vietnam** (quoted 5.5 days): 44 of 100 at or under.
+3. **Camera supplier's lead time** (quoted 126 days): on time in 59.8% of futures; the rest are late on a skewed, capped curve.
+4. **Model 1's ready day with no rushing** (quoted 142.5): 8 of 100 by day 144; 10th to 90th percentile 144.6 to 224.1.
+5. **Model 2's ready day** is 159.5 even on quoted times (10th to 90th percentile 158.8 to 197.9): it buys slower suppliers and pays for late days.
+6. **Candidate suppliers per part** for the humanoid: 2 to 9.
+
+**Confidence:** High: read from the same code and seeds as the paper's runs, with both expected costs asserted.
+
+**What it means for the project:** nothing changes in the models or the paper. The talk's 4.2 sentence changes from 21 to 9 of 100.

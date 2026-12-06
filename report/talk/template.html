@@ -16,13 +16,13 @@
      enters the window, and some figures have buttons for the presenter. Gunmetal surfaces, drawing-sheet corner marks and a line-drawn humanoid carry the robotics
      theme; a serif sets the prose. Dark by choice, with a light mode for bright rooms. */
   --bg:#141a22; --panel:#1a222c; --raise:#232d3a; --ink:#e9eef4; --ink2:#a9b4c2; --ink3:#748294; --line:#2f3b4a; --grid:#263140; --land:#2a3644;
-  --m1:#e27d3a; --m1t:rgba(226,125,58,.14); --m2:#4b97e6; --both:#8a96a6; --dark:#c6cfda; --mid:#5d6a7c; --onm1:#11161c;
+  --m1:#e27d3a; --m1t:rgba(226,125,58,.14); --m2:#4b97e6; --m2t:rgba(75,151,230,.16); --both:#8a96a6; --dark:#c6cfda; --mid:#5d6a7c; --onm1:#11161c;
   --sans:"Saira","Helvetica Neue",Arial,sans-serif; --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
   color-scheme:dark;
 }
 :root[data-mode="light"]{
   --bg:#eef1f4; --panel:#f9fafb; --raise:#e6eaef; --ink:#141a22; --ink2:#4f5966; --ink3:#87909c; --line:#cfd5dc; --grid:#e2e6eb; --land:#dce1e7;
-  --m1:#c4581b; --m1t:rgba(196,88,27,.1); --m2:#1b64be; --both:#6f7782; --dark:#3d4652; --mid:#aab1ba; --onm1:#ffffff;
+  --m1:#c4581b; --m1t:rgba(196,88,27,.1); --m2:#1b64be; --m2t:rgba(27,100,190,.1); --both:#6f7782; --dark:#3d4652; --mid:#aab1ba; --onm1:#ffffff;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -101,8 +101,8 @@ button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:v
 .row.wide .say>ul.pts li{font-size:1.02rem}
 .say{display:flex;flex-direction:column;gap:1.1rem;min-width:0}
 .say .one{font-size:1.1rem}
-.say .big{font-size:clamp(1.45rem,2.15vw,2.05rem);line-height:1.28;font-weight:500;color:var(--ink);text-wrap:balance}
-.say .sub{font-size:1.1rem;color:var(--ink2);line-height:1.45}
+.big{font-size:clamp(1.45rem,2.15vw,2.05rem);line-height:1.28;font-weight:500;color:var(--ink);text-wrap:balance}
+.sub{font-size:1.1rem;color:var(--ink2);line-height:1.45}
 .row.wide .say .big{max-width:44rem}
 .quiet{color:var(--ink3);font-size:.95rem;font-family:var(--sans)}
 .m1{color:var(--m1);font-weight:650}.m2{color:var(--m2);font-weight:650}
@@ -141,6 +141,8 @@ figcaption::before{content:"Figure " counter(fig) ".  ";color:var(--ink);font-we
 .panel svg{display:block;width:100%;height:auto;overflow:visible;max-height:calc(100svh - 14.5rem)}
 .panel.map svg{overflow:hidden;max-height:calc(100svh - 17rem)}
 .row.wide .panel.map svg{max-height:calc(100svh - 19.5rem)}
+.panel svg.bp{max-height:calc(100svh - 18.5rem)}
+.panel svg#v-gantt{max-height:calc(100svh - 19rem)}
 .panel.map .key,.panel.map .tabs{padding:0 clamp(.8rem,1.5vw,1.4rem)}
 .panel.map .tabs{padding-top:clamp(.8rem,1.5vw,1.2rem)}
 .panel.map .key{padding-bottom:clamp(.8rem,1.5vw,1.2rem)}
@@ -198,12 +200,72 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
 .dot.off{opacity:0;transform:translateY(-16px)}
 .fade{transition:opacity .6s}.fade.off{opacity:0}
 
+/* blocks: a modelling technique (Model 1) or a change from Model 1 (Model 2); each opens a pop-up */
+.blocks{display:grid;gap:.5rem}
+.blk{display:grid;grid-template-columns:2.6rem minmax(0,1fr);align-items:center;gap:.7rem;text-align:left;white-space:normal;background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:.42rem .8rem .42rem .5rem;font-size:.98rem;line-height:1.2;color:var(--ink);transition:border-color .2s,background-color .2s}
+.blk small{display:block;margin-top:.12rem;font-size:.8rem;color:var(--ink3)}
+.blk .ico{width:2.6rem;height:2.2rem;display:block}
+.blk:hover,.blk.on{border-color:var(--hue,var(--m1));background:var(--raise)}
+.m2b .blk{--hue:var(--m2)}
+.ico *{fill:none;stroke:var(--hue,var(--m1));stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ico .f{fill:var(--hue,var(--m1));stroke:none}
+.form dt,.form dd{transition:background-color .2s;border-radius:2px}
+.form .hit{background:var(--m1t)}
+.m2grid .form .hit{background:var(--m2t)}
+.tech{position:relative}
+.wires{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.wires path{fill:none;stroke:var(--ink3);stroke-width:1.2;opacity:.5;transition:stroke .2s,opacity .2s}
+.wires path.on{stroke:var(--m1);stroke-width:2.2;opacity:1}
+#m2-row .wires path.on{stroke:var(--m2)}
+.lead-line{margin-bottom:clamp(.8rem,2vh,1.3rem);max-width:52rem}
+.m2grid{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:clamp(1.6rem,3.4vw,3.6rem);align-items:center}
+#tech1{margin-top:.3rem}
+/* pop-ups */
+dialog.pop{padding:0;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);width:min(38rem,92vw);max-height:92svh;overflow:auto}
+dialog.pop::backdrop{background:rgba(6,10,16,.62)}
+dialog.pop .in{position:relative;padding:1.2rem 1.4rem 1.3rem;display:flex;flex-direction:column;gap:.8rem}
+dialog.pop h3{font-size:1.3rem;padding-right:5rem}
+dialog.pop .x{position:absolute;top:1rem;right:1.1rem}
+dialog.pop svg{display:block;width:100%;height:auto;overflow:visible}
+dialog.pop p{font-family:var(--sans);font-size:1rem;line-height:1.4;color:var(--ink2)}
+@keyframes popin{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:no-preference){dialog.pop[open]{animation:popin .25s ease}}
+/* tooltip */
+.tip{position:fixed;z-index:30;left:0;top:0;pointer-events:none;background:var(--raise);border:1px solid var(--line);border-radius:3px;padding:.55rem .75rem;font-family:var(--sans);font-size:.86rem;line-height:1.35;color:var(--ink2);max-width:22rem;opacity:0;transition:opacity .12s;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.tip.on{opacity:1}
+.tip b{color:var(--ink);display:block;margin-bottom:.15rem;font-weight:600}
+.tip .tl{display:grid;grid-template-columns:.75rem minmax(0,1fr);gap:.5rem;align-items:start;margin-top:.3rem}
+.tip i{display:block;width:.75rem;height:.75rem;margin-top:.22rem;border-radius:2px}
+.tip i.hatch{background:repeating-linear-gradient(45deg,var(--dark) 0 1.5px,var(--raise) 1.5px 4px);border:1px solid var(--dark)}
+.hov{cursor:default;outline:none}
+.hov:focus-visible{outline:2px solid var(--m2)}
+.rowhit:hover,.rowhit:focus{fill:var(--raise)}
+button.how{margin-left:auto;border-style:dashed}
+.ctl{font-family:var(--sans);font-size:.92rem;color:var(--ink2);gap:.6rem}
+.ctl b{color:var(--ink)}
+.ctl .quiet{margin-left:auto}
+input[type=range]{accent-color:var(--m1);width:10rem}
+.pickable{cursor:pointer}
+.pickable:hover,.pickable.sel{text-decoration:underline;text-underline-offset:3px}
+.key i.cand{background:transparent;border:1.5px solid var(--ink3);border-radius:50%;width:.65rem;height:.65rem}
+.key i.pick1{background:var(--ink);border-radius:50%}
+.key i.wait{border-top:2px dotted var(--ink3)}
+.dim{opacity:.22}
+.bp .bph{fill:var(--c,var(--m1));fill-opacity:.24;stroke:var(--c,var(--m1));stroke-width:2.4;stroke-linejoin:round;transition:fill .3s,stroke .3s}
+.bp .bph.wire{fill:none;stroke-width:3}
+.bp .bpg{transition:transform .4s cubic-bezier(.4,0,.2,1),opacity .4s}
+.bp .bpg.out{opacity:0;transform:translate(var(--dx),-14px)}
+.bp text.sup{font-size:13.5px;font-weight:600;transition:opacity .35s,fill .3s}
+.bp text.sup.out{opacity:0}
+.three.take svg{display:block;width:100%;height:auto;max-height:4.6rem;margin-top:.2rem}
+
 @media (min-width:901px) and (min-height:600px){
   html{scroll-snap-type:y proximity}
   .part{scroll-snap-align:start}
 }
 @media (max-width:900px){
-  .hero .wrap,.row,.panel.duo{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap,.row,.panel.duo,.m2grid{grid-template-columns:minmax(0,1fr)}
+  .wires{display:none}
   .hero .wrap{min-height:0}
   .part{min-height:0;padding:2.6rem 0}
   .three,.orders,.row.wide .say>ul.pts{grid-template-columns:minmax(0,1fr)}
@@ -311,20 +373,33 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
       <p class="big">For every part: which supplier, and which route to the plant?</p>
       <p class="sub">Goal: the lowest total cost.<br>Limits: a deadline and a budget.</p>
     </div>
-    <div class="stack rv">
-      <figure class="scroll">
-        <div class="panel"><svg id="v-chain" role="img" aria-label="A part travels from its supplier along a route, through US customs, to the plant. The decision variables are the supplier and quantity, the route and the mode. The parameters are lead time, transit days and tariff rates, which are known values in Model 1 and uncertain in Model 2, and the deadline and budget."></svg></div>
-        <figcaption>One part's path from its supplier to the plant.</figcaption>
-      </figure>
-    </div>
+    <figure class="rv scroll">
+      <div class="panel">
+        <div class="tabs" role="group" aria-label="How times and tariffs are treated">
+          <button type="button" data-know="known" aria-pressed="true">Known values</button><button type="button" data-know="unc" aria-pressed="false">Uncertain</button>
+          <span class="note" id="tree-note" aria-live="polite"></span>
+        </div>
+        <svg id="v-tree" role="img" aria-label="The humanoid's assembly tree. Nine purchased parts, each with several candidate suppliers, travel to the plant at the same time by air, sea or truck; the plant joins them into the frame, head, torso, arms and legs, then assembles the robot by day 144."></svg>
+        <div class="key"><span><i class="box cand"></i>candidate supplier</span><span><i class="box pick1"></i>chosen supplier</span><span><i></i>air</span><span><i class="sea"></i>sea</span><span><i class="truck"></i>truck</span></div>
+      </div>
+      <figcaption>The humanoid's assembly tree: parts travel at the same time, then the plant joins them.</figcaption>
+    </figure>
   </div>
 </div></section>
 
 <section class="part" id="model-1"><div class="wrap">
   <header class="sh rv"><span class="no">3</span><h2>Model 1: plan for quoted times</h2></header>
-  <div class="row">
+  <div class="row tech" id="m1-row">
     <div class="say rv">
       <p class="big">Model 1 plans as if quoted times and today's tariffs hold exactly.</p>
+      <div class="blocks" id="tech1">
+        <button type="button" class="blk" data-pop="flow" data-rows="dem"><svg class="ico" data-ico="flow" viewBox="0 0 40 34" aria-hidden="true"></svg><span>Flow and recipe<small>Lectures 3 and 19</small></span></button>
+        <button type="button" class="blk" data-pop="link" data-rows="link"><svg class="ico" data-ico="link" viewBox="0 0 40 34" aria-hidden="true"></svg><span>Fixed charges, big-M<small>Lecture 10</small></span></button>
+        <button type="button" class="blk" data-pop="one" data-rows="one"><svg class="ico" data-ico="one" viewBox="0 0 40 34" aria-hidden="true"></svg><span>Assignment<small>Lecture 8</small></span></button>
+        <button type="button" class="blk" data-pop="tier" data-rows="tier"><svg class="ico" data-ico="tier" viewBox="0 0 40 34" aria-hidden="true"></svg><span>Quantity discounts<small>Lecture 10</small></span></button>
+        <button type="button" class="blk" data-pop="ready" data-rows="ready"><svg class="ico" data-ico="ready" viewBox="0 0 40 34" aria-hidden="true"></svg><span>Precedence, MTZ form<small>Lecture 20</small></span></button>
+        <button type="button" class="blk" data-pop="lim" data-rows="lim us"><svg class="ico" data-ico="lim" viewBox="0 0 40 34" aria-hidden="true"></svg><span>Knapsack and ratio limits<small>Lectures 8 and 20</small></span></button>
+      </div>
     </div>
     <figure class="rv scroll">
       <div class="panel">
@@ -332,45 +407,52 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
         <div class="eq obj"><span class="tex" data-tex="\min Z = \underbrace{\textstyle\sum_{i,t} \kappa_{it}\, q_{it}}_{\text{parts, by price tier}} + \underbrace{\textstyle\sum_i F_i\, z_i}_{\text{setups}} + \underbrace{\textstyle\sum_a \lambda_a\, x_a}_{\text{shipping, tariffs, insurance}} + \underbrace{\textstyle\sum_k F_k\, \delta_k}_{\text{customs fees}}">min Z = parts by price tier + setups + shipping, tariffs and insurance + customs fees</span></div>
         <dl class="form">
           <dt class="st">subject to</dt>
-          <dt>Demand and recipe</dt><dd><span class="tex" data-inline data-tex="q_r = N,\qquad \textstyle\sum_{a\,\in\,\mathrm{in}(j,c)} x_a \ \ge\ b_{pc}\, q_j">q_r = N; inputs into j ≥ recipe × q_j</span></dd>
-          <dt>Route needs a chosen supplier</dt><dd><span class="tex" data-inline data-tex="x_a \le \bar U_i\, y_a,\qquad y_a \le z_i">x_a ≤ U y_a; y_a ≤ z_i</span></dd>
-          <dt>One supplier per input</dt><dd><span class="tex" data-inline data-tex="\textstyle\sum_{a\,\in\,\mathrm{in}(j,c)} y_a \le 1">sum of y_a into j for input c ≤ 1</span></dd>
-          <dt>Price tiers</dt><dd><span class="tex" data-inline data-tex="L_{it}\,\sigma_{it} \le q_{it} \le \bar L_{it}\,\sigma_{it},\qquad \textstyle\sum_t \sigma_{it} = z_i">L σ ≤ q_it ≤ L̄ σ; one tier per supplier</span></dd>
-          <dt>Ready day</dt><dd><span class="tex" data-inline data-tex="t_j \ge t_i + \tau_a + m_j - M_a\,(1-y_a)\quad \text{for every input route } a">t_j ≥ t_i + τ_a + m_j − M_a(1 − y_a) for every input route a</span></dd>
-          <dt>Deadline, budget</dt><dd><span class="tex" data-inline data-tex="t_r \le D,\qquad Z \le B">t_r ≤ D; Z ≤ B</span></dd>
-          <dt>US content</dt><dd><span class="tex" data-inline data-tex="\text{US-made value} \ \ge\ 65\%\ \text{of module value}">US-made value ≥ 65% of module value</span></dd>
+          <dt data-r="dem">Demand and recipe</dt><dd data-r="dem"><span class="tex" data-inline data-tex="q_r = N,\qquad \textstyle\sum_{a\,\in\,\mathrm{in}(j,c)} x_a \ \ge\ b_{pc}\, q_j">q_r = N; inputs into j ≥ recipe × q_j</span></dd>
+          <dt data-r="link">Route needs a chosen supplier</dt><dd data-r="link"><span class="tex" data-inline data-tex="x_a \le \bar U_i\, y_a,\qquad y_a \le z_i">x_a ≤ U y_a; y_a ≤ z_i</span></dd>
+          <dt data-r="one">One supplier per input</dt><dd data-r="one"><span class="tex" data-inline data-tex="\textstyle\sum_{a\,\in\,\mathrm{in}(j,c)} y_a \le 1">sum of y_a into j for input c ≤ 1</span></dd>
+          <dt data-r="tier">Price tiers</dt><dd data-r="tier"><span class="tex" data-inline data-tex="L_{it}\,\sigma_{it} \le q_{it} \le \bar L_{it}\,\sigma_{it},\qquad \textstyle\sum_t \sigma_{it} = z_i">L σ ≤ q_it ≤ L̄ σ; one tier per supplier</span></dd>
+          <dt data-r="ready">Ready day</dt><dd data-r="ready"><span class="tex" data-inline data-tex="t_j \ge t_i + \tau_a + m_j - M_a\,(1-y_a)\quad \text{for every input route } a">t_j ≥ t_i + τ_a + m_j − M_a(1 − y_a) for every input route a</span></dd>
+          <dt data-r="lim">Deadline, budget</dt><dd data-r="lim"><span class="tex" data-inline data-tex="t_r \le D,\qquad Z \le B">t_r ≤ D; Z ≤ B</span></dd>
+          <dt data-r="us">US content</dt><dd data-r="us"><span class="tex" data-inline data-tex="\text{US-made value} \ \ge\ 65\%\ \text{of module value}">US-made value ≥ 65% of module value</span></dd>
         </dl>
         <p class="sym"><i>q</i> units bought, <i>x</i> units shipped on route <i>a</i>; <i>z</i> = 1 if a supplier is used, <i>y</i> = 1 if a route is used; <i>t</i> ready day; <i>r</i> the robot.</p>
       </div>
-      <figcaption>Model 1, with each part labelled.</figcaption>
+      <figcaption>Model 1. Each block on the left is a course technique; select one to see it.</figcaption>
     </figure>
+    <svg class="wires rv" aria-hidden="true"></svg>
   </div>
 </div></section>
 
 <section class="part" id="model-2"><div class="wrap">
   <header class="sh rv"><span class="no">4.1</span><h2>Model 2: plan for many futures</h2></header>
-  <div class="row">
-    <div class="say rv">
-      <p class="big">Model 2 chooses the suppliers first, then sees what goes wrong.</p>
-      <p class="sub">Afterwards it can only rush shipments or pay for each late day.</p>
-    </div>
+  <p class="big lead-line rv">Model 2 chooses the suppliers first, then sees what goes wrong.</p>
+  <div class="m2grid tech" id="m2-row">
     <figure class="rv scroll">
       <div class="panel">
         <h3>Minimize the expected cost</h3>
         <div class="eq obj"><span class="tex" data-tex="\min\ \underbrace{\textstyle\sum_{\xi} P_\xi\, Z_\xi}_{\text{plan's cost, over 6 tariff outlooks}} + \underbrace{\textstyle\sum_{\omega} p_\omega}_{\text{over sampled futures}} \Bigl( \underbrace{\textstyle\sum_a \chi_{a\omega}\, e_{a\omega}}_{\text{rushing}} + \underbrace{\min(\psi N \ell_\omega,\ C)}_{\text{late cost, capped}} \Bigr)">min expected plan cost over tariff outlooks + average over futures of rushing + capped late cost</span></div>
         <dl class="form">
-          <dt class="st">Stage 1, on day 0: the plan</dt>
-          <dt>Suppliers, routes, tiers</dt><dd>Model 1's rows, without the timing</dd>
-          <dt>Budget in every outlook</dt><dd><span class="tex" data-inline data-tex="Z_\xi \le B \quad \text{for each tariff outlook } \xi">Z_ξ ≤ B for each tariff outlook ξ</span></dd>
-          <dt class="st">Stage 2, in each possible future ω: the reaction</dt>
-          <dt>Ready day</dt><dd><span class="tex" data-inline data-tex="t_{j\omega} \ge t_{i\omega} + \tau_{a\omega} - e_{a\omega} + m_j - M_a\,(1-y_a)">t_jω ≥ t_iω + τ_aω − e_aω + m_j − M_a(1 − y_a)</span></dd>
-          <dt>Rush only on used routes</dt><dd><span class="tex" data-inline data-tex="0 \le e_{a\omega} \le \bar e_{a\omega}\, y_a">0 ≤ e_aω ≤ ē_aω y_a</span></dd>
-          <dt>Days late</dt><dd><span class="tex" data-inline data-tex="\ell_\omega \ge t_{r\omega} - D,\quad \ell_\omega \ge 0">ℓ_ω ≥ t_rω − D</span></dd>
+          <dt class="st" data-r="s1">Stage 1, on day 0: the plan</dt>
+          <dt data-r="plan">Suppliers, routes, tiers</dt><dd data-r="plan">Model 1's rows, without the timing</dd>
+          <dt data-r="bud">Budget in every outlook</dt><dd data-r="bud"><span class="tex" data-inline data-tex="Z_\xi \le B \quad \text{for each tariff outlook } \xi">Z_ξ ≤ B for each tariff outlook ξ</span></dd>
+          <dt class="st" data-r="s2">Stage 2, in each possible future ω: the reaction</dt>
+          <dt data-r="rdy">Ready day</dt><dd data-r="rdy"><span class="tex" data-inline data-tex="t_{j\omega} \ge t_{i\omega} + \tau_{a\omega} - e_{a\omega} + m_j - M_a\,(1-y_a)">t_jω ≥ t_iω + τ_aω − e_aω + m_j − M_a(1 − y_a)</span></dd>
+          <dt data-r="rush">Rush only on used routes</dt><dd data-r="rush"><span class="tex" data-inline data-tex="0 \le e_{a\omega} \le \bar e_{a\omega}\, y_a">0 ≤ e_aω ≤ ē_aω y_a</span></dd>
+          <dt data-r="late">Days late</dt><dd data-r="late"><span class="tex" data-inline data-tex="\ell_\omega \ge t_{r\omega} - D,\quad \ell_\omega \ge 0">ℓ_ω ≥ t_rω − D</span></dd>
         </dl>
         <p class="sym"><i>e</i> days saved by rushing; <i>ℓ</i> days late; <i>ψ</i> cost per robot-day late ($279), <i>N</i> robots, <i>C</i> the cap ($150,000).</p>
       </div>
-      <figcaption>Model 2, with each part labelled. Stage 1 is decided before anything is known; stage 2 runs in each possible future.</figcaption>
+      <figcaption>Model 2. Each block on the right is a change from Model 1; select one to see why.</figcaption>
     </figure>
+    <div class="blocks m2b rv" id="tech2">
+      <button type="button" class="blk" data-pop="stages" data-rows="s1 s2"><svg class="ico" data-ico="stages" viewBox="0 0 40 34" aria-hidden="true"></svg><span>Two stages<small>Model 1: one decision</small></span></button>
+      <button type="button" class="blk" data-pop="futures" data-rows="rdy"><svg class="ico" data-ico="futures" viewBox="0 0 40 34" aria-hidden="true"></svg><span>100 possible futures<small>Model 1: quoted times only</small></span></button>
+      <button type="button" class="blk" data-pop="outlooks" data-rows="bud"><svg class="ico" data-ico="outlooks" viewBox="0 0 40 34" aria-hidden="true"></svg><span>Six tariff outlooks<small>Model 1: today's tariffs</small></span></button>
+      <button type="button" class="blk" data-pop="rush" data-rows="rush"><svg class="ico" data-ico="rush" viewBox="0 0 40 34" aria-hidden="true"></svg><span>Rushing<small>Model 1: no reaction</small></span></button>
+      <button type="button" class="blk" data-pop="late" data-rows="late"><svg class="ico" data-ico="late" viewBox="0 0 40 34" aria-hidden="true"></svg><span>A price per late day<small>Model 1: a hard deadline</small></span></button>
+      <button type="button" class="blk" data-pop="benders" data-rows=""><svg class="ico" data-ico="benders" viewBox="0 0 40 34" aria-hidden="true"></svg><span>Benders decomposition<small>How it is solved</small></span></button>
+    </div>
+    <svg class="wires rv" aria-hidden="true"></svg>
   </div>
 </div></section>
 
@@ -378,15 +460,19 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
   <header class="sh rv"><span class="no">4.2</span><h2>What can go wrong</h2></header>
   <div class="row">
     <div class="say rv">
-      <p class="big">Quoted times are the optimistic end.</p>
-      <p class="sub">Only 21 of 100 sea crossings are as fast as Model 1 assumes.</p>
+      <p class="big">Model 1 plans on one number. Model 2 plans on a spread.</p>
+      <p class="sub">Each dot is one possible future.</p>
     </div>
     <figure class="rv scroll">
       <div class="panel">
-        <svg id="v-race" role="img" aria-label="One hundred sea crossings from China to the US west coast arrive between day 29 and day 60; 21 arrive within the 33.5 days Model 1 plans on"></svg>
-        <div class="key"><button id="replay" type="button">Replay</button><span>One second is about four days at sea.</span></div>
+        <div class="tabs" role="group" aria-label="Uncertain input shown">
+          <button type="button" data-dist="sea" aria-pressed="true">Sea crossing</button><button type="button" data-dist="air" aria-pressed="false">Air freight</button><button type="button" data-dist="lead" aria-pressed="false">Supplier lead time</button><button type="button" data-dist="tariff" aria-pressed="false">Tariffs</button><button type="button" data-dist="ready" aria-pressed="false">Robot ready day</button>
+          <button type="button" class="how" id="dist-how">How it is drawn</button>
+        </div>
+        <svg id="v-dist" role="img" aria-label="One hundred possible futures of the selected input, with Model 1's single value marked"></svg>
+        <div class="key"><span><i style="border-color:var(--m1)"></i>Model 1's single value</span><span><i class="box" style="background:var(--m2);border-radius:50%"></i>one possible future in Model 2</span></div>
       </div>
-      <figcaption>One hundred sea crossings from China to the US west coast.</figcaption>
+      <figcaption>One hundred futures for the humanoid order, spread evenly through Model 2's distributions.</figcaption>
     </figure>
   </div>
 </div></section>
@@ -400,8 +486,8 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
     </div>
     <figure class="rv scroll">
       <div class="panel">
-        <svg id="v-prov" role="img" aria-label="Share of sourced, derived and simulated values for each kind of input; 42% of all values are simulated best guesses"></svg>
-        <div class="key"><span><i class="box" style="background:var(--dark)"></i>sourced</span><span><i class="box" style="background:var(--mid)"></i>derived</span><span><i class="box hatch"></i>simulated best guess</span></div>
+        <svg id="v-prov" role="img" aria-label="Share of sourced, derived and simulated values for each kind of input; 42% of all values are simulated best guesses. Each row explains its sources on hover or focus."></svg>
+        <div class="key"><span><i class="box" style="background:var(--dark)"></i>sourced</span><span><i class="box" style="background:var(--mid)"></i>derived</span><span><i class="box hatch"></i>simulated best guess</span><span class="quiet">Point at a row to see where its numbers come from.</span></div>
       </div>
       <figcaption>Where the numbers come from, for each kind of input.</figcaption>
     </figure>
@@ -413,10 +499,11 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
   <div class="row">
     <div class="say rv">
       <p class="big">Model 1 ships one part by sea. Model 2 flies every import.</p>
+      <svg id="v-score" role="img" aria-label="How each plan ships its nine parts, its cost at today's tariffs against the $800,000 budget, and its ready day against the day 144 deadline"></svg>
     </div>
     <figure class="rv">
       <div class="panel map">
-        <div class="tabs" role="group" aria-label="Plan shown on the map">
+        <div class="tabs" role="group" aria-label="Plan shown">
           <button type="button" data-plan="m1" aria-pressed="true">Model 1</button><button type="button" data-plan="m2" aria-pressed="false">Model 2</button><button type="button" data-plan="both" aria-pressed="false">Both</button>
           <span class="note" id="map-note" aria-live="polite"></span>
         </div>
@@ -436,22 +523,16 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
   <div class="row">
     <div class="say rv">
       <p class="big">Four of the nine parts change supplier.</p>
-      <p class="quiet">Select a part on the drawing.</p>
     </div>
     <figure class="rv">
-      <div class="panel duo">
-        <svg id="v-parts" class="robot" role="group" aria-label="Drawing of the humanoid; select one of its nine purchased parts"></svg>
-        <div class="card" id="part-card" aria-live="polite">
-          <h3 id="pc-name"></h3>
-          <p class="tag" id="pc-tag"></p>
-          <dl>
-            <dt class="m1">Model 1 buys from</dt><dd id="pc-m1"></dd>
-            <dt class="m2">Model 2 buys from</dt><dd id="pc-m2"></dd>
-            <dt>Model 1's schedule</dt><dd id="pc-time"></dd>
-          </dl>
+      <div class="panel">
+        <div class="tabs" role="group" aria-label="Plan shown on the drawing">
+          <button type="button" data-bp="m1" aria-pressed="true">Model 1</button><button type="button" data-bp="m2" aria-pressed="false">Model 2</button>
+          <span class="note" id="bp-note" aria-live="polite"></span>
         </div>
+        <svg id="v-parts" class="robot bp" role="img" aria-label="Drawing of the humanoid with its nine purchased parts, each labelled with the supplier the selected plan buys it from"></svg>
       </div>
-      <figcaption>Bold labels mark the four parts whose supplier changes.</figcaption>
+      <figcaption>Each part labelled with its supplier and how it travels.</figcaption>
     </figure>
   </div>
 </div></section>
@@ -465,10 +546,11 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
     </div>
     <figure class="rv scroll">
       <div class="panel">
-        <svg id="v-gantt" role="img" aria-label="Schedule of Model 1's humanoid plan: nine suppliers' lead times and transit, then the plant's work, ready on day 142.5 against a deadline of day 144"></svg>
+        <div class="tabs ctl"><label for="dl">Delay the <b id="dl-part">head camera</b> by</label><input type="range" id="dl" min="0" max="20" step="0.5" value="0"><span id="dl-v" class="num">0 days</span><span class="quiet">Select a part to delay it.</span></div>
+        <svg id="v-gantt" role="img" aria-label="Schedule of Model 1's humanoid plan: nine suppliers' lead times and transit, waiting at the plant, then the plant's work, ready on day 142.5 against a deadline of day 144"></svg>
         <div class="key">
-          <span><i class="box" style="background:var(--mid)"></i>supplier's lead time</span><span><i class="box outline"></i>in transit</span>
-          <span><i class="box" style="background:var(--dark)"></i>work at the plant</span><span><i class="box" style="background:var(--m1)"></i>chain that sets the ready day</span>
+          <span><i class="box" style="background:var(--mid)"></i>making</span><span><i class="box outline"></i>in transit</span><span><i class="wait"></i>waiting</span>
+          <span><i class="box" style="background:var(--dark)"></i>plant work</span><span><i class="box" style="background:var(--m1)"></i>sets the ready day</span>
         </div>
       </div>
       <figcaption>Model 1's humanoid schedule, if every quoted time holds.</figcaption>
@@ -488,23 +570,26 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
           <button type="button" data-tariff="m1" aria-pressed="true">Model 1</button><button type="button" data-tariff="both" aria-pressed="false">Both plans</button>
           <span class="key"><span><i class="box" style="background:var(--m1);border-radius:50%"></i>Model 1's plan</span><span><i class="box" style="background:var(--m2);border-radius:50%"></i>Model 2's plan</span></span>
         </div>
-        <svg id="v-tariff" role="img" aria-label="Cost of both humanoid plans under each of six tariff outlooks: Model 1's plan runs from $778,482 to $914,236; Model 2's plan stays under the $800,000 budget in all six"></svg>
+        <svg id="v-tariff" role="img" aria-label="Cost of both humanoid plans under each of six tariff outlooks: Model 1's plan runs from $778,482 to $914,236; Model 2's plan stays under the $800,000 budget in all six. Each outlook explains itself on hover or focus."></svg>
       </div>
-      <figcaption>Cost of the humanoid plans under six possible tariff outlooks, before any delay.</figcaption>
+      <figcaption>Cost of the humanoid plans under six possible tariff outlooks, before any delay. Point at an outlook to see it.</figcaption>
     </figure>
   </div>
 </div></section>
 
 <section class="part"><div class="wrap">
-  <header class="sh rv"><span class="no">6.5</span><h2>Results: average cost over 5,000 futures</h2></header>
+  <header class="sh rv"><span class="no">6.5</span><h2>Results: cost over 5,000 futures</h2></header>
   <div class="row">
     <div class="say rv">
       <p class="big">Over 5,000 possible futures, Model 1's plans cost up to 13.6% more.</p>
     </div>
     <figure class="rv scroll">
       <div class="panel">
-        <svg id="v-costs" role="img" aria-label="Expected cost, share of futures late and mean days late for both models' plans, for the humanoid, the collaborative arm and the mobile robot"></svg>
-        <div class="key"><span><i class="box" style="background:var(--m1)"></i>Model 1's plan</span><span><i class="box" style="background:var(--m2)"></i>Model 2's plan</span></div>
+        <div class="tabs" role="group" aria-label="View">
+          <button type="button" data-cv="dist" aria-pressed="true">Humanoid, every future</button><button type="button" data-cv="avg" aria-pressed="false">Three robots, averages</button>
+          <span class="key"><span><i class="box" style="background:var(--m1)"></i>Model 1's plan</span><span><i class="box" style="background:var(--m2)"></i>Model 2's plan</span></span>
+        </div>
+        <svg id="v-costs" role="img" aria-label="Cost of both humanoid plans in each of 5,000 simulated futures, and, for all three robots, expected cost, share of futures late and mean days late"></svg>
       </div>
       <figcaption>Both plans over the same 5,000 simulated futures, orders of ten robots.</figcaption>
     </figure>
@@ -520,9 +605,9 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
     </div>
     <figure class="rv scroll">
       <div class="panel">
-        <svg id="v-speed" role="img" aria-label="Extra cost of the cheapest plan that is ready by each day, for the three robots; the humanoid's fastest plan costs 36% more than its cheapest"></svg>
+        <svg id="v-speed" role="img" aria-label="Extra cost of the cheapest plan that is ready by each day, for the three robots; the humanoid's fastest plan costs 36% more than its cheapest. Each step of the humanoid curve names the parts that change supplier."></svg>
       </div>
-      <figcaption>Extra cost of the cheapest plan that is ready by each day.</figcaption>
+      <figcaption>Extra cost of the cheapest plan that is ready by each day. Point at a humanoid step to see what changes.</figcaption>
     </figure>
   </div>
 </div></section>
@@ -537,6 +622,7 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
       <div class="panel">
         <div class="tabs" role="group" aria-label="Range of the late cost to highlight">
           <button type="button" data-regime="all" aria-pressed="true">All</button><button type="button" data-regime="0" aria-pressed="false">Cheapest plan</button><button type="button" data-regime="1" aria-pressed="false">Buys speed</button><button type="button" data-regime="2" aria-pressed="false">Pays the cap</button>
+          <button type="button" class="how" data-pop="cap">Why the cap flips it</button>
         </div>
         <svg id="v-sweep" role="img" aria-label="Mean days late of the humanoid plan as the cost of a late day rises from $5 to $2,900 per robot-day: about 88 days, then 26 days, then 99 days"></svg>
       </div>
@@ -548,11 +634,11 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
 <section class="part" id="limitations"><div class="wrap">
   <header class="sh rv"><span class="no">8</span><h2>Limitations</h2></header>
   <ul class="three take">
-    <li class="rv"><h3>Estimated inputs</h3><div class="num">42%</div>
+    <li class="rv"><h3>Estimated inputs</h3><svg id="v-lim1" role="img" aria-label="42 of 100 squares hatched"></svg><div class="num">42%</div>
       <p>of the numbers are our best guesses.</p></li>
-    <li class="rv"><h3>No backup supplier</h3><div class="num">35 of 100</div>
+    <li class="rv"><h3>No backup supplier</h3><svg id="v-lim2" role="img" aria-label="35 of 100 dots orange"></svg><div class="num">35 of 100</div>
       <p>sampled futures leave the collaborative arm late, whatever is spent on rushing.</p></li>
-    <li class="rv"><h3>Optimality gap</h3><div class="num">1.8%</div>
+    <li class="rv"><h3>Optimality gap</h3><svg id="v-lim3" role="img" aria-label="The best plan found sits 1.8% above the lower bound, against a 1% target"></svg><div class="num">1.8%</div>
       <p>for an order of 100 humanoids, against a 1% target.</p></li>
   </ul>
 </div></section>
@@ -560,17 +646,23 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
 <section class="part" id="conclusion"><div class="wrap">
   <header class="sh rv"><span class="no">9</span><h2>Conclusion</h2></header>
   <ul class="three take">
-    <li class="rv"><h3>Speed is expensive</h3><div class="num">+36%</div>
+    <li class="rv"><h3>Speed is expensive</h3><svg id="v-con1" role="img" aria-label="The humanoid's cost of speed: a staircase from the cheapest plan to the fastest, 36% higher"></svg><div class="num">+36%</div>
       <p>the fastest humanoid plan against the cheapest.</p></li>
-    <li class="rv"><h3>Quoted times are optimistic</h3><div class="num">+0.7% to +13.6%</div>
+    <li class="rv"><h3>Quoted times are optimistic</h3><svg id="v-con2" role="img" aria-label="Expected cost of both plans for each robot: Model 1's is 13.6%, 0.7% and 5.3% higher"></svg><div class="num">+0.7% to +13.6%</div>
       <p>Model 1's plans against Model 2's, over the same 5,000 futures.</p></li>
-    <li class="rv"><h3>Lateness decides the plan</h3><div class="num">$100 to $730</div>
+    <li class="rv"><h3>Lateness decides the plan</h3><svg id="v-con3" role="img" aria-label="A scale of late cost per robot-day from $5 to $3,000; buying speed pays between $100 and $730"></svg><div class="num">$100 to $730</div>
       <p>per robot per day late: the range in which buying speed pays.</p></li>
   </ul>
   <p class="end rv">Many inputs are estimates, so these figures describe the method rather than real costs.<br>Paper, code and data: <a href="https://github.com/Asherzzz8688/building-robots-under-uncertainty">github.com/Asherzzz8688/building-robots-under-uncertainty</a></p>
 </div></section>
 
 </main>
+<dialog id="pop" class="pop" aria-labelledby="pop-t"><div class="in">
+  <button type="button" class="x" id="pop-x">Close</button>
+  <h3 id="pop-t"></h3>
+  <svg id="pop-s" role="img"></svg>
+  <div id="pop-p"></div>
+</div></dialog>
 <footer><div class="wrap">Zelin Zhao, Hanao Zheng, Hong Hang, Zexi Xie and Chenglin Yang. Optimization course project, December 2026.</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -626,55 +718,262 @@ function reveal(svg, path, frame) {
 
 // ---------------------------------------------------------------- the opening drawing: one stroke after another
 document.querySelectorAll(".robot .ln").forEach((e, i) => e.style.setProperty("--i", i % 34));
+const MODE = {air: "air", ocean: "sea", truck: "truck", rail: "rail"};
+const DASH = {air: "", ocean: "7 4", truck: "0.1 4.5", rail: "9 3 2 3"};
+const f1 = v => "" + Math.round(v * 10) / 10;
+const pct = v => Math.round(v * 100) + "%";
 
-// ---------------------------------------------------------------- the nine purchased parts: pick one to see its makers
-(() => {
-  const svg = $("v-parts"); svg.setAttribute("viewBox", "0 18 560 584");
-  S("use", {href: "#robot-body"}, svg);
-  const mir = "translate(560,0) scale(-1,1)", both = (tag, a) => [[tag, a], [tag, Object.assign({transform: mir}, a)]];
-  const palm = "M188,350 H212 V370 Q212,376 206,376 H194 Q188,376 188,370 Z";
-  // each part: where it is drawn, where its label sits, and the leader between them
-  const draw = {
-    structure: {side: 1, y: 388, lead: "M316,388 H414", at: [316, 388],
-      shapes: [["path", {d: "M214,132 Q214,124 224,124 H336 Q346,124 346,132 L330,268 H230 Z M232,276 H328 L318,312 H242 Z"}],
-               ...both("rect", {x: 244, y: 342, width: 24, height: 86, rx: 10})]},
-    camera: {side: 0, y: 73, lead: "M271,73 H146", at: [271, 73], shapes: [["rect", {x: 260, y: 64, width: 40, height: 18, rx: 9}]]},
-    rotary: {side: 0, y: 144, lead: "M186,144 H146", at: [186, 144],
-      shapes: [[200, 144, 14], [200, 250, 10], [256, 326, 12], [256, 442, 11]].flatMap(([cx, cy, r]) => both("circle", {cx, cy, r}))},
-    force: {side: 0, y: 342, lead: "M191,342 H146", at: [191, 342], shapes: both("rect", {x: 189, y: 336, width: 22, height: 12, rx: 2})},
-    hands: {side: 0, y: 384, lead: "M188,372 L176,384 H146", at: [188, 372], shapes: both("path", {d: palm})},
-    linear: {side: 0, y: 484, lead: "M252,484 H146", at: [252, 484], shapes: both("rect", {x: 250, y: 464, width: 12, height: 38, rx: 2})},
-    compute: {side: 1, y: 100, lead: "M296,150 L340,100 H414", at: [296, 150], shapes: [["rect", {x: 256, y: 142, width: 48, height: 34, rx: 3}]]},
-    battery: {side: 1, y: 222, lead: "M302,222 H414", at: [302, 222], shapes: [["rect", {x: 250, y: 192, width: 60, height: 62, rx: 4}]]},
-    harness: {side: 1, y: 296, lead: "M360,296 H414", at: [360, 296],
-      shapes: [["path", {d: "M304,152 H338 Q360,152 360,172 V332 M298,254 V292 Q298,318 304,340 V452", class: "hl wire"}]]},
-  };
-  const hlLayer = S("g", {}, svg), labels = S("g", {}, svg), byKey = {};
-  const modeName = {air: "air", ocean: "sea", truck: "truck"};
-  const select = key => {
-    const d = byKey[key];
-    for (const k in byKey) { byKey[k].hl.classList.toggle("on", k === key); byKey[k].pick.setAttribute("aria-pressed", k === key ? "true" : "false"); }
-    $("pc-name").textContent = d.name;
-    $("pc-tag").textContent = d.changed ? "The supplier changes between the plans." : "The same supplier in both plans.";
-    $("pc-m1").textContent = d.m1; $("pc-m2").textContent = d.m2;
-    $("pc-time").textContent = `${+d.lead.toFixed(1)} days at the maker, then ${d.transit} days by ${modeName[d.mode]}`;
-  };
-  for (const key of Object.keys(draw)) {
-    const g = draw[key], d = DATA.parts.find(p => p.key === key);
-    const hl = S("g", {class: "hlg"}, hlLayer);
-    for (const [tag, a] of g.shapes) S(tag, Object.assign({class: "hl"}, a), hl);
-    hl.addEventListener("click", () => select(key));
-    const pick = S("g", {class: "pick" + (d.changed ? " chg" : ""), role: "button", tabindex: 0, "aria-pressed": "false", "aria-label": d.name}, labels);
-    S("path", {class: "ld", d: g.lead}, pick);
-    S("circle", {class: "pt", cx: g.at[0], cy: g.at[1], r: 2.6}, pick);
-    T(pick, g.side ? 422 : 138, g.y + 5, d.name, {"text-anchor": g.side ? "start" : "end"});
-    S("rect", {x: g.side ? 414 : 4, y: g.y - 15, width: 142, height: 30, fill: "transparent"}, pick);
-    pick.addEventListener("click", () => select(key));
-    pick.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(key); } });
-    byKey[key] = Object.assign({hl, pick}, d);
+// ---------------------------------------------------------------- a tooltip for points and rows: on hover and on keyboard focus
+const tip = document.createElement("div");
+tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.appendChild(tip);
+function tipShow(head, lines, x, y) {
+  tip.replaceChildren();
+  if (head) { const b = document.createElement("b"); b.textContent = head; tip.appendChild(b); }
+  for (const l of lines) {
+    if (!l.t) continue;
+    const row = document.createElement("div"), sw = document.createElement("i"), t = document.createElement("span");
+    row.className = "tl";
+    if (l.hatch) sw.className = "hatch"; else if (l.sw) sw.style.background = l.sw; else sw.style.visibility = "hidden";
+    t.textContent = l.t; row.append(sw, t); tip.appendChild(row);
   }
-  select("camera");
-})();
+  tip.classList.add("on");
+  const r = tip.getBoundingClientRect();
+  const left = Math.min(x + 16, innerWidth - r.width - 8), top = y + 18 + r.height > innerHeight - 8 ? y - r.height - 12 : y + 18;
+  tip.style.transform = `translate(${Math.max(8, left)}px,${Math.max(8, top)}px)`;
+}
+const tipHide = () => tip.classList.remove("on");
+function hover(el, fill) {
+  el.setAttribute("tabindex", 0);
+  el.classList.add("hov");
+  const show = e => { const [h, l] = fill(); const r = el.getBoundingClientRect(); tipShow(h, l, e ? e.clientX : r.right - 10, e ? e.clientY : r.top); };
+  el.addEventListener("pointermove", e => show(e)); el.addEventListener("pointerleave", tipHide);
+  el.addEventListener("focus", () => show(null)); el.addEventListener("blur", tipHide);
+}
+addEventListener("scroll", tipHide, {passive: true});
+
+// ---------------------------------------------------------------- pop-ups: a block's reasoning, drawn more than written
+const POPS = {}, pop = $("pop");
+function openPop(key) {
+  const p = POPS[key]; if (!p) return;
+  tipHide();
+  $("pop-t").textContent = p.t;
+  const s = $("pop-s"); s.replaceChildren(); s.setAttribute("viewBox", `0 0 560 ${p.h || 230}`); s.setAttribute("aria-label", p.alt || p.t);
+  p.draw(s);
+  $("pop-p").replaceChildren(...p.lines.map(l => { const e = document.createElement("p"); e.textContent = l; return e; }));
+  if (pop.showModal) pop.showModal(); else pop.setAttribute("open", "");
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-pop]"); if (b) openPop(b.dataset.pop); });
+$("pop-x").addEventListener("click", () => pop.close());
+pop.addEventListener("click", e => { if (e.target === pop) pop.close(); });
+// small drawing helpers for the pop-ups
+const box = (g, x, y, w, h, label, o = {}) => {
+  S("rect", {x, y, width: w, height: h, rx: 4, fill: o.fill || C.raise, stroke: o.stroke || C.ink3, "stroke-width": 1.4, "stroke-dasharray": o.dash || ""}, g);
+  (Array.isArray(label) ? label : [label]).forEach((t, i, a) => T(g, x + w / 2, y + h / 2 + 5 + (i - (a.length - 1) / 2) * 18, t, {"text-anchor": "middle", class: o.cls || "", fill: o.ink || C.ink}));
+};
+const arrow = (g, d, col = C.ink3) => {
+  S("path", {d, fill: "none", stroke: col, "stroke-width": 1.5}, g);
+  const m = d.match(/(-?[\d.]+),(-?[\d.]+)\s*$/), n = d.match(/(-?[\d.]+),(-?[\d.]+)[^\d-]*(-?[\d.]+),(-?[\d.]+)\s*$/);
+  if (!m) return;
+  const x = +m[1], y = +m[2], px = n ? +n[1] : x - 10, py = n ? +n[2] : y, a = Math.atan2(y - py, x - px);
+  S("path", {d: `M${x},${y} L${x - 9 * Math.cos(a - 0.45)},${y - 9 * Math.sin(a - 0.45)} L${x - 9 * Math.cos(a + 0.45)},${y - 9 * Math.sin(a + 0.45)} Z`, fill: col}, g);
+};
+const axes = (g, x0, y0, x1, y1, xl, yl) => {
+  S("path", {d: `M${x0},${y1} V${y0} H${x1}`, fill: "none", stroke: C.ink3}, g);
+  if (xl) T(g, x1, y0 + 22, xl, {"text-anchor": "end", class: "t2 sm"});
+  if (yl) T(g, x0, y1 - 8, yl, {class: "t2 sm"});
+};
+
+// ---------------------------------------------------------------- small icons on the blocks
+const ICO = {
+  flow: g => { for (const y of [6, 17, 28]) { S("rect", {x: 2, y: y - 3, width: 6, height: 6, class: "f"}, g); S("path", {d: `M10,${y} C18,${y} 18,17 25,17`}, g); } S("rect", {x: 26, y: 10, width: 12, height: 14, rx: 2}, g); },
+  link: g => { S("path", {d: "M3,30 H9 M9,30 V13 L37,4"}, g); S("circle", {cx: 9, cy: 13, r: 2.4, class: "f"}, g); },
+  one: g => { [6, 17, 28].forEach((y, i) => S("circle", {cx: 6, cy: y, r: 3.4, class: i === 1 ? "f" : ""}, g)); S("path", {d: "M11,17 H36 M31,12 L36,17 L31,22"}, g); },
+  tier: g => S("path", {d: "M3,5 H14 V14 H25 V22 H37"}, g),
+  ready: g => { S("path", {d: "M3,8 H16 M3,20 H27"}, g); S("path", {d: "M29,3 V31", "stroke-dasharray": "2 3"}, g); S("rect", {x: 30, y: 23, width: 8, height: 8, class: "f"}, g); },
+  lim: g => { S("rect", {x: 7, y: 14, width: 20, height: 17, class: "f"}, g); S("path", {d: "M2,8 H38", "stroke-dasharray": "4 3"}, g); },
+  stages: g => { S("rect", {x: 2, y: 9, width: 13, height: 16, rx: 2, class: "f"}, g); S("path", {d: "M17,17 H23 M20,13 L24,17 L20,21"}, g); S("rect", {x: 25, y: 9, width: 13, height: 16, rx: 2}, g); },
+  futures: g => { for (let k = 0; k < 7; k++) S("path", {d: `M3,30 C14,30 22,${4 + k * 4} 37,${4 + k * 4}`}, g); },
+  outlooks: g => [9, 15, 27, 14, 9, 8].forEach((h, i) => S("rect", {x: 3 + i * 6, y: 31 - h, width: 4, height: h, class: "f"}, g)),
+  rush: g => { S("path", {d: "M4,8 L16,17 L4,26 Z M18,8 L30,17 L18,26 Z", class: "f"}, g); S("path", {d: "M34,8 V26"}, g); },
+  late: g => { S("path", {d: "M3,30 L21,9 H37"}, g); S("path", {d: "M3,9 H37", "stroke-dasharray": "2 3"}, g); },
+  benders: g => { S("rect", {x: 2, y: 11, width: 12, height: 12, rx: 2, class: "f"}, g); for (const y of [3, 13.5, 24]) S("rect", {x: 28, y, width: 9, height: 7, rx: 1.5}, g); S("path", {d: "M15,15 L27,7 M15,17 H27 M15,19 L27,27"}, g); },
+};
+document.querySelectorAll("svg.ico").forEach(s => ICO[s.dataset.ico](s));
+
+// ---------------------------------------------------------------- the model screens: blocks wired to the rows they build
+function techRow(rowId) {
+  const row = $(rowId), wires = row.querySelector(".wires"), blocks = [...row.querySelectorAll(".blk")];
+  const keys = b => (b.dataset.rows || "").split(" ").filter(Boolean);
+  const draw = () => {
+    wires.replaceChildren();
+    if (innerWidth <= 900) return;
+    const o = row.getBoundingClientRect();
+    for (const b of blocks) {
+      const br = b.getBoundingClientRect();
+      b._w = [];
+      for (const k of keys(b)) {
+        const els = [...row.querySelectorAll(`[data-r="${k}"]`)];
+        if (!els.length) continue;
+        const left = br.left + br.width / 2 < els[0].getBoundingClientRect().left;
+        const tr = (left ? els[0] : els[els.length - 1]).getBoundingClientRect();
+        const x1 = (left ? br.right + 2 : br.left - 2) - o.left, y1 = br.top + br.height / 2 - o.top;
+        const x2 = (left ? tr.left - 6 : Math.min(tr.right, tr.left + 560) + 6) - o.left, y2 = tr.top + tr.height / 2 - o.top;
+        const mx = (x1 + x2) / 2;
+        b._w.push(S("path", {d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`}, wires));
+      }
+    }
+  };
+  const on = (b, v) => {
+    b.classList.toggle("on", v);
+    keys(b).forEach(k => row.querySelectorAll(`[data-r="${k}"]`).forEach(e => e.classList.toggle("hit", v)));
+    (b._w || []).forEach(p => p.classList.toggle("on", v));
+  };
+  blocks.forEach(b => {
+    b.addEventListener("pointerenter", () => on(b, true)); b.addEventListener("pointerleave", () => on(b, false));
+    b.addEventListener("focus", () => on(b, true)); b.addEventListener("blur", () => on(b, false));
+  });
+  row.addEventListener("transitionend", e => { if (e.target.classList.contains("rv")) draw(); });
+  return draw;
+}
+const wireDraws = [techRow("m1-row"), techRow("m2-row")];
+const drawWires = () => wireDraws.forEach(f => f());
+
+// Model 1's techniques
+POPS.flow = {t: "Flow and recipe", lines: ["Units flow from suppliers to the plant, as in a minimum-cost flow.", "Each step needs its recipe: one arm takes 3 rotary actuators, 4 linear actuators and a force sensor."],
+  draw: g => {
+    [["3 rotary actuators", 20], ["4 linear actuators", 84], ["1 force sensor", 148]].forEach(([t, y]) => { box(g, 20, y, 190, 46, t); arrow(g, `M212,${y + 23} C270,${y + 23} 270,116 320,116`); });
+    box(g, 322, 90, 96, 52, "1 arm", {stroke: C.m1, cls: "bd"});
+    arrow(g, "M420,116 L452,116"); box(g, 454, 90, 96, 52, ["robot", "needs 2"], {cls: "sm"});
+  }};
+POPS.link = {t: "Fixed charges, switched by a binary", lines: ["A setup charge is paid once, only if the supplier is used.", "A big number links units to the choice: with y = 0, nothing ships."],
+  draw: g => {
+    axes(g, 60, 200, 330, 20, "units bought", "cost");
+    S("circle", {cx: 60, cy: 200, r: 5, fill: C.m1}, g);
+    S("path", {d: "M60,200 M62,120 L320,40", stroke: C.m1, "stroke-width": 3, fill: "none"}, g);
+    S("circle", {cx: 62, cy: 120, r: 5, fill: C.panel, stroke: C.m1, "stroke-width": 2}, g);
+    S("path", {d: "M50,200 V120", stroke: C.ink2, "stroke-dasharray": "3 3"}, g);
+    T(g, 46, 165, "setup", {"text-anchor": "end", class: "sm t2"});
+    T(g, 370, 70, "y = 1: setup plus a price per unit", {class: "sm"}); T(g, 370, 196, "y = 0: no units, no cost", {class: "sm"});
+  }};
+POPS.one = {t: "Assignment: one supplier per input", lines: ["Six suppliers could make the head camera; the model chooses one.", "The route choices into a step add up to at most one."],
+  draw: g => {
+    for (let i = 0; i < 6; i++) {
+      const y = 22 + i * 34, on = i === 2;
+      S("circle", {cx: 70, cy: y, r: 10, fill: on ? C.m1 : C.panel, stroke: on ? C.m1 : C.ink3, "stroke-width": 2}, g);
+      T(g, 90, y + 5, on ? "y = 1" : "y = 0", {class: "sm " + (on ? "bd" : "t3")});
+      if (on) arrow(g, `M140,${y} C240,${y} 260,110 330,110`, C.m1);
+    }
+    box(g, 332, 84, 190, 52, "head camera", {stroke: C.m1, cls: "bd"});
+  }};
+POPS.tier = {t: "Quantity discounts, all units", lines: ["The price per unit drops at each tier, for every unit bought.", "A binary picks one tier; its bounds keep the quantity inside it. Prices shown are illustrative."],
+  draw: g => {
+    axes(g, 60, 200, 520, 20, "units bought", "price per unit");
+    const X = q => 60 + q / 120 * 460, Yp = p => 200 - (p - 60) / 50 * 170;
+    [[1, 30, 100], [30, 80, 88], [80, 120, 78]].forEach(([a, b, p], i) => {
+      S("path", {d: `M${X(a)},${Yp(p)} H${X(b)}`, stroke: C.m1, "stroke-width": 3}, g);
+      T(g, (X(a) + X(b)) / 2, Yp(p) - 10, `tier ${i + 1}: $${p}`, {"text-anchor": "middle", class: "sm"});
+      if (i) S("path", {d: `M${X(a)},${Yp(p)} V200`, stroke: C.grid, "stroke-dasharray": "3 3"}, g);
+    });
+  }};
+POPS.ready = {t: "Precedence: the slowest input sets the start", lines: ["One row per input route: a step starts only after each input has arrived.", "It is the big-M device of the MTZ tour constraints, with time in place of tour order."],
+  draw: g => {
+    const X = d => 150 + d / 150 * 300;
+    [["Battery", 47.5], ["Compute", 75.5], ["Rotary actuators", 117.5]].forEach(([n, d], i) => {
+      const y = 22 + i * 36;
+      T(g, 140, y + 14, n, {"text-anchor": "end", class: "sm"});
+      S("rect", {x: X(0), y, width: X(d) - X(0), height: 18, rx: 2, fill: i === 2 ? C.m1 : C.mid}, g);
+      T(g, X(d) + 6, y + 14, "arrives day " + d, {class: "sm t2"});
+    });
+    S("path", {d: `M${X(117.5)},14 V178`, stroke: C.ink, "stroke-dasharray": "4 3"}, g);
+    T(g, 140, 172, "Torso", {"text-anchor": "end", class: "sm bd"});
+    S("rect", {x: X(117.5), y: 158, width: X(5) - X(0), height: 18, rx: 2, fill: C.dark}, g);
+    T(g, X(117.5) - 8, 205, "starts day 117.5, waits for the slowest", {"text-anchor": "end", class: "sm bd", fill: C.m1});
+  }};
+POPS.lim = {t: "Knapsack and ratio limits", lines: ["The whole plan must fit the budget and be ready by the deadline.", "For two robots, at least 65% of the modules' value must be made in the US."],
+  draw: g => {
+    const X = v => 150 + v * 360;
+    [["Cost", 778482 / 850000, 800000 / 850000, "$778,482 of $800,000"], ["Ready day", 142.5 / 160, 144 / 160, "day 142.5 of 144"], ["US content", 0.82, 0.65, "at least 65%"]].forEach(([n, v, lim, s], i) => {
+      const y = 30 + i * 62;
+      T(g, 140, y + 15, n, {"text-anchor": "end", class: "sm"});
+      S("rect", {x: X(0), y, width: X(v) - X(0), height: 20, rx: 2, fill: i === 2 ? C.mid : C.m1}, g);
+      S("path", {d: `M${X(lim)},${y - 8} V${y + 28}`, stroke: C.ink, "stroke-width": 2, "stroke-dasharray": "4 3"}, g);
+      T(g, X(lim), y + 44, s, {"text-anchor": "middle", class: "sm t2"});
+    });
+  }};
+
+// Model 2: what changed, and why
+POPS.stages = {t: "Two stages", lines: ["Stage 1 is fixed on day 0, before anything is known.", "Stage 2 reacts in each future, but cannot change suppliers."],
+  draw: g => {
+    box(g, 10, 60, 160, 72, ["Day 0", "choose suppliers"], {stroke: C.m2, fill: C.raise, cls: "bd"});
+    arrow(g, "M172,96 L202,96"); box(g, 204, 60, 150, 72, ["a future happens", "delays, tariffs"], {dash: "5 4"});
+    arrow(g, "M356,96 L386,96"); box(g, 388, 60, 160, 72, ["react", "rush or pay late"], {stroke: C.m2, cls: "bd"});
+    T(g, 90, 160, "decided once", {"text-anchor": "middle", class: "sm t2"}); T(g, 468, 160, "in each future", {"text-anchor": "middle", class: "sm t2"});
+  }};
+POPS.futures = {t: "100 possible futures", h: 210, lines: ["Model 2 chooses its plan on 100 sampled futures, then tests it on 5,000 new ones.", "Model 1 sees one future: the quoted times."],
+  draw: g => {
+    for (let i = 0; i < 100; i++) S("rect", {x: 20 + (i % 10) * 15, y: 30 + Math.floor(i / 10) * 15, width: 11, height: 11, rx: 2, fill: C.m2}, g);
+    T(g, 92, 196, "100 to choose the plan", {"text-anchor": "middle", class: "sm"});
+    arrow(g, "M182,105 L222,105");
+    const pid = "fut5k"; const pt = S("pattern", {id: pid, width: 4.2, height: 4.2, patternUnits: "userSpaceOnUse"}, S("defs", {}, g));
+    S("circle", {cx: 2.1, cy: 2.1, r: 1.1, fill: C.m2, "fill-opacity": 0.6}, pt);
+    S("rect", {x: 230, y: 30, width: 302, height: 147, fill: `url(#${pid})`}, g);
+    T(g, 381, 196, "5,000 new ones to test it", {"text-anchor": "middle", class: "sm"});
+  }};
+POPS.outlooks = {t: "Six tariff outlooks", h: 262, lines: ["The year's tariffs follow one of six outlooks, each with a chance.", "The plan's cost is averaged over them, and the budget must hold in every one."],
+  draw: g => {
+    const W = DATA.tariffs, Y = v => 190 - (v - 650000) / 300000 * 160, cw = 480 / 6;
+    S("path", {d: `M60,${Y(800000)} H540`, stroke: C.ink, "stroke-width": 1.6}, g); T(g, 60, Y(800000) - 6, "budget $800,000", {class: "sm bd"});
+    S("circle", {cx: 330, cy: 12, r: 5, fill: C.m1, "fill-opacity": 0.85}, g); T(g, 340, 16, "Model 1's plan", {class: "sm"});
+    S("circle", {cx: 446, cy: 12, r: 6, fill: C.m2}, g); T(g, 456, 16, "Model 2's plan", {class: "sm"});
+    W.forEach((w, i) => {
+      const cx = 60 + cw * (i + 0.5);
+      S("circle", {cx: cx - 10, cy: Y(w.m1), r: 5, fill: C.m1, "fill-opacity": 0.85}, g);
+      S("circle", {cx: cx + 10, cy: Y(w.m2), r: 6, fill: C.m2}, g);
+      S("rect", {x: cx - w.p * 70, y: 204, width: w.p * 140, height: 6, rx: 2, fill: C.ink3}, g);
+      T(g, cx, 230 + (i % 2) * 18, w.name, {"text-anchor": "middle", class: "sm"});
+    });
+    T(g, 0, 210, "chance", {class: "sm t2"});
+  }};
+POPS.rush = {t: "Rushing", lines: ["After a delay, the plan can buy days back, cheapest first.", "Only on routes it already uses; it cannot switch suppliers. The steps are illustrative."],
+  draw: g => {
+    axes(g, 60, 200, 530, 20, "days bought back", "price per day");
+    [["rush customs filing", 60, 140, 175], ["premium service", 140, 300, 120], ["switch to air", 300, 500, 50]].forEach(([n, a, b, y]) => {
+      S("rect", {x: a + 1, y, width: b - a - 2, height: 200 - y, fill: C.m2, "fill-opacity": 0.28, stroke: C.m2, "stroke-width": 1.5}, g);
+      T(g, (a + b) / 2, y - 8, n, {"text-anchor": "middle", class: "sm"});
+    });
+  }};
+POPS.late = {t: "A price per late day, with a cap", lines: ["Each day late costs $279 per robot: $2,794 for ten.", "From day 54 the cost stops at $150,000, like a contract's cap on delay damages. So there is no hard deadline."],
+  draw: g => {
+    axes(g, 80, 200, 530, 20, "days late", "late cost");
+    const X = d => 80 + d / 100 * 440, Y = v => 200 - v / 170000 * 170;
+    S("path", {d: `M${X(0)},${Y(0)} L${X(53.7)},${Y(150000)} H${X(100)}`, stroke: C.m2, "stroke-width": 3, fill: "none"}, g);
+    S("path", {d: `M${X(0)},${Y(150000)} H${X(53.7)}`, stroke: C.ink3, "stroke-dasharray": "3 3"}, g);
+    T(g, 74, Y(150000) + 5, "$150,000", {"text-anchor": "end", class: "sm"});
+    for (const d of [0, 25, 50, 75]) T(g, X(d), 218, "" + d, {"text-anchor": "middle", class: "sm t2"});
+    T(g, X(53.7) + 6, Y(150000) - 10, "cap reached after 53.7 days", {class: "sm bd", fill: C.m2});
+    T(g, X(22), Y(22000), "$2,794 a day", {class: "sm"});
+  }};
+POPS.benders = {t: "Benders decomposition", h: 220, lines: ["A master problem picks the plan; each future, a small linear program, prices it and returns a cut.", "The master re-plans until its bound meets the cost: 16 seconds for the humanoid."],
+  draw: g => {
+    box(g, 20, 70, 160, 76, ["master", "the plan"], {stroke: C.m2, cls: "bd"});
+    ["future 1", "future 2", "…", "future 100"].forEach((t, i) => {
+      const y = 12 + i * 50;
+      box(g, 380, y, 160, 38, t, {cls: "sm"});
+      if (t !== "…") { arrow(g, `M182,100 C280,100 280,${y + 14} 378,${y + 14}`); arrow(g, `M378,${y + 26} C280,${y + 26} 280,118 184,118`, C.m2); }
+    });
+    T(g, 280, 214, "plan out, cuts back", {"text-anchor": "middle", class: "sm t2"});
+  }};
+POPS.cap = {t: "Why the cap flips it", lines: ["The late cost stops at the cap, $150,000.", "Above about $730 per robot-day the cap is reached in under three weeks, so buying speed no longer pays."],
+  draw: g => {
+    axes(g, 80, 200, 530, 20, "days late", "late cost");
+    const X = d => 80 + d / 100 * 440, Y = v => 200 - v / 170000 * 170;
+    [[50, C.ink3, "$50"], [279.45, C.m2, "$279"], [1000, C.m1, "$1,000"]].forEach(([psi, col, s]) => {
+      const dc = Math.min(100, 150000 / (psi * 10));
+      S("path", {d: `M${X(0)},${Y(0)} L${X(dc)},${Y(psi * 10 * dc)}` + (dc < 100 ? ` H${X(100)}` : ""), stroke: col, "stroke-width": 2.5, fill: "none"}, g);
+      T(g, X(Math.min(dc, 100)) + (dc < 100 ? 4 : -4), Y(psi * 10 * dc) - 8, s + " a robot-day", {class: "sm bd", fill: col, "text-anchor": dc < 100 ? "start" : "end"});
+    });
+    T(g, 74, Y(150000) + 5, "$150,000", {"text-anchor": "end", class: "sm"});
+  }};
 
 // ---------------------------------------------------------------- shared land outline
 const defs = S("svg", {width: 0, height: 0, style: "position:absolute", "aria-hidden": "true"}, document.body);
@@ -699,40 +998,270 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
   })));
 })();
 
-// ---------------------------------------------------------------- the problem: maker, lane, customs, plant
+// ---------------------------------------------------------------- the decision: the humanoid's assembly tree, with the choices on it
 (() => {
-  const svg = view("v-chain", 800, 284);
-  const lane = "M250,74 C350,24 440,124 640,74";
-  S("path", {d: lane, fill: "none", stroke: C.ink3, "stroke-width": 2.5}, svg);
-  S("line", {x1: 520, x2: 520, y1: 22, y2: 124, stroke: C.ink, "stroke-width": 1.5, "stroke-dasharray": "5 4"}, svg);
-  T(svg, 520, 15, "US customs", {"text-anchor": "middle", class: "t2 sm"});
-  for (const [x, w, name] of [[130, 120, "Supplier"], [640, 140, "Plant"]]) {
-    S("rect", {x, y: 46, width: w, height: 56, rx: 5, fill: C.raise, stroke: C.ink, "stroke-width": 1.5}, svg);
-    T(svg, x + w / 2, 80, name, {"text-anchor": "middle", class: "bd", style: "font-size:17px"});
+  const svg = view("v-tree", 880, 450), P = Object.fromEntries(DATA.plan.m1.parts.map(p => [p.code, p]));
+  const order = ["SENSOR-HEAD", "STRUCT", "BATT-PACK", "COMPUTE", "HARNESS", "ACT-ROT", "ACT-LIN", "FT-SENS", "HAND"];
+  const Y = i => 60 + i * 44, MX = 574, MW = 84, FX = 690, FY = 214, FW = 92;
+  const mods = {"HUM-HEAD": ["Head", Y(0)], "HUM-TORSO": ["Torso", 180], "HUM-ARM": ["Arms", 278], "HUM-LEG": ["Legs", 344]};
+  const into = c => Object.keys(DATA.joins).filter(s => DATA.joins[s].includes(c));
+  T(svg, 0, 18, "Part", {class: "t2 sm"}); T(svg, 150, 18, "Suppliers", {class: "t2 sm"}); T(svg, 270, 18, "Route", {class: "t2 sm"});
+  T(svg, 430, 18, "US customs", {"text-anchor": "middle", class: "t2 sm"});
+  const tariffLab = T(svg, 430, 36, "", {"text-anchor": "middle", class: "sm bd"});
+  T(svg, MX, 18, "Plant", {class: "t2 sm"});
+  const plant = S("g", {}, svg), routes = S("g", {}, svg), bands = S("g", {}, routes), lines = S("g", {}, routes), dotsG = S("g", {}, svg);
+  const node = (x, y, w, name) => { S("rect", {x, y: y - 14, width: w, height: 28, rx: 4, fill: C.raise, stroke: C.ink2, "stroke-width": 1.3}, plant); T(plant, x + w / 2, y + 5, name, {"text-anchor": "middle", class: "sm bd"}); };
+  // the plant: frame, modules, final assembly, then the robots
+  const frameY = Y(1);
+  node(474, frameY, 64, "Frame");
+  for (const k in mods) {
+    const [n, y] = mods[k];
+    node(MX, y, MW, n);
+    S("path", {d: `M538,${frameY} C556,${frameY} 556,${y + 6} ${MX},${y + 6}`, fill: "none", stroke: C.ink3, "stroke-width": 1.1}, plant);
+    S("path", {d: `M${MX + MW},${y} C${FX - 14},${y} ${FX - 22},${FY} ${FX},${FY}`, fill: "none", stroke: C.ink3, "stroke-width": 1.4}, plant);
   }
-  T(svg, 385, 104, "Route", {"text-anchor": "middle", class: "bd", style: "font-size:17px"});
-  if (!reduce) for (const begin of ["0s", "-1.8s"]) {
-    const d = S("circle", {r: 6, fill: C.ink}, svg);
-    S("animateMotion", {path: lane, dur: "3.6s", begin, repeatCount: "indefinite"}, d);
-  }
-  S("line", {x1: 0, x2: 800, y1: 146, y2: 146, stroke: C.rule}, svg);
-  const cols = [190, 385, 520, 710];
-  T(svg, 0, 170, "Decision", {class: "bd"});
-  T(svg, 0, 188, "variables", {class: "bd"});
-  T(svg, 0, 222, "Parameters", {class: "bd"});
-  const decided = [["the supplier", "and quantity"], ["the route", "and the mode"], [""], [""]];
-  const given = ["lead time", "transit days", "tariff rates", "deadline, budget"];
-  cols.forEach((x, i) => {
-    decided[i].forEach((t, j) => T(svg, x, 170 + j * 18, t, {"text-anchor": "middle"}));
-    T(svg, x, 222, given[i], {"text-anchor": "middle", class: "t2"});
+  S("rect", {x: FX, y: FY - 22, width: FW, height: 44, rx: 4, fill: C.raise, stroke: C.ink, "stroke-width": 1.6}, plant);
+  T(plant, FX + FW / 2, FY - 3, "Final", {"text-anchor": "middle", class: "sm bd"}); T(plant, FX + FW / 2, FY + 14, "assembly", {"text-anchor": "middle", class: "sm bd"});
+  arrow(plant, `M${FX + FW},${FY} L${FX + FW + 18},${FY}`, C.ink);
+  T(plant, FX + FW + 22, FY - 3, "Robot", {class: "bd"}); T(plant, FX + FW + 22, FY + 15, "by day 144", {class: "sm t2"});
+  // the nine parts: candidates, the chosen supplier, its route
+  const rows = order.map((c, i) => {
+    const p = P[c], y = Y(i), n = DATA.cands[c], imp = p.mode !== "truck";
+    T(svg, 0, y + 1, p.name, {class: "bd", style: "font-size:15px"});
+    const lead = T(svg, 0, y + 19, "", {class: "sm t2"});
+    for (let j = 0; j < Math.min(n, 9); j++)
+      S("circle", {cx: 152 + j * 11, cy: y - 4, r: j ? 3.4 : 4.6, fill: j ? "none" : C.ink, stroke: j ? C.ink3 : C.ink, "stroke-width": 1.4}, svg);
+    T(svg, 148, y + 14, p.site, {class: "t2", style: "font-size:11px"});
+    const tg = into(c).filter(t => t !== "ROBOT-HUM");
+    let d, split = null;
+    if (c === "STRUCT") d = `M258,${y - 4} H472`;
+    else if (c === "HAND") d = `M258,${y - 4} H650 C676,${y - 4} 676,${FY + 12} ${FX},${FY + 12}`;
+    else if (tg.length > 1) { d = `M258,${y - 4} H516`; split = tg; }
+    else d = `M258,${y - 4} H508 C540,${y - 4} 544,${mods[tg[0]][1] - 6} ${MX},${mods[tg[0]][1] - 6}`;
+    if (split) split.forEach(t => S("path", {d: `M516,${y - 4} C546,${y - 4} 548,${mods[t][1] - 6} ${MX},${mods[t][1] - 6}`, fill: "none", stroke: C.ink3, "stroke-width": 1.2}, lines));
+    const band = S("path", {d, fill: "none", stroke: C.m2, "stroke-width": 11, "stroke-linecap": "round", opacity: 0, class: "fade"}, bands);
+    const path = S("path", {d, fill: "none", stroke: C.ink2, "stroke-width": 2.2, "stroke-linecap": "round"}, lines);
+    if (DASH[p.mode]) path.setAttribute("stroke-dasharray", DASH[p.mode]);
+    if (imp) S("path", {d: `M430,${y - 14} V${y + 6}`, stroke: C.ink, "stroke-width": 1.6}, svg);
+    const lab = T(svg, 272, y - 11, "", {class: "sm halo"});
+    return {c, p, y, d, lead, lab, band, path, show: reveal(svg, path, [0, 0, 880, 450])};
   });
-  // the three inputs that the two models treat differently
-  S("path", {d: "M140,234 V241 H570 V234", fill: "none", stroke: C.ink3, "stroke-width": 1.2}, svg);
-  T(svg, 347, 266, "Model 1: known values", {"text-anchor": "end", class: "bd", fill: C.m1});
-  T(svg, 363, 266, "Model 2: uncertain", {class: "bd", fill: C.m2});
+  const note = $("tree-note"), tabs = [...document.querySelectorAll("[data-know]")];
+  let state = "known";
+  const travel = () => {
+    dotsG.replaceChildren();
+    if (reduce) return;
+    for (const r of rows) {
+      const ds = state === "known" ? [r.p.days] : r.p.days_q;
+      ds.forEach((days, i) => {
+        const dur = 1.6 + days * 0.07, dot = S("circle", {r: 4.2, fill: state === "known" ? C.m1 : C.m2, stroke: C.panel, "stroke-width": 1.2}, dotsG);
+        S("animateMotion", {path: r.d, dur: dur.toFixed(2) + "s", begin: (-i * 0.37 * dur).toFixed(2) + "s", repeatCount: "indefinite"}, dot);
+      });
+    }
+  };
+  const set = s => {
+    state = s;
+    tabs.forEach(b => b.setAttribute("aria-pressed", b.dataset.know === s ? "true" : "false"));
+    const known = s === "known", col = known ? C.m1 : C.m2;
+    for (const r of rows) {
+      const [a, , b] = r.p.lead_q, [c, , d] = r.p.days_q;
+      r.lead.textContent = known ? `made in ${f1(r.p.lead)} days` : `made in ${Math.round(a)}–${Math.round(b)} days`;
+      r.lab.textContent = known ? `${MODE[r.p.mode]}, ${f1(r.p.days)} days` : `${MODE[r.p.mode]}, ${f1(c)} to ${f1(d)} days`;
+      r.lab.style.fill = col; r.band.classList.toggle("off", known);
+    }
+    tariffLab.textContent = known ? "today's tariffs" : "6 tariff outlooks"; tariffLab.style.fill = col;
+    note.textContent = known ? "Model 1: every time and tariff is one number." : "Model 2: each is uncertain; ranges hold 8 futures in 10.";
+    if (drawn) travel();
+  };
+  let drawn = reduce;
+  rows.forEach(r => r.band.classList.add("off"));
+  if (reduce) rows.forEach(r => r.show(1));
+  tabs.forEach(b => b.addEventListener("click", () => { if (!drawn) { drawn = true; rows.forEach(r => r.show(1)); } set(b.dataset.know); }));
+  set("known");
+  stage("v-tree", () => tween(1600, k => { if (!drawn) rows.forEach(r => r.show(ease(clamp(k * 1.4 - 0.2)))); }, () => { if (!drawn) { drawn = true; rows.forEach(r => r.show(1)); } travel(); }));
 })();
 
-// ---------------------------------------------------------------- the humanoid plans on one Pacific map
+// ---------------------------------------------------------------- what can go wrong: one value against a spread, for five inputs
+(() => {
+  const D = DATA.dist, svg = view("v-dist", 760, 300), L = 24, Rt = 740, base = 236, sp = 9.4, maxH = 176;
+  const conf = {
+    sea: {title: "Rotary actuators by sea, Shenzhen to the plant: days", q: D.sea.quoted, dots: D.sea.dots, lab: "Model 1: 33.5 days",
+          count: n => `${n} of 100 as fast as Model 1 assumes`, ok: v => v <= D.sea.quoted},
+    air: {title: "Head camera by air, Vietnam to the plant: days", q: D.air.quoted, dots: D.air.dots, lab: "Model 1: 5.5 days",
+          count: n => `${n} of 100 as fast as Model 1 assumes`, ok: v => v <= D.air.quoted},
+    lead: {title: "Head camera supplier's lead time: days", q: D.lead.quoted, dots: D.lead.dots, lab: "Model 1: 126 days",
+           count: n => `${n} of 100 on time; the rest run late`, ok: v => v <= D.lead.quoted + 1e-9},
+    ready: {title: "Day Model 1's ten robots are ready, if nothing is rushed", q: D.ready.quoted, dots: D.ready.dots, lab: "Model 1: day 142.5",
+            count: n => `${n} of 100 ready by the deadline, day 144`, ok: v => v <= 144, deadline: 144},
+  };
+  const g = S("g", {}, svg);
+  const tabs = [...document.querySelectorAll("[data-dist]")], how = $("dist-how");
+  let run = 0;
+  const dropIn = dots => {
+    const mine = ++run;
+    dots.forEach(d => d.classList.add("off"));
+    tween(1300, k => { if (mine === run) dots.forEach((d, i) => { if (k >= i / dots.length * 0.95) d.classList.remove("off"); }); });
+  };
+  const header = (count, title) => {
+    T(g, L, 24, count, {class: "bd num", style: "font-size:19px"});
+    T(g, Rt, base + 46, title, {"text-anchor": "end", class: "t2 sm"});
+  };
+  const show = key => {
+    g.replaceChildren();
+    tabs.forEach(b => b.setAttribute("aria-pressed", b.dataset.dist === key ? "true" : "false"));
+    how.dataset.pop = "d-" + key;
+    if (key === "tariff") return tariff();
+    const c = conf[key], v = c.dots;
+    const lo = Math.floor(Math.min(c.q, v[0]) - (v[99] - v[0]) * 0.04), hi = Math.ceil(v[99] + (v[99] - v[0]) * 0.04);
+    const X = x => L + (x - lo) / (hi - lo) * (Rt - L);
+    S("line", {x1: L, x2: Rt, y1: base, y2: base, stroke: C.ink3}, g);
+    const step = [1, 2, 5, 10, 20, 25, 50].find(s => (hi - lo) / s <= 9);
+    for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) {
+      S("line", {x1: X(t), x2: X(t), y1: base, y2: base + 6, stroke: C.ink3}, g);
+      T(g, X(t), base + 24, "" + t, {"text-anchor": "middle", class: "t2 sm"});
+    }
+    let lay;
+    for (const bw of [0.1, 0.2, 0.25, 0.5, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20]) {
+      const px = X(lo + bw) - X(lo); if (px < sp) continue;
+      const k = Math.floor(px / sp), cnt = {};
+      for (const d of v) { const b = Math.floor((d - lo) / bw + 1e-9); cnt[b] = (cnt[b] || 0) + 1; }
+      if (Math.ceil(Math.max(...Object.values(cnt)) / k) * sp <= maxH) { lay = {bw, k, px}; break; }
+    }
+    const fill = {}, dots = v.map(d => {
+      const b = Math.floor((d - lo) / lay.bw + 1e-9), j = fill[b] = (fill[b] || 0) + 1, row = Math.floor((j - 1) / lay.k), col = (j - 1) % lay.k;
+      return S("circle", {cx: X(lo + b * lay.bw) + (col + 0.5) * lay.px / lay.k, cy: base - 6 - row * sp, r: 3.9, fill: C.m2, class: "dot"}, g);
+    });
+    if (c.deadline) {
+      S("line", {x1: X(c.deadline), x2: X(c.deadline), y1: 64, y2: base + 6, stroke: C.ink, "stroke-width": 1.4, "stroke-dasharray": "4 3"}, g);
+      T(g, X(c.deadline) + 6, 80, `deadline, day ${c.deadline}`, {class: "sm bd"});
+    }
+    S("line", {x1: X(c.q), x2: X(c.q), y1: 52, y2: base + 6, stroke: C.m1, "stroke-width": 3}, g);
+    const right = X(c.q) > L + (Rt - L) * 0.6;
+    T(g, X(c.q) + (right ? -8 : 8), 62, c.lab, {class: "bd", fill: C.m1, "text-anchor": right ? "end" : "start"});
+    header(c.count(v.filter(c.ok).length), c.title);
+    dropIn(dots);
+  };
+  const tariff = () => {
+    const W = DATA.tariffs, cw = (Rt - L) / W.length, k = 6;
+    S("line", {x1: L, x2: Rt, y1: base, y2: base, stroke: C.ink3}, g);
+    const dots = [];
+    W.forEach((w, i) => {
+      const cx = L + cw * (i + 0.5), n = Math.round(w.p * 100);
+      for (let j = 0; j < n; j++) dots.push(S("circle", {cx: cx + ((j % k) - (k - 1) / 2) * sp, cy: base - 6 - Math.floor(j / k) * sp, r: 3.9, fill: C.m2, class: "dot"}, g));
+      T(g, cx, base + 22, w.name, {"text-anchor": "middle", class: "sm bd"});
+    });
+    S("rect", {x: L + 6, y: 52, width: cw - 12, height: base - 46, rx: 4, fill: "none", stroke: C.m1, "stroke-width": 2.5}, g);
+    T(g, L + cw - 2, 62, "Model 1: today's tariffs", {class: "bd", fill: C.m1});
+    header("8 of 100 keep today's tariffs", "Tariff outlook for the year");
+    dropIn(dots);
+  };
+  tabs.forEach(b => b.addEventListener("click", () => show(b.dataset.dist)));
+  show("sea");
+  stage("v-dist", () => show("sea"));
+  // how each spread is drawn
+  const density = (gg, ln, X, Yd, col, hi = ln.max) => {
+    const pts = [];
+    for (let x = ln.shift + 0.05; x <= Math.min(hi, ln.max); x += (Math.min(hi, ln.max) - ln.shift) / 240) {
+      const z = (Math.log(x - ln.shift) - ln.mu) / ln.sigma, f = Math.exp(-z * z / 2) / ((x - ln.shift) * ln.sigma * 2.5066);
+      pts.push([x, f]);
+    }
+    const top = Math.max(...pts.map(p => p[1]));
+    S("path", {d: pts.map(([x, f], i) => (i ? "L" : "M") + X(x).toFixed(1) + "," + Yd(f / top).toFixed(1)).join(""), fill: "none", stroke: col, "stroke-width": 2.5}, gg);
+  };
+  const lanePop = (ln, lo, hi, q, unit) => gg => {
+    const X = x => 40 + (x - lo) / (hi - lo) * 490, Yd = f => 190 - f * 150;
+    axes(gg, 40, 190, 530, 30, unit, "");
+    density(gg, ln, X, Yd, C.m2, hi);
+    [["10th", ln.p10], ["50th", ln.p50], ["90th", ln.p90]].forEach(([n, v], i) => {
+      S("circle", {cx: X(v), cy: 190, r: 5, fill: C.ink}, gg);
+      T(gg, X(v), 208 + (i % 2) * 14, `${n}: ${v}`, {"text-anchor": "middle", class: "sm"});
+    });
+    S("path", {d: `M${X(q)},26 V190`, stroke: C.m1, "stroke-width": 2.5}, gg);
+    T(gg, X(q) - 6, 22, "Model 1", {"text-anchor": "end", class: "sm bd", fill: C.m1});
+    T(gg, 530, 50, "+ disruption events", {"text-anchor": "end", class: "sm bd"}); T(gg, 530, 68, `capped at ${ln.max} days`, {"text-anchor": "end", class: "sm t2"});
+  };
+  const LN = DATA.lanes;
+  POPS["d-sea"] = {t: "How a sea crossing is drawn", lines: ["A curve fitted to the lane's 10th, 50th and 90th percentiles from 2026 shipping data.", "Disruptions such as typhoons and port congestion add days in some futures, never past the lane's worst case."],
+    draw: lanePop(LN.sea, 26, 70, 33.5, "days at sea")};
+  POPS["d-air"] = {t: "How an air shipment is drawn", lines: ["The same method, fitted to air freight's percentiles.", "Air is fast and tight: a bad flight costs days, not weeks."], draw: lanePop(LN.air, 1.5, 12, 5.5, "days in the air")};
+  POPS["d-lead"] = {t: "How a supplier's lead time is drawn", lines: ["Each supplier is on time with a chance set by its region and kind of part.", "If late, the delay follows a skewed curve with a cap: by then the buyer would order elsewhere."],
+    draw: gg => {
+      const on = D.lead.on_time, X = v => 40 + v * 490;
+      S("rect", {x: X(0), y: 40, width: X(on) - X(0), height: 34, fill: C.ink2}, gg); S("rect", {x: X(on) + 2, y: 40, width: X(1) - X(on) - 2, height: 34, fill: C.m2}, gg);
+      T(gg, X(on / 2), 96, `on time: ${pct(on)}`, {"text-anchor": "middle", class: "bd"}); T(gg, X((1 + on) / 2), 96, `late: ${pct(1 - on)}`, {"text-anchor": "middle", class: "bd", fill: C.m2});
+      const late = D.lead.dots.filter(v => v > D.lead.quoted + 1e-9).map(v => v - D.lead.quoted), Xd = d => 40 + d / 160 * 490;
+      late.forEach((d, i) => S("circle", {cx: Xd(Math.min(d, 160)), cy: 160 - (i % 3) * 9, r: 3.6, fill: C.m2}, gg));
+      S("line", {x1: 40, x2: 530, y1: 170, y2: 170, stroke: C.ink3}, gg);
+      for (const d of [0, 40, 80, 120, 160]) T(gg, Xd(d), 188, "+" + d, {"text-anchor": "middle", class: "sm t2"});
+      T(gg, 530, 210, "days late, when late", {"text-anchor": "end", class: "sm t2"});
+    }};
+  POPS["d-tariff"] = {t: "How the tariff outlook is drawn", h: 220, lines: ["Six outlooks for US tariffs over the year, each with a chance.", "Rates come from US trade notices; the chances are our best guesses."],
+    draw: gg => {
+      let x = 20;
+      DATA.tariffs.forEach((w, i) => {
+        const wd = w.p * 520;
+        S("rect", {x, y: 30, width: wd - 2, height: 34, fill: i ? C.m2 : C.ink2, "fill-opacity": i ? 0.35 + 0.1 * i : 1}, gg);
+        T(gg, x + wd / 2, 52, pct(w.p), {"text-anchor": "middle", class: "sm bd"});
+        x += wd;
+      });
+      DATA.tariffs.forEach((w, i) => {
+        const y = 92 + i * 21;
+        T(gg, 20, y, w.name, {class: "sm bd"}); T(gg, 170, y, w.what[0] || "", {class: "sm t2"});
+      });
+    }};
+  POPS["d-ready"] = {t: "How the ready day is drawn", lines: ["In each future, the drawn lead times and transit days run through the assembly tree.", "Each step waits for its slowest input, so the slowest chain sets the day."],
+    draw: gg => {
+      [["head camera", 30, 120, 175], ["rotary actuators", 80, 115, 160], ["linear actuators", 130, 112, 182]].forEach(([n, y, a, b]) => {
+        const X = d => 170 + (d - 80) / 140 * 360;
+        T(gg, 160, y + 14, n, {"text-anchor": "end", class: "sm"});
+        S("rect", {x: X(80), y, width: X(a) - X(80), height: 18, rx: 2, fill: C.mid}, gg);
+        S("rect", {x: X(a), y, width: X(b) - X(a), height: 18, rx: 2, fill: C.m2, "fill-opacity": 0.45}, gg);
+      });
+      arrow(gg, "M430,90 C470,90 470,190 430,190", C.ink3);
+      T(gg, 160, 196, "robots ready", {"text-anchor": "end", class: "sm bd"});
+      S("rect", {x: 300, y: 182, width: 130, height: 18, rx: 2, fill: C.m2}, gg);
+      T(gg, 470, 140, "slowest", {class: "sm t2"}); T(gg, 470, 156, "chain", {class: "sm t2"});
+    }};
+})();
+
+// ---------------------------------------------------------------- the humanoid plans on one Pacific map, with a scorecard beside it
+const score = (() => {
+  const svg = view("v-score", 430, 300), P = DATA.plan, lx = 74, rx = 420;
+  const glyph = {air: "M1,7 H17 Q20,7 20,8.5 Q20,10 17,10 H1 Z M7,7 L11,1 H13.5 L11.5,7 Z M7,10 L11,16 H13.5 L11.5,10 Z M1.5,7 L0,3.5 H2.5 L5,7 Z",
+                 ocean: "M0,9 H20 L17,14.5 H3 Z M4,9 V5 H13 V9 Z M7,5 V2 H9.5 V5 Z",
+                 truck: "M0,3 H12 V12 H0 Z M12,6 H16.5 L20,9.5 V12 H12 Z"};
+  const groups = {m1: S("g", {class: "fade"}, svg), m2: S("g", {class: "fade"}, svg)};
+  T(svg, 0, 14, "How the nine parts travel", {class: "t2 sm"});
+  T(svg, 0, 108, "Cost at today's tariffs", {class: "t2 sm"});
+  T(svg, 0, 186, "Ready day", {class: "t2 sm"});
+  const Xc = v => lx + (v - 600000) / 250000 * (rx - lx), Xd = d => lx + (d - 130) / 100 * (rx - lx);
+  S("line", {x1: Xc(800000), x2: Xc(800000), y1: 114, y2: 164, stroke: C.ink, "stroke-width": 1.6}, svg);
+  T(svg, Xc(800000) + 4, 176, "budget", {class: "sm t2"});
+  S("line", {x1: Xd(144), x2: Xd(144), y1: 198, y2: 256, stroke: C.ink, "stroke-width": 1.4, "stroke-dasharray": "4 3"}, svg);
+  T(svg, Xd(144), 272, "deadline 144", {"text-anchor": "middle", class: "sm t2"});
+  for (const d of [175, 200, 225]) T(svg, Xd(d), 272, "" + d, {"text-anchor": "middle", class: "sm t3"});
+  T(svg, 0, 294, "Dot: quoted times. Bar: 8 futures in 10.", {class: "sm t3"});
+  ["m1", "m2"].forEach((k, j) => {
+    const g = groups[k], col = k === "m1" ? C.m1 : C.m2, p = P[k], name = k === "m1" ? "Model 1" : "Model 2";
+    T(g, 0, 40 + j * 30, name, {class: "sm bd", fill: col});
+    p.parts.forEach((q, i) => {
+      const gl = S("g", {transform: `translate(${lx + i * 38},${27 + j * 30}) scale(1.2)`}, g);
+      S("path", {d: glyph[q.mode] || glyph.air, fill: col}, gl);
+      if (q.mode === "truck") [[4, 13], [15, 13]].forEach(([cx, cy]) => S("circle", {cx, cy, r: 2.2, fill: col, stroke: C.panel}, gl));
+      S("title", {}, gl, `${q.name}: ${q.site}, by ${MODE[q.mode]}`);
+    });
+    const y = 122 + j * 24;
+    S("rect", {x: lx, y, width: Xc(p.cost) - lx, height: 16, rx: 2, fill: col}, g);
+    T(g, 0, y + 13, name, {class: "sm bd", fill: col});
+    T(g, Xc(p.cost) - 6, y + 13, kusd(p.cost), {"text-anchor": "end", class: "sm bd", fill: C.onm1});
+    const yr = 216 + j * 28;
+    T(g, 0, yr + 5, name, {class: "sm bd", fill: col});
+    S("rect", {x: Xd(p.ready_q[0]), y: yr - 5, width: Xd(Math.min(p.ready_q[2], 230)) - Xd(p.ready_q[0]), height: 10, rx: 3, fill: col, "fill-opacity": 0.3}, g);
+    S("circle", {cx: Xd(p.ready), cy: yr, r: 6.5, fill: col, stroke: C.panel, "stroke-width": 2}, g);
+    T(g, Xd(p.ready) + (k === "m1" ? -10 : 10), yr - 9, "day " + f1(p.ready), {"text-anchor": k === "m1" ? "end" : "start", class: "sm bd"});
+  });
+  return mode => { groups.m1.classList.toggle("dim", mode === "m2"); groups.m2.classList.toggle("dim", mode === "m1"); };
+})();
 (() => {
   const P = DATA.plans, f = P.frame, svg = view("v-map", f[2], f[3], f[0], f[1]);
   S("use", {href: "#land", fill: C.land}, svg);
@@ -756,7 +1285,6 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
   const [px, py] = P.plant;
   S("rect", {x: px - 5, y: py - 5, width: 10, height: 10, fill: C.ink, stroke: C.panel, "stroke-width": 1.5}, svg);
   T(svg, px - 9, py + 17, "Plant, Bay Area", {"text-anchor": "end", class: "bd halo", style: "font-size:10.5px"});
-  // which lanes each view shows, and in which colour
   const paint = {m1: {m1: C.m1, both: C.m1}, m2: {m2: C.m2, both: C.m2}, both: {m1: C.m1, m2: C.m2, both: C.both}};
   const notes = {m1: "Nine suppliers. Six parts by air, one by sea, two by truck.",
                  m2: "Five suppliers kept, four replaced. Every import flies.",
@@ -781,6 +1309,7 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
     for (const lb of labels) lb.grp.classList.toggle("off", !lb.cats.some(c => paint[mode][c]));
     tabs.forEach(b => b.setAttribute("aria-pressed", b.dataset.plan === mode ? "true" : "false"));
     $("map-note").textContent = notes[mode];
+    score(mode);
     if (drawn) flows(mode);
   };
   tabs.forEach(b => b.addEventListener("click", () => setMode(b.dataset.plan, true)));
@@ -795,83 +1324,143 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
   });
 })();
 
-// ---------------------------------------------------------------- Model 1's schedule
+// ---------------------------------------------------------------- which parts change: the drawing as a blueprint, Model 1 then Model 2
 (() => {
-  const R = DATA.gantt, rh = 25, top = 36, L = 258, Rt = 752, H = top + R.length * rh + 34;
-  const svg = view("v-gantt", 760, H), X = d => L + d / 150 * (Rt - L);
-  for (let d = 0; d <= 150; d += 30) {
+  const svg = $("v-parts"); svg.setAttribute("viewBox", "-60 18 680 584");
+  S("use", {href: "#robot-body"}, svg);
+  const mir = "translate(560,0) scale(-1,1)", both = (tag, a) => [[tag, a], [tag, Object.assign({transform: mir}, a)]];
+  const palm = "M188,350 H212 V370 Q212,376 206,376 H194 Q188,376 188,370 Z";
+  const draw = {
+    STRUCT: {side: 1, y: 388, lead: "M316,388 H414", at: [316, 388],
+      shapes: [["path", {d: "M214,132 Q214,124 224,124 H336 Q346,124 346,132 L330,268 H230 Z M232,276 H328 L318,312 H242 Z"}],
+               ...both("rect", {x: 244, y: 342, width: 24, height: 86, rx: 10})]},
+    "SENSOR-HEAD": {side: 0, y: 73, lead: "M271,73 H146", at: [271, 73], shapes: [["rect", {x: 260, y: 64, width: 40, height: 18, rx: 9}]]},
+    "ACT-ROT": {side: 0, y: 144, lead: "M186,144 H146", at: [186, 144],
+      shapes: [[200, 144, 14], [200, 250, 10], [256, 326, 12], [256, 442, 11]].flatMap(([cx, cy, r]) => both("circle", {cx, cy, r}))},
+    "FT-SENS": {side: 0, y: 342, lead: "M191,342 H146", at: [191, 342], shapes: both("rect", {x: 189, y: 336, width: 22, height: 12, rx: 2})},
+    HAND: {side: 0, y: 398, lead: "M188,372 L172,398 H146", at: [188, 372], shapes: both("path", {d: palm})},
+    "ACT-LIN": {side: 0, y: 484, lead: "M252,484 H146", at: [252, 484], shapes: both("rect", {x: 250, y: 464, width: 12, height: 38, rx: 2})},
+    COMPUTE: {side: 1, y: 100, lead: "M296,150 L340,100 H414", at: [296, 150], shapes: [["rect", {x: 256, y: 142, width: 48, height: 34, rx: 3}]]},
+    "BATT-PACK": {side: 1, y: 222, lead: "M302,222 H414", at: [302, 222], shapes: [["rect", {x: 250, y: 192, width: 60, height: 62, rx: 4}]]},
+    HARNESS: {side: 1, y: 296, lead: "M360,296 H414", at: [360, 296],
+      shapes: [["path", {d: "M304,152 H338 Q360,152 360,172 V332 M298,254 V292 Q298,318 304,340 V452", class: "wire"}]]},
+  };
+  const by = k => Object.fromEntries(DATA.plan[k].parts.map(p => [p.code, p]));
+  const P1 = by("m1"), P2 = by("m2"), hlLayer = S("g", {}, svg), labels = S("g", {}, svg), items = [];
+  for (const code in draw) {
+    const g = draw[code], a = P1[code], b = P2[code];
+    const hl = S("g", {class: "bpg"}, hlLayer);
+    hl.style.setProperty("--dx", (g.side ? 70 : -70) + "px");
+    for (const [tag, at] of g.shapes) S(tag, Object.assign({}, at, {class: "bph" + (at.class ? " " + at.class : "")}), hl);
+    const lab = S("g", {class: "bpl"}, labels);
+    S("path", {class: "ld", d: g.lead}, lab);
+    S("circle", {class: "pt", cx: g.at[0], cy: g.at[1], r: 2.6}, lab);
+    const x = g.side ? 422 : 138, anchor = g.side ? "start" : "end";
+    T(lab, x, g.y - 2, a.name, {"text-anchor": anchor});
+    const sup = T(lab, x, g.y + 16, "", {"text-anchor": anchor, class: "sup"});
+    items.push({hl, sup, a, b, changed: a.site !== b.site});
+  }
+  const tabs = [...document.querySelectorAll("[data-bp]")], note = $("bp-note");
+  let shown = "m1", run = 0;
+  const paint = (it, k) => {
+    const p = k === "m1" ? it.a : it.b, col = k === "m1" ? C.m1 : it.changed ? C.m2 : C.both;
+    it.hl.style.setProperty("--c", col); it.sup.style.fill = col;
+    it.sup.textContent = `${p.site}, by ${MODE[p.mode]}`;
+  };
+  const set = (k, animate) => {
+    shown = k; const mine = ++run;
+    tabs.forEach(b => b.setAttribute("aria-pressed", b.dataset.bp === k ? "true" : "false"));
+    note.textContent = k === "m1" ? "Nine suppliers; the rotary actuators cross by sea." : "Blue: four new suppliers. Grey: the same five.";
+    for (const it of items) {
+      if (!animate || reduce || !it.changed) { paint(it, k); continue; }
+      it.hl.classList.add("out"); it.sup.classList.add("out");
+      setTimeout(() => { if (mine !== run) return; paint(it, k); it.hl.classList.remove("out"); it.sup.classList.remove("out"); }, 420);
+    }
+  };
+  tabs.forEach(b => b.addEventListener("click", () => { if (b.dataset.bp !== shown) set(b.dataset.bp, true); }));
+  set("m1", false);
+})();
+
+// ---------------------------------------------------------------- Model 1's schedule: the assembly tree in time, with a delay to try
+(() => {
+  const R = DATA.gantt, J = DATA.joins, rh = 25, top = 36, L = 258, Rt = 752, H = top + R.length * rh + 34, DMAX = 180;
+  const svg = view("v-gantt", 760, H), X = d => L + d / DMAX * (Rt - L);
+  for (let d = 0; d <= DMAX; d += 30) {
     S("line", {x1: X(d), x2: X(d), y1: top - 6, y2: H - 28, stroke: C.grid}, svg);
     T(svg, X(d), H - 10, d ? "" + d : "day 0", {"text-anchor": "middle", class: "t2 sm"});
   }
+  const lead = {}, make = {}, transit = {}, row = {};
+  R.forEach((r, i) => { transit[r.code] = r.transit || 0; row[r.code] = i; (r.own ? make : lead)[r.code] = r.ready - r.start; });
+  const steps = ["FRAME", "HUM-TORSO", "HUM-ARM", "HUM-LEG", "HUM-HEAD", "ROBOT-HUM"];
+  const users = {};
+  for (const s in J) for (const i of J[s]) (users[i] = users[i] || []).push(s);
+  const plan = delay => {
+    const st = {}, rd = {}, arr = {}, from = {};
+    for (const c in lead) { st[c] = 0; rd[c] = lead[c] + (delay[c] || 0); arr[c] = rd[c] + transit[c]; }
+    for (const s of steps) {
+      let m = -1, who = null;
+      for (const i of J[s]) if (arr[i] > m + 1e-9) { m = arr[i]; who = i; }
+      st[s] = m; rd[s] = m + make[s]; arr[s] = rd[s] + transit[s]; from[s] = who;
+    }
+    const crit = new Set();
+    for (let c = "ROBOT-HUM"; c; c = from[c]) crit.add(c);
+    return {st, rd, arr, crit};
+  };
   const clipId = "gclip", clip = S("rect", {x: L, y: 0, width: reduce ? Rt - L : 0, height: H}, S("clipPath", {id: clipId}, svg));
-  const bars = S("g", {"clip-path": `url(#${clipId})`}, svg);
-  const names = {air: "air", ocean: "sea", truck: "truck"};
+  const bars = S("g", {"clip-path": `url(#${clipId})`}, svg), names = S("g", {}, svg);
+  const dl = $("dl"), dlv = $("dl-v"), dlp = $("dl-part");
+  let sel = "SENSOR-HEAD";
+  const nameEls = {};
   R.forEach((r, i) => {
-    const y = top + i * rh, col = r.critical ? C.m1 : r.own ? C.dark : C.mid;
-    T(svg, L - 10, y + 14, r.name, {"text-anchor": "end", class: r.critical ? "bd" : ""});
-    S("rect", {x: X(r.start), y: y + 1, width: Math.max(X(r.ready) - X(r.start), 2), height: 17, rx: 2, fill: col}, bars);
-    if (r.transit) {
-      S("rect", {x: X(r.ready) + 1, y: y + 2, width: X(r.transit) - L - 2, height: 15, rx: 2, fill: C.panel, stroke: r.critical ? C.m1 : C.mid, "stroke-width": 2}, bars);
-      const inside = r.ready + r.transit > 95, lab = `${names[r.mode]}, ${r.transit} days`;
-      if (inside) T(bars, X(r.ready) - 7, y + 13, lab, {"text-anchor": "end", class: "sm", fill: r.critical ? C.onm1 : C.ink});
-      else T(bars, X(r.ready + r.transit) + 6, y + 13, lab, {class: "t2 sm"});
+    const y = top + i * rh, t = T(names, L - 10, y + 14, r.name, {"text-anchor": "end"});
+    nameEls[r.code] = t;
+    if (!r.own) {
+      t.classList.add("pickable"); t.setAttribute("tabindex", 0); t.setAttribute("role", "button");
+      const go = () => { sel = r.code; dl.value = 0; render(); };
+      t.addEventListener("click", go); t.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     }
   });
-  const yEnd = top + (R.length - 1) * rh;
-  T(bars, X(135.5) - 7, yEnd + 14, "ready on day 142.5", {"text-anchor": "end", class: "bd", fill: C.m1});
   S("line", {x1: X(144), x2: X(144), y1: top - 8, y2: H - 28, stroke: C.ink, "stroke-width": 1.6, "stroke-dasharray": "5 4"}, svg);
   T(svg, X(144), top - 14, "deadline, day 144", {"text-anchor": "end", class: "bd sm"});
+  const render = () => {
+    const d = +dl.value, s = plan({[sel]: d});
+    bars.replaceChildren();
+    dlv.textContent = `${f1(d)} days`;
+    dlp.textContent = R[row[sel]].name.split(",")[0].toLowerCase();
+    for (const c in nameEls) { nameEls[c].classList.toggle("bd", s.crit.has(c)); nameEls[c].classList.toggle("sel", c === sel); }
+    R.forEach((r, i) => {
+      const y = top + i * rh, c = r.code, crit = s.crit.has(c), col = crit ? C.m1 : r.own ? C.dark : C.mid;
+      const x0 = X(s.st[c]), x1 = X(s.rd[c]);
+      S("rect", {x: x0, y: y + 1, width: Math.max(x1 - x0, 2), height: 17, rx: 2, fill: col}, bars);
+      if (c === sel && d > 0) S("rect", {x: X(s.rd[c] - d), y: y + 1, width: X(d) - X(0), height: 17, rx: 2, fill: "url(#dhatch)", stroke: col, "stroke-width": 1.2}, bars);
+      if (r.transit) {
+        S("rect", {x: x1 + 1, y: y + 2, width: X(r.transit) - L - 2, height: 15, rx: 2, fill: C.panel, stroke: crit ? C.m1 : C.mid, "stroke-width": 2}, bars);
+        const inside = s.rd[c] > 60, lab = `${MODE[r.mode]}, ${r.transit} days`;
+        if (inside) T(bars, x1 - 7, y + 13, lab, {"text-anchor": "end", class: "sm", fill: crit ? C.onm1 : C.ink});
+        else T(bars, X(s.arr[c]) + 6, y + 13, lab, {class: "t2 sm"});
+      }
+      // waiting: from arrival to the start of the step that uses it
+      const u = users[c];
+      if (u) {
+        const start = Math.min(...u.map(v => s.st[v]));
+        if (start - s.arr[c] > 1) S("line", {x1: X(s.arr[c]) + 3, x2: X(start), y1: y + 9.5, y2: y + 9.5, stroke: C.ink3, "stroke-width": 1.6, "stroke-dasharray": "1 4", "stroke-linecap": "round"}, bars);
+      }
+    });
+    const end = s.rd["ROBOT-HUM"], late = end - 144, yEnd = top + (R.length - 1) * rh;
+    T(bars, X(s.st["ROBOT-HUM"]) - 7, yEnd + 14, late > 0 ? `ready on day ${f1(end)}: ${f1(late)} days late` : `ready on day ${f1(end)}`, {"text-anchor": "end", class: "bd", fill: C.m1});
+  };
+  const pat = S("pattern", {id: "dhatch", width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)"}, S("defs", {}, svg));
+  S("rect", {width: 6, height: 6, fill: C.panel}, pat); S("rect", {width: 2.4, height: 6, fill: C.m1}, pat);
+  dl.addEventListener("input", render);
+  render();
   const now = S("line", {x1: L, x2: L, y1: top - 6, y2: H - 28, stroke: C.ink, "stroke-width": 1, opacity: reduce ? 0 : 1}, svg);
   stage("v-gantt", () => tween(4200, k => {
     const x = L + (Rt - L) * k;
     clip.setAttribute("width", x - L); now.setAttribute("x1", x); now.setAttribute("x2", x);
-  }, () => now.setAttribute("opacity", 0)));
+  }, () => { now.setAttribute("opacity", 0); clip.setAttribute("width", Rt - L + 10); }));
 })();
 
-// ---------------------------------------------------------------- 100 sea crossings
-(() => {
-  const D = DATA.crossings, svg = view("v-race", 760, 272), L = 30, Rt = 740, base = 204, d0 = 28, d1 = 61;
-  const X = d => L + (d - d0) / (d1 - d0) * (Rt - L);
-  S("line", {x1: L, x2: Rt, y1: base, y2: base, stroke: C.ink3}, svg);
-  for (let d = 30; d <= 60; d += 5) {
-    S("line", {x1: X(d), x2: X(d), y1: base, y2: base + 6, stroke: C.ink3}, svg);
-    T(svg, X(d), base + 24, "" + d, {"text-anchor": "middle", class: "t2"});
-  }
-  T(svg, Rt, base + 48, "days at sea, China to the US west coast", {"text-anchor": "end", class: "t2 sm"});
-  S("line", {x1: X(33.5), x2: X(33.5), y1: 52, y2: base + 6, stroke: C.m1, "stroke-width": 2.5}, svg);
-  T(svg, X(33.5) - 8, 24, "Model 1 plans on", {class: "bd", fill: C.m1});
-  T(svg, X(33.5) - 8, 43, "33.5 days", {class: "bd", fill: C.m1});
-  const stack = {}, dots = D.map(d => {
-    const b = Math.floor(d * 2) / 2, j = stack[b] = (stack[b] || 0) + 1;
-    return {d, e: S("circle", {cx: X(b + 0.25), cy: base - 7 - (j - 1) * 10.4, r: 4.6, fill: d <= 33.5 ? C.ink : C.ink3, class: "dot"}, svg)};
-  });
-  const ship = S("g", {}, svg);
-  S("line", {x1: 0, x2: 0, y1: 92, y2: base, stroke: C.ink, "stroke-width": 1}, ship);
-  S("path", {d: "M-15,80 L15,80 L10,91 L-10,91 Z M-3,80 L-3,68 L7,80 Z", fill: C.ink}, ship);
-  const count = T(svg, Rt, 24, "", {"text-anchor": "end", class: "bd num", style: "font-size:19px"});
-  const after = S("g", {class: "fade off"}, svg);
-  S("path", {d: `M${X(33.5) + 6},${base - 84} H${X(60)} `, stroke: C.ink2, "stroke-width": 1.2, fill: "none"}, after);
-  T(after, X(47), base - 93, "79 of 100 take longer", {"text-anchor": "middle", class: "bd"});
-  T(after, X(37.25), base - 7 - 5 * 10.4 - 6, "median 37", {"text-anchor": "middle", class: "sm t2"});
-  let run = 0;
-  const frame = day => {
-    let n = 0;
-    for (const o of dots) { const on = o.d <= day; o.e.classList.toggle("off", !on); n += on; }
-    ship.setAttribute("transform", `translate(${X(Math.min(day, d1 - 0.5))},0)`);
-    count.textContent = `day ${Math.floor(day)}: ${n} of 100 arrived`;
-  };
-  const play = () => {
-    const mine = ++run;
-    after.classList.add("off"); ship.setAttribute("opacity", 1);
-    tween(7600, k => { if (mine === run) frame(d0 + (d1 - d0) * k); },
-          () => { if (mine === run) { ship.setAttribute("opacity", 0); after.classList.remove("off"); count.textContent = "21 of 100 arrive within 33.5 days"; } });
-  };
-  frame(reduce ? d1 : d0);
-  stage("v-race", play);
-  $("replay").addEventListener("click", play);
-})();
-
-// ---------------------------------------------------------------- plan cost by tariff state
+// ---------------------------------------------------------------- plan cost by tariff outlook
 (() => {
   const W = DATA.tariffs, svg = view("v-tariff", 760, 400), L = 64, Rt = 748, top = 18, base = 308;
   const Y = v => base - (v - 650000) / 300000 * (base - top), cw = (Rt - L) / W.length;
@@ -884,14 +1473,18 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
   T(svg, L + 8, Y(800000) - 8, "budget $800,000", {class: "bd sm"});
   T(svg, L + 8, top + 18, "over budget", {class: "sm", fill: C.m1});
   const series = {m1: [], m2: []};
+  let shown = "m1", run = 0;
   W.forEach((w, i) => {
     const cx = L + cw * (i + 0.5);
+    const hit = S("rect", {x: cx - cw / 2 + 2, y: top, width: cw - 4, height: base + 62 - top, fill: "transparent"}, svg);
+    hover(hit, () => [`${w.name}: ${Math.round(w.p * 100)}% chance`, [{t: w.what[0]}, {t: w.what[1]},
+      {t: `Model 1's plan ${usd(w.m1)}`, sw: C.m1}, shown === "both" ? {t: `Model 2's plan ${usd(w.m2)}`, sw: C.m2} : {}]]);
     T(svg, cx, base + 26, w.name, {"text-anchor": "middle", class: "bd", style: "font-size:13.5px"});
     T(svg, cx, base + 44, Math.round(w.p * 100) + "% chance", {"text-anchor": "middle", class: "t2 sm"});
     S("rect", {x: cx - w.p * 90, y: base + 54, width: w.p * 180, height: 6, rx: 2, fill: C.ink3}, svg);
     for (const [key, col, dx] of [["m1", C.m1, -17], ["m2", C.m2, 17]]) {
-      const dot = S("circle", {cx: cx + dx, cy: Y(w[key]), r: 7.5, fill: col, stroke: C.panel, "stroke-width": 2}, svg);
-      const lab = T(svg, cx + dx, Y(w[key]) + (w[key] < 800000 ? 27 : -14), kusd(w[key]), {"text-anchor": "middle", class: "bd sm num"});
+      const dot = S("circle", {cx: cx + dx, cy: Y(w[key]), r: 7.5, fill: col, stroke: C.panel, "stroke-width": 2, "pointer-events": "none"}, svg);
+      const lab = T(svg, cx + dx, Y(w[key]) + (w[key] < 800000 ? 27 : -14), kusd(w[key]), {"text-anchor": "middle", class: "bd sm num", "pointer-events": "none"});
       series[key].push({dot, lab, y: Y(w[key]), i});
     }
   });
@@ -902,9 +1495,7 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
   });
   set(series.m1, reduce ? 1 : 0); set(series.m2, 0);
   stage("v-tariff", () => tween(1900, k => set(series.m1, k)));
-  // the presenter shows Model 1's plan first, then adds Model 2's
   const tabs = [...document.querySelectorAll("[data-tariff]")];
-  let shown = "m1", run = 0;
   tabs.forEach(b => b.addEventListener("click", () => {
     const want = b.dataset.tariff; if (want === shown) return;
     shown = want; const mine = ++run;
@@ -914,19 +1505,21 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
   }));
 })();
 
-// ---------------------------------------------------------------- where the data come from
+// ---------------------------------------------------------------- where the data come from, with each kind's sources on hover
 (() => {
-  const R = DATA.provenance, rh = 26, svg = view("v-prov", 760, 30 + R.length * rh + 14), x0 = 212, x1 = 668;
+  const R = DATA.provenance, N = DATA.provnotes, rh = 26, svg = view("v-prov", 760, 30 + R.length * rh + 14), x0 = 212, x1 = 668;
   const pat = S("pattern", {id: "hatch", width: 5, height: 5, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)"}, S("defs", {}, svg));
   S("rect", {width: 5, height: 5, fill: C.panel}, pat); S("rect", {width: 1.8, height: 5, fill: C.dark}, pat);
   T(svg, 752, 14, "best guess", {"text-anchor": "end", class: "t2 sm"});
   const clips = [];
   let y = 26;
   R.forEach(([name, s, d, m], i) => {
-    const tot = s + d + m, head = i === 0;
-    T(svg, x0 - 10, y + 13, name, {"text-anchor": "end", class: head ? "bd" : ""});
+    const tot = s + d + m, head = i === 0, n = N[name];
+    const hit = S("rect", {x: 0, y: y - 5, width: 760, height: rh, fill: "transparent", class: "rowhit"}, svg);
+    hover(hit, () => [name, [{t: n[0] && `Sourced: ${n[0]}`, sw: C.dark}, {t: n[1] && `Derived: ${n[1]}`, sw: C.mid}, {t: `Best guess: ${n[2]}`, hatch: true}]]);
+    T(svg, x0 - 10, y + 13, name, {"text-anchor": "end", class: head ? "bd" : "", "pointer-events": "none"});
     const c = S("rect", {x: x0, y, width: reduce ? x1 - x0 : 0, height: 16}, S("clipPath", {id: "pc" + i}, svg));
-    const g = S("g", {"clip-path": `url(#pc${i})`}, svg);
+    const g = S("g", {"clip-path": `url(#pc${i})`, "pointer-events": "none"}, svg);
     let x = x0;
     for (const [v, fill] of [[s, C.dark], [d, C.mid], [m, "url(#hatch)"]]) {
       if (!v) continue;
@@ -935,8 +1528,8 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
       if (fill.startsWith("url")) { r.style.stroke = C.dark; r.setAttribute("stroke-width", 1); }
       x += w;
     }
-    const pct = T(svg, 752, y + 13, Math.round(100 * m / tot) + "%", {"text-anchor": "end", class: (head ? "bd " : "") + "num", opacity: reduce ? 1 : 0});
-    clips.push({c, pct});
+    const pctT = T(svg, 752, y + 13, Math.round(100 * m / tot) + "%", {"text-anchor": "end", class: (head ? "bd " : "") + "num", opacity: reduce ? 1 : 0, "pointer-events": "none"});
+    clips.push({c, pct: pctT});
     y += rh + (head ? 8 : 0);
     if (head) S("line", {x1: 0, x2: 760, y1: y - 5, y2: y - 5, stroke: C.rule}, svg);
   });
@@ -946,35 +1539,68 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
   })));
 })();
 
-// ---------------------------------------------------------------- both plans on the same scenarios
+// ---------------------------------------------------------------- both plans on the same futures: every future, then the averages
 (() => {
-  const R = DATA.results, svg = view("v-costs", 830, 322), gh = 92, top = 50;
+  const svg = view("v-costs", 830, 322), K = DATA.cost, R = DATA.results;
+  const gd = S("g", {}, svg), ga = S("g", {}, svg);
+  // every future: the humanoid plans' cost
+  const L = 50, Rt = 820, top = 66, base = 262, n = K.m1.length, hi = K.lo + n * K.step;
+  const X = v => L + (v - K.lo) / (hi - K.lo) * (Rt - L), Y = s => base - s / 0.4 * (base - top);
+  for (let s = 0; s <= 0.4; s += 0.1) {
+    S("line", {x1: L, x2: Rt, y1: Y(s), y2: Y(s), stroke: s ? C.grid : C.ink3}, gd);
+    T(gd, L - 8, Y(s) + 5, Math.round(s * 100) + "%", {"text-anchor": "end", class: "t2 sm num"});
+  }
+  T(gd, 0, top - 14, "share of futures", {class: "t2 sm"});
+  for (let v = 750000; v <= hi; v += 50000) T(gd, X(v), base + 22, kusd(v), {"text-anchor": "middle", class: "t2 sm num"});
+  T(gd, Rt, base + 46, "cost of the humanoid plan in one future", {"text-anchor": "end", class: "t2 sm"});
+  const hists = ["m1", "m2"].map(k => {
+    const col = k === "m1" ? C.m1 : C.m2;
+    return K[k].map((s, i) => S("rect", {x: X(K.lo + i * K.step) + 0.5, y: base, width: X(K.step) - X(0) - 1, height: 0, fill: col, "fill-opacity": 0.55, stroke: col, "stroke-width": 1, "data-h": s}, gd));
+  });
+  const vline = (v, col, dash, lab, y, anchor) => {
+    S("line", {x1: X(v), x2: X(v), y1: y + 6, y2: base, stroke: col, "stroke-width": 2, "stroke-dasharray": dash}, gd);
+    T(gd, X(v) + (anchor === "end" ? -6 : 6), y, lab, {"text-anchor": anchor, class: "bd sm", fill: col});
+  };
+  vline(K.mean[1], C.m2, "5 4", `Model 2 average ${kusd(K.mean[1])}`, 22, "end");
+  vline(K.paper, C.m1, "", `Model 1 on paper ${kusd(K.paper)}`, 22, "start");
+  vline(K.mean[0], C.m1, "5 4", `Model 1 average ${kusd(K.mean[0])}: +13.6%`, 44, "start");
+  const grow = k => hists.forEach(h => h.forEach(r => { const s = +r.getAttribute("data-h") * ease(k); r.setAttribute("y", Y(s)); r.setAttribute("height", base - Y(s)); }));
+  grow(reduce ? 1 : 0);
+  // the averages for all three robots
+  const gh = 92, t0 = 50;
   const cols = [{x: 160, w: 150, t: "Expected cost"}, {x: 500, w: 100, t: "Futures late"}, {x: 690, w: 76, t: "Mean days late"}];
-  cols.forEach(c => T(svg, c.x, 18, c.t, {class: "bd"}));
-  T(svg, cols[0].x + 116, 18, "(scaled within each robot)", {class: "t2 sm"});
+  cols.forEach(c => T(ga, c.x, 18, c.t, {class: "bd"}));
+  T(ga, cols[0].x + 116, 18, "(scaled within each robot)", {class: "t2 sm"});
   const bars = [];
   R.forEach((r, g) => {
-    const y0 = top + g * gh;
-    if (g) S("line", {x1: 0, x2: 830, y1: y0 - 14, y2: y0 - 14, stroke: C.rule}, svg);
-    T(svg, 0, y0 + 26, r.robot, {class: "bd", style: "font-size:15px"});
+    const y0 = t0 + g * gh;
+    if (g) S("line", {x1: 0, x2: 830, y1: y0 - 14, y2: y0 - 14, stroke: C.rule}, ga);
+    T(ga, 0, y0 + 26, r.robot, {class: "bd", style: "font-size:15px"});
     [["m1", C.m1, 0], ["m2", C.m2, 1]].forEach(([k, col, j]) => {
       const y = y0 + 4 + j * 24;
       const vals = [[r[k] / r.m1, usd(r[k]) + (j ? "" : `   +${r.extra}%`)], [r.late[j] / 100, r.late[j] + "%"], [r.days[j] / 34, r.days[j].toFixed(1)]];
       vals.forEach(([f, lab], c) => {
         const w = Math.max(cols[c].w * f, 2);
-        const rect = S("rect", {x: cols[c].x, y, width: reduce ? w : 0, height: 16, rx: 2, fill: col}, svg);
-        const t = T(svg, cols[c].x + w + 7, y + 13, lab, {class: "num" + (c === 0 && !j ? " bd" : ""), opacity: reduce ? 1 : 0, style: "white-space:pre"});
+        const rect = S("rect", {x: cols[c].x, y, width: 0, height: 16, rx: 2, fill: col}, ga);
+        const t = T(ga, cols[c].x + w + 7, y + 13, lab, {class: "num" + (c === 0 && !j ? " bd" : ""), opacity: 0, style: "white-space:pre"});
         bars.push({rect, t, w, g});
       });
     });
   });
-  stage("v-costs", () => tween(1800, k => bars.forEach(b => {
-    const a = ease(clamp((k - b.g * 0.16) / 0.55));
-    b.rect.setAttribute("width", b.w * a); if (a >= 0.999) b.t.setAttribute("opacity", 1);
-  })));
+  const growA = k => bars.forEach(b => { const a = ease(clamp((k - b.g * 0.16) / 0.55)); b.rect.setAttribute("width", b.w * a); if (a >= 0.999) b.t.setAttribute("opacity", 1); });
+  const tabs = [...document.querySelectorAll("[data-cv]")];
+  let avgDone = false;
+  const set = v => {
+    tabs.forEach(b => b.setAttribute("aria-pressed", b.dataset.cv === v ? "true" : "false"));
+    gd.style.display = v === "dist" ? "" : "none"; ga.style.display = v === "avg" ? "" : "none";
+    if (v === "avg" && !avgDone) { avgDone = true; tween(1600, growA); }
+  };
+  tabs.forEach(b => b.addEventListener("click", () => set(b.dataset.cv)));
+  set("dist");
+  stage("v-costs", () => tween(1500, grow));
 })();
 
-// ---------------------------------------------------------------- cost of speed (Model 1)
+// ---------------------------------------------------------------- cost of speed (Model 1), each humanoid step explained on hover
 (() => {
   const svg = view("v-speed", 760, 390), L = 62, Rt = 744, top = 30, base = 326;
   const X = d => L + d / 210 * (Rt - L), Y = p => base - p / 40 * (base - top);
@@ -1001,6 +1627,14 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
   T(svg, X(52.5) - 10, Y(5.22) + 5, "Collaborative arm +5%", {"text-anchor": "end", class: "bd sm"});
   S("circle", {cx: X(142.5), cy: Y(21.5), r: 5, fill: C.panel, stroke: C.m1, "stroke-width": 2.5}, svg);
   T(svg, X(142.5) + 10, Y(21.5) - 9, "144-day deadline +21.5%", {class: "sm bd", fill: C.m1});
+  const cheap = DATA.speed.HUM[0];
+  DATA.steps.forEach(s => {
+    const up = 100 * (s.cost / cheap - 1), g = S("g", {}, svg);
+    S("circle", {cx: X(s.ready), cy: Y(up), r: 4, fill: C.m1, stroke: C.panel, "stroke-width": 1.5}, g);
+    S("circle", {cx: X(s.ready), cy: Y(up), r: 13, fill: "transparent"}, g);
+    hover(g, () => [`Ready by day ${f1(s.ready)}: +${f1(up)}%`, [{t: `Plan cost ${usd(s.cost)}`, sw: C.m1},
+      {t: s.parts.length ? `New supplier, against the next slower plan: ${s.parts.join(", ").toLowerCase()}` : "The cheapest plan"}]]);
+  });
   stage("v-speed", () => tween(2600, k => lines.forEach((l, i) => l.p.setAttribute("stroke-dashoffset", l.Lp * (1 - ease(clamp(k * 1.3 - i * 0.12)))))));
 })();
 
@@ -1029,13 +1663,15 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
     return g;
   });
   const dots = P.map(([v, y]) => {
-    const baseCase = Math.abs(v - 279.45) < 1;
-    return S("circle", {cx: X(v), cy: Y(y), r: baseCase ? 8 : 5, fill: baseCase ? C.m2 : C.ink2, stroke: C.panel, "stroke-width": baseCase ? 2.5 : 1.5,
-                        class: "dot" + (reduce ? "" : " off")}, groups[regime(v)]);
+    const baseCase = Math.abs(v - 279.45) < 1, g = groups[regime(v)];
+    const d = S("circle", {cx: X(v), cy: Y(y), r: baseCase ? 8 : 5, fill: baseCase ? C.m2 : C.ink2, stroke: C.panel, "stroke-width": baseCase ? 2.5 : 1.5,
+                           class: "dot" + (reduce ? "" : " off")}, g);
+    const h = S("circle", {cx: X(v), cy: Y(y), r: 11, fill: "transparent"}, g);
+    hover(h, () => [`$${Math.round(v).toLocaleString("en-US")} per robot-day`, [{t: `${f1(y)} days late on average`, sw: C.m2}]]);
+    return d;
   });
   T(groups[1], X(279.45), Y(25.89) + 26, "base case, $279", {"text-anchor": "middle", class: "bd sm", fill: C.m2});
   stage("v-sweep", () => tween(2400, k => dots.forEach((d, i) => { if (k >= i / dots.length * 0.9) d.classList.remove("off"); })));
-  // the presenter can walk through the three ranges one at a time
   const tabs = [...document.querySelectorAll("[data-regime]")];
   const pick = r => {
     tabs.forEach(t => t.setAttribute("aria-pressed", t.dataset.regime === r ? "true" : "false"));
@@ -1046,10 +1682,68 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
   pick("all");
 })();
 
+// ---------------------------------------------------------------- the closing cards: one small picture each
+(() => {
+  const grid = (id, n, on, col, hatch) => {
+    const svg = view(id, 360, 62);
+    if (hatch) {
+      const p = S("pattern", {id: id + "h", width: 4, height: 4, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)"}, S("defs", {}, svg));
+      S("rect", {width: 4, height: 4, fill: C.panel}, p); S("rect", {width: 1.6, height: 4, fill: C.dark}, p);
+    }
+    for (let i = 0; i < n; i++) {
+      const x = (i % 25) * 14.4, y = Math.floor(i / 25) * 15.5, a = {x, y, width: 11, height: 11, rx: 2};
+      if (i < on) Object.assign(a, hatch ? {fill: `url(#${id}h)`, stroke: C.dark} : {fill: col});
+      else Object.assign(a, {fill: C.mid, "fill-opacity": 0.45});
+      S(hatch ? "rect" : "circle", hatch ? a : {cx: x + 5.5, cy: y + 5.5, r: 5, fill: a.fill, "fill-opacity": a["fill-opacity"] || 1}, svg);
+    }
+  };
+  grid("v-lim1", 100, 42, null, true);
+  grid("v-lim2", 100, 35, C.m1, false);
+  // the order of 100 humanoids: best plan found against the lower bound
+  (() => {
+    const svg = view("v-lim3", 360, 62), lo = 5100000, hi = 5300000, X = v => 6 + (v - lo) / (hi - lo) * 348, lb = 5162464, ub = 5257980;
+    S("rect", {x: X(lb), y: 14, width: X(lb * 1.01) - X(lb), height: 22, fill: C.m2, "fill-opacity": 0.25}, svg);
+    S("line", {x1: X(lb), x2: X(ub), y1: 25, y2: 25, stroke: C.ink3, "stroke-width": 2}, svg);
+    S("circle", {cx: X(lb), cy: 25, r: 6, fill: C.ink2}, svg); S("circle", {cx: X(ub), cy: 25, r: 6, fill: C.m2}, svg);
+    T(svg, X(lb), 56, "lower bound", {"text-anchor": "middle", class: "sm t2"}); T(svg, X(ub), 56, "best plan", {"text-anchor": "middle", class: "sm t2"});
+    T(svg, X(lb * 1.005), 10, "1% target", {"text-anchor": "middle", class: "sm", fill: C.m2});
+  })();
+  (() => {
+    const svg = view("v-con1", 360, 70), [cheap, pts] = DATA.speed.HUM, X = d => 6 + (d - 80) / 125 * 348, Y = p => 54 - p / 40 * 50;
+    let d = `M${X(pts[0][0])},${Y(100 * (pts[0][1] / cheap - 1))}`;
+    for (let i = 1; i < pts.length; i++) d += ` H${X(pts[i][0])} V${Y(100 * (pts[i][1] / cheap - 1))}`;
+    S("path", {d, fill: "none", stroke: C.m1, "stroke-width": 3}, svg);
+    T(svg, X(pts[0][0]), 26, "fastest", {class: "sm t2"}); T(svg, X(200), 69, "cheapest", {"text-anchor": "end", class: "sm t2"});
+  })();
+  (() => {
+    const svg = view("v-con2", 360, 62);
+    DATA.results.forEach((r, i) => {
+      const y = i * 21, w = 170;
+      T(svg, 0, y + 13, r.robot === "Collaborative arm" ? "Collab. arm" : r.robot, {class: "sm"});
+      S("rect", {x: 104, y: y + 2, width: w * r.m1 / r.m2, height: 7, rx: 1.5, fill: C.m1}, svg);
+      S("rect", {x: 104, y: y + 10, width: w, height: 7, rx: 1.5, fill: C.m2}, svg);
+      T(svg, 104 + w * r.m1 / r.m2 + 6, y + 13, "+" + r.extra + "%", {class: "sm bd"});
+    });
+  })();
+  (() => {
+    const svg = view("v-con3", 360, 62), lo = Math.log10(5), hi = Math.log10(3000), X = v => 6 + (Math.log10(v) - lo) / (hi - lo) * 348;
+    S("rect", {x: X(100), y: 10, width: X(730) - X(100), height: 20, rx: 3, fill: C.m2, "fill-opacity": 0.3}, svg);
+    S("line", {x1: 6, x2: 354, y1: 30, y2: 30, stroke: C.ink3}, svg);
+    for (const [v, s] of [[10, "$10"], [100, "$100"], [730, "$730"], [3000, "$3,000"]]) T(svg, X(v), 50, s, {"text-anchor": v === 3000 ? "end" : "middle", class: "sm t2"});
+    S("circle", {cx: X(279.45), cy: 20, r: 5.5, fill: C.m2}, svg);
+    T(svg, X(279.45) + 9, 25, "$279", {class: "sm bd"});
+  })();
+})();
+
 // ---------------------------------------------------------------- equations
 document.querySelectorAll(".tex").forEach(e => {
   try { if (window.katex) katex.render(e.dataset.tex, e, {displayMode: !e.hasAttribute("data-inline"), throwOnError: false}); } catch (_) { /* the plain text stays */ }
 });
+// the blocks' wires follow the layout
+drawWires();
+let wireWait;
+addEventListener("resize", () => { clearTimeout(wireWait); wireWait = setTimeout(drawWires, 150); });
+if (document.fonts) document.fonts.ready.then(drawWires);
 
 // ---------------------------------------------------------------- blocks rise, and each figure plays, on entering the window
 const blocks = [...document.querySelectorAll(".rv")];

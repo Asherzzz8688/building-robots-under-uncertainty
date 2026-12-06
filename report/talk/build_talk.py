@@ -14,7 +14,6 @@ import json
 import math
 import sys
 from pathlib import Path
-from statistics import NormalDist
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -132,7 +131,7 @@ def gantt():
     for r in rows(f"{run}/timeline.csv"):
         own = ".OWN." in r["choice"]
         mode, days = transit.get(r["part"], (None, 0))
-        out.append(dict(name=NAMES[r["part"]], own=own, start=float(r["start"]), ready=float(r["ready"]),
+        out.append(dict(code=r["part"], name=NAMES[r["part"]], own=own, start=float(r["start"]), ready=float(r["ready"]),
                         mode=mode, transit=days, critical=r["critical"] == "yes"))
     assert out[-1]["ready"] == 142.5
     return out
@@ -167,23 +166,6 @@ def parts():
     return out
 
 
-def crossings():
-    """100 China-US ocean crossings spaced evenly through the distribution Model 2 samples from (D-055)."""
-    row = next(r for r in rows("data/network/inputs/worlds/lane_spread.csv")
-               if (r["origin"], r["dest"], r["mode"]) == ("CN", "US", "ocean"))
-    zq = (-1.2815515655446006, 0.0, 1.2815515655446006, 2.3263478740408408)
-    s = float(row["fit_shift"])
-    h = [math.log(float(row[c]) - s) for c in ("p10_days", "p50_days", "p90_days", "p99_days")]
-
-    def days(z):
-        k = 0 if z < zq[1] else 1 if z < zq[2] else 2
-        return s + math.exp(h[k] + (h[k + 1] - h[k]) / (zq[k + 1] - zq[k]) * (z - zq[k]))
-
-    d = [round(days(NormalDist().inv_cdf((i + 0.5) / 100)), 2) for i in range(100)]
-    assert sum(v <= 33.5 for v in d) == 21 and sum(v >= 46 for v in d) == 10, (sum(v <= 33.5 for v in d),)
-    return d
-
-
 def tariffs():
     run = ROOT / "results/pass2/runs/HUM-N10-D144-B800000-psi279.45-20261205-025529"
     plan = json.loads((run / "plan.json").read_text())
@@ -197,21 +179,160 @@ def tariffs():
     out = []
     for r in rows("data/network/inputs/worlds/tariff_states.csv"):
         w = r["state_id"]
-        out.append(dict(id=w, name=names[w], p=float(r["probability"]), m1=round(m1[w]), m2=round(m2[w])))
+        out.append(dict(id=w, name=names[w], p=float(r["probability"]), m1=round(m1[w]), m2=round(m2[w]), what=OUTLOOK[w]))
         assert (m1[w] > 800000) == (w in over)
     assert out[0]["m1"] == 778482 and out[-1]["m1"] == 914236 and out[0]["m2"] == 697618 and out[-1]["m2"] == 783478
     return out
 
 
+PART_NAME = {"SENSOR-HEAD": "Head camera", "ACT-ROT": "Rotary actuators", "FT-SENS": "Force sensors", "HAND": "Hands",
+             "ACT-LIN": "Linear actuators", "COMPUTE": "Compute", "BATT-PACK": "Battery", "HARNESS": "Wiring harness",
+             "STRUCT": "Structure parts"}
+# the humanoid's recipe at the plant (data/network/bom.csv): each plant step and the parts it joins
+JOINS = {"FRAME": ["STRUCT"], "HUM-HEAD": ["SENSOR-HEAD", "FRAME"],
+         "HUM-TORSO": ["ACT-ROT", "BATT-PACK", "COMPUTE", "HARNESS", "FRAME"],
+         "HUM-ARM": ["ACT-ROT", "ACT-LIN", "FT-SENS", "FRAME"], "HUM-LEG": ["ACT-ROT", "ACT-LIN", "FT-SENS", "FRAME"],
+         "ROBOT-HUM": ["HUM-HEAD", "HUM-TORSO", "HUM-ARM", "HUM-LEG", "HAND"]}
+SITE = {"SENSOR-HEAD.ORBBEC.BAC-NINH": "Orbbec, Vietnam", "SENSOR-HEAD.ROBOSENSE.SHENZHEN": "RoboSense, Shenzhen",
+        "ACT-ROT.LEADSHINE.SHENZHEN": "Leadshine, Shenzhen", "ACT-ROT.CUBEMARS.NANCHANG": "CubeMars, Nanchang",
+        "COMPUTE.ADVANTECH.TW": "Advantech, Taipei", "FT-SENS.KELI.NINGBO": "Keli, Ningbo",
+        "HARNESS.CLOOM.MEDLEY": "Cloom, Florida", "STRUCT.FICTIV.SAN-FRANCISCO": "Fictiv, San Francisco",
+        "ACT-LIN.SCHAEFFLER.HERZOGENAURACH": "Schaeffler, Germany", "ACT-LIN.SHUANGLIN.NINGBO": "Shuanglin, Ningbo",
+        "HAND.HITBOT.SHENZHEN": "Hitbot, Shenzhen", "BATT-PACK.EVE.HUIZHOU": "EVE, Huizhou",
+        "BATT-PACK.BAK.CN": "BAK, Shenzhen"}
+
+
+def wq(vals, wts, k):
+    """Weighted quantile k."""
+    s = sorted(zip(vals, wts))
+    tot, acc = sum(wts), 0.0
+    for v, w in s:
+        acc += w
+        if acc >= k * tot - 1e-12:
+            return v
+    return s[-1][0]
+
+
+def draws():
+    """Per-future numbers for the humanoid (results/pass2/talk-draws.json, written by draw_talk_data.py, D-081)."""
+    d = json.loads((ROOT / "results/pass2/talk-draws.json").read_text())
+    w = d["weights"]
+    dots = lambda vals: [round(wq(vals, w, (i + 0.5) / 100), 2) for i in range(100)]   # 100 evenly spaced futures
+    dist = dict(sea=dict(quoted=d["sea"]["quoted"], dots=dots(d["sea"]["days"])),
+                air=dict(quoted=d["air"]["quoted"], dots=dots(d["air"]["days"])),
+                lead=dict(quoted=d["lead"]["quoted"], dots=dots(d["lead"]["days"]),
+                          on_time=round(sum(q for v, q in zip(d["lead"]["days"], w) if v <= d["lead"]["quoted"] + 1e-9), 3)),
+                ready=dict(quoted=d["m1"]["ready_quoted"], dots=dots(d["m1"]["ready"])))
+    assert dist["ready"]["quoted"] == 142.5 and d["m2"]["ready_quoted"] == 159.5
+    # the cost of each plan in every future, as shares of futures per $10,000
+    bins = list(range(720000, 1040001, 10000))
+    hist = {}
+    for k in ("m1", "m2"):
+        h = [0.0] * (len(bins) - 1)
+        for c, q in zip(d[k]["cost"], w):
+            h[min(max(int((c - bins[0]) // 10000), 0), len(h) - 1)] += q / sum(w)
+        hist[k] = [round(x, 4) for x in h]
+        assert min(d[k]["cost"]) >= bins[0] and max(d[k]["cost"]) <= bins[-1]
+    cost = dict(lo=bins[0], step=10000, m1=hist["m1"], m2=hist["m2"],
+                mean=[round(d["m1"]["expected_cost"]), round(d["m2"]["expected_cost"])], paper=778482)
+    # each plan's nine purchased parts: supplier, mode, quoted days and their spread over the futures
+    plan = {}
+    for k in ("m1", "m2"):
+        rows_ = []
+        for code, name in PART_NAME.items():
+            b = d[k]["bought"][code]
+            rows_.append(dict(code=code, name=name, site=SITE[b["site"]], mode=b["mode"], lead=round(b["lead"], 1),
+                              days=b["days"], lead_q=b["lead_q"], days_q=b["days_q"]))
+        r = d[k]["ready"]
+        plan[k] = dict(parts=rows_, cost=round(d[k]["z_state"]["W0"]), ready=d[k]["ready_quoted"],
+                       ready_q=[round(wq(r, w, x), 1) for x in (0.1, 0.5, 0.9)])
+    cands = {c: d["candidates"][c]["sites"] for c in PART_NAME}
+    return dist, cost, plan, cands
+
+
+def speed_steps():
+    """The humanoid's cheapest plan by deadline (results/pass1/milestone1-cases/cases.json): for each point of the
+    cost-of-speed curve, the parts whose supplier differs from the next slower point."""
+    rows_ = json.loads((ROOT / "results/pass1/milestone1-cases/cases.json").read_text())["curves"]["HUM"]
+    pts, out = [], []
+    for r in rows_:
+        if not pts or (round(r["cost"]), r["ready"]) != pts[-1][0]:
+            pts.append([(round(r["cost"]), r["ready"]), []])
+        pts[-1][1] += r["changes"]
+    for i, ((cost, ready), _) in enumerate(pts):
+        if i + 1 == len(pts):
+            out.append(dict(ready=ready, cost=cost, parts=[]))
+            continue
+        first, last = {}, {}
+        for ch in pts[i + 1][1]:                       # the changes on the way to the next slower point
+            part = ch[1:].split(".")[0]
+            if ch[0] == "-":
+                first.setdefault(part, ch[1:])
+            else:
+                last[part] = ch[1:]
+        moved = sorted({p for p in set(first) | set(last) if first.get(p) != last.get(p)})
+        names = sorted({PART_NAME.get(p, "Compute") for p in moved})
+        out.append(dict(ready=ready, cost=cost, parts=names))
+    assert [o["ready"] for o in out] == [87.5, 103.5, 131.5, 142.5, 159.5, 185.5, 200.0], [o["ready"] for o in out]
+    return out
+
+
+# what each kind of input value rests on (data/network/provenance.csv notes; paper Section 5 and Table E.1)
+PROV_NOTES = {
+    "All 6,023 values": ["Public sources: catalogues, tariff schedules, freight indices", "Computed from sourced values by a stated rule",
+                         "Our estimate with its reason written down, where nothing is published"],
+    "Tariff and fee rates": ["US tariff schedule (HTS) and Section 301 notices; customs fee from CBP", "Metal-duty share of a part",
+                             "Cargo insurance 0.5% and a 15% yearly carrying rate, from published ranges"],
+    "Route costs": ["Freight indices: Freightos, Drewry, KCCI, DAT truck rates", "Nearest sourced lane, scaled by distance",
+                    "A few short truck moves, priced from typical road miles"],
+    "Unit prices": ["DigiKey and Alibaba price tables, maker list prices", "Built from component prices (a board = chips + assembly)",
+                    "Anchored on a similar product, e.g. a gear priced 25% under Western makers"],
+    "Route times": ["Carrier schedules, e.g. Shanghai to Oakland, 24 days port to port", "Sailing distance at 16 knots plus port days",
+                    "The same method where no schedule exists, e.g. air from Mexico to Asia"],
+    "Supplier lead times": ["Distributor lead times read on 2 December 2026", "Median of sourced quotes for the same kind of part",
+                            "Judged from the plant's status, e.g. 20 weeks for a plant still ramping up"],
+    "Minimum orders": ["Distributor minimums, e.g. 1 piece at LCSC", "Recipe mass of one set, e.g. one harness = 3 kg",
+                       "Typical batch for a custom build, e.g. about 10 battery packs"],
+    "Recipe quantities": ["Analyst teardowns: 14 roller screws in an Optimus-class robot", "One driver per hand motor",
+                          "Split of a sourced total across modules, e.g. actuators per arm"],
+    "Consigned make terms": ["Maker claims, e.g. Fictiv parts in 10 days", "Turnkey price minus the metal we supply",
+                             "Labour hours times a local wage, times 2 for overhead"],
+    "Capacity": ["Published output, e.g. 15 million castors a year", "Wafers a month times good chips per wafer",
+                 "A share of the group's output, e.g. 6% for a US plant"],
+    "Setup charges": ["Published board set-up fees", "Midpoints of stencil and programming fees",
+                      "Tooling and testing judged per part; zero for catalogue items"],
+    "Own-plant hours": ["", "", "Hours per robot split across assembly steps, from a pilot line's takt time"],
+}
+
+# the six tariff outlooks: extra duty points over today's (paper Table "Tariff states")
+OUTLOOK = {"W0": ["no new duty", ""], "W1": ["no new duty on China", "other Asian makers: new duty from day 112"],
+           "W2": ["China motion parts +7.5 from day 112", "China chips +10, then +25 more from day 202"],
+           "W3": ["as Base case, then robot parts +25 from day 210", ""],
+           "W4": ["China motion parts +27.5", "China chips +90"],
+           "W5": ["as Truce lapses, then motion parts +50 from day 180", "chips +25 more from day 272"]}
+
+
+def lanes():
+    """The fitted spread of the two lanes the page explains: China to the US by sea, Southeast Asia to the US by air."""
+    out = {}
+    for key, (o, d, m) in {"sea": ("CN", "US", "ocean"), "air": ("SEA", "US", "air")}.items():
+        r = next(r for r in rows("data/network/inputs/worlds/lane_spread.csv") if (r["origin"], r["dest"], r["mode"]) == (o, d, m))
+        out[key] = {k: float(r[c]) for k, c in (("shift", "fit_shift"), ("mu", "fit_mu"), ("sigma", "fit_sigma"), ("p10", "p10_days"),
+                                                ("p50", "p50_days"), ("p90", "p90_days"), ("max", "max_days"))}
+    return out
+
+
 def main():
     counts, sites = network()
+    dist, cost, plan, cands = draws()
     assert counts == dict(offers=392, companies=299, countries=38, parts=65, lanes=157), counts
     priced = json.loads((ROOT / "results/pass2/model1-plans-priced.json").read_text())
     assert round(priced["HUM-10"]["expected_cost"]) == 877268 and round(100 * priced["HUM-10"]["p_late"], 1) == 85.9
     data = dict(
         land=land_path(), sites=sites, plant=list(xy(*br.MAP_PLANT)), world=[0, round((85 - 72) * S, 1),
                                                                              round(360 * KX, 1), round(114 * S, 1)],
-        plans=plans(), gantt=gantt(), parts=parts(), crossings=crossings(), tariffs=tariffs(),
+        plans=plans(), gantt=gantt(), joins=JOINS, parts=parts(), tariffs=tariffs(), steps=speed_steps(),
+        dist=dist, cost=cost, plan=plan, cands=cands, provnotes=PROV_NOTES, lanes=lanes(),
         # data/network/provenance.csv, non-blank values (sourced, derived, simulated), as in the paper's Figure E.1
         provenance=[["All 6,023 values", 2434, 1069, 2520], ["Tariff and fee rates", 78, 6, 3],
                     ["Route costs", 52, 238, 31], ["Unit prices", 615, 153, 149], ["Route times", 37, 191, 157],

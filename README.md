@@ -41,7 +41,7 @@ differ on one consistent data set. They are not forecasts.
 | `results/` | Saved runs of both models: plans, costs by scenario, comparisons |
 | `docs/` | Formulations, model design, the research log and the decision log, research notes |
 | `report/latex/` | The paper: `report.tex`, its figures, and the scripts that build it |
-| `report/talk/` | The report as a website for presenting: one screen per part in the paper's order (`index.html`), built by `build_talk.py` from the run files; `script.md` is the speaker script |
+| `report/talk/` | The report as a website for presenting: one screen per part in the paper's order (`index.html`), built by `build_talk.py` from the run files and `results/pass2/talk-draws.json`; `draw_talk_data.py` makes that file (the per-future numbers the page's spreads show); `script.md` is the speaker script |
 | `report/` | An earlier HTML edition of the report (kept, no longer updated) |
 
 In the code and the logs, Model 1 is called *pass 1*, Model 2 *pass 2*, and a scenario a *world*.
@@ -74,7 +74,11 @@ The paper (needs [Tectonic](https://tectonic-typesetting.github.io) and Chrome f
 python report/latex/make_pdf.py
 ```
 
-The web page:
+The web page (the first command re-solves Model 2 and redraws the 5,000 futures, a few minutes; run it only when the runs change):
+
+```bash
+python report/talk/draw_talk_data.py
+```
 
 ```bash
 python report/talk/build_talk.py
