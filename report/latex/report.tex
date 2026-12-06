@@ -101,7 +101,7 @@
 \noindent{\footnotesize\urlstyle{same}%
 \textbf{Presentation website:} \href{https://claude.ai/artifact/LccK7VytLJDjJodmiesgk6}{\nolinkurl{claude.ai/artifact/LccK7VytLJDjJodmiesgk6}}\hfill
 \textbf{Code and results:} \href{https://github.com/Asherzzz8688/building-robots-under-uncertainty}{\nolinkurl{github.com/Asherzzz8688/building-robots-under-uncertainty}}\\
-\textbf{Data files:} \href{https://drive.google.com/drive/folders/13uGW528YM0rQn0Svs8Ymy7jCip8Qhgsa?usp=sharing}{\nolinkurl{drive.google.com/drive/folders/13uGW528YM0rQn0Svs8Ymy7jCip8Qhgsa}}\par}
+\textbf{Data files} (Berkeley accounts only)\textbf{:} \href{https://drive.google.com/drive/folders/13uGW528YM0rQn0Svs8Ymy7jCip8Qhgsa?usp=sharing}{\nolinkurl{drive.google.com/drive/folders/13uGW528YM0rQn0Svs8Ymy7jCip8Qhgsa}}\par}
 \vspace{5pt}
 \noindent{\color{rulegray}\rule{\textwidth}{0.5pt}}\par
 \vspace{5pt}
@@ -881,6 +881,6 @@ Humanoid order of 100 & Extensive form at $S = 50$, stopped at a 1\% gap \\
 
 \section{Code}
 \label{app:code}
-The code, the data and the results of every run are public in the \href{https://github.com/Asherzzz8688/building-robots-under-uncertainty}{GitHub repository} linked on page~1; the data files are also in the data folder linked there. The code is written in Python and uses Gurobi 13 through gurobipy; its folders keep the working names \texttt{pass1} and \texttt{pass2} for Models~1 and~2. \texttt{network/pass1} builds and solves Model~1 and checks every plan by an independent recomputation. \texttt{network/pass2} holds the scenario sampler, the extensive form, branch-and-Benders-cut, SAA, the benchmarks, the sweeps and their checks; the code has 406 automated tests. Every run writes its request, plan, per-scenario results and a readable summary to \texttt{results/}. This paper is typeset from \texttt{report/latex/report.tex}; its figures are drawn by \texttt{report/build\_report.py}.
+The code, the data and the results of every run are public in the \href{https://github.com/Asherzzz8688/building-robots-under-uncertainty}{GitHub repository} linked on page~1; the data files are also in the data folder linked there, which only Berkeley accounts can open. The code is released under the MIT License. The code is written in Python and uses Gurobi 13 through gurobipy; its folders keep the working names \texttt{pass1} and \texttt{pass2} for Models~1 and~2. \texttt{network/pass1} builds and solves Model~1 and checks every plan by an independent recomputation. \texttt{network/pass2} holds the scenario sampler, the extensive form, branch-and-Benders-cut, SAA, the benchmarks, the sweeps and their checks; the code has 406 automated tests. Every run writes its request, plan, per-scenario results and a readable summary to \texttt{results/}. This paper is typeset from \texttt{report/latex/report.tex}; its figures are drawn by \texttt{report/build\_report.py}.
 
 \end{document}

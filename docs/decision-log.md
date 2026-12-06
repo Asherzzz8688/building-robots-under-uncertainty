@@ -2022,3 +2022,17 @@ A-012 went through every place pass 2 uses a number for something uncertain.
 - **Writing check of the two paper changes (same day):** page 1's link block is kept as built: the labels read clearly, the three addresses fit on two lines with no overfull line, and the main text still ends on page 4. In Appendix K the first sentence had a clause with no verb ("and the data files also in the data folder linked there"); it now reads "The code, the data and the results of every run are public in the GitHub repository linked on page 1; the data files are also in the data folder linked there." Labels and addresses are unchanged.
 - **Not changed:** the models, the results and the talk page, whose closing screen already links the repository.
 - **Cost if wrong:** layout only; the earlier paper is in the repository's history. Making the repository private again is one setting on GitHub.
+
+## D-088 · MIT licence; the data folder marked Berkeley-only
+**Date:** 2026-12-06 · **Status:** Decided (you: "Yes, at MIT"; you asked for the note)
+
+**What you asked:** release the public repository under the MIT License, and note in the report that the data-files link opens only for Berkeley accounts.
+
+**Done:**
+- **`LICENSE`:** MIT, copyright 2026 the five authors. The README's licence notes say it covers the code and the project's own files; the fonts stay under the SIL Open Font License (`report/latex/fonts/OFL.txt`), and the map outline is public domain.
+- **Paper, page 1:** the label reads "Data files (Berkeley accounts only):".
+- **Paper, Appendix K:** the data folder "only Berkeley accounts can open"; "The code is released under the MIT License." The repository holds the same data for everyone else.
+- **README:** the data link carries the same note and points to `data/` and `results/` in the repository.
+- **Pushed with it:** the other session's writing-check commit 8e9bbe3 (Appendix K's first sentence reworded, under D-087), which had waited for your go-ahead because the repository is public.
+- **Not changed:** the models, the results and the talk page.
+- **Cost if wrong:** a licence can be changed for future versions; copies already taken under MIT keep it.
