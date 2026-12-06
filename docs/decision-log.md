@@ -124,6 +124,7 @@ Research behind these decisions is in [research-log.md](research-log.md). Entrie
 | D-076 | 2026-12-05 | The paper's appendix states both models in full (sets, parameters, variables, objective, every constraint), each constraint explained, numbered as in the code (C1–C20, C13′, C16′, C21–C22, S1–S6) | Decided (you): "can I have the full goal to optimize and constraints, and have them explain in the appendix"; layout and wording are Claude's |
 | D-077 | 2026-12-05 | Timing is explained as an assembly tree, not a tour, in the paper's body and appendix; Model 2 presents the model before the real-world uncertainty, in the paper and on the web page | Decided (you): "the construction of a robot is somewhat different to the net traveling problem"; "acknowledge our modeling before our acknowledgement of the real-world situation" |
 | D-078 | 2026-12-05 | Web screens 3 and 4.1 show each model's formula with every part labelled; the ready-day example and the two-stage diagram leave the page to make room | Decided (you): "can we have the model formula, please? With parts labeled"; dropping the two diagrams is Claude's |
+| D-079 | 2026-12-05 | Web screen 2 becomes "Optimization problem": objective, decision variables, constraints, parameters; "sourcing plan" is defined once, as the name of a solution | Decided (you): "what the hell is a plan decides for every part? ... Can we have something more professional and accurate?"; the wording is Claude's |
 
 ---
 
@@ -1824,4 +1825,19 @@ A-012 went through every place pass 2 uses a number for something uncertain.
 - **Removed to keep each screen within one window:** the worked ready-day example (actuators day 84, arms day 124.5) on screen 3 and the two-stage diagram on screen 4.1, with their scripts. Both are in the repository's history.
 - **Checked:** every screen fits at 1440 × 810 and 1280 × 720; no sideways page overflow on a phone (the formulas scroll inside their box); no KaTeX errors. Artifact republished (version 1796527159-a89a).
 - **Cost if wrong:** none for the models; either diagram can be restored on a screen of its own.
+
+## D-079 · Web screen 2 states the optimization problem in standard form
+**Status:** Decided (you), 2026-12-05; the wording is Claude's · 2026-12-05
+
+- **Your feedback:** the opening bullet "A plan decides, for every part" used "plan" before defining it, read oddly in bold, and the title "Problem" did not say what the problem was.
+- **What changed** (`report/talk/template.html`): the title is "Optimization problem". The bullets are now the parts of the problem, each with its standard name in bold:
+  - **Objective:** minimize the total landed cost of an order of ten robots (parts, setups, freight, duty and customs fees).
+  - **Decision variables:** for each purchased part, the maker, the quantity, and the lane and mode to the plant.
+  - **Constraints:** deadline, budget, recipe; 65% US content for the humanoid and mobile robot only (the earlier wording implied all three).
+  - **Parameters:** lead times, transit days, duty rates; known in Model 1, uncertain in Model 2.
+  - One closing line defines **sourcing plan** as a solution, because the results screens compare the two models' plans.
+- The figure's row labels read "Decision variables" and "Parameters", matching the bullets.
+- **Speaker script:** screen 2 rewritten to walk through objective, variables, constraints and parameters; 0:30 (from 0:20), with 5 s each from 6.2 and 7.1. About 960 words, 7:00.
+- **Checked:** every screen fits at 1440 × 810 and 1280 × 720; no sideways overflow on a phone. Artifact republished (version 1796527740-0b88).
+- **Cost if wrong:** text only.
 

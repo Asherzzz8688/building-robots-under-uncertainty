@@ -309,19 +309,21 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
 </div></section>
 
 <section class="part" id="problem"><div class="wrap">
-  <header class="sh rv"><span class="no">2</span><h2>Problem</h2></header>
+  <header class="sh rv"><span class="no">2</span><h2>Optimization problem</h2></header>
   <div class="row">
     <div class="say rv">
       <ul class="pts">
-        <li><b>A plan decides, for every part:</b> the maker, the quantity and price tier, and the lane and mode to the plant.</li>
-        <li><b>It must meet</b> a deadline and a budget.</li>
-        <li><b>Its inputs</b> are lead times, transit days and duty rates: known values in Model 1, uncertain in Model 2.</li>
+        <li><b>Objective:</b> minimize the total landed cost of an order of ten robots: parts, setups, freight, duty and customs fees.</li>
+        <li><b>Decision variables:</b> for each purchased part, the maker, the quantity, and the lane and mode (air, sea or truck) to the plant.</li>
+        <li><b>Constraints:</b> ready by the deadline, within the budget, every part supplied as the recipe needs; for the humanoid and mobile robot, at least 65% US content.</li>
+        <li><b>Parameters:</b> lead times, transit days and duty rates. Model 1 takes them as known; Model 2 treats them as uncertain.</li>
       </ul>
+      <p class="one">A solution (one maker, quantity and lane per part) is called a <b>sourcing plan</b>.</p>
     </div>
     <div class="stack rv">
       <figure class="scroll">
-        <div class="panel"><svg id="v-chain" role="img" aria-label="A part travels from its maker along a lane, through US customs, to the plant. The plan decides the maker, the quantity, the lane and the mode. Its inputs are lead time, transit days and duty rates, which are known values in Model 1 and uncertain in Model 2, and the deadline and budget."></svg></div>
-        <figcaption>The path of one part: what the plan decides, and the inputs it is given.</figcaption>
+        <div class="panel"><svg id="v-chain" role="img" aria-label="A part travels from its maker along a lane, through US customs, to the plant. The decision variables are the maker, the quantity and price tier, the lane and the mode. The parameters are lead time, transit days and duty rates, which are known values in Model 1 and uncertain in Model 2, and the deadline and budget."></svg></div>
+        <figcaption>The path of one part from its maker to the plant: the decision variables, and the parameters they depend on.</figcaption>
       </figure>
       <ul class="orders" aria-label="The three orders">
         <li><b>Humanoid</b><span>10 robots</span><span>ready by day 144</span><span>budget $800,000</span></li>
@@ -795,8 +797,9 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
   }
   S("line", {x1: 0, x2: 800, y1: 146, y2: 146, stroke: C.rule}, svg);
   const cols = [190, 385, 520, 710];
-  T(svg, 0, 176, "Decisions", {class: "bd"});
-  T(svg, 0, 222, "Inputs", {class: "bd"});
+  T(svg, 0, 170, "Decision", {class: "bd"});
+  T(svg, 0, 188, "variables", {class: "bd"});
+  T(svg, 0, 222, "Parameters", {class: "bd"});
   const decided = [["the maker, quantity", "and price tier"], ["the lane", "and the mode"], [""], [""]];
   const given = ["lead time", "transit days", "duty rates", "deadline, budget"];
   cols.forEach((x, i) => {
