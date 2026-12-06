@@ -17,3 +17,6 @@ report/latex/report.pdf
 
 # Excel lock files
 ~$*.xlsx
+
+# Local exports (copies of data/ and results/)
+exports/

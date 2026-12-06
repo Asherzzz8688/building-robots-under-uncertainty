@@ -2007,3 +2007,17 @@ A-012 went through every place pass 2 uses a number for something uncertain.
   - **Left as is:** "orders of ten" in sentences and "orders of 10" in appendix table captions, the paper's existing pattern; "Chance" as the column head, as in Table E.2; the lead "The price of a late day", which matches Section 6.4's title.
 - **Not changed:** the models and the results.
 - **Cost if wrong:** the paper gains two pages of appendix; the main text and its results are unchanged.
+
+## D-087 · The three links at the top of the paper; the repository made public
+**Date:** 2026-12-06 · **Status:** Decided (you asked; the layout is Claude's)
+
+**What you asked:** put three links at the very start of the report (the presentation website, the data folder and the GitHub repository), and open-source the repository.
+
+**Done:**
+- **Repository public:** https://github.com/Asherzzz8688/building-robots-under-uncertainty. All 18 commits were checked first for keys, tokens, passwords, personal email addresses and local paths; none were found, and every commit carries the GitHub no-reply author. The repository has no licence file yet, so the code is visible but not yet licensed for reuse.
+- **Font licence:** `report/latex/fonts/OFL.txt` now holds the SIL Open Font License 1.1 with the copyright notice embedded in the Libertinus Sans files, as the README required before publishing.
+- **Paper, page 1:** under the authors, two lines in small type: Presentation website (claude.ai/artifact/LccK7VytLJDjJodmiesgk6), Code and results (the repository) and Data files (the Google Drive folder you gave). Each link is clickable and its address is printed for paper readers. To keep the main text at four pages, the title block's vertical spacing was tightened by about 20 points; no text was cut.
+- **Paper, Appendix K (Code):** "The code will be published on GitHub" now says the code, data and results are public in the repository linked on page 1, and the data files also in the data folder there.
+- **README:** the three links under the paper's link; the licence note now points to `OFL.txt`.
+- **Not changed:** the models, the results and the talk page, whose closing screen already links the repository.
+- **Cost if wrong:** layout only; the earlier paper is in the repository's history. Making the repository private again is one setting on GitHub.

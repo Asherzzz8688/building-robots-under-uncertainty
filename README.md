@@ -16,6 +16,10 @@ Authors: Zelin Zhao, Hanao Zheng, Hong Hang, Zexi Xie and Chenglin Yang.
 
 The paper is [`report/latex/Building robots under uncertainty.pdf`](report/latex/Building%20robots%20under%20uncertainty.pdf).
 
+- **Presentation website:** https://claude.ai/artifact/LccK7VytLJDjJodmiesgk6
+- **Data files:** https://drive.google.com/drive/folders/13uGW528YM0rQn0Svs8Ymy7jCip8Qhgsa?usp=sharing
+- **Code and results:** this repository, https://github.com/Asherzzz8688/building-robots-under-uncertainty
+
 ## Main results
 
 Orders of ten robots, each plan priced on the same 5,000 sampled scenarios.
@@ -120,5 +124,5 @@ Every value in the tables carries one of three labels.
 ## Notes on licences
 
 - The map outline is from Natural Earth (public domain).
-- `report/latex/fonts/` holds Libertinus Sans, licensed under the SIL Open Font License 1.1. Add the licence
-  text (OFL.txt) to that folder before making this repository public.
+- `report/latex/fonts/` holds Libertinus Sans, licensed under the SIL Open Font License 1.1; the licence text
+  is in `report/latex/fonts/OFL.txt`.

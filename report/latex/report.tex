@@ -91,15 +91,20 @@
 
 \twocolumn[{%
 \noindent{\footnotesize\color{accent}\addfontfeatures{LetterSpace=8}\textsc{Optimization course project\quad\textperiodcentered\quad Final report}}\par
-\vspace{7pt}
-\noindent{\fontsize{25}{29}\selectfont\bfseries Building robots under uncertainty\par}
 \vspace{5pt}
+\noindent{\fontsize{25}{29}\selectfont\bfseries Building robots under uncertainty\par}
+\vspace{3pt}
 \noindent{\large\itshape Sourcing the parts of three robots with a deterministic and a stochastic optimization model\par}
-\vspace{9pt}
+\vspace{6pt}
 \noindent Zelin Zhao, Hanao Zheng, Hong Hang, Zexi Xie, Chenglin Yang\hfill{\small 5 December 2026}\par
+\vspace{3pt}
+\noindent{\footnotesize\urlstyle{same}%
+\textbf{Presentation website:} \href{https://claude.ai/artifact/LccK7VytLJDjJodmiesgk6}{\nolinkurl{claude.ai/artifact/LccK7VytLJDjJodmiesgk6}}\hfill
+\textbf{Code and results:} \href{https://github.com/Asherzzz8688/building-robots-under-uncertainty}{\nolinkurl{github.com/Asherzzz8688/building-robots-under-uncertainty}}\\
+\textbf{Data files:} \href{https://drive.google.com/drive/folders/13uGW528YM0rQn0Svs8Ymy7jCip8Qhgsa?usp=sharing}{\nolinkurl{drive.google.com/drive/folders/13uGW528YM0rQn0Svs8Ymy7jCip8Qhgsa}}\par}
 \vspace{5pt}
 \noindent{\color{rulegray}\rule{\textwidth}{0.5pt}}\par
-\vspace{8pt}
+\vspace{5pt}
 \noindent\begin{minipage}[t]{0.605\textwidth}
 \small\setlength{\parindent}{0pt}
 {\bfseries\addfontfeatures{LetterSpace=6}\textsc{Abstract}}\par\vspace{3pt}
@@ -120,9 +125,9 @@ A robot manufacturer must decide which supplier makes each part of its robot, ho
 \vspace{3pt}
 \end{minipage}}
 \end{minipage}
-\par\vspace{9pt}
+\par\vspace{6pt}
 \noindent{\color{rulegray}\rule{\textwidth}{0.5pt}}\par
-\vspace{10pt}
+\vspace{6pt}
 }]
 \thispagestyle{first}
 
@@ -876,6 +881,6 @@ Humanoid order of 100 & Extensive form at $S = 50$, stopped at a 1\% gap \\
 
 \section{Code}
 \label{app:code}
-The code will be published on GitHub. It is written in Python and uses Gurobi 13 through gurobipy; its folders keep the working names \texttt{pass1} and \texttt{pass2} for Models~1 and~2. \texttt{network/pass1} builds and solves Model~1 and checks every plan by an independent recomputation. \texttt{network/pass2} holds the scenario sampler, the extensive form, branch-and-Benders-cut, SAA, the benchmarks, the sweeps and their checks; the code has 406 automated tests. Every run writes its request, plan, per-scenario results and a readable summary to \texttt{results/}. This paper is typeset from \texttt{report/latex/report.tex}; its figures are drawn by \texttt{report/build\_report.py}.
+The code, the data and every run's results are public in the \href{https://github.com/Asherzzz8688/building-robots-under-uncertainty}{GitHub repository} linked on page~1, and the data files also in the data folder linked there. The code is written in Python and uses Gurobi 13 through gurobipy; its folders keep the working names \texttt{pass1} and \texttt{pass2} for Models~1 and~2. \texttt{network/pass1} builds and solves Model~1 and checks every plan by an independent recomputation. \texttt{network/pass2} holds the scenario sampler, the extensive form, branch-and-Benders-cut, SAA, the benchmarks, the sweeps and their checks; the code has 406 automated tests. Every run writes its request, plan, per-scenario results and a readable summary to \texttt{results/}. This paper is typeset from \texttt{report/latex/report.tex}; its figures are drawn by \texttt{report/build\_report.py}.
 
 \end{document}
