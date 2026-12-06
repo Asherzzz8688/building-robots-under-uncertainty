@@ -2053,5 +2053,12 @@ A-012 went through every place pass 2 uses a number for something uncertain.
 
 Dropped from the box: 36% (the cost of speed; still in Section 6.1 and the conclusion) and 42% (still in the abstract and Section 5). Each item is held to three lines, so the box stays no taller than the abstract and the main text still ends on page 4.
 
+**Writing check (same day, not yet pushed):** the four results and their numbers are kept, and each item still takes three lines. The box now reads:
+- **13.6%:** higher expected cost for Model 1's humanoid plan than Model 2's on 5,000 scenarios (cobot 0.7%, AMR 5.3%). "More expected cost" became "higher expected cost".
+- **86%:** of scenarios find Model 1's humanoid plan late, though it meets its deadline when quoted times hold. "On paper" was an idiom; the new words say what the plan assumes.
+- **4 of 6:** possible tariff states put Model 1's humanoid plan over its budget; Model 2's fits in all six. "Possible" tells a new reader what a tariff state is.
+- **$730:** late cost per robot-day, the lowest tested at which Model 2's humanoid plan pays the ceiling, not for speed. "From here on" read as an exact threshold, but no value between $279 and $730 was run (the point the second reader caught in Section 6.4, R-056), so the item now says "the lowest tested". It also names the number as a late cost before it mentions the ceiling.
+- **Left as is:** "cobot" and "AMR" appear in the box before Section 2 defines them; spelling them out would take a fourth line.
+
 **Not changed:** the abstract's text, the models and the results.
 **Cost if wrong:** layout and emphasis only; the earlier box is in the repository's history.
