@@ -120,6 +120,7 @@ Research behind these decisions is in [research-log.md](research-log.md). Entrie
 | D-072 | 2026-12-05 | The project has five authors: Zelin Zhao, Hanao Zheng, Hong Hang, Zexi Xie and Chenglin Yang, named on the paper, the web page, the earlier HTML edition and the README | Decided (you): add the four names; the order (Zelin Zhao first, then the order you gave) is Claude's |
 | D-073 | 2026-12-05 | The talk is 7 minutes: the speaker script is rewritten to about 890 spoken words with a running clock per screen; the page is unchanged | Decided (you): about 7 minutes; what was shortened is Claude's |
 | D-074 | 2026-12-05 | The Problem screen separates decisions from inputs: the figure's rows are "Decisions" and "Inputs", and it states that lead times, transit days and duty rates are known values in Model 1 and uncertain in Model 2 | Decided (you): "can change later" was confusing, since change is Model 2's subject; the rewording is Claude's |
+| D-075 | 2026-12-05 | The finding on planning for the average scenario (the value of the stochastic solution: 0.7% to 17.1%) is removed from the paper, the web page and the speaker script; the runs stay in `results/` | Decided (you): "This finding is too confusing. Delete it"; the replacement key result and conclusion card are Claude's |
 
 ---
 
@@ -1774,3 +1775,18 @@ A-012 went through every place pass 2 uses a number for something uncertain.
 - **The speaker script** follows: screen 2 now says the bottom row shows the inputs, which Model 1 takes as known and Model 2 treats as uncertain.
 - **Checked:** the screen at 1440 × 810 and 1280 × 720 (fits), phone width (no sideways overflow), no console errors.
 - **Cost if wrong:** none for the models; wording and one figure only.
+
+## D-075 · The average-scenario finding is removed from the paper, the web page and the script
+**Status:** Decided (you), 2026-12-05; the replacements are Claude's · 2026-12-05
+
+- **Your instruction:** "This finding is too confusing. Delete it from the report and the website. And the GitHub repository."
+- **What the finding was:** a third plan, built by Model 2's rules on one scenario with every delay at its average (EV), priced on the same 5,000 scenarios (EEV). Its extra cost over Model 2's plan is the value of the stochastic solution (VSS): 4.2% humanoid, 0.7% cobot, 17.1% AMR, 11.4% humanoid of 100.
+- **Removed from the paper** (`report/latex/report.tex`, PDF rebuilt: 9 pages, body on 4, no overfull lines): the 17.1% key result; the sentence in "Why uncertainty matters" on averages and the slowest input; the VSS benchmark in "How plans are compared"; further finding 2; the Limitations sentence on the AMR's 17.1%; the Conclusion sentence on the spread of delays; the glossary entry EV, EEV, VSS; the EEV and VSS rows of the Model 2 results table; the figure of extra cost over Model 2's plan (`figures/fig6-value.pdf`, deleted, and its line in `export_figures.py`).
+- **Removed from the web page:** screen 7.2 and its chart (the page has 16 screens; "Cost of a late day" is now 7.2); the `value` data in `build_talk.py`; the Limitations bullet on the 17.1%.
+- **Claude's calls on what replaces it:**
+  - Paper key result: "86% of the 5,000 scenarios in which Model 1's humanoid plan is late, by 34 days on average" (already in the body).
+  - Web Conclusion, third card: "The price of a late day decides the plan: $100 to $730 per robot-day, the range in which Model 2 pays for speed" (finding 7.2 on the page, finding 2 in the paper).
+  - Speaker script: the freed 30 seconds go back to the schedule (6.3), the cost of speed (7.1) and the Conclusion; about 940 spoken words, still 7:00 on the clock.
+- **Kept:** the runs and their numbers in `results/pass2/` (the comparisons files still hold EV, EEV and VSS), the formulation's §7 definition, and the earlier HTML edition (`report/page/`, frozen since D-066), which still shows the finding.
+- **Checked:** the paper's first and fourth pages by eye; the web page at 1440 × 810 and 1280 × 720 (no screen taller than the window, no sideways overflow), no console errors.
+- **Cost if wrong:** none for the models. The finding is in the repository's history (commit `0fcdab7`) and can be restored.

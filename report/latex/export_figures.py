@@ -27,7 +27,6 @@ FIGURES = [  # (file name, drawing function, printed width)
     ("fig3-provenance", br.fig_provenance, COLUMN_IN),
     ("fig4-ocean", br.fig_ocean, COLUMN_IN),
     ("fig5-speed", br.fig_speed, COLUMN_IN),
-    ("fig6-value", br.fig_value, COLUMN_IN),
     ("fig7-sweep", br.fig_sweep, COLUMN_IN),
     ("fig8-map", br.fig_map, PAGE_IN),
 ]

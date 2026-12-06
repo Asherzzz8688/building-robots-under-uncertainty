@@ -113,7 +113,7 @@ A robot maker must decide which supplier makes each part of its robot, how many 
 \vspace{4pt}
 {\footnotesize\bfseries\addfontfeatures{LetterSpace=6}\textsc{Key results}}\par\vspace{5pt}
 \kpi{13.6\%}{extra expected cost of Model~1's humanoid plan over Model~2's, on the same 5,000 scenarios}\vspace{5pt}
-\kpi{17.1\%}{extra expected cost of the AMR plan built for the average scenario}\vspace{5pt}
+\kpi{86\%}{of the 5,000 scenarios in which Model~1's humanoid plan is late, by 34 days on average}\vspace{5pt}
 \kpi{36\%}{extra cost of the fastest humanoid plan over the cheapest one}\vspace{5pt}
 \kpi{42\%}{of the 6,023 input values are simulated best guesses}
 \vspace{3pt}
@@ -218,7 +218,7 @@ Mean days late & 34.0 & 25.0 & 8.8 & 7.3 & 18.1 & 2.3 \\
 {\scriptsize\raggedright DE Germany, TH Thailand, TW Taiwan, VN Vietnam; $\times$2: two makers. Expected cost includes expediting, late cost and new duties. Mean days late is over all scenarios.\par}
 \end{table*}
 
-\lead{Why uncertainty matters.}Model~1's inputs vary. China--US ocean voyages take 32 to 46 days between the 10th and 90th percentiles, and carrier schedules list the fast end of that range (Figure~\ref{fig:ocean}). Averages do not fix this: a consigned part is ready only when its slowest input arrives, and the latest of several random arrivals is, on average, later than the latest of their averages.
+\lead{Why uncertainty matters.}Model~1's inputs vary. China--US ocean voyages take 32 to 46 days between the 10th and 90th percentiles, and carrier schedules list the fast end of that range (Figure~\ref{fig:ocean}).
 
 \begin{figure}[t]
 \centering\includegraphics[width=0.8\columnwidth]{figures/fig2-stages.pdf}
@@ -245,7 +245,7 @@ for $\ell_\omega$ days late. Here $\psi$ is a cost per robot-day derived from re
 
 \lead{Solution method.}We chose sample average approximation (SAA) with branch-and-Benders-cut~\cite{luedtke,smipsurvey}; Appendix~\ref{app:m2} compares the alternatives. With the plan fixed, each scenario is a project-crashing LP, which buys back days at a price per day; its dual gives an exact Benders cut, added inside a single branch-and-bound tree. The model is solved on a sample of 100 scenarios and its plan is priced on 5,000 fresh ones; ten further samples bound the distance to the true optimum, targeted below 1\%.
 
-\lead{How plans are compared.}Every plan is priced on the same 5,000 fresh scenarios. Model~1's plan is one benchmark, but it differs from Model~2's in more than uncertainty: it plans on scheduled transit days, treats the deadline as hard and checks the budget at today's duties only. A second benchmark isolates uncertainty: Model~2 solved with every uncertain quantity at its mean. Its extra cost is the \emph{value of the stochastic solution} (VSS). Perfect foresight gives the \emph{expected value of perfect information} (EVPI). The scenarios come from the generator that Model~2 optimizes over, so Model~2 is expected to do best; the result is the size of the gap.
+\lead{How plans are compared.}Every plan is priced on the same 5,000 fresh scenarios. Model~1's plan is one benchmark, but it differs from Model~2's in more than uncertainty: it plans on scheduled transit days, treats the deadline as hard and checks the budget at today's duties only. Perfect foresight gives the \emph{expected value of perfect information} (EVPI). The scenarios come from the generator that Model~2 optimizes over, so Model~2 is expected to do best; the result is the size of the gap.
 
 % ================================================================== 5
 \section{Data}
@@ -284,7 +284,6 @@ Table~\ref{tab:plans} gives each model's optimal plan and its cost; Figure~\ref{
 \subsection{Further findings}
 \begin{enumerate}
 \item \textbf{A shorter deadline raises cost.} With no budget, Model~1's cheapest humanoid plan costs \$640,732 and is ready on day 200 (Figure~\ref{fig:speed}). The 144-day deadline adds 21.5\%, and the fastest possible plan, ready on day 87.5, adds 36\%; for the cobot and the AMR the fastest plans add 5\% and 15\%.
-\item \textbf{Planning for average conditions is costly where a part waits on several suppliers.} The AMR's average-scenario plan costs 17.1\% more than Model~2's and is late in every scenario, 57.5 days on average: with every delay at its mean a plan with no slack looks on time, but a consigned part waits for its latest input. The VSS is 4.2\% for the humanoid and 0.7\% for the cobot, whose parts mostly arrive turnkey (Figure~\ref{fig:value}).
 \item \textbf{The price of a late day decides how much speed to buy.} Varying $\psi$ for the humanoid gives three regimes (Figure~\ref{fig:sweep}, in sample): below \$100 per robot-day the cheapest plan runs about 88 days late; above it, \$51,000 more up front cuts lateness to 26 days; from \$730, paying the ceiling is cheaper than speed and the cheapest plan returns.
 \item \textbf{Some lateness cannot be bought off.} However high $\psi$ is set, about 14 of 100 AMR scenarios and 35 of 100 cobot scenarios stay late, mostly because makers are chosen before the scenario is known. Perfect foresight would save only 1.8--2.9\% (EVPI).
 \end{enumerate}
@@ -294,7 +293,7 @@ Table~\ref{tab:plans} gives each model's optimal plan and its cost; Figure~\ref{
 \label{sec:limits}
 \begin{limitsbox}
 \begin{itemize}
-\item \textbf{Estimated inputs.} 42\% of the input values and most scenario data are simulated best guesses (Section~\ref{sec:data}). The largest effect, the AMR's 17.1\%, rests on the plan with the largest best-guess share of cost (75\%). Only $\psi$ and $C$ were varied.
+\item \textbf{Estimated inputs.} 42\% of the input values and most scenario data are simulated best guesses (Section~\ref{sec:data}). Only $\psi$ and $C$ were varied.
 \item \textbf{No backup sourcing.} A plan cannot hold a second supplier in reserve, so some scenarios stay late at any price. The premium for buying elsewhere when a delay reaches its cap is not charged; we estimate it at 0.2--0.7\% of expected cost (Appendix~\ref{app:data}).
 \item \textbf{Solution accuracy.} The humanoid order of 100 has an SAA gap of 1.8\% (2.8\% at the 95\% upper end) against the 1\% target. Two supplementary cobot runs reached the time limit, and the humanoid and AMR gaps are comparisons rather than proofs (Appendix~\ref{app:res2}).
 \end{itemize}
@@ -302,7 +301,7 @@ Table~\ref{tab:plans} gives each model's optimal plan and its cost; Figure~\ref{
 
 % ================================================================== 8
 \section{Conclusion}
-Model~1, a deterministic MILP assembled from course models, finds the cheapest plan for nominal conditions and shows that speed is expensive: up to 36\% extra for the humanoid. Priced on the same sampled scenarios, its plans cost 0.7--13.6\% more than those of Model~2, most where it pays for speed that the scenarios do not deliver. Modelling the spread of delays alone is worth 0.7\% where parts arrive turnkey (the cobot) and 17.1\% where a part waits on several suppliers (the AMR). As many inputs are estimates, these figures describe the method rather than real costs.
+Model~1, a deterministic MILP assembled from course models, finds the cheapest plan for nominal conditions and shows that speed is expensive: up to 36\% extra for the humanoid. Priced on the same sampled scenarios, its plans cost 0.7--13.6\% more than those of Model~2, most where it pays for speed that the scenarios do not deliver. As many inputs are estimates, these figures describe the method rather than real costs.
 
 % ================================================================== back matter
 \clearpage
@@ -352,7 +351,6 @@ Model~1, a deterministic MILP assembled from course models, finds the cheapest p
 \item[Benders decomposition] Solve the first stage alone, and add a cut from a scenario's LP dual whenever the plan underestimates that scenario's cost.
 \item[SAA] Sample average approximation: solve on samples of scenarios, then price the best plan on fresh scenarios to bound its distance from the optimum.
 \item[$\psi$, $C$] Cost per robot-day late; ceiling on one scenario's late cost.
-\item[EV, EEV, VSS] The plan built for the average scenario; its expected cost on fresh scenarios; how much more it costs than Model~2's plan.
 \item[WS, EVPI] Expected cost with perfect foresight of each scenario; what that foresight would save.
 \item[Robust ($\Gamma$)] A plan that is on time if at most $\Gamma$ lanes or suppliers hit their bad case.
 \item[P10 \ldots\ P99] Percentiles: P90 is the value that 90\% of outcomes fall below.
@@ -559,9 +557,6 @@ Model~2 plan & \$772,404 & \$179,818 & \$160,847 & \$5,210,167 \\
 \quad $\pm$ 95\% half-width & 1,148 & 323 & 152 & 11,043 \\
 \quad scenarios late & 100\% & 50.5\% & 14.1\% & 28.0\% \\
 \quad mean days late & 25.0 & 7.3 & 2.3 & 7.0 \\
-Average-scenario plan (EEV) & \$804,598 & \$181,125 & \$188,401 & \$5,805,861 \\
-VSS & \$32,194 & \$1,307 & \$27,555 & \$595,693 \\
-\quad as a share & 4.2\% & 0.7\% & 17.1\% & 11.4\% \\
 Model~1 plan & \$877,268 & \$181,125 & \$169,308 & \$5,436,986 \\
 \quad as a share above Model~2 & 13.6\% & 0.7\% & 5.3\% & 4.3\% \\
 Foresight (WS, in sample) & \$759,269 & \$174,819 & \$159,010 & \$4,997,844 \\
@@ -575,12 +570,6 @@ Solved by & Benders & EF & Benders & EF, $S = 50$ \\
 \end{minipage}
 \end{table*}
 \noindent In Table~\ref{tab:g1}, EF = extensive form; the 95\% half-widths of the Model~1 plans' costs are \$1,648, \$343 and \$449 for the orders of 10; the humanoid order of 100 was solved at $S = 50$ scenarios to a 1\% solver gap, and Model~1 prices its own plan for that order at \$4,895,795, ready on day 265.5. SAA bounds (lower bound, upper bound, gap at the 95\% upper end): humanoid 10: \$776,314 $\pm$ 4,431, \$772,003 $\pm$ 1,142, 0.17\%; cobot: \$180,416 $\pm$ 583, \$179,941 $\pm$ 321, 0.24\%; AMR: \$161,751 $\pm$ 835, \$160,783 $\pm$ 153, 0.01\%; humanoid 100: \$5,162,464 $\pm$ 40,081, \$5,257,980 $\pm$ 11,031, 2.8\% (point gap 1.8\%). For the orders of 10 the upper bound falls below the lower bound by sampling noise, so the upper end of the gap is what certifies the plan. The upper bound prices the best of the ten sample plans on a second set of 5,000 scenarios, so it differs slightly from the Model~2 row of the table, which prices the plan of the main sample. EVPI is measured on the 100 sampled scenarios, as the sample optimum minus the foresight cost, so it is not the difference of two rows of the table. The robust rows are a comparison model whose deadline is a hard constraint that must hold when at most $\Gamma$ lanes or suppliers are at their bad case; with $\Gamma = 1$ no plan is on time.
-
-\begin{figure}[H]
-\centering\includegraphics[width=\columnwidth]{figures/fig6-value.pdf}
-\caption{\textbf{Both deterministic plans cost more than Model~2's plan in every case.} Extra expected cost of Model~1's plan and of the plan built for the average scenario over Model~2's plan, all priced on the same 5,000 scenarios. The grey bars are the value of the stochastic solution (VSS); for the cobot the two comparison plans coincide.}
-\label{fig:value}
-\end{figure}
 
 \begin{figure}[H]
 \centering\includegraphics[width=\columnwidth]{figures/fig7-sweep.pdf}

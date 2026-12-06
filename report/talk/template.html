@@ -569,28 +569,7 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
 </div></section>
 
 <section class="part"><div class="wrap">
-  <header class="sh rv"><span class="no">7.2</span><h2>Findings: planning for the average scenario</h2></header>
-  <div class="row">
-    <div class="say rv">
-      <ul class="pts">
-        <li><b>Mobile robot:</b> a plan built for the average scenario costs 17.1% more than Model 2's. Model 1's costs 5.3% more.</li>
-        <li><b>It is late in every scenario,</b> by 57.5 days on average.</li>
-        <li><b>Why:</b> with every delay at its mean, a plan with no slack looks on time.</li>
-        <li><b>A part that waits on several suppliers</b> is ready when the slowest arrives, which is later than the average.</li>
-      </ul>
-    </div>
-    <figure class="rv scroll">
-      <div class="panel">
-        <svg id="v-value" role="img" aria-label="Extra expected cost over Model 2's plan, for Model 1's plan and for the average-scenario plan, in four orders"></svg>
-        <div class="key"><span><i class="box" style="background:var(--m1)"></i>Model 1's plan</span><span><i class="box" style="background:var(--mid)"></i>average-scenario plan</span></div>
-      </div>
-      <figcaption>Extra expected cost over Model 2's plan.</figcaption>
-    </figure>
-  </div>
-</div></section>
-
-<section class="part"><div class="wrap">
-  <header class="sh rv"><span class="no">7.3</span><h2>Findings: cost of a late day</h2></header>
+  <header class="sh rv"><span class="no">7.2</span><h2>Findings: cost of a late day</h2></header>
   <div class="row">
     <div class="say rv">
       <ul class="pts">
@@ -619,7 +598,6 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
     <li class="rv"><h3>Estimated inputs</h3><div class="num">42%</div>
       <p>of the input values are simulated best guesses.</p><ul class="pts">
       <li><b>Most of the scenario data</b> is estimated too.</li>
-      <li><b>The largest effect,</b> the mobile robot's 17.1%, rests on the plan with the largest best-guess share of cost, 75%.</li>
       <li><b>Only the late cost and its ceiling</b> were varied.</li></ul></li>
     <li class="rv"><h3>No backup sourcing</h3><div class="num">0.2% to 0.7%</div>
       <p>of expected cost: the premium for buying elsewhere, which is not charged.</p><ul class="pts">
@@ -638,8 +616,8 @@ footer{padding:2.2rem 0 3rem;font-family:var(--sans);font-size:.88rem;color:var(
       <p>Model 1's fastest humanoid plan against its cheapest.</p></li>
     <li class="rv"><h3>Nominal conditions are optimistic</h3><div class="num">+0.7% to +13.6%</div>
       <p>Model 1's plans against Model 2's, on the same 5,000 scenarios.</p></li>
-    <li class="rv"><h3>Averages hide the risk</h3><div class="num">0.7% to 17.1%</div>
-      <p>The value of modelling the spread of delays, largest where a part waits on several suppliers.</p></li>
+    <li class="rv"><h3>The price of a late day decides the plan</h3><div class="num">$100 to $730</div>
+      <p>per robot-day: the range in which Model 2 pays for speed. Outside it, the cheapest humanoid plan wins.</p></li>
   </ul>
   <p class="end rv">Many inputs are estimates, so these figures describe the method rather than real costs.<br>Paper, code and data: <a href="https://github.com/Asherzzz8688/building-robots-under-uncertainty">github.com/Asherzzz8688/building-robots-under-uncertainty</a></p>
 </div></section>
@@ -1129,26 +1107,6 @@ S("path", {id: "land", d: DATA.land}, S("defs", {}, defs));
   S("circle", {cx: X(142.5), cy: Y(21.5), r: 5, fill: C.panel, stroke: C.m1, "stroke-width": 2.5}, svg);
   T(svg, X(142.5) + 10, Y(21.5) - 9, "144-day deadline +21.5%", {class: "sm bd", fill: C.m1});
   stage("v-speed", () => tween(2600, k => lines.forEach((l, i) => l.p.setAttribute("stroke-dashoffset", l.Lp * (1 - ease(clamp(k * 1.3 - i * 0.12)))))));
-})();
-
-// ---------------------------------------------------------------- Model 1's plan against the average-scenario plan
-(() => {
-  const R = DATA.value, svg = view("v-value", 760, 20 + R.length * 62), x0 = 196, x1 = 690, vmax = 18, bars = [];
-  S("line", {x1: x0, x2: x0, y1: 6, y2: 8 + R.length * 62, stroke: C.ink3}, svg);
-  R.forEach(([name, m1, ev], i) => {
-    const y = 14 + i * 62;
-    T(svg, 0, y + 27, name, {class: "bd"});
-    [[m1, C.m1], [ev, C.mid]].forEach(([v, col], j) => {
-      const w = Math.max((x1 - x0) * v / vmax, 2), yy = y + 3 + j * 22;
-      const rect = S("rect", {x: x0, y: yy, width: reduce ? w : 0, height: 17, rx: 2, fill: col}, svg);
-      const t = T(svg, x0 + w + 7, yy + 13.5, "+" + v.toFixed(1) + "%", {class: "num" + (j ? " t2" : " bd"), opacity: reduce ? 1 : 0});
-      bars.push({rect, t, w, i});
-    });
-  });
-  stage("v-value", () => tween(1800, k => bars.forEach(b => {
-    const a = ease(clamp((k - b.i * 0.12) / 0.55));
-    b.rect.setAttribute("width", b.w * a); if (a >= 0.999) b.t.setAttribute("opacity", 1);
-  })));
 })();
 
 // ---------------------------------------------------------------- the humanoid as the late cost rises

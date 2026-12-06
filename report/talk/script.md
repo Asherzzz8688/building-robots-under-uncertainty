@@ -3,12 +3,12 @@
 This is what to say while presenting the web page (`report/talk/index.html`).
 The page shows bullets, figures and buttons; the sentences are here.
 
-- **Length:** 7 minutes. That is about 880 spoken words at a normal pace, plus the time to scroll and click.
+- **Length:** 7 minutes. That is about 940 spoken words at a normal pace, plus the time to scroll and click.
 - **Clock:** each heading gives the time for that screen and, in brackets, where the clock should be when you leave it.
 - **Moving between screens:** scroll down; each part fills one screen and settles into place. The links in the top bar jump to a section.
 - **Figures:** each figure draws itself once when its screen arrives. Start speaking while it draws. Lines marked **Do** are clicks.
 - **Colours:** orange is Model 1, blue is Model 2, on every screen.
-- **If you are running late:** drop the single sentences on 6.3 and 7.1 and scroll past those screens. Next, drop 5 (Data); Limitations repeats its main figure.
+- **If you are running late:** shorten 6.3 and 7.1 to their first sentence. Next, drop 5 (Data); Limitations repeats its main figure.
 
 ---
 
@@ -93,12 +93,13 @@ The bold labels are the four parts whose maker changes.
 For example, Model 1 buys the rotary actuators from Leadshine in Shenzhen and ships them by sea. Model 2 buys them from CubeMars in Nanchang.
 All four replacements are makers in China, and the sea shipment is gone.
 
-## 6.3 Results: schedule of Model 1's plan · 0:10 (clock 4:05)
+## 6.3 Results: schedule of Model 1's plan · 0:20 (clock 4:15)
 
-**Say (one sentence, then scroll on):**
-Under nominal conditions Model 1's plan is ready on day 142.5, only 1.5 days before the deadline.
+**Say:**
+This is Model 1's schedule under nominal conditions. The orange chain, led by the head camera's 126 days at the maker, sets the ready day.
+The robots are ready on day 142.5, only 1.5 days before the deadline, so any delay on that chain makes the order late.
 
-## 6.4 Results: cost in each tariff state · 0:30 (clock 4:35)
+## 6.4 Results: cost in each tariff state · 0:30 (clock 4:45)
 
 **Say (Model 1 view):**
 These are the six tariff states and the $800,000 budget.
@@ -110,7 +111,7 @@ Model 1's plan rises from $778,482 to $914,236. It is over budget in four of the
 Model 2's plan stays within budget in every state.
 The price is that no plan that fits every state is on time, so Model 2 accepts a late cost.
 
-## 6.5 Results: expected cost on 5,000 scenarios · 0:30 (clock 5:05)
+## 6.5 Results: expected cost on 5,000 scenarios · 0:30 (clock 5:15)
 
 **Say:**
 Now both plans are priced on the same 5,000 scenarios.
@@ -119,20 +120,15 @@ Model 1's plan is late in 86% of scenarios, by 34 days on average. Model 2's is 
 The gap is 0.7% for the collaborative arm and 5.3% for the mobile robot.
 One caution: the scenarios come from Model 2's own generator.
 
-## 7.1 Findings: cost of speed · 0:15 (clock 5:20)
-
-**Say (one sentence, then scroll on):**
-With Model 1 alone, speed has a price: meeting the 144-day deadline adds 21.5% to the cheapest humanoid plan, and the fastest plan adds 36%.
-
-## 7.2 Findings: planning for the average scenario · 0:30 (clock 5:50)
+## 7.1 Findings: cost of speed · 0:30 (clock 5:45)
 
 **Say:**
-A simpler method is to plan for the average scenario.
-For the mobile robot, that plan costs 17.1% more than Model 2's, and it is late in every scenario.
-With every delay at its mean, a plan with no slack looks on time.
-But a part that waits on several suppliers is ready when the slowest arrives, which is later than the average.
+With Model 1 alone, speed has a price.
+The cheapest humanoid plan costs $640,732 and is ready on day 200.
+Meeting the 144-day deadline adds 21.5%, and the fastest plan, ready on day 87.5, adds 36%.
+Cost rises in steps, because each step switches a maker or a mode to a faster one.
 
-## 7.3 Findings: cost of a late day · 0:30 (clock 6:20)
+## 7.2 Findings: cost of a late day · 0:30 (clock 6:15)
 
 **Say (All view):**
 Last, the cost of a late day changes the plan.
@@ -152,7 +148,7 @@ Above it, Model 2 spends $51,000 more up front and cuts lateness to 26 days.
 **Say:**
 From about $730, paying the ceiling is cheaper, and the cheapest plan returns.
 
-## 8 Limitations · 0:20 (clock 6:40)
+## 8 Limitations · 0:20 (clock 6:35)
 
 **Say:**
 There are three limitations.
@@ -160,9 +156,11 @@ There are three limitations.
 There is no second supplier in reserve, so some scenarios stay late at any price.
 And the humanoid order of 100 reached a gap of 1.8%, against a 1% target.
 
-## 9 Conclusion · 0:20 (clock 7:00)
+## 9 Conclusion · 0:25 (clock 7:00)
 
 **Say:**
-To conclude: speed is expensive, nominal conditions are optimistic, and averages hide the risk.
-Because many inputs are estimates, these figures describe the method rather than real costs.
-The paper, the code and the data are in the repository linked here. Thank you.
+To conclude, there are three results.
+Speed is expensive: the fastest humanoid plan costs 36% more than the cheapest.
+Nominal conditions are optimistic: on the same scenarios, Model 1's plans cost 0.7% to 13.6% more than Model 2's.
+And the price of a late day decides how much speed to buy.
+Because many inputs are estimates, these figures describe the method rather than real costs. The paper, the code and the data are in the repository linked here. Thank you.
