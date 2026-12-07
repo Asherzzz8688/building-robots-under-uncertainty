@@ -1727,7 +1727,7 @@ A-012 went through every place pass 2 uses a number for something uncertain.
   - Chart colours come from the page's colour variables, so every chart follows the light and dark modes. Dark-mode orange `#e27d3a` and blue `#4b97e6` pass the colour-vision and contrast checks on the panel colour; light mode keeps `#c4581b` and `#1b64be`.
 - **References looked at** (R-054): Distill's interactive articles and the AI 2027 report for the form of a report as a web page; Figure, 1X and Hello Robo for how robotics companies look.
 - **Checked:** every section in the browser at 1440 × 810 in dark mode; the opening, Data, the plan map, the schedule and the tariff chart in light mode; phone width for sideways overflow (none). No console errors. Not checked on a projector or in Safari.
-- **Cost if wrong:** none for the models; no figure on the page changed. The earlier slide-like page is in the repository's history (commit `8ea6c05`).
+- **Cost if wrong:** none for the models; no figure on the page changed. The earlier slide-like page is in the repository's history (commit `f8c34b2`).
 
 ## D-071 · One screen per part, bullets in place of prose, presenter buttons, and a speaker script
 **Status:** Decided (you), 2026-12-05; the layout and the choice of interactions are Claude's · 2026-12-05
@@ -1747,7 +1747,7 @@ A-012 went through every place pass 2 uses a number for something uncertain.
   - Talk length: you gave none, so the script is written for about 11 minutes, with cuts marked.
 - **New check in the build script:** `parts()` reads Model 1's makers, lead times and transit modes from the saved humanoid run and Model 2's replacements from the paper's own table, and asserts that five makers are kept, four change, and the head camera is 126 days plus 5.5 days by air.
 - **Checked:** every screen in the browser at 1440 × 810 and 1280 × 720 (no screen taller than the window), all buttons clicked, light mode on the part picker and Limitations, phone width for sideways overflow (none). No console errors. Every figure in the script was compared with the page. Not checked on a projector or in Safari.
-- **Cost if wrong:** none for the models; no result changed. The longer-text website is in the repository's history (commit `4ab7bfd`).
+- **Cost if wrong:** none for the models; no result changed. The longer-text website is in the repository's history (commit `81e92d6`).
 
 ## D-072 · Five authors on the project
 **Status:** Decided (you), 2026-12-05; the order of names is Claude's · 2026-12-05
@@ -1769,7 +1769,7 @@ A-012 went through every place pass 2 uses a number for something uncertain.
   - The most time goes to Model 1, the two Model 2 screens, the plan map, the tariff chart and the 5,000-scenario comparison, since these carry the main result.
   - On 6.2 only one part is clicked (rotary actuators); on 7.3 the three range buttons are kept, one sentence each.
   - If the speaker runs late: drop the sentences on 6.3 and 7.1 first, then Data.
-- **Not changed:** the page and every figure on it. The 11-minute script is in the repository's history (commit `c617ef4`).
+- **Not changed:** the page and every figure on it. The 11-minute script is in the repository's history (commit `8d6f80f`).
 - **Cost if wrong:** none for the models. A different length is a rewrite of one file.
 
 ## D-074 · The Problem screen separates decisions from inputs, and says which model treats the inputs as uncertain
@@ -1799,7 +1799,7 @@ A-012 went through every place pass 2 uses a number for something uncertain.
   - Speaker script: the freed 30 seconds go back to the schedule (6.3), the cost of speed (7.1) and the Conclusion; about 940 spoken words, still 7:00 on the clock.
 - **Kept:** the runs and their numbers in `results/pass2/` (the comparisons files still hold EV, EEV and VSS), the formulation's §7 definition, and the earlier HTML edition (`report/page/`, frozen since D-066), which still shows the finding.
 - **Checked:** the paper's first and fourth pages by eye; the web page at 1440 × 810 and 1280 × 720 (no screen taller than the window, no sideways overflow), no console errors.
-- **Cost if wrong:** none for the models. The finding is in the repository's history (commit `0fcdab7`) and can be restored.
+- **Cost if wrong:** none for the models. The finding is in the repository's history (commit `613b11a`) and can be restored.
 
 ## D-076 · The appendix states both models in full, every constraint explained
 **Status:** Decided (you), 2026-12-05; layout and wording are Claude's · 2026-12-05
@@ -2033,7 +2033,7 @@ A-012 went through every place pass 2 uses a number for something uncertain.
 - **Paper, page 1:** the label reads "Data files (Berkeley accounts only):".
 - **Paper, Appendix K:** the data folder "only Berkeley accounts can open"; "The code is released under the MIT License." The repository holds the same data for everyone else.
 - **README:** the data link carries the same note and points to `data/` and `results/` in the repository.
-- **Pushed with it:** the other session's writing-check commit 8e9bbe3 (Appendix K's first sentence reworded, under D-087), which had waited for your go-ahead because the repository is public.
+- **Pushed with it:** the other session's writing-check commit 296f243 (Appendix K's first sentence reworded, under D-087), which had waited for your go-ahead because the repository is public.
 - **Writing check of the two paper changes (same day, not yet pushed):** "Berkeley accounts" becomes "UC Berkeley accounts" on page 1, in Appendix K and in the README, so a reader outside the university knows which accounts are meant. In Appendix K two sentences in a row began "The code is"; the passage now reads "...public in the GitHub repository linked on page 1, and the code is released under the MIT License. The data files are also in the data folder linked there, which only UC Berkeley accounts can open; the repository holds the same data for other readers." Both facts are kept, and a reader who cannot open the folder is told where the data is. The main text still ends on page 4, with 0 overfull lines.
 - **Not changed:** the models, the results and the talk page.
 - **Cost if wrong:** a licence can be changed for future versions; copies already taken under MIT keep it.
@@ -2076,3 +2076,11 @@ Dropped from the box: 36% (the cost of speed; still in Section 6.1 and the concl
 - **Writing check (same day, not yet pushed):** the heading, the table, the layout, the results and the numbers are kept. One change, in the note under the table: "Each new supplier is in China, and Model 2 flies every import. Cobot: 1 of 6 parts changes" becomes "The cities are all in China, so each new supplier is Chinese; Model 2 flies every import. Cobot: 1 of 6 parts differs". The table mixes countries (Vietnam, Germany) with Chinese cities, and a reader new to the paper cannot tell that Model 1's Shenzhen and Huizhou are in China too. "Differs" matches Table H.1, where the cobot's part keeps its supplier and only its boards move. The note still takes three lines, so the box and the four-page main text are unchanged.
 - **Not changed:** the abstract's text, the models and the results.
 - **Cost if wrong:** layout and emphasis only; the earlier box is in the repository's history.
+
+## D-091 · The talk website is republished; the earlier edition's PDF is reprinted
+**Date:** 2026-12-07 · **Status:** Decided (you): "Yes, both"
+
+- **Website:** the public talk artifact is republished from `report/talk/index.html` (version 1796672190-fdb6). It carries the changes of D-085 and D-086, which had not been published before.
+- **Earlier edition's PDF** (`report/Building robots under uncertainty.pdf`): reprinted from `report/report.html`, so its author line names the five authors. Every other line of its text is the same.
+- **Not changed:** the paper, the models and the results.
+- **Cost if wrong:** none for the models; the earlier website versions are kept in the artifact's history.
